@@ -28,14 +28,14 @@ A system without a starbase is unclaimed. Outposts and the construction ship's c
 
 | Size | Name | Unlocked by | Upgrade cost | Days | Hull | Batteries | Yard (largest hull, slots) | Docking | Storage | Sensor | Supply range | Repair /day | Freight | Housing, crew jobs | Security | Upkeep /30 d |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Outpost | founding | (founding) | 90 | 1,000 | 0 | civilian, 1 | 2 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
-| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | 0 | corvette, 1 | 4 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
-| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | 1 | destroyer, 2 | 6 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
-| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | 2 | cruiser, 2 | 8 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
-| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | 3 | cruiser, 3 | 10 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
-| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | 4 | battleship, 3 | 12 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
-| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | 6 | battleship, 4 | 14 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
-| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | 8 | battleship, 5 | 16 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
+| 1 | Outpost | founding | (founding) | 90 | 1,000 | 0 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
+| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | 0 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
+| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | 1 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
+| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | 2 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
+| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | 3 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
+| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | 4 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
+| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | 6 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
+| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | 8 | battleship, 5 | 56 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
 
 Each size is one row of `starbases.json`. Reading the columns:
 
@@ -43,7 +43,7 @@ Each size is one row of `starbases.json`. Reading the columns:
 |---|---|
 | Batteries | mounts of the gun battery weapon (mass accelerator); the starbase fights as a stationary ship with the size's hull and those weapons, with no armour or shields (`07 D40`) |
 | Yard | builds civilian hulls (colony ships included) at every size and military hulls up to the named class, with that many constructions in parallel; ships past the slots are accepted and wait; pirate hulls never; one upgrade at a time (`07 D40`) |
-| Docking | adds to fleet capacity: 16 + Σ docking of own starbases + tech; each ship over raises ship upkeep +2% |
+| Docking | the starbase's fleet capacity (×3.5 since `07 D290 §12`), the capital's also 16 + tech: past it, its supported fleets pay +2% ship upkeep a ship over, repair slower and fight at lower readiness (no hard stop) |
 | Storage | the stock capacity of the starbase's own market |
 | Sensor, supply range | in jumps of 2 cells each |
 | Repair | share of hull and armour restored per day to docked ships, paid at 1 alloy per 100 points from the starbase market, as far as its alloys pay; a damaged starbase mends its own hull the same way (`07 D40`) |

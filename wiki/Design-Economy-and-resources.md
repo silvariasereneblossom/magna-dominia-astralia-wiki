@@ -56,7 +56,7 @@ The current numbers, from `01 §7.3` with the later changes of `07 D101` and `D1
 | Farmer | worker | — | 7 food |
 | Miner | worker | — | 5 ore (`07 D101`; was 4) |
 | Technician | worker | — | 18 energy |
-| Gas Extractor | worker | — | 2 gas |
+| Gas Extractor | worker | — | 3 gas (`07 D290`) |
 | Rare Ore Miner | worker | — | 1 rare ore |
 | Clerk | worker | — | 2 trade value, +1 amenity |
 | Depot Worker | worker | 3 gas | 3 crude fuel |
@@ -66,7 +66,9 @@ The current numbers, from `01 §7.3` with the later changes of `07 D101` and `D1
 | Artisan | specialist | 4 ore, 0.9 energy (`07 D101`; was 6 ore) | 6 goods |
 | Fabricator | specialist | 2 alloys, 1 rare metals | 2 components |
 | Luxury Artisan | specialist | 2 goods, 0.4 rare metals | 2 luxuries |
-| Fuel Refiner | specialist | 2 gas, 1 energy | 2 refined fuel |
+| Fuel Refiner | specialist | 2 gas, 1 energy | 2.5 refined fuel (`07 D290`) |
+| Catalytic Refiner | specialist | 2 gas, 1.25 energy | 3.5 refined fuel (the Catalytic Refinery, over a Refinery in place) |
+| Fuel Synthesist | specialist | 8 energy | 1 refined fuel (the Fuel Synthesizer, one a colony) |
 | Toolmaker | specialist | 2 alloys, 2 energy | 2 machine tools |
 | Battery Maker | specialist | 1 alloy, 1 rare metals | 2 batteries |
 | Exotic Refiner | specialist | 1 exotic matter, 2 energy | 2 exotic fuel |
