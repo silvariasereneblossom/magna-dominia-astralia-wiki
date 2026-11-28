@@ -2627,9 +2627,9 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 
 # Megastructures
 
-**Status:** built, as of 2026-11-26. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4–O6 are still to come.
+**Status:** built, as of 2026-11-26. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4a (2026-11-28) added nine Grandia works, the Brain's Chorus and Dark Matter; O4b–O6 are still to come.
 
-Megastructures, the great works, are large staged constructions in three scales: Prima, Maiora and Magna Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Forty-eight of them are data in `megastructures.json`: they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
+Megastructures, the great works, are large staged constructions in three scales: Prima, Maiora and Magna Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Fifty-seven of them are data in `megastructures.json`: they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
 
 ## How it works
 
@@ -2752,6 +2752,22 @@ The AI builds all but the paired works, the persona works and the Breaker's Yard
 | Stormcaller | a size-5 starbase; one an empire | 2 | a weapon: a year's storm at a cell within 20, every 360 days, for 400 charged cells; −40 opinion with everyone in contact |
 
 The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first research goal a tech in use. A Hyperspace Lock draws energy at its market for each crossing and is shut when that market is empty; a Cloudhold's deck has gas vents from its giant's gas. The AI leaves the Stormcaller; neither the Stormcaller's order nor the Pharos has a UI yet.
+
+### O4a's Grandia works (`07 D277 §7`, `§24`)
+
+| Work | Where | Stages | What it does |
+|---|---|---|---|
+| Star Lattice | a size-6 starbase with the builder's Dyson Sphere | 4 | energy 5,000 × lum at every own starbase within 6, 10, 14, then 18 cells; Type III's gate |
+| Penrose Sphere | a black hole | 4 | energy 62,500 and exotic matter 10 a stage, by the share of its 400 ore a stage that arrives |
+| Abyssal Well | a deep cell (depth 10+ before anchors) within 8 cells of the builder's Pharos | 3 | energy 66,000 a stage at the nearest own market; decays unless a fleet stands guard |
+| Current Engine | a size-6 starbase | 3 | swings the currents within 8, 12, then 16 cells to a heading over a year; corridors there stop drifting |
+| Conveyor | a size-6 starbase on a trade hub | 3 | routes between own markets within 8, 12, then 16 cells take a tenth of their days |
+| Topopolis | an O/B, A or F star | 6 | a habitat: housing +40, 3 slots, amenities +5 a section; colony pops −20% at the last |
+| Grand Lock | a size-6 starbase with the builder's Lock | 3 | a day's crossing to any charted system within 15, 25, then 40 cells, for charged cells |
+| Umbral Harvester | a size-5 starbase in a nebula; two an empire | 3 | Dark Matter 2, 4, 6 a month to 240, hauled by ship; the cloud thins |
+| Psionic Singularity | a body with the builder's colony of 120+ pops | 3 | unity, stability, fewer route incidents, the persona's lifespan, scaled by that colony's pops |
+
+The Matrioshka Brain gains the Chorus as its upgrade. The weapons (Lux Separatio, Degenerative Collapse) are O4b; `SetCurrent` and hauling have no UI yet.
 
 ### The game's own names (2026-11-26)
 
