@@ -1561,9 +1561,9 @@ The current numbers, from `01 §7.3` with the later changes of `07 D101` and `D1
 | Artisan | specialist | 4 ore, 0.9 energy (`07 D101`; was 6 ore) | 6 goods |
 | Fabricator | specialist | 2 alloys, 1 rare metals | 2 components |
 | Luxury Artisan | specialist | 2 goods, 0.4 rare metals | 2 luxuries |
-| Fuel Refiner | specialist | 2 gas, 1 energy | 2.5 refined fuel (`07 D290`) |
-| Catalytic Refiner | specialist | 2 gas, 1.25 energy | 3.5 refined fuel (the Catalytic Refinery, over a Refinery in place) |
-| Fuel Synthesist | specialist | 8 energy | 1 refined fuel (the Fuel Synthesizer, one a colony) |
+| Fuel Refiner | specialist | 2 gas, 1 energy | 3.75 refined fuel (`07 D290`, `D299`) |
+| Catalytic Refiner | specialist | 2 gas, 1.25 energy | 5.25 refined fuel (the Catalytic Refinery, over a Refinery in place) |
+| Fuel Synthesist | specialist | 8 energy | 1.5 refined fuel (the Fuel Synthesizer, one a colony) |
 | Toolmaker | specialist | 2 alloys, 2 energy | 2 machine tools |
 | Battery Maker | specialist | 1 alloy, 1 rare metals | 2 batteries |
 | Exotic Refiner | specialist | 1 exotic matter, 2 energy | 2 exotic fuel |
