@@ -1249,7 +1249,7 @@ The AI takes the same rules with no handicap; only the persona's skills are the 
 
 ### Ethics on cohorts
 
-Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four axes: Collectivist–Individualist, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. In MVP the vector is static and read only for `ethicsMatch`. FC1's monthly politics day drifts each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, not ethics drift (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
+Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four axes: Authoritarian–Egalitarian (M15a, `07 D301` call 6), Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. In MVP the vector is static and read only for `ethicsMatch`. FC1's monthly politics day drifts each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, not ethics drift (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
 
 **Ethics drift (1.0, designed).** Each cohort's vector will move 1% per 30 days toward a target from lived conditions, plus +2% per 30 days toward the empire's ethics and faction propaganda:
 
@@ -1261,8 +1261,8 @@ Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four
 | Foreign empire occupied or raided the planet | Xenophobe |
 | Research output per pop above empire median | Materialist |
 | Low stability or recent crisis | Spiritualist |
-| Trade value per pop high, living standard Comfortable | Individualist |
-| Austere living standard, rationing or shortages | Collectivist |
+| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
+| Democratic authority, a high living standard, open politics | Egalitarian |
 
 The owner chose Stellaris's eight ethics for 1.0 (`07 D230`), so Collectivist–Individualist will become Authoritarian–Egalitarian in CV1, and `docs/19 §3.2` proposes moving the economic rows of this table out of ethics and into the blocs.
 
@@ -3363,7 +3363,7 @@ An empire has a name, an adjective, a flag (shape and 2 colours), a species, **e
 
 ### Ethics
 
-**As built** (`01 §9.3`, `§6.1`): four axes with two poles each: Collectivist–Individualist, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier. In the MVP the vectors are static; FC1's parties read them, and FC4's ideology spread pushes them ([Factions and characters](Design-Factions-and-characters)).
+**As built** (`01 §9.3`, `§6.1`; renamed in M15a, `07 D301` call 6): four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier. In the MVP the vectors are static; FC1's parties read them, and FC4's ideology spread pushes them ([Factions and characters](Design-Factions-and-characters)).
 
 **As decided for 1.0** (`07 D230` call 1): **Stellaris's eight ethics**, not the four-axis proposal of `docs/17`. Collectivist–Individualist becomes **Authoritarian–Egalitarian** in CV1 (`docs/19 §1`). The economic drift conditions of `01 §9.3` (austerity toward Collectivist, high trade value toward Individualist) move out of ethics and into the material blocs of the faction system, so the new axis is about hierarchy and liberty while economic interest is read from jobs (`docs/19 §3.2`).
 
@@ -3377,8 +3377,8 @@ An empire has a name, an adjective, a flag (shape and 2 colours), a species, **e
 | Foreign empire occupied or raided the planet | Xenophobe |
 | Research output per pop above empire median | Materialist |
 | Low stability or recent crisis | Spiritualist |
-| Trade value per pop high, living standard Comfortable | Individualist |
-| Austere living standard, rationing, or shortages | Collectivist |
+| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
+| Democratic authority, a high living standard, open politics | Egalitarian |
 
 plus +2% per 30 days toward the empire's ethics and faction propaganda. The last two rows are the ones `docs/19 §3.2` moves into the blocs under the eight-ethics remap.
 

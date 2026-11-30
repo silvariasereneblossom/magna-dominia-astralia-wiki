@@ -178,7 +178,7 @@ The AI takes the same rules with no handicap; only the persona's skills are the 
 
 ### Ethics on cohorts
 
-Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four axes: Collectivist–Individualist, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. In MVP the vector is static and read only for `ethicsMatch`. FC1's monthly politics day drifts each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, not ethics drift (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
+Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four axes: Authoritarian–Egalitarian (M15a, `07 D301` call 6), Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. In MVP the vector is static and read only for `ethicsMatch`. FC1's monthly politics day drifts each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, not ethics drift (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
 
 **Ethics drift (1.0, designed).** Each cohort's vector will move 1% per 30 days toward a target from lived conditions, plus +2% per 30 days toward the empire's ethics and faction propaganda:
 
@@ -190,8 +190,8 @@ Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four
 | Foreign empire occupied or raided the planet | Xenophobe |
 | Research output per pop above empire median | Materialist |
 | Low stability or recent crisis | Spiritualist |
-| Trade value per pop high, living standard Comfortable | Individualist |
-| Austere living standard, rationing or shortages | Collectivist |
+| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
+| Democratic authority, a high living standard, open politics | Egalitarian |
 
 The owner chose Stellaris's eight ethics for 1.0 (`07 D230`), so Collectivist–Individualist will become Authoritarian–Egalitarian in CV1, and `docs/19 §3.2` proposes moving the economic rows of this table out of ethics and into the blocs.
 
