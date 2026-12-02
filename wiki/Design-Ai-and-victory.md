@@ -145,7 +145,7 @@ Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 202
 - **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
 - **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
 
-It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's forecast is next on track P; its step 0 (a missing input ordered after a refused food producer) was tried and dropped the same day.
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's step 0 (a missing input ordered after a refused food producer) was tried and dropped the same day, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped. Most shortages it found were lasting, not new. The AI's price fix comes next on track P, and D308 is paused until the owner chooses its next form.
 
 ### Victory (built, M14)
 
@@ -200,7 +200,7 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P, K-pace merged.
+- **The economy AI** (`07 D308`): designed, not built, and paused as of 2026-12-02; its forecast test failed (above).
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.
