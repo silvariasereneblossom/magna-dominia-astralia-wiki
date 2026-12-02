@@ -37,7 +37,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Interstellar travel view | built | The flight view of the persona's fleet in hyperspace (F1, 2026-11-15). | Real space inside a system (RS, `07 D296`). | [Flight view](Design-Flight-view) |
 | Ground combat | built | A daily front across the colony's hex surface (GC1, 2026-11-14). | Nothing recorded in the sources read. | [Ground combat](Design-Ground-combat) |
 | Ground exploration in 3D | designed | Nothing built. | A 3D diorama over the hex sim, then real-time ground battles, GR0–GR3 (`07 D294`, `docs/22`). | [Ground exploration](Design-Ground-exploration) |
-| UI | in progress | The Astrolabe theme (U1), layers as lenses and the 2.5D camera (R2), game feel, panel material, the painted galaxy and console heroes (UF1–UF3, UF2b, UF2c), 2026-11-28 to 2026-12-01. | R3a (ships as 3D models) on `track-u`; U2a–U2c, UL, RS, R3, CC, U3, UF4 (`docs/23 §8`). | [Presentation and UI](Design-Presentation-and-ui) |
+| UI | in progress | The Astrolabe theme (U1), layers as lenses and the 2.5D camera (R2), game feel, panel material, the painted galaxy and console heroes (UF1–UF3, UF2b, UF2c), and ships as 3D models in the Fleets hero and the designer (R3a, `07 D311`), 2026-11-28 to 2026-12-02. | R3b (hull shapes and paint, `07 D312`); U2a–U2c, UL, RS, R3, CC, U3, UF4 (`docs/23 §8`). | [Presentation and UI](Design-Presentation-and-ui) |
 | Graphics and audio | built | Lit sprites, GPU planets, motion and sound (G1–G4); the `wgpu` renderer with HDR and bloom and the Blender asset pipeline (R1, A1, 2026-11-28). | 3D models and planets in R3. | [Presentation and UI](Design-Presentation-and-ui) |
 | Modding | built | Folder mods with patches, data registries with caps, saves keyed by name (P2). | WebAssembly code mods in 1.0; data packs (M21). | [Modding and data](Design-Modding-and-data) |
 | Performance | built | The exact single-thread economy (P1), Huge-scale fixes (HP1), the dispatch rework (PERF-D). | PERF-2, a performance and code-shortening pass once the systems are final (`07 D300`). | [Architecture and performance](Design-Architecture-and-performance) |
@@ -51,7 +51,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | M | `track-m` | D282 I1+I3, institutions (2026-12-01) | I2a's merge (built on the branch), then I2b |
 | C | `track-c` | The calibration's duel-world pin, after H2c (2026-12-01) | CW2 (statuses and synergy), then CW3's weapon roster with track T |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |
-| U | `track-u`, `track-u-uf2c` | UF3 and UF2c (2026-12-01) | R3a (ships as 3D models, committed on the branch); U2a–U2c (`07 D309`) |
+| U | `track-u`, `track-u-uf2c` | R3a (2026-12-02) | R3b (hull shapes and paint, `07 D312`); SC1 (`07 D313`); U2a–U2c (`07 D309`) |
 | Gates and benches | `track-t-gates` | The faster host gates (2026-11-29) | The sources read do not record later work |
 
 ## Waiting on the owner

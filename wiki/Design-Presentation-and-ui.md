@@ -1,6 +1,6 @@
 # Presentation and UI
 
-**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models) is built (2026-12-02); UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -167,7 +167,7 @@ The game remembers the depth each panel was left at. Every AI decision and event
 | UF | Game feel | UF1–UF5 (below) | UF1 ≈ 0.5k, UF2 ≈ 0.9k, UF3 ≈ 0.8k |
 | UL | Learnability | the depths, pinnable tooltips, codex links, command palette, advisor, *Why?* links | ≈ 1.0k |
 | RS | Real space | emergence and departure, in-system flight, `realspace::pos`, `PilotTo`, sightings, interactions, ambient freighters | ≈ 1.8k + 0.4k sim |
-| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states | ≈ 1.8k (+ assets) |
+| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states; R3a (`07 D311`) is built, R3b (`07 D312`) is next | ≈ 1.8k (+ assets) |
 | CC | The character creator | `docs/23 §7`, the heraldry creator, generated characters | ≈ 2.2k (+ assets) |
 | U2 | Screen-by-screen pass | every screen in the new language, the consoles, the signal rail, dense tables | ≈ 2.0k |
 | U3 | The guided first hour | a scenario and goal ladder | ≈ 0.6k (+ content) |
@@ -204,7 +204,13 @@ The owner took the recommended option on each of three layout calls on 2026-12-0
 2. The outliner's cards are **compact (56 px)**: a planet thumbnail, the name, a subtitle in the owner's colour, a pops badge and three icon-and-number stats.
 3. The **round time control replaces** the top bar's speed buttons, which go in U2c. TB shows End Turn with the turn number; RTS shows pause and speed pips.
 
-UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turning (Empire), the same world ringed in gilt (Markets), the home star (Research), the flagship's G2 sprite (Fleets), and an emblem plate for Diplomacy, Leaders and Captain where CC's faces will go. A hero re-uploads only when its subject changes, turns only on High while the game runs, and costs 0.046 ms at 1080p on the GTX 1060. The outliner cards show stability, housing and amenities (each with a modifier key) in place of the plan's net energy and open jobs. The top bar's speed buttons stay until U2c.
+UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turning (Empire), the same world ringed in gilt (Markets), the home star (Research), the flagship's G2 sprite (Fleets; a 3D model since R3a), and an emblem plate for Diplomacy, Leaders and Captain where CC's faces will go. A hero re-uploads only when its subject changes, turns only on High while the game runs, and costs 0.046 ms at 1080p on the GTX 1060. The outliner cards show stability, housing and amenities (each with a modifier key) in place of the plan's net energy and open jobs. The top bar's speed buttons stay until U2c.
+
+### Ships as 3D models (`07 D311`, `D312`)
+
+On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and the ship designer, and took option A: the first slice of R3 now, with sprites kept on the map and in battles until R3 proper. **R3a** (built 2026-12-02, `docs/23 §8`) has six original models, one per size class, from the `hull` generator in `assets/blender/gltf_export.py`; the generator and `assets/models/models.json` are the source and the `.glb` files are committed. The Fleets hero turns the flagship's class on High while the game runs; the designer leads with the chosen hull at 480 × 280 points, turned by dragging. On the GTX 1060 the supercapital costs 0.049 ms in the hero and 0.066 ms in the designer at 1080p (0.073 and 0.226 ms at 4K). The web bundle grew by 1.64 MB gzip (1.15 MB brotli).
+
+**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes.
 
 ### Track U as built, with dates
 
@@ -222,6 +228,7 @@ UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turnin
 | UF2b follow-ups | stars fade where they crowd; the painting veiled outside known space | 2026-12-01 |
 | UF3 | heroes, outliner cards, the titled sheet, the round time control (`07 D309`) | 2026-12-01 |
 | UF2c | dimmer stars, luminous dust (`07 D310`) | 2026-12-01 |
+| R3a | ships as lit 3D models in the Fleets hero and the designer (`07 D311`) | 2026-12-02 |
 
 Sources: `git log main` merge commits and `00-status`. Every merge passed a plain gate on the test hosts and left det unchanged, being presentation only.
 
@@ -242,6 +249,9 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 
 ![The outliner cards and the round time control](img/screens-uf3-map-outliner-dial.png)
 *UF3 (2026-12-01): the outliner's 56 px cards and the round time control at the map's lower right.*
+
+![The ship designer with a capital ship's 3D model](img/screens-r3a-designer.png)
+*R3a (2026-12-02): the ship designer, led by the chosen hull as a lit 3D model.*
 
 ## Key decisions
 
@@ -267,10 +277,12 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 | The galaxy's look | An artist's impression rendered once per world from the galaxy's own density, for every shape | 2026-11-30 | `07 D306` |
 | UF3 and U2's layout | Hero top right; compact 56 px outliner cards; the round time control replaces the speed buttons (in U2c) | 2026-12-01 | `07 D309` |
 | Galaxy view brightness | Option A: faint stars at galaxy zoom, the painting brightened so the dust carries the shape; stars as before zoomed in | 2026-12-01 | `07 D310` |
+| Ships as 3D models | Option A: a first R3 slice (R3a), one model per size class in the Fleets hero and the designer; sprites elsewhere until R3 proper | 2026-12-01 | `07 D311` |
+| Hull shapes and paint | Line, Lance and Wedge per class and paint per design, as R3b right after R3a (placed by the spec session) | 2026-12-02 | `07 D312` |
 
 ## Not yet built or still open
 
-- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
+- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), R3b (hull shapes and paint, `07 D312`) and the rest of R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
 - **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
 - **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
