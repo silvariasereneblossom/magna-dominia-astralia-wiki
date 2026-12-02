@@ -32,7 +32,7 @@ Integration tests live in `crates/sim/tests/`, one file per area (`economy`, `co
 
 ### Determinism (`tools det`)
 
-For each of three golden seeds, `det` runs the world twice, saves and reloads it, and requires every hash to equal the committed golden. For seed 1 it also replays the command log and requires the replay to match the live run. It then runs the battle fixture and compares its per-tick loss log with `tests/det/battle-log.txt`. The test `threads_change_nothing` hashes each golden alike on pools of 1, 2, 3 and 8 threads (`07 D261`). In CI the same determinism test also runs compiled to WebAssembly in headless Chromium, so native and web are held to one hash.
+For each of three golden seeds, `det` runs the world twice, saves and reloads it, and requires every hash to equal the committed golden. For seed 1 it also replays the command log and requires the replay to match the live run. It then runs the battle fixture and compares its per-tick loss log with `tests/det/battle-log.txt`. The scripted legs play a player's commands through a save, a load and a replay, and a refused command of a script's own fails its leg (one upgrade retry is allowed). The scripted war must recruit 4 armies, put at least 1 aboard, land and take a colony. Its line prints how many were aboard (2 on 2026-12-02), and it loads a save made while the ground battle runs (`07 D307`, amended 2026-12-02). The test `threads_change_nothing` hashes each golden alike on pools of 1, 2, 3 and 8 threads (`07 D261`). In CI the same determinism test also runs compiled to WebAssembly in headless Chromium, so native and web are held to one hash.
 
 ### The gate (`tools gate`)
 
