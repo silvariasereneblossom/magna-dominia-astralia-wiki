@@ -2044,7 +2044,7 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **A per-colony tax override** is listed for 1.0 (`01 §7.9`).
 - **Difficulty extras:** Grand Admiral's free hub and full map are not built (`07 D55`).
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
-- **The economy AI** (`07 D308`) is not built; K-pace merged on 2026-12-02, so track P takes its step 0 next.
+- **The economy AI** (`07 D308`) is not built; K-pace merged on 2026-12-02; its step 0 was tried and dropped the same day, and the forecast's plan comes next.
 - **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
 - **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
@@ -5255,7 +5255,7 @@ Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 202
 - **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
 - **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
 
-It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's forecast is next on track P, from its step 0.
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's forecast is next on track P; its step 0 (a missing input ordered after a refused food producer) was tried and dropped the same day.
 
 ### Victory (built, M14)
 
@@ -6504,7 +6504,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 
 | Track | Branch | Work merged (from `00-status`, `DESIGN.md`, `git log main`) | As of 2026-12-02 (daily 2026-12-01, branch tips) |
 |---|---|---|---|
-| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; now `07 D308`, the economy forecast, from its step 0 |
+| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; now `07 D308`, the economy forecast (its step 0 was tried and dropped on 2026-12-02), plan first |
 | **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a built on the branch (finisher grants, `empire.buildSpeed` wired); next is I2a's merge, then I2b |
 | **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01) | CW2 (statuses and synergy) started on the fixed calibration; next is CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
@@ -6574,7 +6574,7 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 - **Windows installer:** designed (`07 D270`), not recorded as built.
 - **Code signing:** a separate owner call, because it costs money (`07 D270`).
 - **macOS build:** out for 0.1.x (`07 D270`).
-- **In progress as of 2026-12-02:** `07 D308`'s step 0 (track P, K-pace merged), I2a (track M, built and not merged), CW2 (track C), R3b (track U).
+- **In progress as of 2026-12-02:** `07 D308`'s forecast plan (track P, K-pace merged), I2a (track M, built and not merged), CW2 (track C), R3b (track U).
 - **Designed:** M18d–e, M19b, M21–M23; CW3–CW6; H2d–e; D282 I2b–I5; D308's economy AI; AS1–AS5; PERF-2; the rest of track U's order (U2a–U2c, UL, RS, R3, CC, U3, UF4); the research rework (`07 D314`) and the scale scope (`07 D313`).
 - **Designed, not placed on a track:** 3D ground exploration (GR0–GR3), the precursor powers (PR1–PR9), the Expanse (X1–X5), genemodding (GM1–GM4), peoples (SP1a–SP1d), terraforming (TF1).
 - **Carried rows** (daily 2026-12-01): D282's tree share (48.8% against 55%), tiers opening early, institutions finishing too fast, all for I5; one mixed-fleet matchup row for CW2; the M9 daily tick, the planning-day row and the hull balance for PERF-2 and CW3/CW4 (daily 2026-11-30).
