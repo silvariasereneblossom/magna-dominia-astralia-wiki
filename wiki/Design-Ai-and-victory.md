@@ -93,7 +93,7 @@ AS1 to AS6 follow CW6 of the combat rework (call AS-10), in that order (`07 D303
 **The loss audit (AS0, built).** `tools arena --audit` probes battle outcomes, war targets, dry fleets, idle credits, stalled builds and conquests (`docs/25 §2`). Its baseline findings (64 seeds to y150) rank the upgrades (`07 D303`, AS0 as built):
 - War is passive: the navy sits idle in 92% of empire-months at war, and battles fought with a quarter of the side's navy or less are 59% of battles.
 - Declarations dog-pile: 163 of 276 are on an empire already at war.
-- Growth stalls: constructions are stalled in 20% of monthly samples, and 2 of 64 empires reach Kardashev Type II by y300.
+- Growth stalls: constructions are stalled in 20% of monthly samples, and 2 of 64 empires reach Kardashev Type II by y300 (the baseline, before K-pace: 10 of 64 on K-pace's 8 seeds).
 - AI seats sit over the admin cap in 57% of empire-months.
 
 ### The upgrade list (AS1 to AS5, designed)
@@ -145,7 +145,7 @@ Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 202
 - **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
 - **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
 
-It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step is K-pace, finding which merge broke the Type II pace; as of 2026-12-01 K-pace was blocked on the AI-planning bench row (worst case 532.6 µs against a limit of 283), and D308's forecast was next on track P (`docs/daily/2026-12-01.md`).
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's forecast is next on track P, from its step 0.
 
 ### Victory (built, M14)
 
@@ -200,7 +200,7 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P after K-pace.
+- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P, K-pace merged.
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.

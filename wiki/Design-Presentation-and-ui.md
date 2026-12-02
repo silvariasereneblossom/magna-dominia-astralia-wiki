@@ -210,7 +210,7 @@ UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turnin
 
 On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and the ship designer, and took option A: the first slice of R3 now, with sprites kept on the map and in battles until R3 proper. **R3a** (built 2026-12-02, `docs/23 §8`) has six original models, one per size class, from the `hull` generator in `assets/blender/gltf_export.py`; the generator and `assets/models/models.json` are the source and the `.glb` files are committed. The Fleets hero turns the flagship's class on High while the game runs; the designer leads with the chosen hull at 480 × 280 points, turned by dragging. On the GTX 1060 the supercapital costs 0.049 ms in the hero and 0.066 ms in the designer at 1080p (0.073 and 0.226 ms at 4K). The web bundle grew by 1.64 MB gzip (1.15 MB brotli).
 
-**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes.
+**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes. On the model sheet the owner asked for work on the Lance (stacked turrets and an armoured bow) before it is built in; the other shapes stand (2026-12-02).
 
 ### Track U as built, with dates
 

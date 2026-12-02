@@ -2044,7 +2044,7 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **A per-colony tax override** is listed for 1.0 (`01 §7.9`).
 - **Difficulty extras:** Grand Admiral's free hub and full map are not built (`07 D55`).
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
-- **The economy AI** (`07 D308`) is not built; it waits for track P's K-pace, which as of 2026-12-01 was blocked on the AI-plan bench row (`docs/daily/2026-12-01.md`).
+- **The economy AI** (`07 D308`) is not built; K-pace merged on 2026-12-02, so track P takes its step 0 next.
 - **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
 - **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
@@ -3849,9 +3849,9 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 ## Not yet built or still open
 
 - **Left from T2 to T4:** taking a captured building apart and the colony screen's unknown-tech mark, which wait for a recorded capture (`07 D284`); `unlocks.deposits`, left out of T5 for T4's field readout or the exotic chain; tech modifiers read from an index instead of rows (`07 D278 §13`).
-- **The Type II pace (K-pace).** As of 2026-12-01 AS0's audit found Kardashev Type II reached by 2 of 64 AI empires, against T5c's 27–29 (`07 D308`). Track P's K-pace, which finds the merge that broke the pace, restores 8–10 Type II empires and is blocked on the AI-plan bench row (worst case 532.6 µs against a 283 µs limit) as of 2026-12-01 (`docs/daily/2026-12-01.md`). It is not on `main`.
+- **The Type II pace (K-pace).** As of 2026-12-01 AS0's audit found Kardashev Type II reached by 2 of 64 AI empires, against T5c's 27–29 (`07 D308`). Track P's K-pace merged on 2026-12-02: on 8 seeds to y300, 10 of 64 AI empires reach Type II (7 of them on seed 1) and 29 reach Type I. The AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). The bar of 12 Type II empires moves to `07 D308`.
 - **Institutions, phases I2, I4 and I5** (`07 D282 §12`): I2 makes the 137 daggered institutions live, tree by tree as their systems exist (track M built I2a off `main` by 2026-12-01: finisher grants and `empire.buildSpeed` wired, `docs/daily/2026-12-01.md`); I4 draws the grid, the capacity bar and the turn report's dormant lines; I5 re-tunes the breakpoints and the cost. Carried to I5 from the I1 merge: the typical tree share at 48.8% against the 55% line, fewer AI empires at Type I (25 against 33), tiers opening at years 13 / 22 / 69 / 100 against §3's 15 / 40 / 90 / 160, and institutions held far ahead of pace (all 74 by year 200 against 35–50 by year 300) (`00-status`, 2026-12-01).
-- **The research rework** (`07 D314`): nothing built; RR1 waits for K-pace and I2a on `main`. Open with the owner: track T's two readings of her slot answer ("free" slots, one more slot at each capacity breakpoint to ten).
+- **The research rework** (`07 D314`): nothing built; RR1 waits for I2a on `main` (K-pace merged 2026-12-02). The owner confirmed both readings of her slot answer (a slot takes any tech; one more slot at each capacity breakpoint, ten at most).
 - **Type III.** T5b timed Types I and II and the knowledge shares only; Type III's 1,000,000 anchor and the Star Lattice gate were left to the great works' O4 (DESIGN, 2026-11-25). The sources read do not say whether any empire reaches Type III on the host runs.
 - **Ascension paths, their capstones and the ascension victory**, after the Expanse (`D281`), the precursors and Automata worldbuilding (`D280`) and a genemodding scope. `D280` and `D281` are named in `07 D283` but have no entry in `07` yet.
 - **Era IV** (Apex) and its unlocks are 1.0.
@@ -5203,7 +5203,7 @@ AS1 to AS6 follow CW6 of the combat rework (call AS-10), in that order (`07 D303
 **The loss audit (AS0, built).** `tools arena --audit` probes battle outcomes, war targets, dry fleets, idle credits, stalled builds and conquests (`docs/25 §2`). Its baseline findings (64 seeds to y150) rank the upgrades (`07 D303`, AS0 as built):
 - War is passive: the navy sits idle in 92% of empire-months at war, and battles fought with a quarter of the side's navy or less are 59% of battles.
 - Declarations dog-pile: 163 of 276 are on an empire already at war.
-- Growth stalls: constructions are stalled in 20% of monthly samples, and 2 of 64 empires reach Kardashev Type II by y300.
+- Growth stalls: constructions are stalled in 20% of monthly samples, and 2 of 64 empires reach Kardashev Type II by y300 (the baseline, before K-pace: 10 of 64 on K-pace's 8 seeds).
 - AI seats sit over the admin cap in 57% of empire-months.
 
 ### The upgrade list (AS1 to AS5, designed)
@@ -5255,7 +5255,7 @@ Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 202
 - **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
 - **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
 
-It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step is K-pace, finding which merge broke the Type II pace; as of 2026-12-01 K-pace was blocked on the AI-planning bench row (worst case 532.6 µs against a limit of 283), and D308's forecast was next on track P (`docs/daily/2026-12-01.md`).
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's forecast is next on track P, from its step 0.
 
 ### Victory (built, M14)
 
@@ -5310,7 +5310,7 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P after K-pace.
+- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P, K-pace merged.
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.
@@ -6048,7 +6048,7 @@ UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turnin
 
 On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and the ship designer, and took option A: the first slice of R3 now, with sprites kept on the map and in battles until R3 proper. **R3a** (built 2026-12-02, `docs/23 §8`) has six original models, one per size class, from the `hull` generator in `assets/blender/gltf_export.py`; the generator and `assets/models/models.json` are the source and the `.glb` files are committed. The Fleets hero turns the flagship's class on High while the game runs; the designer leads with the chosen hull at 480 × 280 points, turned by dragging. On the GTX 1060 the supercapital costs 0.049 ms in the hero and 0.066 ms in the designer at 1080p (0.073 and 0.226 ms at 4K). The web bundle grew by 1.64 MB gzip (1.15 MB brotli).
 
-**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes.
+**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes. On the model sheet the owner asked for work on the Lance (stacked turrets and an armoured bow) before it is built in; the other shapes stand (2026-12-02).
 
 ### Track U as built, with dates
 
@@ -6441,7 +6441,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | D282 I1+I3 | Institutions replace traditions: twelve trees, capacity breakpoints, the office rule (save v58) | built 2026-12-01; I2a built on `track-m`, not merged; I2b–I5 designed |
 | AS0 | The AI strength programme's arena, reason codes and baseline audit (`docs/25`, `07 D302`, `D303`) | built 2026-12-01 |
 | B' | `det`'s scripted player with staffed offices; its tier-3 deadline back to 60 years | built 2026-12-01 |
-| K-pace | Type II restored for AI empires (the first step of `07 D308`) | in progress on track P; blocked on the AI-planning row (532.6 µs against a 283 µs limit; daily 2026-12-01) |
+| K-pace | Type II restored for AI empires (the first step of `07 D308`) | built 2026-12-02; the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix) |
 | Gate speed-ups | Gate profile, warm the second test host targets, `-Quick`, one build per host | built 2026-11-29 |
 
 **Presentation pass** (track U, `07 D296`, order in `docs/23 §8`):
@@ -6504,7 +6504,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 
 | Track | Branch | Work merged (from `00-status`, `DESIGN.md`, `git log main`) | As of 2026-12-02 (daily 2026-12-01, branch tips) |
 |---|---|---|---|
-| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires) is green except the AI-planning row and is being profiled; next is `07 D308`, the economy forecast, plan first |
+| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; now `07 D308`, the economy forecast, from its step 0 |
 | **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a built on the branch (finisher grants, `empire.buildSpeed` wired); next is I2a's merge, then I2b |
 | **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01) | CW2 (statuses and synergy) started on the fixed calibration; next is CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
@@ -6574,7 +6574,7 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 - **Windows installer:** designed (`07 D270`), not recorded as built.
 - **Code signing:** a separate owner call, because it costs money (`07 D270`).
 - **macOS build:** out for 0.1.x (`07 D270`).
-- **In progress as of 2026-12-02:** K-pace (track P), I2a (track M, built and not merged), CW2 (track C), R3b (track U).
+- **In progress as of 2026-12-02:** `07 D308`'s step 0 (track P, K-pace merged), I2a (track M, built and not merged), CW2 (track C), R3b (track U).
 - **Designed:** M18d–e, M19b, M21–M23; CW3–CW6; H2d–e; D282 I2b–I5; D308's economy AI; AS1–AS5; PERF-2; the rest of track U's order (U2a–U2c, UL, RS, R3, CC, U3, UF4); the research rework (`07 D314`) and the scale scope (`07 D313`).
 - **Designed, not placed on a track:** 3D ground exploration (GR0–GR3), the precursor powers (PR1–PR9), the Expanse (X1–X5), genemodding (GM1–GM4), peoples (SP1a–SP1d), terraforming (TF1).
 - **Carried rows** (daily 2026-12-01): D282's tree share (48.8% against 55%), tiers opening early, institutions finishing too fast, all for I5; one mixed-fleet matchup row for CW2; the M9 daily tick, the planning-day row and the hull balance for PERF-2 and CW3/CW4 (daily 2026-11-30).
