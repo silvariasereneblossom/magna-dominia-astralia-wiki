@@ -1,6 +1,6 @@
 # Combat
 
-**Status:** built, with a rework in progress, as of 2026-12-02. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), on `main`; CW2 to CW6 are not built (CW2 was started on track C on 2026-12-01). Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
+**Status:** built, with a rework in progress, as of 2026-12-02. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), and CW2, statuses and synergy (merged 2026-12-02), on `main`; CW3 to CW6 are not built. Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
 
 Space battles run on two engines. Every battle the player's empire is in runs on one deterministic tactical engine, which the player can **play** (pilot a ship or command squadrons), **watch** in real time, or **simulate** headless, all three giving the same result. Every other battle runs on a fast daily resolver of range bands and stances, calibrated against the tactical engine. Small actions put up to 100 ships a side at per-ship fidelity; large actions put thousands of ships into squadrons, with a drop-in to a small action inside them.
 
@@ -148,7 +148,7 @@ The owner asked to see combat's numbers beside the reference games (Stellaris 4.
 | CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | built, merged 2026-11-28 |
 | CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | built, merged 2026-11-30 |
 | H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a, H2b, H2c merged 2026-11-30 to 2026-12-01; H2d and H2e not built |
-| CW2 | Statuses and synergy | not built; started on track C 2026-12-01 |
+| CW2 | Statuses and synergy | built 2026-12-02 (save v61) |
 | CW3 | The 125-weapon roster, the spinal mount | not built |
 | CW4 | The tech curve | not built |
 | CW5 | Doctrine, refits and the persona's weapon skills | not built |
@@ -173,9 +173,9 @@ Built 2026-11-30 (`07 D298`, CW1 as built). The rules are in the resolver's "Dam
 - The 12 existing weapons were typed (the missile family explosive) and re-statted to the tier 1 to 2 bases, for example laser 20, torpedo 180, mass accelerator 324, particle lance 259.
 - Precursor harmonic weapons will count as kinetic against shields and energy against armour (`07 D298` call 9); they arrive with CW3.
 
-### Statuses and synergy (CW2, designed)
+### Statuses and synergy (CW2)
 
-Designed and not built as of 2026-12-02 (`07 D298` call 8, 2026-11-28; `docs/24 §4.4`, `§8.1`). Weapons will apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses will combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also adds the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It adds `Ships::status` (4 bytes a ship) and a save version bump (`docs/24 §8.2`).
+Built on 2026-12-02 (`07 D298`, CW2 as built; `docs/24 §4.4`, `§8.1`), in both engines; no weapon in the content applies the new ones until CW3's roster, so a test mod carries them. Weapons apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also added the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It added `Ships::status` (4 bytes a ship, save v61).
 
 ### The 125-weapon roster (CW3, designed)
 
@@ -279,9 +279,9 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 
 ## Not yet built or still open
 
-- **The combat rework, CW2 to CW6** (statuses, the 125-weapon roster and spinal mount, the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), not built as of 2026-12-02. CW2 was started on track C on 2026-12-01.
+- **The combat rework, CW3 to CW6** (the 125-weapon roster and spinal mount, the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), not built as of 2026-12-02. CW2 (statuses and synergy) merged that day.
 - **The resolver's structural terms.** `07 D72` left the full ±5 / ±10 calibration waiting for a structural term that no milestone carried. CW1 built the side-level withdrawal, the day capacitor and the measured class spread (`07 D298`), and CW6 is the milestone that aims for ±5 / ±10 (call CW-12). It is not built.
-- **Carried calibration rows.** The Pyreholt carrier row (to CW2's fleet screen) and H2b's mixed complement row (to H2c and CW2; H2c left its fix untaken) are outside the bounds (`07 D298`, `D288 §11`, `§12`).
+- **Carried calibration rows.** The firstwatch row (firstwatch + oldcrown v cogcathedral + 2 gearmantis, 31.3 points against 26) is carried to CW6. The Pyreholt carrier row and H2b's mixed complement row came inside the bounds with CW2 and are checked again (`07 D298`).
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in.** `07 D67` says "elite Tactics joins with M12"; the M12a record (`07 D134`) lists Tactics only as squad damage, and no source read records the drop-in through elite Tactics as built.

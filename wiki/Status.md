@@ -20,7 +20,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Markets and trade | built | Per-colony markets, hub-and-spoke trade on hyperspace routes, piracy by region; trade fleets, subsidies, the Galactic Exchange and smuggling (M17); piracy at scale (P-DELIV, `07 D291`, 2026-11-26); the dispatch rework (PERF-D, 2026-11-27). | Nothing recorded in the sources read. | [Trade and logistics](Design-Trade-and-logistics) |
 | Ships and fleets | built | H1's hull catalogue on six classes and lineages; the fleet hierarchy (2026-11-14); in-place refits (`Ships::refit`, H2c, 2026-12-01). | CW3's roster of 125 weapons (`07 D298`). | [Ships and fleets](Design-Ships-and-fleets) |
 | Ship progression (escorts) | in progress | Escorts in clamps (H2a, 2026-11-30), in combat (H2b, 2026-12-01), AI carriers and the Integrated Escorts research (H2c, 2026-12-01) (`07 D288`). | H2d (the AI's capital lean and consolidation) and H2e (the designer and fleet-manager UI). | [Ships and fleets](Design-Ships-and-fleets) |
-| Combat | in progress | One tactical engine (C1, C2) and a calibrated resolver; the rework's probes (CW0, 2026-11-28) and damage model with three types and armour by hit size (CW1, 2026-11-30). | CW2 (statuses and synergy) on track C; CW3–CW6 (`docs/24`, `07 D298`). | [Combat](Design-Combat) |
+| Combat | in progress | One tactical engine (C1, C2) and a calibrated resolver; the rework's probes (CW0, 2026-11-28) and damage model with three types and armour by hit size (CW1, 2026-11-30). | CW2, statuses and synergy, merged 2026-12-02; CW3–CW6 (`docs/24`, `07 D298`). | [Combat](Design-Combat) |
 | Great works (Opera Astralia) | built | S1 and S2; the Dyson Swarm and Sphere (T5b); `07 D277`'s phases O1–O6b, merged 2026-11-27 to 2026-11-30, including restoration, capture and the AI and UI sides. | The precursor works with the precursor powers; the weapons' numbers and the names wait for the owner. | [Megastructures](Design-Megastructures) |
 | Robots and synthetics | built | Robots (SY1a, 2026-11-26) and synthetics with four rights grades (SY1b, 2026-11-27) (`07 D289`). | The Synthetic path's projects. | [Pops and society](Design-Pops-and-society) |
 | Genemodding | designed | Nothing built. | The gene pool and the Biological path, GM1–GM4 (`07 D286`). | [Civilisations and species](Design-Civilisations-and-species) |
@@ -49,7 +49,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 |---|---|---|---|
 | P | `track-p` | AS0, the AI strength arena (2026-12-01) | the AI's price fix (K-pace merged 2026-12-02; `07 D308` paused, its forecast dropped) |
 | M | `track-m` | D282 I1+I3, institutions (2026-12-01) | the colony-cargo fix, then SC2 and I2b (I2a merged 2026-12-02) |
-| C | `track-c` | The calibration's duel-world pin, after H2c (2026-12-01) | CW2 (statuses and synergy), then CW3's weapon roster with track T |
+| C | `track-c` | CW2, statuses and synergy (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |
 | U | `track-u`, `track-u-uf2c` | R3a (2026-12-02) | R3b (hull shapes and paint, `07 D312`); SC1 (`07 D313`); U2a–U2c (`07 D309`) |
 | Gates and benches | `track-t-gates` | The faster host gates (2026-11-29) | The sources read do not record later work |

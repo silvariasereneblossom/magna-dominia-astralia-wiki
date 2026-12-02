@@ -2758,7 +2758,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 # Combat
 
-**Status:** built, with a rework in progress, as of 2026-12-02. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), on `main`; CW2 to CW6 are not built (CW2 was started on track C on 2026-12-01). Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
+**Status:** built, with a rework in progress, as of 2026-12-02. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), and CW2, statuses and synergy (merged 2026-12-02), on `main`; CW3 to CW6 are not built. Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
 
 Space battles run on two engines. Every battle the player's empire is in runs on one deterministic tactical engine, which the player can **play** (pilot a ship or command squadrons), **watch** in real time, or **simulate** headless, all three giving the same result. Every other battle runs on a fast daily resolver of range bands and stances, calibrated against the tactical engine. Small actions put up to 100 ships a side at per-ship fidelity; large actions put thousands of ships into squadrons, with a drop-in to a small action inside them.
 
@@ -2906,7 +2906,7 @@ The owner asked to see combat's numbers beside the reference games (Stellaris 4.
 | CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | built, merged 2026-11-28 |
 | CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | built, merged 2026-11-30 |
 | H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a, H2b, H2c merged 2026-11-30 to 2026-12-01; H2d and H2e not built |
-| CW2 | Statuses and synergy | not built; started on track C 2026-12-01 |
+| CW2 | Statuses and synergy | built 2026-12-02 (save v61) |
 | CW3 | The 125-weapon roster, the spinal mount | not built |
 | CW4 | The tech curve | not built |
 | CW5 | Doctrine, refits and the persona's weapon skills | not built |
@@ -2931,9 +2931,9 @@ Built 2026-11-30 (`07 D298`, CW1 as built). The rules are in the resolver's "Dam
 - The 12 existing weapons were typed (the missile family explosive) and re-statted to the tier 1 to 2 bases, for example laser 20, torpedo 180, mass accelerator 324, particle lance 259.
 - Precursor harmonic weapons will count as kinetic against shields and energy against armour (`07 D298` call 9); they arrive with CW3.
 
-### Statuses and synergy (CW2, designed)
+### Statuses and synergy (CW2)
 
-Designed and not built as of 2026-12-02 (`07 D298` call 8, 2026-11-28; `docs/24 §4.4`, `§8.1`). Weapons will apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses will combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also adds the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It adds `Ships::status` (4 bytes a ship) and a save version bump (`docs/24 §8.2`).
+Built on 2026-12-02 (`07 D298`, CW2 as built; `docs/24 §4.4`, `§8.1`), in both engines; no weapon in the content applies the new ones until CW3's roster, so a test mod carries them. Weapons apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also added the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It added `Ships::status` (4 bytes a ship, save v61).
 
 ### The 125-weapon roster (CW3, designed)
 
@@ -3037,9 +3037,9 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 
 ## Not yet built or still open
 
-- **The combat rework, CW2 to CW6** (statuses, the 125-weapon roster and spinal mount, the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), not built as of 2026-12-02. CW2 was started on track C on 2026-12-01.
+- **The combat rework, CW3 to CW6** (the 125-weapon roster and spinal mount, the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), not built as of 2026-12-02. CW2 (statuses and synergy) merged that day.
 - **The resolver's structural terms.** `07 D72` left the full ±5 / ±10 calibration waiting for a structural term that no milestone carried. CW1 built the side-level withdrawal, the day capacitor and the measured class spread (`07 D298`), and CW6 is the milestone that aims for ±5 / ±10 (call CW-12). It is not built.
-- **Carried calibration rows.** The Pyreholt carrier row (to CW2's fleet screen) and H2b's mixed complement row (to H2c and CW2; H2c left its fix untaken) are outside the bounds (`07 D298`, `D288 §11`, `§12`).
+- **Carried calibration rows.** The firstwatch row (firstwatch + oldcrown v cogcathedral + 2 gearmantis, 31.3 points against 26) is carried to CW6. The Pyreholt carrier row and H2b's mixed complement row came inside the bounds with CW2 and are checked again (`07 D298`).
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in.** `07 D67` says "elite Tactics joins with M12"; the M12a record (`07 D134`) lists Tactics only as squad damage, and no source read records the drop-in through elite Tactics as built.
@@ -6430,7 +6430,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | D290c | Fuel for fuel-less empires: a minimum defence and fuel through trade | built 2026-11-30 |
 | CW0 | Combat rework probes (`tools cw0`, the `tools tiers` skeleton; `docs/24`) | built 2026-11-28 |
 | CW1 | The combat damage model: three damage types, armour by hit size, the resolver retuned (`07 D297`, `D298`) | built 2026-11-30 |
-| CW2 | Statuses and synergy | in progress on track C (a commit on `track-c` dated 2026-12-01) |
+| CW2 | Statuses and synergy | built 2026-12-02 (save v61) |
 | CW3–CW6 | Weapon roster, tier curve, calibration to ±5 / ±10 (`07 D298`) | designed |
 | H2a | Escort groundwork: clamps, `escortCap`, represented-ship counts (`07 D288`; save v55) | built 2026-11-30 |
 | H2b | Escorts in combat: the resolver's escort layer, the tactical expand and fold-back | built 2026-12-01 |
@@ -6506,7 +6506,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 |---|---|---|---|
 | **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; now the AI's price fix (what new jobs make and draw was read at a thirtieth); `07 D308` pauses: step 0 was dropped, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped |
 | **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a (2026-12-02); next is the colony-cargo fix, then SC2 and I2b |
-| **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01) | CW2 (statuses and synergy) started on the fixed calibration; next is CW3's weapon roster with track T |
+| **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01), CW2 (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
 | **U** | `track-u` | From 2026-11-28 (`07 D296`): R1 and A1, U1, R2 (three parts), UF1, UF2, UF2b, the D307 controls, UF3, UF2c (2026-12-01), R3a (2026-12-02) | R3b (`07 D312`), then SC1 (`07 D313`); `07 D309` names U2a–U2c as the work after UF3 |
 | **Gates and benches** | `track-t-gates` | The faster host gates (gate profile, warm the second test host targets, `-Quick`, the `07 D107` restamp fix, one build per host), merged 2026-11-29 | The sources read do not record later work on this track |
@@ -6574,10 +6574,10 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 - **Windows installer:** designed (`07 D270`), not recorded as built.
 - **Code signing:** a separate owner call, because it costs money (`07 D270`).
 - **macOS build:** out for 0.1.x (`07 D270`).
-- **In progress as of 2026-12-02:** the AI's price fix (track P; `07 D308` paused), the colony-cargo fix (track M), CW2 (track C), RR1 (track T), R3b (track U).
+- **In progress as of 2026-12-02:** the AI's price fix (track P; `07 D308` paused), the colony-cargo fix (track M), the pirate raider loop (track C), RR1 (track T), R3b (track U).
 - **Designed:** M18d–e, M19b, M21–M23; CW3–CW6; H2d–e; D282 I2b–I5; D308's economy AI; AS1–AS5; PERF-2; the rest of track U's order (U2a–U2c, UL, RS, R3, CC, U3, UF4); the research rework (`07 D314`) and the scale scope (`07 D313`).
 - **Designed, not placed on a track:** 3D ground exploration (GR0–GR3), the precursor powers (PR1–PR9), the Expanse (X1–X5), genemodding (GM1–GM4), peoples (SP1a–SP1d), terraforming (TF1).
-- **Carried rows** (daily 2026-12-01): D282's tree share (48.8% against 55%), tiers opening early, institutions finishing too fast, all for I5; one mixed-fleet matchup row for CW2; the M9 daily tick, the planning-day row and the hull balance for PERF-2 and CW3/CW4 (daily 2026-11-30).
+- **Carried rows** (daily 2026-12-01): D282's tree share (48.8% against 55%), tiers opening early, institutions finishing too fast, all for I5; one mixed-fleet matchup row, inside its bounds since CW2; the M9 daily tick, the planning-day row and the hull balance for PERF-2 and CW3/CW4 (daily 2026-11-30).
 - **Open owner questions in the tracker** (`DESIGN.md`): the `07` call sets D34–D36, D38, D40, D42, D46 for review; the Nicoll-Dyson Lance's rules (the Lance was removed by D277 O1 on 2026-11-27); lineage names; whether `CLAUDE.md` should say nine crates; the resolver's structural term (carried by CW6); the storefront's mechanics; `docs/17`'s civic count and the lore bible; the species design; F1's other calls; Starsector-style extra commodities; the great works' and precursors' names and starting values; the robots and synthetics readings; genemodding's readings; the twelve persona origins' names and stories; how the eras sit beside the three Kardashev ages.
 
 ## Discrepancies noted
