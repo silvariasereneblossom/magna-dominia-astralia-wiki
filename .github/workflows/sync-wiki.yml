@@ -1,4 +1,4 @@
-# Mirrors wiki/ to this repo's GitHub Wiki. The wiki must exist first: create its first page once in the web UI.
+# Mirrors wiki/ (pages and wiki/img/) to this repo's GitHub Wiki. The wiki must exist first: create its first page once in the web UI.
 name: sync-wiki
 
 on:
@@ -22,7 +22,9 @@ jobs:
       - name: Mirror wiki/ into the GitHub Wiki
         run: |
           find wiki-checkout -maxdepth 1 -name '*.md' -delete
+          rm -rf wiki-checkout/img
           cp wiki/*.md wiki-checkout/
+          if [ -d wiki/img ]; then cp -r wiki/img wiki-checkout/img; fi
           cd wiki-checkout
           git add -A
           if git diff --cached --quiet; then echo "wiki unchanged"; exit 0; fi
