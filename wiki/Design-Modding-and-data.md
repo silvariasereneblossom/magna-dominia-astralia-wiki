@@ -1,6 +1,6 @@
 # Modding and data
 
-**Status:** built, as of 2026-11-23. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; WebAssembly code mods are designed for 1.0.
+**Status:** built, as of 2026-12-02. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; the great works' registry cap raised to 128 in D277 O1 (2026-11-27); species skins as data in U1 (2026-11-28); WebAssembly code mods are designed for 1.0.
 
 All game content (commodities, jobs, buildings, techs, hulls, events, AI weights and the rest) is JSON validated against schemas and interned to dense indices at load, so the engine names almost no content in code. A mod is a folder of JSON that adds, replaces, patches or removes records by id; the merged set is validated as one, and saves record which mods were loaded. The goal, set by the owner, is a game as moddable as its reference games, with less code and no lost function (`07 D49`).
 
@@ -8,7 +8,8 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 
 ### Content as JSON
 
-- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-11-23: `ai.json`, `bodies.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `government.json`, `hulls.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, `traditions.json`, plus the `events/` and `strings/` folders.
+- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-12-02: `ai.json`, `bodies.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `government.json`, `hulls.json`, `institutions.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, plus the `events/` and `strings/` folders. `institutions.json` replaced `traditions.json` on 2026-12-01, when D282 I1 turned the traditions into twelve institution trees (`07 D282`).
+- Presentation data outside `data/content/`: `assets/ui/skins.json`, the species skins (U1, merged 2026-11-28, with a contrast check in `datacheck`; `00-status`), and `assets/models/models.json`, the glTF model manifest that `tools models` checks in the gate (A1, merged 2026-11-28). Whether a mod can patch these two files is not stated in the sources read.
 - Ids are `snake_case` strings unique within their kind. Cross-references use ids and resolve to indices at load (`06`).
 - **All rates in content are per 30 days** (outputs, inputs, upkeep, baskets, decay). The registry divides them by 30 when it builds the daily tables (`06`).
 - Every numeric modifier goes through the modifier system with a key from the key registry (`06 §10`). Text lives in `strings/en.json` keyed `kind.id.field`, with placeholders `{planet}`, `{empire}`, `{leader}`, `{n}` (`06 §13`).
@@ -50,6 +51,10 @@ The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, s
 | Policies | 16 |
 | Buildings | 126 (the hexes' building bit) |
 | Hulls and stances | 255 |
+| Great works (`megastructures.json`) | 128, doubled from 64 by the owner's call in `07 D277` and built in D277 O1 on 2026-11-27 (`data::structures::STRUCTURES`; the new-game switch per work became a `u128`, which old save headers still decode) |
+| Institution trees | 16, room for mods' trees without a save bump (`Ledgers::inst_held` is `[u16; 16]`; the spec session's call, 2026-12-01) |
+| Persona backgrounds | 250 (M15d, 2026-12-01) |
+| Techs | 512 (`07 D278`) |
 
 Table rows are as wide as the content's counts, not the caps: the first build sized rows to the caps and the economy row rose 13–15% on the host, so a registry-backed column became a `Row<T, W>` whose width is fixed per world (`07 D50`).
 
@@ -122,11 +127,16 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). From 1.0, every release keeps its migrations for good (`12 §1`).
+- The save version moves with each merge that adds saved state. It went from 53 to 55 on 2026-11-30 and from 55 to 59 on 2026-12-01 (`docs/daily/2026-11-30.md`, `2026-12-01.md`). Most new columns restore by name with no bump. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### WebAssembly code mods (designed, 1.0)
 
 - **MVP:** everything moddable is data plus the event and effect grammar: events, conditions, effects, modifiers, AI weights (`12 §1`).
 - **1.0:** sandboxed, deterministic WebAssembly code mods with fuel metering, hooked at fixed points (the planning day, events, UI panels), the same on native and web (`12 §1`, `07 D49`).
+
+### Ground content and its editor (designed, not built)
+
+The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D294`, the owner's calls of 2026-11-28). G3D-9 A: Blender for meshes and set pieces and an in-game `egui` developer editor for rules, placement and previews, both writing `datacheck`-validated, mod-patchable JSON. G3D-10 A: ground presentation files stay outside the content hash, so changing them does not change a save's mod hash. See [Ground exploration in 3D](Design-Ground-exploration).
 
 ## Key decisions
 
@@ -143,6 +153,8 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 | Schema validation | A small in-tree validator run on every load; twenty single-field rules moved onto the types | 2026-11-14 | `07 D53` |
 | Hot reload and coverage | Cut | 2026-11-14 | `07 D54` |
 | Web zip import | Moved from P2 to M13; built with IndexedDB storage and install at next start | 2026-11-14 | `07 D54`, `D95` |
+| Great works cap | "Double the registry cap and start with 64": the works registry holds up to 128 | 2026-11-22 (the owner); built 2026-11-27 | `07 D277` |
+| Ground editor and hash | Hybrid Blender plus in-game editor writing mod-patchable JSON; ground presentation files outside the content hash | 2026-11-28 | `07 D294` G3D-9, G3D-10 |
 
 ## Not yet built or still open
 
@@ -153,7 +165,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - **Mod removal screen** on the web: none until M14's settings (`DESIGN.md`, M13 call). No later record of it was found.
 - **Gear slots** as a registry waited for C1's fitting (`12 §3` built note); no later record of the registry was found.
 - **Content still named in code:** the dev staging helpers for the bench and screenshots, and tests (`07 D54`).
-- **Species and empire skins** (panel frames as moddable data) are part of the presentation pass, designed only (see [Presentation and UI](Design-Presentation-and-ui)).
+- **Species and empire skins.** Species skins exist as data in `assets/ui/skins.json` since U1 (2026-11-28). Panel frames as moddable data, from the presentation pass, are not recorded as built in the sources read (see [Presentation and UI](Design-Presentation-and-ui)).
 
 ## Discrepancies noted
 
@@ -170,13 +182,14 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - 05 Milestones (P2, M13, the 1.0 table)
 - 06 Data schemas: modifier keys, event, pack manifest
 - 12 Modding: the owner's calls, the mod system, registries, simplicity
-- 07 Decisions: `D49`, `D50`, `D52`, `D53`, `D54`, `D76`, `D83`, `D95`
-- DESIGN tracker
-- `data/content/`, `data/schema/`, `mods/example/mod.json`
+- 07 Decisions: `D49`, `D50`, `D52`, `D53`, `D54`, `D76`, `D83`, `D95`, `D277`, `D278`, `D282`, `D294`
+- DESIGN tracker; 00 Status (U1, A1, M15d, D282 I1); daily summaries
+- `data/content/`, `data/schema/`, `mods/example/mod.json`, `assets/ui/skins.json`, `assets/models/models.json`, `crates/data/src/structures.rs`
 
 ## Related pages
 
 - [Overview](Overview)
+- [Ground exploration in 3D](Design-Ground-exploration)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Presentation and UI](Design-Presentation-and-ui)
 - [Roadmap and status](Design-Roadmap-and-status)

@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002 748" width="1002" height="748" role="img" aria-label="The tech tree, 404 techs by category and tier">
+<title>The tech tree, 404 techs by category and tier</title>
+<rect x="0" y="0" width="1002" height="748" rx="8" fill="#070a12" stroke="none" />
+<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The tech tree: 404 techs, 12 categories, tiers 0 to 7</text>
+<text x="20" y="54" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">One mark per tech, by category (rows) and tier (columns). Prerequisite lines are left out; the Research screen draws them.</text>
+<rect x="153" y="66" width="410" height="18" rx="3" fill="#1a2233" stroke="none" />
+<text x="358" y="79" font-size="11" fill="#c9a55c" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Toward Type I</text>
+<rect x="569" y="66" width="202" height="18" rx="3" fill="#1a2233" stroke="none" />
+<text x="670" y="79" font-size="11" fill="#c9a55c" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Toward Type II: needs Type I</text>
+<rect x="777" y="66" width="202" height="18" rx="3" fill="#1a2233" stroke="none" />
+<text x="878" y="79" font-size="11" fill="#c9a55c" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Toward Type III: needs Type II</text>
+<text x="202" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 0 · 7</text>
+<text x="306" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 1 · 54</text>
+<text x="410" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 2 · 67</text>
+<text x="514" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 3 · 73</text>
+<text x="618" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 4 · 61</text>
+<text x="722" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 5 · 54</text>
+<text x="826" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 6 · 49</text>
+<text x="930" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 7 · 39</text>
+<rect x="12" y="112" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="112" width="4" height="42" rx="0" fill="#56b4e9" stroke="none" />
+<text x="26" y="132" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Computing</text>
+<text x="26" y="148" font-size="11" fill="#56b4e9" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="161" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="265" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="285" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="305" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="325" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="265" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="369" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="389" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="409" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="434" cy="125" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="369" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="389" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="513" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="533" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="498" cy="143" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="577" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="597" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="617" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="637" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="577" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="597" y="138" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="701" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="721" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="741" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="785" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="805" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="825" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="845" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="889" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="914" cy="125" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="929" y="120" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="12" y="158" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="158" width="4" height="42" rx="0" fill="#56b4e9" stroke="none" />
+<text x="26" y="178" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Field Manipulation</text>
+<text x="26" y="194" font-size="11" fill="#56b4e9" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="265" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="285" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="305" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="330" cy="171" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="369" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="394" cy="171" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="409" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="429" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="513" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="533" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="184" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<path d="M498 184 L503 189 L498 194 L493 189 Z" fill="#c9a55c"/>
+<rect x="577" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="597" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="617" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="642" cy="171" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="577" y="184" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="701" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="721" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="741" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="184" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="785" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="805" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="825" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="845" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="889" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="909" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="929" y="166" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="12" y="204" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="204" width="4" height="42" rx="0" fill="#56b4e9" stroke="none" />
+<text x="26" y="224" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Particles</text>
+<text x="26" y="240" font-size="11" fill="#56b4e9" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="161" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="265" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="285" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="305" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="325" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="265" y="230" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="369" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="389" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="409" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="429" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="374" cy="235" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<circle cx="394" cy="235" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="473" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="513" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="533" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="230" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="230" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="577" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="597" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="617" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="637" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="577" y="230" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="701" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="721" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="741" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="230" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="785" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="805" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="825" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="845" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="889" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="909" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="929" y="212" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<path d="M954 212 L959 217 L954 222 L949 217 Z" fill="#c9a55c"/>
+<rect x="12" y="250" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="250" width="4" height="42" rx="0" fill="#56b4e9" stroke="none" />
+<text x="26" y="270" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Astrogation</text>
+<text x="26" y="286" font-size="11" fill="#56b4e9" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="265" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="285" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="305" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="330" cy="263" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="369" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="389" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="409" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="429" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="374" cy="281" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="389" y="276" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="473" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="513" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="538" cy="263" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="473" y="276" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="493" y="276" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="577" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="597" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="617" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="637" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="577" y="276" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="681" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="706" cy="263" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="721" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<circle cx="746" cy="263" r="4" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<rect x="785" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="805" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="825" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="845" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="889" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="909" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="929" y="258" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<rect x="12" y="310" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="310" width="4" height="42" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="330" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Biology</text>
+<text x="26" y="346" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="161" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="265" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="285" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="305" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="330" cy="323" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="369" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="389" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="409" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="429" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="369" y="336" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="394" cy="341" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="473" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="493" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="513" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="533" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="478" cy="341" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="493" y="336" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="513" y="336" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="577" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="597" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="622" cy="323" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="637" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="577" y="336" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="681" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="701" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="726" cy="323" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="741" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="785" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="805" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="825" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="845" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="889" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="909" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="929" y="318" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="12" y="356" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="356" width="4" height="42" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="376" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Statecraft</text>
+<text x="26" y="392" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="161" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="265" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="285" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="305" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="325" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="265" y="382" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="369" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="389" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="409" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="434" cy="369" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<circle cx="374" cy="387" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="389" y="382" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="473" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="493" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="513" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="533" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="478" cy="387" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<circle cx="498" cy="387" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<circle cx="518" cy="387" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="577" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="597" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="617" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="637" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="582" cy="387" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="681" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="701" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="721" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="746" cy="369" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="681" y="382" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="785" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="805" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="830" cy="369" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="845" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="889" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="909" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="929" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="949" y="364" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="12" y="402" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="402" width="4" height="42" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="422" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Economics</text>
+<text x="26" y="438" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="265" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="285" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="305" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="325" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="369" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="389" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="409" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="429" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="369" y="428" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="473" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="493" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="513" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="538" cy="415" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="473" y="428" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="577" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="597" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="617" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="642" cy="415" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="577" y="428" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="681" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="701" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="721" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="746" cy="415" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<circle cx="686" cy="433" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="785" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="805" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="825" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="845" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="889" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="909" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="929" y="410" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="12" y="448" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="448" width="4" height="42" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="468" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Security</text>
+<text x="26" y="484" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="265" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="285" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="305" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="325" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="265" y="474" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="374" cy="461" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="389" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="414" cy="461" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="429" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="369" y="474" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="478" cy="461" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="493" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="513" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="533" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="478" cy="479" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="577" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="597" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="622" cy="461" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="637" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="577" y="474" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="681" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="701" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="721" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<circle cx="746" cy="461" r="4" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<rect x="785" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="805" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="825" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<path d="M850 456 L855 461 L850 466 L845 461 Z" fill="#c9a55c"/>
+<rect x="889" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="909" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="929" y="456" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<rect x="12" y="508" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="508" width="4" height="42" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="528" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industry</text>
+<text x="26" y="544" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="161" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="265" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="285" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="305" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="325" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="265" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="389" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="409" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="429" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="389" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="409" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="429" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="513" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="533" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="577" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="597" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="617" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="642" cy="521" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="577" y="534" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="681" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="701" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="721" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="741" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="785" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="805" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="825" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="845" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="889" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="909" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="929" y="516" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="12" y="554" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="554" width="4" height="42" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="574" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Materials</text>
+<text x="26" y="590" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="265" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="285" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="305" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="325" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="389" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="409" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="429" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="389" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="513" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="533" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="513" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="533" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="577" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="597" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="617" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="637" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="577" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="681" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="701" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<path d="M726 562 L731 567 L726 572 L721 567 Z" fill="#c9a55c"/>
+<rect x="741" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="681" y="580" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="785" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="810" cy="567" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="825" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="845" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="889" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="909" y="562" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="934" cy="567" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="12" y="600" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="600" width="4" height="42" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="620" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Propulsion</text>
+<text x="26" y="636" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="161" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="265" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="285" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="305" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="325" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="265" y="626" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="389" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="409" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="429" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="626" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="513" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="538" cy="613" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="473" y="626" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="498" cy="631" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="577" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="597" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="617" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="637" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="577" y="626" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="681" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="701" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="726" cy="613" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="741" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="785" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="805" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="825" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="845" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="889" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="909" y="608" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="934" cy="613" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="12" y="646" width="978" height="42" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="646" width="4" height="42" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="666" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Voidcraft</text>
+<text x="26" y="682" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="161" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="265" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="285" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="305" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="325" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="369" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="394" cy="659" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="409" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="434" cy="659" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="473" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="493" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="518" cy="659" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="533" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="473" y="672" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="577" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="597" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="617" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="637" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="582" cy="677" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="681" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="701" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="721" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="741" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="686" cy="677" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="785" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="805" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="825" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="845" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="785" y="672" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="889" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<circle cx="914" cy="659" r="4" fill="none" stroke="#e69f00" stroke-width="2"/>
+<rect x="929" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="949" y="654" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<rect x="26" y="717" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<text x="42" y="726" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="136" y="717" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<text x="152" y="726" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="246" y="717" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<text x="262" y="726" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<circle cx="361" cy="722" r="4" fill="none" stroke="#7e8aa0" stroke-width="2"/>
+<text x="372" y="726" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">waits on a deed</text>
+<path d="M491 716 L497 722 L491 728 L485 722 Z" fill="#c9a55c"/>
+<text x="504" y="726" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found, never researched</text>
+</svg>

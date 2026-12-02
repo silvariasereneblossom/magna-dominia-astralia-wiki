@@ -1,32 +1,79 @@
 # Magna Dominia Astralia wiki — conventions
 
-This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`docs/wiki/`) so docs move with the code in the same commits. The project's
-existing docs stay where they are; the wiki links into them and adds overview pages, a doc map, session logs,
-and consistency checks. Maintenance follows the protocols in `protocols/`, adapted from the IridescentCraft wiki template.
+This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`docs/wiki/`) so the documentation moves with the code in the same commits. The project's numbered documents stay where they are and stay the source of truth for rules and decisions; the wiki organises them: a front door, the vision and the whole design at one level, one page per system, a status page, an index of every decision and every document, and the diagrams. Maintenance follows the protocols in `protocols/`, adapted from the IridescentCraft wiki template.
 
 ## Layout
 
-- `home.md` — front door; every page must be reachable from here (Protocol 6)
-- `overview.md` — what the project is and how it fits together, in one page
-- `design/` — the unified design document: `index.md` plus one page per system, each with the same sections (status, how it works, key decisions, not yet built, discrepancies, sources)
-- `engineering/` — how the project is measured and tested: performance goals and caveats, and the testing and benchmarking process
-- `map.md` — generated section map of the project's own docs (`jeverifier wiki map`)
-- `sessions/` — `index.md` plus one Jev-triaged log per session (Protocol 5)
-- `checks/` — review verdicts, the accepted baseline (`wiki check`/`accept`), and `lint.json`: semantic code rules Jev checks per function (`jeverifier wiki lint`)
-- `meta/` — style guide and how the AI-maintained wiki works
-- `protocols/` — maintenance workflows, invoked as "run Protocol N"
+| Path | What it is |
+|---|---|
+| `home.md` | The front door: every section, and the implementation status table. Every page must be reachable from here (Protocol 6) |
+| `vision.md` | The vision, the governing constraint, the pillars and the owner's later directions |
+| `game-design.md` | The whole game design in one page, with the systems diagram |
+| `status.md` | Where the project stands: each system's state, the tracks, what waits on the owner |
+| `overview.md` | The project in one page: the crates, where the truth for each thing lives |
+| `design/` | The design document: `index.md` plus one page per system, each with the same sections (status, how it works, key decisions, not yet built, discrepancies, sources) |
+| `decisions/index.md` | Every decision of `docs/07-open-decisions.md` by id and by wiki page. Generated |
+| `docs.md` | Every document of the project, its role and the wiki page that covers it |
+| `visuals.md` | Every diagram and a selection of screenshots |
+| `img/` | The charts, as SVG. Generated |
+| `engineering/` | How the project is measured, tested and run: performance, testing and benchmarking, tracks and hosts |
+| `map.md` | The section map of the project's documents (`jeverifier wiki map`). Generated |
+| `context-map.md` | What a session reads, in what order. Internal only |
+| `sessions/` | `index.md` plus one log per session (Protocol 5). Internal only |
+| `meta/` | The style guide and how the AI-maintained wiki works |
+| `protocols/` | Maintenance workflows, invoked as "run Protocol N" |
 
 ## Conventions
 
 - Relative Markdown links to `.md` files, with GitHub heading anchors for sections.
-- The code and the project's check scripts are the source of truth; the wiki describes them.
+- The code and the project's check scripts are the source of truth; then `docs/07` for decisions and `docs/01` for rules. The wiki describes them. Where two sources disagree, the page records both under "Discrepancies noted" and does not pick one.
 - Pages end with a **Related pages** section.
+- Status is dated: "as of 2026-12-02", never "currently".
 - Commits follow the host repo's rules: authored by the owner only, no attribution trailer; push only when asked.
 - Verification command for this project: `scripts/gate-remote.ps1`.
 
-## GitHub Wiki mirror
+## Keeping it current
 
-`.github/workflows/sync-wiki.yml` mirrors this folder to the repository's GitHub Wiki on every push to `main` that touches it. `.github/scripts/wiki_sync.py` flattens the folders into page names (`design/combat.md` becomes `Design-Combat`), rewrites links, skips pages marked `<!-- INTERNAL ONLY -->` (session logs), and generates `Design-Document` (all design pages as one document) and the sidebar. The same workflow also builds a public copy (`--public .github/wiki-public.json`: links into this private repo become plain labels, the test host's name and paths are replaced, and the build refuses to publish a text on the deny list) and pushes it to the public repository `magna-dominia-astralia-wiki`, whose own Action mirrors it to that repository's Wiki. The Wiki is read-only output: edit the files here. Preview locally with `python .github/scripts/wiki_sync.py <some empty folder>`.
+| When this happens | Update |
+|---|---|
+| The owner makes a design call | The decision in `docs/07`, the tracker `docs/DESIGN.md`, and the affected page under `design/`, in the same commit. Then rerun `python .github/scripts/wiki_decisions.py` |
+| A milestone merges | The page under `design/` (its status line and "Not yet built" list), `status.md`, and the status table on `home.md` |
+| The tech tree or the great works change | Rerun `python .github/scripts/wiki_charts.py` |
+| A document is added under `docs/` | A row in `docs.md`; rerun `jeverifier wiki map` for `map.md` |
+| A page is added | A link from `home.md`, and from `design/index.md` if it is a system page |
+
+## Diagrams and images
+
+- **Charts from content** (the tech tree, the Kardashev climb, the great works) are SVG files under `img/`, drawn by `.github/scripts/wiki_charts.py` in the game's Night theme. Do not edit them by hand.
+- **Flow diagrams** are Mermaid blocks in the page. GitHub renders them in the repository view and in both wikis.
+- **Screenshots** stay under `docs/screens/` and are embedded by relative path (from a page under `design/`, the path starts `../../screens/`). The mirror copies each embedded image; no screenshot is duplicated in the repo.
+- Every image has a caption that says what it shows and, for a screenshot, the milestone and date.
+
+## The mirrors
+
+There are three copies of the wiki, and only the first is edited.
+
+| Copy | Where | Who can read it | What it leaves out |
+|---|---|---|---|
+| The source | `docs/wiki/` in this repository | Collaborators on the private repository | Nothing |
+| The internal mirror | This repository's GitHub Wiki | Collaborators on the private repository | Pages that start with `<!-- INTERNAL ONLY -->`: the session logs and the context map |
+| The external mirror | The public repository `magna-dominia-astralia-wiki`, `wiki/` folder and Wiki tab | Anyone | The internal-only pages; every page under a `skip` prefix in `.github/wiki-public.json` (the tracks and hosts page); links into this private repository, which become plain labels; the test hosts' names and paths, which are replaced; and the build refuses to publish if a text on the deny list survives |
+
+`.github/workflows/sync-wiki.yml` builds both mirrors on every push to `main` that touches `docs/wiki/`. `.github/scripts/wiki_sync.py` flattens the folders into page names (`design/combat.md` becomes `Design-Combat`), rewrites links, copies the embedded images to `img/`, and generates `Design-Document` (all design pages as one document) and the sidebar. The public copy is pushed to the public repository, whose own Action mirrors its `wiki/` folder to its Wiki tab.
+
+Preview either mirror locally, into an empty folder:
+
+```
+python .github/scripts/wiki_sync.py <folder>
+python .github/scripts/wiki_sync.py <folder> --public .github/wiki-public.json
+```
+
+What belongs in which copy:
+
+- **Public:** what the game is and how its systems work, the design decisions and their reasons, the status of each system, the diagrams and screenshots.
+- **Private wiki only:** how the work is run: hosts, paths, the gate's operating rules.
+- **Repository only:** session logs, the context map, hand-over notes.
+- **Nowhere in the wiki:** people's names other than "the owner", addresses, credentials, and the owner's draft lore passages (the lore page describes the lore's structure and links to `docs/21-lore-bible.md`, which is not mirrored).
 
 ## Protocols
 
@@ -39,3 +86,9 @@ and consistency checks. Maintenance follows the protocols in `protocols/`, adapt
 | 5 | Session log from a Jev digest | [5-session-log.md](Protocols-5-session-log) |
 | 6 | Homepage coverage: orphans and broken links | [6-homepage-coverage.md](Protocols-6-homepage-coverage) |
 | 7 | Commit & ship | [7-commit-and-ship.md](Protocols-7-commit-and-ship) |
+
+## Related pages
+
+- [Home](Home)
+- [Style guide](Meta-Style-guide)
+- [Document index](Docs)

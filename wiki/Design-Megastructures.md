@@ -1,8 +1,14 @@
 # Megastructures
 
-**Status:** built, as of 2026-11-26. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4a (2026-11-28) added nine Grandia works, the Brain's Chorus and Dark Matter; O4b (2026-11-28) added the two weapons; O5 (2026-11-29, gate pending) added the four restore-only works, Grandia ruins, captured and razed works and the Ascendant state; O6 is still to come.
+**Status:** built, as of 2026-12-02. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4a (2026-11-28) added nine Grandia works, the Brain's Chorus and Dark Matter; O4b (2026-11-28) added the two weapons; O5 (merged 2026-11-29, with its seat fix the same day) added the four restore-only works, Grandia ruins, captured and razed works and the Ascendant state; O6a (the AI side) and O6b (the UI side), both merged 2026-11-30, closed `D277`'s phases (`00-status.md`).
 
-Megastructures, the great works, are large staged constructions in three scales: Prima, Maiora and Magna Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Sixty-three of them are data in `megastructures.json`: they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
+Megastructures, the great works, are large staged constructions in four scales: Prima, Maiora, Magna and Grandia Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Sixty-three of them are data in `megastructures.json` (21 Prima, 19 Maiora, 11 Magna and 12 Grandia, four of them restore-only): they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
+
+![The great works in four scales](img/great-works.svg)
+
+The chart lists every work in `data/content/megastructures.json` on 2026-12-02 and is drawn from it by `.github/scripts/wiki_charts.py`. Three works gate the Kardashev types:
+
+![The Kardashev climb from Type 0 to Ascendant](img/kardashev.svg)
 
 ## How it works
 
@@ -45,12 +51,12 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | `habitat` | founds a habitat colony around the body; on a star-anchored structure, around the system's star (the Ringworld) |
 | `batteries` | adds batteries to the system's starbase |
 
-### Prima Opera Astralia (8)
+### S1's Prima works (8 of the 21 Prima)
 
 | Structure | Placement | Bill | Days | Upkeep /30 d | Effect |
 |---|---|---|---|---|---|
 | Belt Foundry | an asteroid belt, no colony | 2 stages × 400 alloys, 40 components | 240 | 3 cr a stage | 30 ore and 8 alloys a month a stage at the system's starbase market (`07 D277`) |
-| Belt Redoubt | an asteroid belt, no colony | 500 alloys, 60 components | 240 | 2 cr, 0.5 components | +0.05 piracy security and 4 batteries on the system's starbase |
+| Belt Redoubt | an asteroid belt, no colony | 500 alloys, 60 components | 240 | 2 cr, 0.5 components | +0.05 piracy security and 4 batteries on the system's starbase core, kept beside the station's sections since ST1 (DESIGN, ST1's autonomous call 2; `07 D284`) |
 | Hanging Garden | a barren, molten, toxic or frozen body, no colony | 600 alloys, 60 components, 200 food | 300 | 3 cr | founds a habitat-like colony around the body |
 | Atmospheric Processor | a planet with an own colony | 500 alloys, 50 components, 200 gas | 360 | 3 cr, 1 gas | +3 housing and +10% growth on the colony below |
 | Cloudhold | a gas giant, no colony | 700 alloys, 80 components, 100 gas | 360 | 4 cr | a colonisable gas giant (`13 §6`): its habitat hook founds a habitat around the body |
@@ -58,7 +64,7 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | Crown City | a planet of size 8–30, no colony | 900 alloys, 100 components, 200 goods | 420 | 5 cr | +6 housing, +2 amenities and +1 building slot on its habitat (`07 D292`) |
 | Beacon Spire | a starbase of size ≥ 2 | 300 alloys, 30 components | 180 | 2 cr | a small hyperspace anchor: radius 3, holding corridors, no depth change |
 
-### Maiora Opera Astralia (8)
+### S1's Maiora works (8 of the 19 Maiora)
 
 | Structure | Placement | Stages × bill | Days a stage | Upkeep /30 d | Effect |
 |---|---|---|---|---|---|
@@ -71,7 +77,7 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | Core Auger | a molten body, no colony | 1 × 1,500 alloys, 200 components, 50 machine tools | 540 | 8 cr, 0.5 machine tools | 20 rare ore a month at the system's starbase market (`07 D277`) |
 | Athenaeum | a starbase of size ≥ 4; 1 per empire | 2 × 2,000 alloys, 300 components, 200 rare ore | 540 | 15 cr a stage | +15% to each research field and +10% skill gain; a quantum-core upgrade (+10% physics) |
 
-### Magna Opera Astralia (4)
+### S2's Magna works (4 of the 11 Magna)
 
 Each Magna work is one per empire, with long staged builds and large upkeep (`13 §6`, `07 D82`).
 
@@ -111,7 +117,7 @@ Placement, bills, days and upkeep are from `data/content/megastructures.json`; t
 | Snare | a starbase of size 3 | 1 | drag +1 within 3 cells |
 | Cenotaph | a body with the builder's colony | 1 | one for each dead persona: the heir gains a quarter of its renown; stability +5 |
 
-The AI builds all but the paired works, the persona works and the Breaker's Yard, which wait for O6's advisor; it orders research works ahead of works of a kind it holds none of. Not yet built: the Cloudhold's gas districts (it needs a vent rule for habitats), the Breaker's Yard's scrapping and the Soletta's two upgrades (with TF1).
+O2 left the paired works, the persona works and the Breaker's Yard to O6; O6a's advisor orders them (below); the AI orders research works ahead of works of a kind it holds none of. O2 did not build the Cloudhold's gas districts, which O3 answered with gas vents on its habitat's deck (`07 D277 §23`, call O3-h). Not yet built: the Breaker's Yard's scrapping and the Soletta's two upgrades (with TF1) (`07 D277 §22`).
 
 ### O3's Magna works (`07 D277 §6`, `§23`)
 
@@ -124,7 +130,7 @@ The AI builds all but the paired works, the persona works and the Breaker's Yard
 | Pharos | a deep cell (depth 6–9), raised by a construction ship; one an empire | 3 | an anchor of 4, 6, then 8 cells (security 1.0), a dock for its owner's fleets; outposts in its radius ship to the nearest market |
 | Stormcaller | a size-5 starbase; one an empire | 2 | a weapon: a year's storm at a cell within 20, every 360 days, for 400 charged cells; −40 opinion with everyone in contact |
 
-The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first research goal a tech in use. A Hyperspace Lock draws energy at its market for each crossing and is shut when that market is empty; a Cloudhold's deck has gas vents from its giant's gas. The AI leaves the Stormcaller; neither the Stormcaller's order nor the Pharos has a UI yet.
+The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first research goal a tech in use. A Hyperspace Lock draws energy at its market for each crossing and is shut when that market is empty; a Cloudhold's deck has gas vents from its giant's gas. O3 left the Stormcaller to O6; O6a has a militarist AI call storms at war (below). O3 left the Stormcaller's `CallStorm` and the Pharos's `BuildWork` without a UI for want of a cell picker (`07 D277 §23`); the UI cell picker, merged on 2026-11-28, added Call storm to the starbase panel and Raise Pharos to the fleet orders (`00-status.md`).
 
 ### O4a's Grandia works (`07 D277 §7`, `§24`)
 
@@ -140,7 +146,7 @@ The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first
 | Umbral Harvester | a size-5 starbase in a nebula; two an empire | 3 | Dark Matter 2, 4, 6 a month to 240, hauled by ship; the cloud thins |
 | Psionic Singularity | a body with the builder's colony of 120+ pops | 3 | unity, stability, fewer route incidents, the persona's lifespan, scaled by that colony's pops |
 
-The Matrioshka Brain gains the Chorus as its upgrade. `SetCurrent` and hauling have no UI yet.
+The Matrioshka Brain gains the Chorus as its upgrade. O4a left `SetCurrent` and hauling without a UI; O6b added the Heading and Haul controls (below).
 
 ### O4b's weapons (`07 D277 §8`, `§25`)
 
@@ -149,7 +155,7 @@ The Matrioshka Brain gains the Chorus as its upgrade. `SetCurrent` and hauling h
 | Lux Separatio | a size-6 starbase; one an empire | `Sever { cell }` within 30 cells; 40 Dark Matter, 2,000 charged cells; 720 days to charge | for 360 days within 5 cells the corridors fall, gates go dark, anchors and beams fail; −80 opinion and war with the owners cut off |
 | Degenerative Collapse | a size-6 starbase with the builder's Dyson or Penrose Sphere; one an empire | `Collapse { system }` within 6 cells plus 1 for every 4 Dark Matter (36 at most); 20,000 charged cells; 1,080 days to charge | every empire is told; 180 days on the star becomes a black hole and everything in the system dies; −200 opinion and every treaty with the firer ends. Never a capital's system or a dead star |
 
-Neither leaves a ruin, and the AI uses neither yet.
+Neither leaves a ruin. Since O6a a militarist AI at war fires the Lux Separatio, and an AI holding a Degenerative Collapse may fire it at its own empty star to site a Penrose Sphere (below, `07 D277 §28`).
 
 ### The game's own names (2026-11-26)
 
@@ -209,11 +215,36 @@ Every structure names its tech in `megastructures.json` (`tech`). Under the tech
 
 ### The AI and megastructures
 
-S1 left the AI building no structures (`07 D79`). T2 (merged 2026-11-23) has the AI order great works: once a year, with none of its own under construction and its month's margin not negative, an AI empire orders the first work it knows whose first stage its markets hold `worksStock` (2) times over, with the treasury's credits and influence for it; the next Kardashev type's structure before the others; at the first of its eight largest starbases whose system takes it (`ai::works`, `07 D278` call 8). After the gate's structure it orders a kind it holds none of before a kind it already holds (the owner, 2026-11-25, `07 D278 §16` call 20), and within each group the work its personality needs most (M19c, `07 D283`). T5b (`07 D278 §16` items 24 to 26): the reserve of twice the bill stays strict for what expansion spends (the colony ship's and the starbases' bills) and is met for the rest by what the empire holds and makes over the stage's build days; a Type 0 AI leaves its Swarm until it holds three colonies outside home (`worksColonies`); and an AI's half-built work does not start its next stage on its own: its plan orders each one under the same reserve, the type's own work first. T5c (`07 D293`): an AI orders a further work of a stacking kind only while it would still add `worksGain` (5%) of its largest effect, which stops it at three Coronal Colliders; before, AIs finished 138 of them in eight 300-year games while rare ore kept 21 empires from a first Athenaeum.
+S1 left the AI building no structures (`07 D79`). T2 (merged 2026-11-23) has the AI order great works: once a year, with none of its own under construction and its month's margin not negative, an AI empire orders the first work it knows whose first stage its markets hold `worksStock` (2) times over, with the treasury's credits and influence for it; the next Kardashev type's structure before the others; at the first of its eight largest starbases whose system takes it (`ai::works`, `07 D278` call 8). After the gate's structure it orders a kind it holds none of before a kind it already holds (the owner, 2026-11-25, `07 D278 §16` call 20), and within each group the work its personality needs most (M19c, `07 D283`). T5b (`07 D278 §16` items 24 to 26): the reserve of twice the bill stays strict for what expansion spends (the colony ship's and the starbases' bills) and is met for the rest by what the empire holds and makes over the stage's build days; a Type 0 AI leaves its Swarm until it holds three colonies outside home (`worksColonies`); and an AI's half-built work does not start its next stage on its own: its plan orders each one under the same reserve, the type's own work first. T5c (`07 D293`): an AI orders a further work of a stacking kind only while it would still add `worksGain` (5%) of its largest effect, which stops it at three Coronal Colliders; before, AIs finished 138 of them in eight 300-year games while rare ore kept 21 empires from a first Athenaeum. O6a (2026-11-30) widened the advisor to every deferred kind, ruins and the weapons (below).
+
+### O6a: the AI uses the great works (2026-11-30)
+
+O6a is the AI side of `07 D277`'s last phase, built on the spec session's rulings O6-a to O6-h (`07 D277 §27`, `§28`; merged 2026-11-30, `00-status.md`). It adds no saved state.
+
+- **The works advisor** (yearly, `ai::works`). It may order every deferred kind: the paired works (Radiant Causeway, Trunkway) at the two ends of a standing own corridor, the Praetorium, Cenotaph, Breaker's Yard, Current Engine, Grand Lock and Psionic Singularity, each under its existing site rule. The three weapons stay out for every personality below `weaponsMilitary` (1.5), which is all but the militarist and the machine row. Cell works (the Pharos, the Abyssal Well) and restore-only works stay out (`§28`, O6-c).
+- **Three needs** sort the advisor's choices after the gate work and the beacon: while short of the next Kardashev type's rating, the energy work with the best output over its first stage's bill; then a Vault or a Causeway while an own market holds `storeFull` (0.95) of its energy storage; then a work whose output answers what the empire lacks (`§28`, O6-b).
+- **Restoration.** One ruin at a time: the nearest known ruin it may restore under the works' reserve, ranked as a build of that kind, carried by an idle construction ship; with no construction ship, it orders one (`§28`, O6-d).
+- **The weapons step** (monthly, after the works). At war, a militarist's charged Stormcaller and Lux Separatio target the enemy system in range whose region has the most 30-day trade units. A charged Degenerative Collapse fires only at the nearest own system with no colony and no work, to site a Penrose Sphere it knows and holds none of (O6-e). A Lux Separatio short of Dark Matter for its next shot sends one idle fleet to haul one shot's worth from the fullest Harvester (O6-f). At war, an idle armed fleet standing at an enemy's gate work (Swarm, Sphere, Lattice) or Grandia work razes it, and each Waygate is kept shut to the holder's rivals (O6-g). A finished Current Engine is aimed at the capital, and re-aimed only if the capital moves (O6-h) (`§28`).
+- **Measured.** Over eight seeds to year 300 against main, empires at Type I fell from 57 to 40 and at Type II rose from 3 to 13; one Radiant Causeway stands at year 300, and no AI holds a weapon (`§28`). On the AI-plan bench neither new step is among any empire's three slowest; the AI plan read 185.5 / 278.9 µs against the 294 µs tripwire (`§28`, `00-status.md`).
+
+### O6b: the great works' interface (2026-11-30)
+
+O6b is the UI and tools side (`07 D277 §29`, rulings O6-i to O6-m; merged 2026-11-30 with no sim change, `00-status.md`).
+
+| Part | What it does |
+|---|---|
+| Domains | the systems layer's mark list tints a ring on systems within an own Lattice's radius, an own Conveyor's, or holding an own active Waygate; unknown systems are skipped and sensed ones dimmed (O6-i) |
+| The rating by work | `Query::Rating` gives the Kardashev tooltip's energy by work: the top ten as "Name at System: N", then "N other works" (O6-j) |
+| The build list | sorted by scale, under Prima, Maiora, Magna and Grandia headers; restore-only works stay hidden (O6-k) |
+| Controls | on the starbase panel, Heading… (`SetCurrent`, a map pick), Close… (`CloseWaygate`, to everyone or one empire), Haul… (`HaulDarkMatter`) and Raze… (`RazeWork`, at a foreign work where an own armed fleet stands); `Query::Order` runs the sim's validation, and a refused control is greyed with its reason (O6-l) |
+| datacheck | two rules: a Kardashev gate no work can build or restore, and a work spending Dark Matter that none makes (O6-m) |
+| Bench | two rows: the S1 world at 400 works, and the monthly raster with 8 storms and 40 calm, snare or current works (O6-m); merged before they ran, and both later passed (`docs/daily/2026-11-30.md`) |
+
+Left out: razing a deep cell's work from the panel, which is per system (`§29`).
 
 ### Ownership
 
-Structures stay with their builder; S1 built no transfer, on the premise that no MVP path moved a starbase to a new owner (`07 D78`).
+S1 built no transfer, on the premise that no MVP path moved a starbase to a new owner (`07 D78`). Since O5 (2026-11-29), works follow their colony row when it is captured, at the end of `combat::conquer`, so capture, peace, rebels and the court are covered. A non-Grandia work's rows and upkeep move to the new owner. A captured Grandia work goes dormant for 1,800 days and then stands again. A cell work follows nothing (`07 D277 §26`, O5-a, O5-c).
 
 ### RTS and TB
 
@@ -242,28 +273,34 @@ Orders, stages and restorations are constructions and commands that resolve on t
 | AI advisor | M19c: one structure at a time | 2026-11-23 | `07 D283` call 5 |
 | Own names | Eleven works and five techs take the game's own names, display names only with every id kept; each renamed work's own effect rides on the great-works phases; the docs stop using kilo, mega and giga | 2026-11-26 | `07 D292` |
 | O1 | Scales for tiers, 128 works and 4,096 rows, five works making goods at a place, the Lance removed; save v50 | 2026-11-27 | `07 D277 §21` |
+| Belt Redoubt under ST1 | Its batteries stay on the starbase core, since they are a structure's, not the size table's | 2026-11-23 | DESIGN (ST1's autonomous call 2), `07 D284` |
+| O5's calls | O5-a to O5-m, each A: works follow their colony, `RazeWork` once the owner's starbase is gone, a captured Grandia work sleeps, Waygates closed at war and closable by their holder, Ascendancy counted with no victory code | 2026-11-29 | `07 D277 §26` |
+| O5's seat fix | A deep ruin of a star, body or system work is seated at its restorer's nearest own starbase market, not system 0 | 2026-11-29 | `07 D277 §26` |
+| O6's calls | O6-a to O6-m, each A: two phases (AI, then UI and tools); every deferred kind for the advisor; restoration one at a time; weapons at war for militarists only; one Collapse for a Penrose; razing only where a fleet stands | 2026-11-29 | `07 D277 §27` |
+| O6a's own calls | Energy lost to storage read as a market at 0.95 of its storage; the Collapse's "at most one" approximated without saved state; hauling for the Lux Separatio only; cell works left out | 2026-11-30 | `07 D277 §28`, DESIGN |
 
 ## Not yet built or still open
 
-- **The great works roster.** `07 D277` sets it (63 works, 64 with the Automata core, aligned with main in its §20); O1 is built and O2–O6 are to come. How the eras of `01 §9.6` sit beside the Kardashev ages is open (`07 D278`; DESIGN.md open questions).
+- **The great works roster.** `07 D277` sets it (63 works, 64 with the Automata core, aligned with main in its §20); its phases O1 to O6b are built, the last two merged on 2026-11-30 (`00-status.md`). What `07 D277` leaves open: the victory check for Ascendancy and the Elder work's placement and guards (both `D280`'s PR4, O5-g, O5-l), and `D280 §3`'s captured Automata core (`§26`). How the eras of `01 §9.6` sit beside the Kardashev ages is open (`07 D278`; DESIGN.md open questions).
+- **UI gaps:** no razing of a deep cell's work from the panel (`07 D277 §29`); the Stormcaller's 20-cell range circle and a depth readout for the cell picker are not done (`00-status.md`, 2026-11-28). The AI builds no cell work, so it never builds a Pharos or an Abyssal Well (`§28`). The Stormcaller's casus belli is not built (O3-b, `§23`).
 - **Capstone structures** for the three ascension paths will be designed with the paths, after the Expanse, precursor and genemodding scopes (`07 D283`).
-- **The Belt Redoubt under the station redesign.** `07 D284` removes the batteries column from starbases in favour of a station of sections; no source read says what becomes of the Belt Redoubt's `batteries` hook.
-- **The renamed works' own effects** (`07 D292`) are not built: each rides on a phase of the great-works roster (`07 D277`) or on the station and terraforming milestones, and is measured on the host when its phase is. Built in O1: the World Quarry's output by its body's size, the Sun Dredge's by its star's luminosity, the Coronal Collider's failure tied to hyperspace weather and the Crown City's slot. Still to come: the Hyperspace Lock drawing energy for a crossing (O3), the Core Auger as the second step of a Mantle Tap and the Cloudhold's gas districts (O2).
+- **The renamed works' own effects** (`07 D292`): built in O1 (the World Quarry's output by its body's size, the Sun Dredge's by its star's luminosity, the Coronal Collider's failure tied to hyperspace weather, the Crown City's slot), O2 (the Core Auger built on a Mantle Tap) and O3 (the Hyperspace Lock drawing energy for a crossing, the Cloudhold's gas vents) (`07 D277 §21`–`§23`). Not built: the Breaker's Yard's scrapping and the Soletta's upgrades (`§22`).
 - **Star ageing** (the Sun Dredge) and the **World Quarry's shrinking** were cut (`07 D79`, `D82`).
 
 ## Discrepancies noted
 
-- **Two AI rules for building structures.** `07 D278` call 8 (2026-11-23, built in T2 and merged): an AI orders great works once a year, the first work it knows whose first stage its markets hold twice over, the next Kardashev type's structure first. `07 D283` call 5 (2026-11-23, owner's answer A): M19c will add "an advisor on the planning day: the highest-value structure it can afford within its budget's reserve (energy, research, trade and defence weights by personality), one at a time". `D283`'s survey also states "the AI builds none (`D78`'s gap)". The sources do not say how M19c's advisor relates to T2's `ai::works`.
-- **Structures in a captured system.** `07 D78` (2026-11-14): "No MVP path moves a starbase to a new owner (conquest takes colonies), so no transfer was built." `07 D113` (2026-11-14, M10, later): "A starbase at hull 0 in a battle with an empire at war with its owner passes to that empire: the starbase, its system and its starbase colony". The sources do not say what happens to the old owner's structures in a system whose starbase changes hands.
+- **Two AI rules for building structures.** `07 D278` call 8 (2026-11-23, built in T2 and merged): an AI orders great works once a year, the first work it knows whose first stage its markets hold twice over, the next Kardashev type's structure first. `07 D283` call 5 (2026-11-23, owner's answer A): M19c will add "an advisor on the planning day: the highest-value structure it can afford within its budget's reserve (energy, research, trade and defence weights by personality), one at a time". `D283`'s survey also states "the AI builds none (`D78`'s gap)". Later sources treat T2's yearly `ai::works` as the works advisor: `07 D277 §27`–`§28` add O6's needs to "the advisor" inside `works`, and M19c's personality weighting sits within its groups. `D283` call 5 still places the advisor "on the planning day", while `works` runs once a year.
+- **Structures in a captured system (settled 2026-11-29).** `07 D78` built no transfer, while `07 D113` passes a starbase at hull 0 to its captor. O5 settled it: works follow their colony row on capture (`07 D277 §26`, O5-a; see Ownership above).
 
 ## Sources
 
 - 13 §6 Megastructures
 - 13 §7 Milestones
 - 01 §9.8 Megastructures and ascension
-- 07 Decisions: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D278, D283, D284, D292
+- 07 Decisions: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D277 (§21–§29, O1 to O6b), D278, D283, D284, D292
 - 05 Milestones: S1, S2, M19
-- 00 Status (S2, M19a and T2 merges)
+- 00 Status (S2, M19a, T2, O5, O6a and O6b merges)
+- Daily summary 2026-11-30 (O6a, O6b, O6b's bench rows)
 - DESIGN.md (pillar "Megastructures"; open questions; autonomous calls of 2026-11-14; change log)
 - `data/content/megastructures.json` (placement, stages, hooks, ruins) and `data/content/strings/en.json` (names)
 

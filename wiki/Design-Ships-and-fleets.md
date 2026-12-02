@@ -1,6 +1,6 @@
 # Ships and fleets
 
-**Status:** built, as of 2026-11-23. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b.
+**Status:** built, with capital complements in progress, as of 2026-12-02. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b; the AI navy scale-up (`07 D290`) merged 2026-11-28, with gas limits (`07 D299`: D290b 2026-11-29, D290c 2026-11-30). Capital complements (`05 H2`, `07 D288`): H2a, H2b and H2c merged 2026-11-30 to 2026-12-01; H2d (the AI's capital lean) and H2e (the UI) are not built.
 
 Ships are known by named hulls (94 in the catalogue) while six general size classes carry the rules, in the manner of Starsector. Each hull belongs to one of six design lineages, is fitted from an ordnance-point budget with weapons, fighter wings and hull mods, and carries one ship system. Ships sail in fleets that are divided automatically into squadrons and task groups under a doctrine, supplied with fuel and readiness from starbases and support ships. The persona's own fleet is the only one fitted ship by ship; navies use designs.
 
@@ -105,7 +105,7 @@ A hull row holds (`13 §4`, `05 H1`): size class, lineage, role, tech unlock and
 | Hull mods | 32 | base OP 0–4; d-mods exist as mods flagged `dmod`, refused in a design (`07 D69`) |
 | Combat computers | 3 | picket, line, artillery |
 
-Weapon families follow `01 §10.1`: kinetic (high damage, low accuracy, good against armour), energy (high accuracy, good against shields), missile (long range, counterable by point defence). Each weapon has a range band, damage, cooldown in days, accuracy, tracking and penetration.
+Since CW1 (merged 2026-11-30) each weapon carries a damage type in place of its penetration values: kinetic ×1.5 against shields and ×0.6 against armour, energy the reverse, and the missile family explosive at ×1 / ×1; a few may carry `pierce` (`07 D298`). Each weapon has a range band, damage, cooldown in days, accuracy and tracking. The rework's CW3 will replace these 12 with a 125-weapon roster in `weapons.json` (designed, not built; see [combat.md](Design-Combat)).
 
 **The computer stays the hull's**, set by its role, with no computer slot (`07 D69`). In the resolver the computer type picks targets (smallest, largest, nearest in band) and the preferred band (`01 §10.3`).
 
@@ -140,6 +140,33 @@ Only the persona's personal fleet gets per-ship state (`07 D44`, `01 §19.1`):
 - **Templates** (`Captain::Template`) make a ship's fit an empire design with its d-mods cleared and no s-mods, which the empire's yards build like any design (`07 D135`).
 - **Officers** (M12b): a leader class `officer`, assigned to a ship of the personal fleet, with two traits that add skill. There are 2 slots plus `persona.officers` (Coordination ranks, the neural link implant). Each officer's skill adds 2% to the personal fleet's damage, spread over its ships. A lost ship frees its officer; a companion officer whose loyalty reaches 0 leaves and takes their ship (`07 D140`).
 - **Size cap.** The personal fleet holds at most `4 + renown / 50` ships; merges past it are refused (`07 D134`, `01 §19.2`).
+
+### Capital complements (H2)
+
+The owner's direction of 2026-11-24 (`07 D288`): bias the AI toward large capital ships; from the mid game, corvettes (the 18 military frigates) ride inside capitals as escorts instead of separate ships; the persona's fleet and live battles are unchanged; the goal is far fewer ship rows in big wars, against AI corvette spam. Her model is Starsector's carriers and fighter wings. "Carriers over battleships" is a fitting choice on the same capital hulls, not a class. She made ten calls the same day (`07 D288 §1`). The milestone `05 H2` was split into H2a to H2e (`05 H2`).
+
+**Built (H2a 2026-11-30, H2b and H2c 2026-12-01; save v59):**
+
+| Rule | As built | Source |
+|---|---|---|
+| Escort clamps | Component kind `escort`: `escort_clamp` (M mount, 1 frigate, 10 OP) and `escort_clamp_heavy` (L mount, 2 frigates, 20 OP), sharing the fit's OP budget with weapons | `07 D288 §10` |
+| Escort cap | cruiser 2, capital 6, super-capital 12 (`escortCap`); a design over it is refused | `07 D288 §1` call 3, `§10` |
+| State | `Ships::esc` (12 health bytes), `Designs::escort`, `Fleets::escorts`, `Ships::refit` | `07 D288 §10`, `§12` |
+| Terms | a live escort adds its design's power × its health share, its hull's credit and fuel upkeep and tank, half a ship to the docking booking, and a whole ship to patrol strength | `07 D288 §10` |
+| The switch | the tech Integrated Escorts (engineering tier 3, after nanocomposites) unlocks the clamps; the AI's auto-design fills `escortShare` (0.3–0.6 by personality) of the cap | `07 D288 §12` |
+| Conversion | on the research's tick: pickets kept (up to 3 per region), other military frigates fold into free clamps, the overflow retires for 0.5 × its hull's bill at base prices, the rest fly to a carrier within 4 cells or wait as reserves at the nearest own starbase; previewed in the tech's tooltip and reported in one notice | `07 D288 §12` |
+| A carrier dies | its escorts fight on as frigates; at the battle's end they regroup into free clamps or fly on as above | `07 D288 §11`, `§12` |
+| Refills | docked at an own yard that builds the escort hull, every empty clamp refills at the hull's build days; elsewhere in supply, one escort per 90 days from the fleet's support stock | `07 D288 §12` |
+| Pickets | after the switch a new military frigate is a picket on patrol stance, capped per region (`Reason::Cap`) | `07 D288 §12` |
+| In battle | see [combat.md](Design-Combat) (escorts worn down before the hull; real frigates in live battles) | `07 D288 §11` |
+
+Pirates keep their small hulls. The persona's fleet is exempt from the conversion and keeps frigates as real ships (`07 D288 §1` calls 7 and 8). By year 100 few AI empires research Integrated Escorts (the year-100 leader holds it on 1 of 16 seeds), so the switch mostly waits for H2d (`07 D288 §12`).
+
+**Designed, not built (H2d, H2e).** As of 2026-12-02 these parts of `07 D288` (2026-11-24) are not built (`05 H2`; `07 D288 §12`, "Not built"):
+- **H2d, the AI's capital lean:** no frigate fallback in the AI's warship pick, saving for the largest buildable hull, consolidation (idle merges, a sortie floor of 1.5 × the target's defender power, at most `1 + navy power / (8 × one capital's power)` fleets), and collecting reserves (`07 D288 §5`).
+- **H2e, the UI:** clamps and the escort design in the designer, escort pips in the fleet manager.
+- Also left from H2c: escort health repair, Mk II pirate cruisers leading pirate fleets from galactic Era III, the AI building pickets, keeping pickets to own space, the per-ship list behind the conversion notice.
+- **Stacked squadrons** wait until after H2 and a measurement of real AI navies (`07 D288 §1` call 10).
 
 ### Fleet hierarchy
 
@@ -191,6 +218,7 @@ Fleets cross hyperspace on routes planned at departure at the slowest ship's spe
 |---|---|
 | Tank | `10 × Σ fuelPerJump` (`tankJumps` 10), starts full, plus tankers |
 | Burn | `Σ fuelPerJump / 5` per hyperspace day, × `1 + storm` and the depth factor |
+| Operational burns (D290b) | a departure 0.25 × `fuelPerJump`, an emergency jump 1 ×, a battle day 0.05 ×; pirates take none of these (`07 D290 §15`, `D299`) |
 | Fuel upkeep | drawn from the tank daily at 1/30 of the per-30-day figure |
 | Docked top-up | every day in a system with a friendly market holding fuel stock, from that stock |
 | Short route | the route beyond the fleet's fuel at departure runs at 25% speed; a fleet that departs dry crawls the whole route (`07 D46`) |
@@ -205,7 +233,22 @@ Fleets cross hyperspace on routes planned at departure at the slowest ship's spe
 | Battery | charged cells | 4 | speed +15%; shield regeneration +20% |
 | Exotic | exotic fuel | 0.5 | speed +10%; damage, engines and regeneration +10% |
 
-The Logistics skill cuts the personal fleet's fuel by 10 / 20 / 30% (`hyper.burn`, `07 D134`).
+The Logistics skill cuts the personal fleet's fuel by 10 / 20 / 30% (`hyper.burn`, `07 D134`). Since D290b, `hyper.burn` (the fuel techs) cuts every fleet's use, upkeep and burns alike (`07 D290 §15`).
+
+### Gas as a limit on navies (D299)
+
+D290 merged with fuel never binding: the median Era IV empire fielded 89 capitals, held by credits and components (`07 D299`). The owner's call (2026-11-28) was **both** of two levers: a moderate upkeep tightening, so that about the top third of empires' navies meet their gas supply by Era IV while the median stays about 90–150 capitals, and Starsector-style operational burn, so that moving, jumping and fighting cost fuel on top of upkeep (`07 D299`). It was built on track C as D290b, merged 2026-11-29 (save v53), and D290c, merged 2026-11-30 (`00-status.md`):
+
+| Rule | As built | Source |
+|---|---|---|
+| Fuel upkeep | military capital 2.5 and super-capital 5.5 fuel per 30 days (D290 had set 2 and 4.5) | `07 D290 §15` |
+| Refiners | output ×1.5: refiner 3.75 fuel, Catalytic Refinery 5.25, Fuel Synthesizer 1.5 | `07 D290 §15` |
+| Burns | the operational burns in the fuel table above | `07 D290 §15` |
+| The AI's forecast | fuel and gas are budget commodities; a warship's price draws its fuel (upkeep × 1.25), and a build short of it is refused "short of fuel" | `07 D290 §15` |
+| The AI's fuel calls | an undocked fleet under a quarter of its tank docks to refuel; an attack or patrol first refuels when its tank is under the one-way reach to its target | `07 D290 §15` |
+| Minimum defence (D290c) | an empire whose markets make no fuel is not refused a warship for fuel while its navy is under 0.5 of its threat floor, and buys fuel at the yard when it cannot make it | `07 D299` |
+
+The final census (seed 1, 275 years) put Era IV capitals at a median 156 at y275 (low 24, high 357); the top third's fuel forecast reaches zero at y125 and the middle third's at y200, and "short of fuel" refuses hulls from y175 (`07 D290 §15`).
 
 ### Supply and readiness
 
@@ -222,7 +265,7 @@ Readiness sets battle performance: in the tactical engine, rate of fire × `0.25
 
 ### Fleet capacity and upkeep
 
-Fleet capacity is per starbase (`07 D290 §12`, the owner's call; `01 §10.4`): each starbase supports its size's docking (×3.5: 7 … 56), and the capital's starbase also `fleetCap` 16 with the empire's fleet-capacity rows. A military fleet is supported by the own starbase it is docked at, else by its home (set with `FleetHome` in the fleet manager; a new ship's fleet takes its yard). Past a starbase's capacity its fleets pay ship upkeep +2% a ship over (`overCap`, weighted by ships across the empire), repair at capacity / load and fight at readiness × max(`overFloor` 0.5, capacity / load); there is no hard stop. The fleet manager's support line shows the base's load against its capacity with the penalties on hover. The Coordination skill adds +2 / 4 / 6 empire fleet capacity, and its elite rank exempts the personal fleet from the over-capacity upkeep (`01 §19.2`). Upkeep per hull is credits and fuel per 30 days (`01 §10.1`).
+Fleet capacity is per starbase (`07 D290 §12`, the owner's call; `01 §10.4`): each starbase supports its size's docking (×3.5: 7 … 56), and the capital's starbase also `fleetCap` 16 with the empire's fleet-capacity rows. A military fleet is supported by the own starbase it is docked at, else by its home (set with `FleetHome` in the fleet manager; a new ship's fleet takes its yard). Past a starbase's capacity its fleets pay ship upkeep +2% a ship over (`overCap`, weighted by ships across the empire), repair at capacity / load and fight at readiness × max(`overFloor` 0.5, capacity / load); there is no hard stop. The fleet manager's support line shows the base's load against its capacity with the penalties on hover. An H2 escort counts as half a ship in a starbase's load (`07 D290 §12`, `D288 §10`). The Coordination skill adds +2 / 4 / 6 empire fleet capacity, and its elite rank exempts the personal fleet from the over-capacity upkeep (`01 §19.2`). Upkeep per hull is credits and fuel per 30 days (`01 §10.1`). D290 cut military upkeep for the player and the AI alike: capital / super-capital / cruiser 4 / 9 / 3 credits (from 8 / 18 / 4), with fuel halved for those classes (`07 D290 §12` call 2, `§14`); D299 later raised capital and super-capital fuel again (above).
 
 ### Fleet power
 
@@ -231,6 +274,19 @@ Fleet power, shown in the UI and used by the AI and pirates, is `Σ (dps × ehp)
 ### The AI's navy
 
 An AI empire that makes no components buys them at the yard within the governor's reserve and builds a warship from the bill on hand, but only at war or with its navy under half its target power, so losses are replaced (`07 D116`). Its war orders send the strongest idle fleet against the enemy system nearest its capital once its power is twice what stands there (`07 D116`; see [ai-and-victory.md](Design-Ai-and-victory)).
+
+**The navy scale-up (D290, built, merged 2026-11-28).** The owner's target (2026-11-25): "I'd expect hundreds of capital ships per empire at late game", read by the spec session as hundreds of capitals per major AI empire by the late game on Huge (`07 D290`). Her four calls (`07 D290 §12`) and the build (`§14`, save v52):
+
+| Rule | As built | Source |
+|---|---|---|
+| Navy budget | income × 6 / 12 / 20 / 26% by era × the personality's `navy` (Expansionist 0.9, Industrialist 1.0, Militarist 1.4, Trader and Scholar 0.8) × 1.5 at war, plus a term for credits hoarded above the reserve; the threat floor stays | `07 D290 §12` call 1, `§14` |
+| Mix | slots by class: capital 60%, cruiser 25%, destroyer 10%, frigate 5%; from era 3, one capital slot in 8 (Militarist 5) is a super-capital | `07 D290 §14`, `ai.json` `navy` |
+| "Major" | the top third of AI empires by income | `07 D290 §12` call 4 |
+| Throughput | each yard with a free ship slot takes one warship a plan; components are a forecast commodity of the budget (drawn from Era IV) | `07 D290 §14` |
+| Capacity | the owner's per-starbase rule (above); the AI rehomes fleets from overflowing bases, splits fleets too large for any room, orders a docking upgrade when its free capacity runs short, and orders no warship while docking is full | `07 D290 §14` |
+| Retirement | in debt, with navy upkeep over budget, it retires its weakest idle warships (`Command::FleetRetire`, no refund) | `07 D290 §14` |
+
+D290's final census (seed 1, 275 years) put Era IV capitals at a median 89 (low 12, high 304); D290b's gas rules moved that to 156 (`07 D290 §14`, `§15`). The four balance boxes of `07 D290 §8` are not built: they stay census lines until H2's AI part tunes the navy (`07 D290 §14`).
 
 ### RTS and TB
 
@@ -252,11 +308,17 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 | Fuel tiers | Four tiers with a preferred fuel and fallback; fuel as a real bottleneck for fleets | 2026-11-13 | `07 D73`, `D57` |
 | Calibration | The owner accepted H1's reached resolver calibration ("accept and hold"), enforced at 26 / 26 | 2026-11-13 | `07 D72` |
 | Officers per ship | Built in M12b with the companions (deferred from M12a) | 2026-11-16 | `07 D135`, `D140` |
+| Capital complements | Corvettes ride as escorts in capitals from the mid-game tech Integrated Escorts; caps 2 / 6 / 12; conversion at once with the overflow refunded; the owner's carrier-death rule; Starsector's damage and rebuild; pirates and pickets keep small hulls; the persona exempt; AI consolidation; stacked squadrons later | 2026-11-24 | `07 D288` |
+| AI navy scale-up | Navy share 6 / 12 / 20 / 26% of income by era; capital, super-capital and cruiser upkeep cut for everyone; fleet capacity per starbase (her own rule); "major" is the top third by income | 2026-11-25 | `07 D290 §12` |
+| Gas limits navies | Both a moderate upkeep tightening and operational burn | 2026-11-28 | `07 D299` |
 
 ## Not yet built or still open
 
+- **H2d and H2e** (the AI's capital lean, consolidation and reserve collection; the designer and fleet-manager UI) and the items H2c left (escort repair, Mk II pirate leads, AI pickets): designed (`07 D288`), not built as of 2026-12-02. See "Capital complements (H2)" above.
+- **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes, until H2 tunes the navy (`07 D290 §14`).
+- **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
-- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 26 points of win rate and 26 of loss share; the full bounds of `11 §2` wait for a structural resolver term that no milestone carries (`07 D72`). See [combat.md](Design-Combat).
+- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 26 points of win rate and 26 of loss share (`CAL_BOUNDS`); CW1 built the structural terms (`07 D298`), and the combat rework's CW6, not built as of 2026-12-02, aims for the full bounds of `11 §2` (`07 D298` call 12). See [combat.md](Design-Combat).
 - **Boarding capture.** Automata hulls are to be captured by Boarding (`13 §3`, `01 §19.2`); M12a registered the boarding keys as rows with no reader (`07 D134`), so exotic hulls come only from derelicts.
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
@@ -266,8 +328,13 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Discrepancies noted
 
+- **Weapon families in `01 §10.1`.** `01 §10.1` still reads "kinetic: high damage, low accuracy, good vs armour; energy: high accuracy, good vs shields" and lists armour and shield penetration; `07 D297` and CW1 as built (`07 D298`) make kinetic strong against shields and energy strong against armour, with the penetration fields gone. `01 §10.3` already carries CW1's shared hit. `docs/24 §8.4` lists `01 §10.1` among the docs to bring in line.
+
 - **Two squadron definitions.** `13 §5`: "Squadrons form automatically from ships of one class and lineage, 5–20 strong". `07 D72` (fleet hierarchy): "form squadrons by class and lineage, up to `squad` (20) each". `07 D65` (small tactical action): "By side and hull class in order of battle, 10 ships each" (`tactics.squad` 10). `07 D67` (large action): "Squadrons of up to 20 ships of one class" (`tactics.squadLarge` 20). The sources do not say whether the hierarchy's squadrons and the battle squadrons are meant to be the same groups.
 - **The tracker's Character row.** `docs/DESIGN.md` (Pillars, "Character") gives the persona's personal fleet, per-ship fitting and templates as "designed (M12a, M12b)", while `00-status.md` records M12a merged on 2026-11-15 and M12b on 2026-11-16. The tracker's header reads "Last updated 2026-11-13", so its row may predate the merges.
+
+- **The tracker's Ship progression row.** `docs/DESIGN.md` (Pillars, "Ship progression and count") gives capital complements as "designed (the owner's ten calls of 2026-11-24)", while `00-status.md` and `07 D288 §10`–`§12` record H2a, H2b and H2c built and merged on 2026-11-30 and 2026-12-01.
+- **An escort's weight in fleet capacity.** `07 D288 §2` calls "an escort counts as half a ship" a spec proposal, not an owner call; `07 D290 §12` and H2a as built (`07 D288 §10`) apply it. No source read records the owner confirming it.
 
 ## Sources
 
@@ -277,9 +344,11 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - 01 §10.4 Starbases (yards, supply range, fleet capacity)
 - 01 Game design: §19.1 (the personal fleet), §19.2 (skills)
 - 13 §2 Size classes, §3 Lineages, §4 Hulls, systems and fitting, §5 Fleet hierarchy
-- 07 Decisions: D38, D44, D45, D46, D57, D65, D69, D70, D71, D72, D73, D116, D134, D135, D140, D191
-- 05 Milestones: M8, H1, G2
-- 00 Status (M12a, M12b merges)
+- 07 Decisions: D38, D44, D45, D46, D57, D65, D69, D70, D71, D72, D73, D116, D134, D135, D140, D191, D288, D290, D299
+- 05 Milestones: M8, H1, H2 (H2a–H2e), G2
+- 00 Status (M12a, M12b, D290, D290b, D290c, H2a, H2b, H2c merges)
+- Daily summary 2026-12-01
+- `data/content/ai.json` (`navy`)
 - DESIGN.md (pillars "Ships" and "Fleets"; open questions)
 - `data/content/hulls.json` (classes, lineages, systems, components, rules) and `data/content/strings/en.json` (hull names)
 

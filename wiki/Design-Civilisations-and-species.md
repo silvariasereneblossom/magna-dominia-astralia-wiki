@@ -1,8 +1,8 @@
 # Civilisations and species
 
-**Status:** designed, as of 2026-11-23. The MVP species, traits, ethics on cohorts and the precursor chain are built (M11, M14); the 1.0 scopes of `docs/17` (CV1 ethics and civics, SP1 species, LR1 lore and precursors, DX1 discovery sites) carry the owner's calls but are not placed on a track.
+**Status:** in progress, as of 2026-12-02. The MVP species, traits and the precursor chain are built (M11, M14). `docs/17`'s CV1 is built as M15 (`07 D301`): the eight-ethics rename (M15a, merged 2026-11-29), ethics drift (M15b, merged 2026-11-30), 30 civics (M15c, merged 2026-11-30) and 12 placeholder persona origins (M15d, merged 2026-12-01). The peoples (`07 D285`, phases SP1a–SP1d), lore and precursors (LR1) and discovery sites (DX1) are designed and not placed on a track.
 
-This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. In the MVP an empire picks a species and traits in the creator and finds one precursor chain across the galaxy. The 1.0 design adds eight baseline species including humans, a persona with a species of its own, Stellaris's eight ethics, about 30 civics, and a Starsector-style backstory told only through what players dig up.
+This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. As built, an empire picks a species, traits, ethics, an authority and civics in the creator, the persona picks an origin, and the galaxy holds one precursor chain. The design adds five authored core peoples and humanity beside a Stellaris-style species creator, Lore and Sandbox galaxies, a persona whose people may differ from its empire's, and a Starsector-style backstory told only through what players dig up.
 
 ## How it works
 
@@ -36,50 +36,82 @@ The species' own traits are combat traits because economic defaults (Industrious
 
 The Sol start offers a Human preset: continental preference, no traits (`01 §3.1`, [Starts and exploration](Design-Starts-and-exploration)).
 
+As of 2026-12-02 a species has no homeworld, history, ship set or lifespan of its own: its climate comes from the generated home, and the AI empires take species by index, so one species repeats across empires in a galaxy with more than four empires (`07 D285`, "What exists").
+
 ### The empire (built)
 
-An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority**, 2 **civics** and an origin (MVP: Standard only) (`01 §3`). Authority, civics and policies are described on [Progression](Design-Progression).
+An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). The new-game screen's old "Origin" row (Standard or Sol) was renamed "Start" on 2026-12-01, and "Origin" now names the persona's background (DESIGN, 2026-12-01; see below). Authority, civics and policies are described on [Progression](Design-Progression).
 
-### Ethics
+### Ethics (built)
 
-**As built** (`01 §9.3`, `§6.1`; renamed in M15a, `07 D301` call 6): four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier. In the MVP the vectors are static; FC1's parties read them, and FC4's ideology spread pushes them ([Factions and characters](Design-Factions-and-characters)).
+**The axes** (`01 §9.3`; M15a, merged 2026-11-29, `07 D301` call 6): Stellaris's eight ethics (`07 D230` call 1) on four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. M15a renamed Collectivist–Individualist to Authoritarian–Egalitarian; the pole indices did not change, so no save column moved. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier ([Pops and society](Design-Pops-and-society)).
 
-**As decided for 1.0** (`07 D230` call 1): **Stellaris's eight ethics**, not the four-axis proposal of `docs/17`. Collectivist–Individualist becomes **Authoritarian–Egalitarian** in CV1 (`docs/19 §1`). The economic drift conditions of `01 §9.3` (austerity toward Collectivist, high trade value toward Individualist) move out of ethics and into the material blocs of the faction system, so the new axis is about hierarchy and liberty while economic interest is read from jobs (`docs/19 §3.2`).
+**The old poles were mapped by meaning, rule by rule** (`07 D301` call 6): Authoritarian takes order (the stability demand), a new demand for an Autocratic or Oligarchic authority, state ownership of robots, and the patrol and stabilise missions. Egalitarian takes democracy, provision (Standard or Comfortable living), social ownership of robots and labour protection. Low tax and private ownership of robots left the ethic poles: they are material interests, carried by FC1's owners class ([Factions and characters](Design-Factions-and-characters)).
 
-**Drift** (`01 §9.3`, 1.0, not built): each cohort's vector will move 1% per 30 days toward a target computed from lived conditions:
+**Drift** (M15b, merged 2026-11-30; `07 D301` calls 1, 2 and 5). Drift runs once a month per empire on its staggered politics day, inside the loop that FC1 and FC4 already run over every cohort; it never runs daily. Per colony, each axis's target starts at 0.5 and adds the leans of the conditions that hold, clamped to 0–1. Each cohort's axis moves 0.01 toward the target, then 0.02 of the way toward the empire's ethic point on that axis; a promoted party's pole pulls 0.02 and a suppressed party's pole pushes as much. The conditions are content (`government.json` `politics.drift`):
 
-| Condition | Pushes toward |
-|---|---|
-| Empire at war in the last 12 months | Militarist |
-| 10+ years of peace | Pacifist |
-| ≥ 25% of planet pops are other species, happiness ≥ 50 | Xenophile |
-| Foreign empire occupied or raided the planet | Xenophobe |
-| Research output per pop above empire median | Materialist |
-| Low stability or recent crisis | Spiritualist |
-| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
-| Democratic authority, a high living standard, open politics | Egalitarian |
+| Condition | Pole and lean | Reading |
+|---|---|---|
+| war | Militarist +0.4 | at war within 1 year |
+| peace | Pacifist +0.4 | no war for 10 years |
+| aliens | Xenophile +0.4 | other species ≥ 25% of the colony's pops, at a mean happiness ≥ 50 |
+| raided | Xenophobe +0.4 | raided within the year, or invasion losses standing |
+| research | Materialist +0.3 | the colony's share of researchers' jobs over the empire's mean share |
+| unstable | Spiritualist +0.3, Authoritarian +0.2 | stability under 30 |
+| exhaustion | Authoritarian +0.2 | a war's exhaustion ≥ 50 |
+| gap | Authoritarian +0.2 | the rulers' mean happiness 25 over the workers' |
+| democracy | Egalitarian +0.2 | a universal vote |
+| comfort | Egalitarian +0.2 | a living standard consuming ≥ 1.2× (Comfortable) |
+| open | Egalitarian +0.1 | no party suppressed |
 
-plus +2% per 30 days toward the empire's ethics and faction propaganda. The last two rows are the ones `docs/19 §3.2` moves into the blocs under the eight-ethics remap.
+**Government ethics change only by embrace** (call 2). An embrace costs `embrace × (1 − 0.5 × lean)`, where `lean` is the empire's pops' mean weight on the pole over a half, doubled; the terms show on the party's tooltip (`07 D301` M15b). Drift moves parties and happiness in the meantime. The AI reads drift only through parties and happiness.
 
-### Civics and origins (CV1, designed)
+### Civics (built)
 
-- **Civics** will grow from the built 8 (`government.json`; seven from M7 plus FC4's Feudal) to about 30, two per empire with a third unlocked by tradition. Each will be a modifier set plus at most one unique rule, all in data, gated by ethics and authority (`docs/17 §3.1`). The owner has not answered the count; about 30 stands until she does (`07 D230`).
+M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
+
+- **30 civics** (8 before), each a modifier set on existing keys in `government.json` `civics`. None has a unique rule yet; the "at most one unique rule" stays open for content.
+- **Gates:** `ethics` (the empire holds a point on one of the listed poles) and `forbid` (on none of them), beside the authority gate. Examples: Police State and Imperial Cult need Authoritarian; Beacon of Liberty needs Egalitarian; Exalted Priesthood needs Spiritualist; Parliamentary System needs Democratic; Technocracy needs Materialist; Corporate Charter forbids Egalitarian. Efficient Bureaucracy, Functional Architecture and Masterful Crafters are ungated.
+- **Slots:** two, plus a third. M15c opened the third with the first finished tradition tree; since D282's institutions replaced traditions (I1, merged 2026-12-01) it opens at 8 institutions held, openers and finishers counted (`07 D282` I1; [Progression](Design-Progression)). FC4's seeded Feudal still takes the third slot from the start.
+- **`Command::SetCivic { slot, civic }`:** an empty slot fills free; a held civic is replaced at a reform's `reformInfluence` and cooldown; the civic must fit the authority and the ethic points, and an empire never holds one twice. A civic that stops fitting after an embrace or a reform is kept.
+- **The AI** takes its pair at world generation from its personality's list in `ai.json`, else the first fitting civics in content order, and fills an open third slot on its plan.
 - There is no xenophobe civic in the content; closed immigration plays its part in refusing foreigners (`07 D139`).
-- **Origins** are **persona origins, not planet origins** (`07 D230` call 2): an origin is the persona's background, not an empire's start world. `docs/17`'s proposal of about 12 start scenarios (Lost Colony, Ruined Gateway Home, Precursor Heirs, Void Dwellers, Shattered Ring and others) was offered as planet origins and is not the decided form.
 
-### Baseline species and the persona's species (SP1, designed)
+### Persona origins (built, placeholders)
 
-The owner's calls (`07 D230` calls 4–6):
+Origins are **persona origins, not planet origins** (`07 D230` call 2): an origin is the persona's background. M15d (merged 2026-12-01; `07 D301` call 4) built **12 backgrounds** in `persona.json`, called "background" in code and "Origin" in the UI. Each gives credits, gear, skills raised to a rank (1–3), modifier rows and a two-event story chain whose first event fires 30 days after the player takes the persona. **All 12 are placeholders** (`placeholder: true`): their names, effects and stories are the owner's to rename and write. Examples: Concord Archivist (society research +5%, Research 1), War Veteran (persona damage +5%, Tactics 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1). The full list is in `07 D301` M15d. Save v57 holds the chosen background.
 
-- **Humans plus seven core species**, expandable by mods.
-- **The persona has a species:** a lifespan and core traits, plus traits picked at creation.
-- **Machine and hive species are NPC only:** they exist in the galaxy as non-playable species.
+### The peoples (SP1, designed)
 
-The `docs/17 §3.2` proposal within those calls: a species row will carry a climate preference, a lifespan in years, a trait set from the point budget, a ship set (G2's generator parameters), a portrait set and name lists, plus an AI personality bias and a home template. The seven alien species will span the climate groups and include one lithoid and one aquatic. The persona's lifespan will feed its mortality (M12b) and interact with Life Extension; species traits will apply to the persona as character modifiers where they make sense (intelligent → science skill XP); a short list of persona-only birthright traits will be picked at creation.
+The peoples are designed and not built (`07 D285`, the owner's fifteen calls, 2026-11-23). This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. Every name is a placeholder for the owner.
+
+| Kind of people | Written by | Origin in the lore | Where it appears |
+|---|---|---|---|
+| Five core peoples | the owner | Concord member peoples, stranded on one world each by the Severance | every Lore galaxy; never a Sandbox |
+| Humanity | the owner | arose alone, after the Severance | every Lore galaxy, at Sol; a Sandbox too |
+| Created peoples | the player in the creator, or the game's generator | arose alone, always | the seats left, in both modes |
+| Mod peoples | a mod | the mod declares it | as core peoples |
+
+- **One people, one empire, one homeworld** at the start of a game. A default Lore game (the player and 8 AI empires) seats the six authored peoples and two or three created ones (`07 D285 §1`).
+- **"People fixed, empire free"** (call 6): the player may play a core people and may not change its traits, climate, looks, ship set or homeworld; the empire's ethics, authority, civics, flag and persona stay free. A core people has an authored homeworld and history, traits from the ordinary list and budget (no signature trait), a lifespan, a portrait set and ship set reserved to it, name lists, a default government for the AI, and its own event chain. Each of the five stranded peoples also has a Concord site in its home system that opens its own codex thread; humanity has none (`07 D285 §2`).
+- **The species creator** (call 5, "the full set"): free-text names, a generic portrait set (one of them humanoid), a generic ship set, a home world type that sets the climate, traits on the point budget, and a lifespan through traits (a base of 80 years moved by Long-lived and Fleeting). A created people is saved as a file the player can keep and share; a saved people marked to appear is used by the AI. The generator builds the AI's peoples from the same parts in one seeded draw (`07 D285 §3`).
+- **Lore and Sandbox galaxies** (call 2), a choice at new game. A Lore galaxy seats all six authored peoples, so its lowest AI count is five when the player plays an authored people and six otherwise. A Sandbox seats none of the five, with a switch for the story: with it, the Concord's ruins and the Ascendancy victory stay and the heirs' thread ends with the line lost; without it, precursor ruins are generic content and the story victories are off (`07 D285 §4`).
+- **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`).
+- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona, and birthright traits are picked on top (`07 D285 §6`).
+- **Genemodding** (call 12): a core people can be gene-modded in play like any other; a clade of it still counts as that people for the lore (`07 D285 §7`; see genemodding below).
+
+| Phase | Contents | Est. LOC |
+|---|---|---|
+| SP1a Peoples and the two modes | the `species` registry, the `peoples` table, one people an empire, Lore and Sandbox seating, home world type and lifespan, an AI humanity at Sol, the four placeholders retired | ≈ 500 |
+| SP1b The creator | names, the pickers, lifespan traits, saved people files, the generator | ≈ 600 |
+| SP1c Core extras and the story | home Concord sites, event-chain hook, the heirs' draw, the Sandbox story switch; needs DX1 and LR1 | ≈ 350 |
+| SP1d The persona's people | the persona's people and picker, `persona` trait rows, lifespan into M12b, the stateless people, birthright traits | ≈ 400 |
+
+The total is about 1,850 lines of Rust and one save bump, against `docs/17` SP1's ≈ 1.0k. The habitability function that SP1 carried stays with TF1 (`07 D285 §10`). The content asks for twelve portrait sets (six reserved, about six generic), which `07 D285 §14` names as the largest art ask so far.
 
 **Habitability per species** will become a function of the planet's four terraforming parameters against the species' preference, replacing the climate-group table, recomputed only when a parameter changes (`docs/17 §3.6`, TF1; [Colonies and surfaces](Design-Colonies-and-surfaces)).
 
-**Genemodding** for both the persona and the empire's species is unscoped; the owner tied it to the Biological ascension path on 2026-11-23 (`07 D283`). Techs that point at it already exist as hooks: `gene_tailoring` (changes to species traits), `xeno_hybridisation` (traits taken from other known species), `clade_engineering` (a subspecies suited to a chosen world type) (`docs/20`).
+**Genemodding** of the empire's species and of the persona is designed and not built (`07 D286`, 2026-11-23, phases GM1–GM4): a gene pool per species in an empire, a genome for the persona, and the Biological ascension path with its capstone, the Worldseed. The rules are on [Pops and society](Design-Pops-and-society#genemodding-designed).
 
 ### Precursors and the layered backstory
 
@@ -132,15 +164,15 @@ FC4 built the hooks for the owner's 20–30 authored characters: a condition lis
 
 | # | Milestone | Contents | Est. LOC |
 |---|---|---|---|
-| CV1 | Ethics, civics and origins | the ethics remap, about 30 civics, origins; merges into M15 | ≈ 1.8k (+ content) |
-| SP1 | Species | about 8 baseline species, the persona's species and birthright, the habitability function | ≈ 1.0k (+ content, portraits) |
+| CV1 | Ethics, civics and origins | built as M15a–M15d, 2026-11-29 to 2026-12-01 (`07 D301`) | ≈ 1.8k (+ content); M15 proposed at ≈ 1.9k |
+| SP1 | Species | replaced by `07 D285`'s SP1a–SP1d (the peoples, the creator, the story extras, the persona's people); the habitability function moves to TF1 | ≈ 1.85k (was ≈ 1.0k) |
 | TT1 | Tech tree to 1.0 | replaced by track T's rework (`07 D278`, T1–T5) | ≈ 1.2k |
 | LR1 | Lore and precursors | the eras, the codex, fragment chains, the dormant remnant hook into M20 | ≈ 1.0k (+ lore) |
 | DX1 | Discovery sites | the site registry, layered digs, planet condition ratings, anomalies re-pooled | ≈ 1.6k |
 | TF1 | Terraforming | the parameter model, projects with physical inputs, side effects, new Prima works | ≈ 1.8k |
 | PX1 | Planetary exploration | expedition teams, hex crawl, resource nodes, relics as items, surface dangers | ≈ 2.0k |
 
-Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1, TF1 and PX1 (`docs/17 §4`). FC1–FC4's build order put CV1 first, but FC1 shipped on the four built axes with the rename left as "a content and string change on top" (`07 D214`).
+Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1, TF1 and PX1 (`docs/17 §4`). FC1 shipped on the four built axes with the rename left as "a content and string change on top" (`07 D214`); track M found the rename was not only strings, which led to call 6's mapping by meaning (`07 D301`). `07 D285 §10` orders SP1a, then SP1b and SP1d, with SP1c with or after LR1 and DX1.
 
 ## Key decisions
 
@@ -150,8 +182,8 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 | Precursor chain as built | Clues from the six precursor sites and every opened deep cache; the home is the lowest-id site's system (the alternative, clues from anomaly outcomes, was not taken) | 2026-11-14 | `07 D85` |
 | Ethics | Stellaris's eight ethics (replaces the four-axis set of `01 §9.3` and the `docs/17` proposal) | 2026-11-16 | `07 D230` call 1 |
 | Origins | Persona origins, not planet origins | 2026-11-16 | `07 D230` call 2 |
-| Civic count | Not answered; about 30 stands | 2026-11-16 | `07 D230` call 3 |
-| Baseline species | Humans plus seven core species, expandable by mods | 2026-11-16 | `07 D230` call 4 |
+| Civic count | Not answered; about 30 stands (answered by `07 D301` call 3) | 2026-11-16 | `07 D230` call 3 |
+| Baseline species | Humans plus seven core species, expandable by mods (replaced by `07 D285`) | 2026-11-16 | `07 D230` call 4 |
 | The persona's species | Yes: lifespan, core traits, traits picked at creation | 2026-11-16 | `07 D230` call 5 |
 | Machine and hive species | NPC only | 2026-11-16 | `07 D230` call 6 |
 | Research shape | A visible tree plus lost technology discovered manually (realised by `07 D278`) | 2026-11-16 | `07 D230` call 7 |
@@ -162,21 +194,28 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 | Planetary exploration | By teams or by the persona; relics as items or planet bonuses; rated nodes that boost districts | 2026-11-16 | `07 D230` calls 18–20 |
 | Authored characters | Hooks now, the owner's characters later | 2026-11-21 | `07 D219` call 6 |
 | Genemodding | To be scoped for persona and species, tied to the Biological path | 2026-11-23 | `07 D283` call 2 |
+| The peoples | Five core peoples plus humanity, authored and fixed; a species creator with the full set; Lore and Sandbox galaxies; created peoples arose alone; the heirs drawn each game from the five; the persona of any people, even a stateless one; mods declare their peoples' origin | 2026-11-23 | `07 D285` |
+| Genemodding scoped | A gene pool per species in an empire, the persona's genome, the Biological path with the Worldseed | 2026-11-23 | `07 D286` |
+| Institutions replace traditions | Policy trees gated by administrative capacity; the third civic slot opens at 8 institutions held (I1) | 2026-11-23 (I1 built 2026-12-01) | `07 D282` |
+| M15 calls | Authoritarian–Egalitarian driven by lived conditions; government ethics change only by reform (embrace); about 30 civics; about 12 persona origins; drift monthly, never daily | 2026-11-29 | `07 D301` calls 1–5 |
+| Pole mapping | The old poles map onto Authoritarian–Egalitarian by meaning; low tax and private robots move to the owners class | 2026-11-29 | `07 D301` call 6 |
 
 ## Not yet built or still open
 
-- **CV1:** the eight-ethics remap, about 30 civics, persona origins. The civic count awaits the owner.
-- **SP1:** the eight baseline species, the persona's species, birthright traits, the habitability function. Species art (portrait ids) is a hook left by M14.
+- **The peoples** (`07 D285`, SP1a–SP1d): no track assigned as of 2026-12-02. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
+- **Persona origins:** all 12 backgrounds are placeholders for the owner's names, effects and stories (DESIGN open questions).
 - **LR1:** the codex, fragment chains, the dormant remnant; the lore itself, which the owner writes.
 - **DX1:** the site registry, layered digs and condition ratings.
-- **Ethics drift** (M15's remainder).
-- **Genemodding** has no scope yet.
+- **Genemodding** (`07 D286`, GM1–GM4) is designed and not built; see [Pops and society](Design-Pops-and-society#genemodding-designed).
 - **The precursors and Automata worldbuilding** (`D280`) is named in `07 D283` as a scope that the Synthetic ascension path waits on; it has no `07` entry.
-- **Stale text to fold:** `docs/17 §1` describes the built precursor chain as "6 clues from survey and anomaly outcomes", where `07 D85` built clues from the six precursor sites and opened deep caches; `01 §3`'s trait examples (Industrious +10% ore, Thrifty, Sedentary, Nonadaptive) are not the built traits of `07 D99`.
+- **Stale text to fold:** `docs/17 §0` row 4 and `§3.2` still read "humans plus seven core species", which `07 D285 §13` replaces with five core peoples and humanity. `docs/17 §1` describes the built precursor chain as "6 clues from survey and anomaly outcomes", where `07 D85` built clues from the six precursor sites and opened deep caches; `01 §3`'s trait examples (Industrious +10% ore, Thrifty, Sedentary, Nonadaptive) are not the built traits of `07 D99`.
 
 ## Discrepancies noted
 
 - **Whether the three-era backstory is adopted.** `docs/17 §3.4` call 9 offered "A (recommended): three eras (Elders, Concord, Successors) plus one dormant remnant power", B one precursor empire, C two eras with no dormant power. The owner's recorded answer (`docs/17 §0` row 9 and `07 D230`) is "The fallen precursors are an offshoot of the storyline precursor (the dormant power is a Concord offshoot)". The answer confirms a dormant power descended from the Concord but does not say whether the Elders layer stands.
+- **The civic count as an open question.** `docs/DESIGN.md`'s open questions still list "`docs/17`'s civic count (about 30 stands as the proposal)", while `07 D301` call 3 (2026-11-29) records the owner's answer, about 30, and M15c built 30 (merged 2026-11-30 per `00-status`).
+- **Drift's cadence in `01`.** `01 §9.3`'s heading reads "Drift (1.0, daily at 1/30)" and `01 §6.1` says "drift is 1.0", while the "As built (M15b)" block under `01 §9.3`, `07 D301` and `00-status` (merged 2026-11-30) say drift runs monthly on each empire's politics day.
 
 ## Sources
 
@@ -184,8 +223,8 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 - 17 Civilisations, discovery and terraforming: §0 the owner's calls, §3 proposals
 - 19 Factions and characters (§1, §3.2)
 - 20 Tech hooks
-- 07 decisions: `D45`, `D85`, `D86`, `D97`, `D99`, `D139`, `D214`, `D216`, `D219`, `D230`, `D278`, `D283`
-- DESIGN.md (open questions, change log)
+- 07 decisions: `D45`, `D85`, `D86`, `D97`, `D99`, `D139`, `D214`, `D216`, `D219`, `D230`, `D278`, `D282`, `D283`, `D285`, `D286`, `D301`
+- DESIGN.md (Peoples row, open questions, change log), 00 status (M15a–M15d, D282 I1)
 
 ## Related pages
 

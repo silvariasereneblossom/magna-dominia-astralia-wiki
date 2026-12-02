@@ -1,6 +1,6 @@
 # Factions and characters
 
-**Status:** built, as of 2026-11-23. The persona's character and personal fleet (M12a), service, people and legacy (M12b), the Employee modes (M16), and the four faction slices FC1–FC4 are merged; ethics drift and the eight-ethics rename remain.
+**Status:** built, as of 2026-12-02. The persona's character and personal fleet (M12a), service, people and legacy (M12b), the Employee modes (M16), the four faction slices FC1–FC4, the persona as force multiplier (M12c phase 2, merged 2026-11-28) and the persona origins (M15d, merged 2026-12-01, all twelve placeholders) are merged. The ethics rename (M15a, 2026-11-29), drift (M15b, 2026-11-30) and civics (M15c, 2026-11-30) are merged too and are described on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -63,12 +63,12 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 
 | Aptitude | Skill | Grows by | Rank effects (1 / 2 / 3; elite adds the last clause) |
 |---|---|---|---|
-| Command | Tactics | battles the personal fleet fights | squad damage +5 / 10 / 15%; empire admirals' XP +10 / 20 / 30%; elite: readiness counts +10 in combat |
+| Command | Tactics | battles the personal fleet fights | squad damage +0.5 / 1 / 2.5%; empire admirals' XP +10 / 20 / 30%; elite: readiness counts +10 in combat |
 | Command | Logistics | days in hyperspace | squad fuel −10 / 20 / 30%; empire supply range +1 / 2 / 3 cells; elite: no attrition at fringe depth |
 | Command | Coordination | battles with ≥ 3 ships | officer slots +1 / 2 / 3; empire fleet capacity +2 / 4 / 6; elite: no over-capacity upkeep on the personal fleet |
 | Command | Inspiration | victories | readiness recovery +25 / 50 / 75%; empire army strength +5 / 10 / 15%; elite: companions' loyalty never below 30 |
-| Piloting | Gunnery | flagship damage dealt | flagship weapon damage +10 / 20 / 30%; elite: first volley ignores shields |
-| Piloting | Helm | combat ticks on the flagship | evasion +5 / 10 / 15%, speed +5 / 10 / 15%; elite: always disengages |
+| Piloting | Gunnery | flagship damage dealt | squad damage +0.5 / 1 / 1.5%; elite: first volley ignores shields |
+| Piloting | Helm | combat ticks on the flagship | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6%; elite: always disengages |
 | Piloting | Damage Control | hull repaired | repair +25 / 50 / 75%; a d-mod removed for 50 / 35 / 20 alloys; elite: survives one lethal hit per battle |
 | Piloting | Boarding | derelicts and stashes claimed | capture after victory 5 / 10 / 15%; salvaged hulls one fewer d-mod; elite: automata caches boarded without a fight |
 | Administration | Governance | days running ungoverned colonies | attention +1 / 2 / 3; stability +2 / 4 / 6 where the persona runs; elite: presence operations remote within 4 cells |
@@ -76,7 +76,7 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Administration | Bureaucracy | decrees and edicts issued | administrative capacity +10 / 20 / 30; edict cost −10 / 20 / 30%; elite: one extra edict slot |
 | Administration | Planning | colonies and starbases founded | colony ship cost −10 / 20 / 30%; new colonies grow +10 / 20 / 30% for 5 years; elite: founds with 2 pops |
 | Trade & Intrigue | Haggling | units traded | spread −1 / 2 / 3 points; tariffs −10 / 20 / 30%; elite: buy cap 0.3 × stock |
-| Trade & Intrigue | Rhetoric | deals, contracts, conversations | AI opinion of the persona +10 / 20 / 30; relation gains +25 / 50 / 75%; elite: one deal a year at score ≥ −20 |
+| Trade & Intrigue | Rhetoric | deals, contracts, conversations | AI opinion of the persona +2 / 4 / 5; relation gains +10 / 20 / 30%; elite: one deal a year at score ≥ −20 |
 | Trade & Intrigue | Smuggling | trades where outlaw or transponder off | sensor profile −1 / 2 / 3 cells; raiding reputation loss −25 / 50 / 75%; elite: outlaw markets still trade |
 | Trade & Intrigue | Espionage | intel gathered | intel radius +2 / 4 / 6 cells; exact foreign fleet power from rank 2; elite: foreign planning-day intent visible |
 | Exploration | Navigation | cells crossed at fringe depth or deeper | deep attrition −20 / 40 / 60%; storm damage −20 / 40 / 60%; elite: `cautious` routes cost no extra days |
@@ -84,11 +84,47 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Exploration | Salvage | stashes and derelicts looted | loot +25 / 50 / 75%; derelict recovery +10 / 20 / 30%; elite: caches also yield research |
 | Exploration | Research | caches, anomalies, precursor sites | empire research +3 / 6 / 9% while ruler or minister; elite: precursor tech cost −25% |
 
-Espionage also trains from FC4's operations, and Smuggling from M17d's smuggling (`07 D219`, `00-status`).
+Espionage also trains from FC4's operations, and Smuggling from M17d's smuggling (`07 D219`, `00-status`). The Tactics, Gunnery, Helm and Rhetoric values are M12c's retuned ones (`01 §19.2`, `persona.json` `skills`); see the force-multiplier subsection below.
 
 **Story points** come one per level and one per 5 caches resolved. Uses: personal (make a skill elite; recruit a companion or notable who would refuse; survive a death roll once), squad (an s-mod; recover a ship lost in battle; evade one rolled deep encounter), empire (an event option's best outcome; +20 stability on one colony for a year; one AI deal at score ≥ −20; a construction 50% sooner).
 
-**Gear**, twelve items in three slots (`gear.json`): Implant (neural link +1 officer slot; combat cortex flagship damage +10%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules).
+**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%) (`01 §19.2`, `persona.json`).
+
+### The persona as force multiplier (M12c, `07 D295`)
+
+Track M's probe found that the persona's combat skills had acted on empire-wide `ship.*` keys that no code read. The owner set the persona's edge on 2026-11-28 (`07 D295`):
+
+| Call | What the owner set |
+|---|---|
+| Win rate | at equal tech and hull budget, the persona's fleet wins about 55% of battles at mid level (level 10) and 70% late (level 20), in the resolver and the tactical engine alike |
+| Scope | combat skills, gear and implants act on the persona's own fleet only (squad scope, read only for the personal fleet with the persona aboard) |
+| Talents | four picks, one at each of levels 5, 10, 15 and 20, from twelve talents (three offered a level) |
+| Late edge | at late level a light economy and diplomacy edge of +8% output and +15 AI opinion |
+
+M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`).
+
+**Talents** (`01 §19.2`, `persona.json` `talents`), modifier rows on the persona's empire, shown in the captain screen with their stacks:
+
+| Level | War | Economy | Diplomacy |
+|---|---|---|---|
+| 5 | Line Breaker: squad damage +0.5% | Steward: job output +2% | Envoy: AI opinion +2 |
+| 10 | Iron Discipline: squad evasion +0.5% | Quartermaster: build speed +5% | Patron: relation gains +10% |
+| 15 | Vanguard: army strength +5%, squad speed +3% | Magnate: job output +3% | Statesman: AI opinion +3 |
+| 20 | Admiral of the Line: squad damage +1.5% | Sovereign: job output +3% | Peacemaker: AI opinion +3 |
+
+A successor loses the picks and picks again as its levels allow (`01 §19.2`).
+
+**The seven `ship.*` keys galaxy-wide** (track M, 2026-11-28, the spec session's call): `ship.*.damage`, `ship.accuracy`, `ship.evasion`, `ship.speed`, `ship.shields`, `ship.armour` and `ship.hull` are read by both engines for every empire, from 46 techs (52 rows), Warrior Culture, the Soldiers row and six +5% traits. With both empires' factors at 1 the persona duels are exactly phase 2's; at empire 0's opening factors they read mid 53.5% and 56.3%, late 66% and 70.3% (`07 D295`). Weapon skills and talents added by the combat rework stay inside these targets (`07 D298`).
+
+### Persona origins (M15d, `07 D301` call 4)
+
+The owner called for about 12 persona origins on 2026-11-29, each a start template, a story event chain and a modifier (`07 D301` call 4). M15d built them (track M, merged 2026-12-01, save v57). In code they are "backgrounds"; the UI calls them "Origin".
+
+- **All 12 are placeholders** (`placeholder: true` in `persona.json` `backgrounds`): their names, effects and stories are the owner's to rename and write. Each row sets credits, gear, skills raised to a rank (1–3), modifier rows and its story's first event (`07 D301`).
+- **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Void-born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
+- **Stories:** two placeholder events each (`origin_<id>`, `origin_<id>_2` in `events/people.json`). The first offers unity or credits and fires the second, a small reward, a year later.
+- **Start:** the first event fires 30 days after the player takes the persona: day 30 in the Empire framework, 30 days after the pre-run for a kit. The modifier rows carry the source `PERSONA` and show in every breakdown.
+- **The picker:** `Query::Origins` lists the backgrounds; track U added the Origin row to the New game screen on 2026-12-01, and the old Standard/Sol row was renamed Start (`docs/23 §8`).
 
 **Renown** grows with victories (+power / 100), contracts (+5), discoveries (+10 a cache) and titles. It gates the personal fleet's size, which companions will join, and the offers below.
 
@@ -221,19 +257,25 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 | Lord's tax | A lord owes 10% of the fief's tax | 2026-11-21 | `07 D219` (spec call A) |
 | Fanatic parties | Left to 1.x (no effect specified) | 2026-11-20 | `07 D217` call 7 |
 | Persona mortality | Mortal by default, with an immortal setting (replaces `01 §19`'s "exempt from the yearly death roll by default") | 2026-11-13 | `07 D47`, `D144` |
+| Persona as force multiplier | About 55% wins at mid level and 70% late at equal tech; combat skills, gear and implants on the persona's own fleet only; four talent picks at levels 5, 10, 15 and 20; +8% output and +15 opinion late | 2026-11-28 | `07 D295` |
+| Persona's hero brigade | Built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
+| Persona origins | About 12, each a start template, a story event chain and a modifier | 2026-11-29 | `07 D301` call 4 |
 
 ## Not yet built or still open
 
-- **Ethics drift** (M15's remainder) and the **eight-ethics rename** (CV1); parties use the four built axes ([Civilisations and species](Design-Civilisations-and-species)).
 - **Fanatic parties** are left to 1.x.
+- **The origins' content:** all twelve backgrounds, their names, effects and story events are placeholders until the owner writes them (`07 D301`). The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.
-- **Not built inside the shipped slices:** holdings leasing, other modules and the tier-3 holding upgrade (`07 D133`); the persona's own brigade with a death roll (`07 D145`); lending a house guard by a favour; replacing a destroyed guard (`07 D219` calls 24–25); a defection test (`07 D219`).
-- **The persona's species, birthright traits and origins** wait for SP1 and CV1 (`07 D230`).
+- **Not built inside the shipped slices:** holdings leasing, other modules and the tier-3 holding upgrade (`07 D133`); the persona's own brigade with a death roll (`07 D145`; decided for GR3 by `07 D294` G3D-7, see [Ground exploration in 3D](Design-Ground-exploration)); lending a house guard by a favour; replacing a destroyed guard (`07 D219` calls 24–25); a defection test (`07 D219`).
+- **The persona's species and birthright traits** wait for SP1 (`07 D230`); the origins were built in M15d (above).
 - **Stale text to fold:** `01 §19` still says the persona "is exempt from the yearly death roll by default" and lists employee kits as commander and leader with the Scientist inside the Leader kit; `01 §9.5` still gives election intervals of 10 and 20 years; `docs/19` still describes duels and the draft blocs (Labour, Industry, Commerce, Rentiers, Intelligentsia), superseded by `07 D241` and `D219`.
 
 ## Discrepancies noted
 
 - **The Commander kit's ships.** `01 §19` Start: "Commander (1.0) an Admiral at level 1 with 2 corvettes and 20 credits per 30 days salary". `07 D218` Builds: "The persona starts in it at Ensign with a corvette (Commander)". The salary matches (20 a month, `07 D218` call 8); the number of corvettes does not, and the build record does not restate it.
+- **The gear list.** `01 §19.2`'s Equipment paragraph names ten items (four implants, three kits, three regalia) while calling them "Twelve MVP items"; `persona.json` `gear` has twelve, adding salvage tools (kit) and the merchant charter (regalia).
+- **What trains three skills.** `01 §19.2` says Gunnery grows by "damage dealt by the flagship", Helm by "combat ticks on the flagship" and Rhetoric by "deals, contracts and conversations"; `persona.json` `skills` says "battles the personal fleet wins", "combat days of the personal fleet" and "contracts completed". This page's table follows `01`.
+- **M12c's late economy and opinion edge.** The phase 2 merge record gives late output +8.7% and opinion +15.8 (`00-status`, 2026-11-28); `07 D295`'s re-measure after the `ship.*` wiring gives +7.2% and +12.5 (medians of 8) and calls the difference seed noise, since the wiring does not touch the economy.
 
 ## Sources
 
@@ -241,7 +283,9 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - 19 Factions and characters: §3 macro layer, §4 micro layer, §5 the bridge
 - Research: Starsector and Mount & Blade
 - 05 M12a, M12b and the 1.0 table
-- 07 decisions: `D31`, `D44`, `D47`, `D85`, `D86`, `D130`–`D145`, `D214`, `D216`, `D217`, `D218`, `D219`, `D241`, `D271`
+- 07 decisions: `D31`, `D44`, `D47`, `D85`, `D86`, `D130`–`D145`, `D214`, `D216`, `D217`, `D218`, `D219`, `D241`, `D271`, `D294`, `D295`, `D298`, `D301`
+- 23 The UI/UX pass (§8, the Origin picker)
+- `data/content/persona.json` (`skills`, `gear`, `talents`, `backgrounds`)
 - DESIGN.md (FC2–FC4 autonomous calls, change log)
 - 00-status.md (merge records for M12b, FC1–FC4, M16)
 
@@ -258,4 +302,5 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - [Trade and logistics](Design-Trade-and-logistics)
 - [Flight view](Design-Flight-view)
 - [Ground combat](Design-Ground-combat)
+- [Ground exploration in 3D](Design-Ground-exploration)
 - [Pops and society](Design-Pops-and-society)

@@ -1,6 +1,6 @@
 # Time and modes
 
-**Status:** built, as of 2026-11-23. The clocks in M2, the turn-based polish and parity in M13, the automation defaults across M3–M12b and M14.
+**Status:** built, as of 2026-12-02. The clocks in M2, the turn-based polish and parity in M13, the automation defaults across M3–M12b and M14; the crisis pause in M20e (2026-11-28) and the round time control in UF3 (merged 2026-12-01).
 
 The simulation advances in whole days (ticks), and every rule resolves on every tick. Two controllers drive that one deterministic loop: real-time-with-pause (RTS) and turn-based (TB), and the player can switch between them at any day in single-player without changing the game state. The automation defaults let a fresh game run with very little input, so the player can choose how much of the empire to manage by hand.
 
@@ -39,6 +39,12 @@ AI empires run their heavy planner once every 30 days, staggered across the mont
 | 5 | as fast as the budget allows, capped at 120 |
 
 At the default speed 3 one year takes about 90 s and a 300-year game about 7.5 h. Player commands apply at the start of the next tick. An event choice applies on the tick after the choice is made.
+
+**Crisis pause** (`07 D287` call 3, M20e, merged 2026-11-28). A crisis's start, the fall of one of its seats, portals or hives, and its defeat pause the RTS clock. A stage step only notifies. Before M20e no major event paused the game except the flight view's "Pause on incident", so this is its own Settings toggle, "Crisis pause", on by default. TB never pauses for it.
+
+### The round time control
+
+UF3 (`07 D309`, the owner's call of 2026-12-01, merged 2026-12-01) adds a round time control at the map's lower right (`docs/23 §8`). In RTS it holds pause and speed pips; in TB it holds End turn with the turn number. The owner chose that it replaces the top bar's speed buttons; those buttons stay until U2c, which is not built as of 2026-12-02. Otherwise both clocks show the same layout.
 
 ### The turn-based clock (TB)
 
@@ -105,7 +111,7 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 
 **Governor timing.** Governor decisions are evaluated when a colony's state changes or once every 30 days per colony (staggered by colony id), never every tick.
 
-**Stuck builds** (`07 D264`). A governor's own district or building that has made no progress for over `budget.cancelAfter` (360) days since it started drawing is cancelled on the colony's governor day. The slot and the hex are freed and nothing drawn comes back. The player's own orders are never cancelled. The AI cancels any district, building, ship or upgrade of its own stuck that long, on its planning day, in RTS and TB alike.
+**Stuck builds** (`07 D264`). A governor's own district or building that has made no progress for over `budget.cancelAfter` (360) days since it started drawing is cancelled on the colony's governor day. The slot and the hex are freed and nothing drawn comes back. The player's own orders are never cancelled. The AI cancels any district, building, ship or upgrade of its own stuck that long, on its planning day, in RTS and TB alike. Since 2026-11-30 a build still gathering its first stock is marked idle on its first waiting day, so it too is cancelled after `cancelAfter`; before, such a build held its slot forever (track M's construction deadlock fix, `00-status`).
 
 **Settings screen** (`07 D145`, built in M12b for M14). Three automation defaults, all on by default: research auto-pick, colony governors, and science ships' auto-explore. They are saved with the settings and passed to a new game as `GameSettings::manual`; the chosen ones start off for the player's colonies, science ships and research, including new colonies and new science ships. Each stays the per-colony, per-fleet or research toggle it was in play.
 
@@ -124,11 +130,14 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 | Stuck-build cancel | Governor and AI builds stuck 360 days are cancelled without refund; player orders never | 2026-11-19 | `07 D264` |
 | Research auto-pick | The research draw and its category focus are gone; a field with Auto on takes its cheapest researchable tech when no goal step is available. This replaces the "auto-pick by focus" wording of `07 D145` | 2026-11-21 | `07 D278` |
 | Threads | Threads only through `sim::par`, det hashing the same single- and multi-threaded; the harness is merged, the Cores setting is not built until a pass pays | 2026-11-18 | `07 D240`, `DESIGN.md` autonomous calls |
+| Crisis pause | A crisis's start, a fall and its defeat pause RTS under a "Crisis pause" toggle, on by default; stages only notify; TB never pauses | 2026-11-28 | `07 D287` call 3 |
+| Round time control | Replaces the top bar's speed buttons (removed in U2c); RTS pause and speed pips, TB End turn with the turn number | 2026-12-01 | `07 D309` call 3 |
 
 ## Not yet built or still open
 
 - The Cores setting for core offloading (`07 D240`) is not built; `sim::par` exists with no parallel caller.
 - Trade fleets' auto-assign is a 1.0 feature.
+- U2c, which removes the top bar's speed buttons in favour of the round time control, is not built as of 2026-12-02 (`07 D309`).
 - `05 M2`'s hidden-tab web check (ticks elapsed with the tab hidden) is owner-manual and not recorded as measured.
 - Whether TB research and tradition picks auto-pick if unanswered, as the `01 §15` table states, is not confirmed by the M13 build record, which lists auto end turn waiting on choices and battles only.
 
@@ -143,7 +152,9 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 - 01 §15 Turn-based vs real-time specifics
 - 01 §17 Automation defaults
 - SPEC.md (glossary: tick, month, turn, command, planning day)
-- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D278
+- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D278, D287, D309
+- 23 The UI/UX pass, §8 (UF3's round time control)
+- 00 Status (M20e, the construction deadlock fix, UF3)
 - 05 Milestones: M2, M9, M13, M14
 - DESIGN.md (pillar "Time and modes"; autonomous calls of 2026-11-14 and 2026-11-18)
 

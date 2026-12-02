@@ -1,6 +1,6 @@
 # Colonies and surfaces
 
-**Status:** built, as of 2026-11-23. Surfaces, placed districts and colonies in M4a, the economy around them in M4b, expeditions and features in M6, starbase colonies in M8b; terraforming (TF1) and planetary exploration (PX1) are designed for 1.0.
+**Status:** built, as of 2026-12-02. Surfaces, placed districts and colonies in M4a, the economy around them in M4b, expeditions and features in M6, starbase colonies in M8b; colony pacing in release 0.2.0 (2026-11-23); great works that found habitats or act on a colony in `07 D277` O1–O5 (merged 2026-11-27 to 2026-11-29); job priorities (`07 D307`, merged 2026-12-01). Terraforming (TF1) and planetary exploration (PX1) are designed and not built.
 
 A colony is a settled body with its own market, pops, jobs and a hex surface. The player develops it as a light citybuilder: districts are placed on surveyed hexes, neighbouring districts help or hurt each other, the capital's service radius decides which hexes work at full output, and zoned hexes are filled by private construction paid from the colony's wealth. Exploring the surface by expedition reveals features and raises what the colony can build.
 
@@ -19,12 +19,16 @@ A colony is a settled body with its own market, pops, jobs and a hex surface. Th
 - A habitat opens with 1 worker pop moved from an own colony in the system. As built, the donor is the lowest-id own colony in the system with a pop to spare (`07 D25`); see Discrepancies noted.
 - Stations exploit deposits without pops; they belong to [Starts and exploration](Design-Starts-and-exploration).
 
+### Great works and colonies
+
+Several great works found a habitat colony through the `habitat` hook: the Hanging Garden and the Cloudhold around a body with no colony, the Crown City on a planet of size 8–30 (+6 housing, +2 amenities and +1 building slot on its habitat), the Giant's Hearth on a gas giant, and the Ringworld and Topopolis around a star (`07 D277`). A multi-stage habitat work founds its habitat with its first stage (fixed 2026-11-28; the Ringworld had put its housing on the starbase colony). Others act on a colony the builder already holds: the Atmospheric Processor (+3 housing, +10% growth), the Soletta (+2 housing, +10% growth), the Skyhook (+0.1 accessibility), the Granary Ring (no food spoilage, a 180-day food buffer), the Second Sky (housing, a building slot and +25% City and Industrial caps a quadrant, colony pops −10% at the last) and the Psionic Singularity on a colony of 120+ pops. Seated works follow their colony when it is captured (`07 D277` O5, merged 2026-11-29). The full list, with sites, bills and stages, is on [Megastructures](Design-Megastructures).
+
 ### Founding by colony ship
 
 - A colony ship is built only in a system with an own starbase, from that system's stock by the local rule (`07 D39`): 120 alloys plus a cargo of 50 food, 20 goods, 100 ore and 50 alloys, 120 days. It is consumed on arrival at a body in an owned or unclaimed system.
 - On a habitable body it founds a surface colony with Capital I; on any other body, a domed colony with a Dome Core. Either way the colony starts with 1 worker pop of the ship's species, the centre ring surveyed, the cargo as its market stock and all policies `auto`.
 - In an unclaimed system the colony ship also founds the size-1 starbase at 75 influence (`07 D40`). New colonies fill by migration from the empire's own colonies: "colonies are settled, not bred" (`01 §6.2`).
-- **The founding gate** (`07 D273`, built 2026-11-21, every empire). Ordering a colony ship needs the empire's pops ≥ R(n), where n counts its planetary colonies (starbases aside) plus colony ships flying or queued. R(n) = `colonyStep` × m(m + 1)/2 × `empire.colonyPops`, with m = max(0, n + 1 − `colonyFree`). Content ships `colonyFree` 10 and `colonyStep` 16 (the draft's 8 was raised after host runs). The gate is checked when the ship is ordered, so a ship in flight is never stranded, and it moves no pops. The order greys out with "needs N pops (has M)". Mitigations (techs, the ringworld, the matrioshka brain, a ruler trait, persona skills) are listed on [Pops and society](Design-Pops-and-society#civil-upkeep-per-pop).
+- **The founding gate** (`07 D273`, built 2026-11-21, every empire). Ordering a colony ship needs the empire's pops ≥ R(n), where n counts its planetary colonies (starbases aside) plus colony ships flying or queued. R(n) = `colonyStep` × m(m + 1)/2 × `empire.colonyPops`, with m = max(0, n + 1 − `colonyFree`). Content ships `colonyFree` 10 and `colonyStep` 16 (the draft's 8 was raised after host runs). The gate is checked when the ship is ordered, so a ship in flight is never stranded, and it moves no pops. The order greys out with "needs N pops (has M)". Beside the gate, a sprawling empire pays a civil upkeep per pop; the empire panel shows the gate and the upkeep, and the player is warned two colonies ahead (release 0.2.0 notes, "Colony pacing"). Mitigations for both (techs, the ringworld, the matrioshka brain, a ruler trait, persona skills) are listed on [Pops and society](Design-Pops-and-society#civil-upkeep-per-pop).
 - **Food-supply resilience** (`07 D274`, built 2026-11-21). For any site, R = 1 if an own market in its system makes a daily food surplus, else min(1, accessibility × `importCapMul`) while the best route lands at least `landFloor` (0.5), else 0. The colony-ship target and the Colonize button show "Food supply: imports land N% of demand" with its terms; it informs and refuses nothing for the player. The AI scores sites × (1 − 0.5 × (1 − R)) and vetoes a site with R < 1 and no farmland.
 - **The food buffer** (`07 D274`, every empire, on by default for the player): on a colony's monthly governor timer, a market that makes less food than it uses, whose imports cannot land its demand (access × `importCapMul` under `governor.bufferMargin` 1.1) or which is starving (30-day food satisfaction under 0.5), and whose food stock plus inbound is under 60 days of demand, buys food on the spot market up to 90 days. It also tops up the system's starbase market. It is switched off per colony by the food row's Forbid import.
 
@@ -90,7 +94,7 @@ Districts are placed, not counted; buildings stay in slots. A district occupies 
 | City | +1 housing per adjacent City (max +3); −1 amenity per adjacent Industrial, Mining, Gas or Crystal; +1 amenity per adjacent Park (+2 when the park is forest, wetland or ocean) |
 | Gas, Crystal | none |
 
-Jobs of a district type scale by the mean yield modifier of that type's districts. The tech Urban Planning (engineering tier 1) multiplies every bonus by +50% (`adjacency.scale`).
+Jobs of a district type scale by the mean yield modifier of that type's districts. Which jobs fill first is set by job priorities (off, low, normal, high; empire-wide with per-colony overrides, `07 D307`, merged 2026-12-01); see [Pops and society](Design-Pops-and-society#jobs-and-job-filling). The tech Urban Planning (engineering tier 1) multiplies every bonus by +50% (`adjacency.scale`).
 
 **Service.** The capital serves every hex within radius 2 (Capital II 3, Capital III 4); the tech Mass Transit (engineering tier 2) adds +1. A served City extends service to its neighbours (a flood fill on change). An unserved district yields −25% and takes no housing adjacency. Domes and habitats are always served.
 
@@ -165,10 +169,12 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 | Founding gate | Pops needed for the next colony rise past ten planetary colonies; ships at `colonyStep` 16 | 2026-11-21 | `07 D273` |
 | Supply resilience | Food-supply resilience weighs site choice; AI veto; food buffer as the backstop | 2026-11-21 | `07 D274` |
 | Terraforming placement | Left to TF1, not built as `01 §5.7`'s stopgap in M19 | 2026-11-23 | `07 D283` |
+| Great works' identities | The Hanging Garden and the Soletta take terraforming roles when TF1 is built; the Crown City a building slot on its habitat | 2026-11-26 | `07 D292` |
+| Job priorities | Player-set priorities, four levels, every job normal by default; the AI keeps the defaults until `D308` | 2026-11-30 (built 2026-12-01) | `07 D307` |
 
 ## Not yet built or still open
 
-- **Terraforming (TF1, 1.0, ≈ 1.8k LOC).** The design that will replace `01 §5.7`'s single class swap (2,000 credits + 200 gas, 1,800 days) is `docs/17 §3.6`: four parameters (temperature, atmosphere, hydrosphere, biosphere) from which the climate class is derived; projects that move one parameter at a time over years with physical inputs (machine tools, gas, hauled ice, exotic matter late) and energy; side effects such as a runaway greenhouse or melt-flooding of low hexes, with a chance rather than a certainty; habitability per species as a function of the parameters; gas giants terraformable late. Hexes will re-roll their terrain for the derived class while surveyed state and features persist. Milestone placement is the spec session's.
+- **Terraforming (TF1, 1.0, ≈ 1.8k LOC).** The design that will replace `01 §5.7`'s single class swap (2,000 credits + 200 gas, 1,800 days) is `docs/17 §3.6`: four parameters (temperature, atmosphere, hydrosphere, biosphere) from which the climate class is derived; projects that move one parameter at a time over years with physical inputs (machine tools, gas, hauled ice, exotic matter late) and energy; side effects such as a runaway greenhouse or melt-flooding of low hexes, with a chance rather than a certainty; habitability per species as a function of the parameters; gas giants terraformable late. Hexes will re-roll their terrain for the derived class while surveyed state and features persist. As of 2026-12-02 TF1 is not built and has no milestone date: `07 D283` (2026-11-23) took terraforming out of M19 and left it to TF1, and `docs/17` orders TF1 after SP1, CV1, DX1, LR1 and TT1. Two great works wait for it: the Hanging Garden will be the biosphere source for terraforming the body below, and the Soletta's mirror and shade upgrades will drive `docs/17 §3.6`'s temperature projects (`07 D292`, `D277`).
 - **Planetary exploration (PX1, 1.0, ≈ 2.0k LOC).** Expedition teams (a leader, a companion or the persona in person) will crawl hidden hexes on timers, finding rated resource nodes that boost districts, relics usable as items or planet bonuses, treasure caches, and dangers that hook into ground combat (`docs/17 §3.7`).
 - **The private sector's scope.** Private wealth is spent only on zoned construction in MVP.
 - **Per-colony tax override** and tiered or species-specific buildings are 1.0.
@@ -187,7 +193,8 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 - 01 §5 Planets and planetary exploration, especially §5.3, §5.5 and §5.8
 - 01 §10.1 Hulls (colonisation)
 - 01 §17 Automation defaults
-- 07 decisions: `D7`, `D20`, `D25`, `D29`, `D33`, `D35`, `D39`, `D40`, `D92`, `D100`, `D102`, `D162`, `D230`, `D242`, `D264`, `D273`, `D274`, `D283`
+- 07 decisions: `D7`, `D20`, `D25`, `D29`, `D33`, `D35`, `D39`, `D40`, `D92`, `D100`, `D102`, `D162`, `D230`, `D242`, `D264`, `D273`, `D274`, `D277`, `D283`, `D292`, `D307`
+- Release 0.2.0 notes (colony pacing)
 - 09 §4 Colonies as mild citybuilders
 - 17 §3.6 Terraforming, §3.7 Planetary exploration
 - 15 D92

@@ -1,6 +1,6 @@
 # Ground combat
 
-**Status:** built, as of 2026-11-23. GC1 (2026-11-14) on M8's armies and invasion; the AI's invasions in M10; the persona's and companions' bonuses in M12a and M12b.
+**Status:** built, as of 2026-12-02. GC1 (2026-11-14) on M8's armies and invasion; the AI's invasions in M10; the persona's and companions' bonuses in M12a and M12b. A 3D ground view, in-person real-time ground battles and the persona's hero brigade are designed (`07 D294`, 2026-11-28) and not built; see [ground-exploration.md](Design-Ground-exploration).
 
 Colonies change hands by invasion. An empire recruits brigades of data-defined kinds at its colonies, carries them on transports, and lands them on an enemy colony whose system is not contested. The invasion is then fought as a front across the colony's own hex surface, one daily step at a time, shaped by terrain, districts, the fortress, morale and fire support from fleets in orbit. The colony falls when its core hex falls or its defence pool is spent, and the surviving brigades garrison it. Orbital bombardment can soften a colony first.
 
@@ -96,6 +96,19 @@ During a war, every colony taken is recorded as an occupation with its owner bef
 
 The AI fights its ground battles on the default orders (`07 D91`). Its war AI (M10) chooses invasions (`07 D116`): at war, the enemy colony needing the least force (`force_needed`) among those it can reach in space that are not contested (no battle, no armed enemy fleet, no hostile starbase, so a captured or absent starbase first). Transports at home load `force_needed × 1.5` of the home system's brigades and invade together; one brigade is recruited at the capital each plan, and transports are built up to the force, four at most. These numbers were left untuned until the economy balance pass (`07 D116`).
 
+When the seven `ship.*` keys began to act in both space combat engines (track M, merged 2026-11-28, `07 D295`), invasions in an eight-seed balance run rose from 11 to 54 and colonies changing hands from 47 to 138, almost all on seeds 1 and 2, where tech now decides the wars (`07 D295`; `DESIGN.md` change log, 2026-11-28). The ground rules themselves did not change.
+
+### Ground combat in 3D (designed, not built)
+
+The 3D ground view is designed and not built as of 2026-12-02 (`07 D294`, the owner's calls of 2026-11-28 on `docs/22`). It will be built in milestones GR0–GR6 after R1, extending the project's own `wgpu` renderer. For ground combat it means:
+
+- **A 3D diorama over the hex simulation** (GR1–GR4). The daily front stays the rule; the diorama shows it (G3D-2 A).
+- **In-person real-time ground battles** (GR5, G3D-2 B), with third-person free roam on the surface as a later goal (C).
+- **The persona's hero brigade** built with GR3 (G3D-7 A): strength from skills, gear and boons, present on its hex, with a death roll saved by a story point. Companions lead brigades as heroes.
+- **The web fallback.** The 3D ground view needs WebGPU; WebGL2 browsers keep the 2D Ground and surface tabs (G3D-4 A).
+
+The renderer, editor, asset and graphics calls are on [ground-exploration.md](Design-Ground-exploration).
+
 ### Budget
 
 A ground battle's day costs ≤ 25 µs native for 91 hexes and 20 brigades, and nothing while no colony is invaded; there is no per-tick polling (`07 D92`). GC1 measured 23.9 µs against its 30 µs line (25 µs × calibration 1.19) on the AI's largest surface (61 hexes) with 20 brigades (`05 GC1`).
@@ -124,12 +137,14 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 | RTS and TB | A. One daily step in both | 2026-11-14 | `07 D92` |
 | Surface exploration | A. Out of MVP, with hooks | 2026-11-14 | `07 D92` |
 | Owner review | The owner kept all of GC1's recommended calls ("Keep all") | 2026-11-14 | `07 D89`–`D92`, `DESIGN.md` |
+| Ground in 3D | Own `wgpu` renderer extended; a 3D diorama over the hex sim, then in-person real-time ground battles, free roam later; the persona's hero brigade with GR3; WebGPU only, 2D tabs as the web fallback; after R1 | 2026-11-28 | `07 D294` |
 
 ## Not yet built or still open
 
-- **The persona's own brigade.** Leading an assault in person as a brigade with the persona's bonus and a death roll, saved by a story point (`15 §3`, D91), was not built in M12a or M12b (`07 D137`, `D145`); FC2's plan moved it to M16 and FC3 (`07 D216`). No source read records it as built; only the ×1.25 leading-in-person bonus exists.
+- **The persona's own brigade.** Leading an assault in person as a brigade with the persona's bonus and a death roll, saved by a story point (`15 §3`, D91), was not built in M12a or M12b (`07 D137`, `D145`); FC2's plan moved it to M16 and FC3 (`07 D216`). On 2026-11-28 the owner placed the persona's hero brigade in GR3 (`07 D294` G3D-7). No source read records it as built; only the ×1.25 leading-in-person bonus exists.
+- **The 3D ground view and real-time ground battles** (GR0–GR6, `07 D294`) are not built as of 2026-12-02.
 - **Revolts, resistance and partisan brigades** come with M11's situations, a hook in GC1 (`15 §3`, `07 D91`); no source read records them as built for occupied colonies.
-- **Surface exploration** (sites, ruins and encounters on hexes) stays a later call for the owner (`07 D92`; `07` D7).
+- **Surface exploration** (sites, ruins and encounters on hexes) was left out of the MVP with hooks (`07 D92`; `07` D7). `07 D294` (2026-11-28) makes third-person free roam on the surface a later goal of the 3D ground work; see [ground-exploration.md](Design-Ground-exploration).
 - **AI invasion tuning.** M10's invasion numbers were left to the economy balance pass (`07 D116`).
 
 ## Discrepancies noted
@@ -142,7 +157,8 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 - 01 §10.5 Armies and invasion
 - 01 §5.2 Surface hexes
 - 15 §1 What exists, §2 The reference games, §3 The calls, §4 How GC1 builds it
-- 07 Decisions: D7 (the owner's answers of 2026-11-13 at the top), D38, D89, D90, D91, D92, D112, D113, D116, D134, D137, D140, D145, D216
+- 07 Decisions: D7 (the owner's answers of 2026-11-13 at the top), D38, D89, D90, D91, D92, D112, D113, D116, D134, D137, D140, D145, D216, D294, D295
+- 22 Ground in 3D: scoping
 - 05 Milestones: M8, GC1
 - 00 Status (M-QA merge, 2026-11-19)
 - DESIGN.md (pillar "Ground combat"; autonomous calls of 2026-11-14 and 2026-11-19)
@@ -151,6 +167,7 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 ## Related pages
 
 - [Overview](Overview)
+- [ground-exploration.md](Design-Ground-exploration)
 - [combat.md](Design-Combat)
 - [colonies-and-surfaces.md](Design-Colonies-and-surfaces)
 - [diplomacy-and-war.md](Design-Diplomacy-and-war)

@@ -1,4 +1,4 @@
-# Magna Dominia Astralia — overview
+# Project overview
 
 Magna Dominia Astralia is a grand-strategy space simulation written in Rust, native-first and also built for the browser from the same code. One deterministic daily-tick simulation plays either in real time with pause or turn-based. The governing constraint is "maximum complexity, minimum overhead", read three ways: CPU cost, player clicks and developer effort (SPEC.md §1).
 
@@ -19,15 +19,17 @@ The pillars are quoted from SPEC.md §2. The [design index](Design-Index) lists 
 
 ## How the parts connect
 
-```
-data/content/*.json ──► data ──► sim ◄── ai
-   (content, mods)      (schemas)  │      (planners, one empire per day)
-                                   │ Command in, Snapshot out
-                                   ▼
-                       view ──► ui / render ──► app (native and web)
-                                   ▲
-                               tactics (the player's battles)
-        tools: bench · det · datacheck · run · replay · balance · gate
+```mermaid
+flowchart LR
+    CONTENT["data/content/*.json<br/>content and mods"] --> DATA["data<br/>schemas, validation"]
+    DATA --> SIM["sim<br/>all game state, the tick"]
+    AI["ai<br/>planners, one empire a day"] -->|Command| SIM
+    SIM -->|Snapshot| VIEW["view"]
+    VIEW --> UI["ui and render"]
+    UI --> APP["app<br/>native and web"]
+    UI -->|Command| SIM
+    TACTICS["tactics<br/>the player's battles"] --> UI
+    TOOLS["tools<br/>bench, det, datacheck, run,<br/>replay, balance, gate"] --> SIM
 ```
 
 - **`sim`** owns all game state in struct-of-arrays tables. State changes only through `Command`; the UI reads published snapshots and never mutates state.
@@ -47,7 +49,7 @@ The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`
 | What is the current design of a system, in one place | The [design pages](Design-Index) of this wiki, which summarise and cite the rows below |
 | The exact rules and numbers | docs/01-game-design.md |
 | What the owner decided, and when | docs/07-open-decisions.md (D-numbered; a later decision overrides `01` until folded in) |
-| Area designs added after the base spec | `docs/09` to `docs/20`, listed on [Home](Home) |
+| Area designs added after the base spec | `docs/09` to `docs/27`, listed in the [document index](Docs) |
 | The state of each pillar and the change log of owner calls | docs/DESIGN.md, the tracker the spec session updates after every call |
 | What is built and verified | docs/00-status.md and docs/05-milestones.md |
 | How the code is built | docs/02-architecture.md, docs/06-data-schemas.md |
@@ -58,11 +60,15 @@ The code and the gate are the final authority. The wiki describes them and is ch
 
 ## How work is run
 
-The owner directs and makes design calls. A spec session keeps the documents and verifies and merges the tracks. Implementation runs on concurrent git worktree branches (tracks), each built by Opus agents and gated on the test host before a merge. Cargo, tests and benches do not run on the development PC (`07 D32`).
+The owner directs and makes design calls. A spec session keeps the documents and verifies and merges the tracks. Implementation runs on concurrent git worktree branches (tracks), each built by Opus agents and gated on the test host before a merge. Cargo, tests and benches do not run on the development PC (`07 D32`). Tracks and hosts describes the workflow.
 
 ## Related pages
 
 - [Home](Home)
+- [Vision and pillars](Vision)
+- [The game design in one page](Game-design)
 - [Design index](Design-Index)
+- Tracks and hosts
+- [Document index](Docs)
 - [Roadmap and status](Design-Roadmap-and-status)
 - [Doc map](Map)

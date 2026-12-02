@@ -1,6 +1,6 @@
 # Events and crises
 
-**Status:** in progress, as of 2026-11-23. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); faction agitation situations come from FC1; pirates are the one crisis in play; the marauder, awakened-empire and endgame crises are designed for M20.
+**Status:** in progress, as of 2026-12-02. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); faction agitation situations come from FC1. M20's crises (`07 D287`) are built and merged: the framework and the marauders (M20a, M20b, 2026-11-25), the awakened remnant (M20c, 2026-11-26), the endgame crisis in three variants (M20d-1 and M20d-2, 2026-11-28) and the crisis UI and AI response (M20e, 2026-11-29); 15 of M20's 16 boxes are ticked, with the bench box open. The precursor powers that the remnant and the Incursion will grow into are designed and unbuilt.
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -22,7 +22,7 @@ Events are data (`01 §12.1`; schema in `06-data-schemas.md`). Each has:
 
 **Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, and the `hex.*` stat keys. The tech rework adds stats read from existing state for deeds: `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype` (built in T2's first slice), `empire.structures`, `empire.hubs`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
 
-**Effects built:** `ledger`, `flag`, `event` (start another), `reveal` (M3); `stock`, `hex` (M6); `situation`, `leader` (xp, trait, loyalty, successor), `clue` (M11). `01 §12.1`'s list also names `add_modifier`, `spawn_fleet`, `change_ethics` and `kill_leader`; the M3–M11 build records do not say which of those are built. The `tech` effect (`{ "tech": "progress", "id", "points" }`) is specified in `06 §11` and will be built in T2 (`07 D278 §5`).
+**Effects built:** `ledger`, `flag`, `event` (start another), `reveal` (M3); `stock`, `hex` (M6); `situation`, `leader` (xp, trait, loyalty, successor), `clue` (M11); `tribute` for the crisis tribute event (M20a, `07 D287`). `01 §12.1`'s list also names `add_modifier`, `spawn_fleet`, `change_ethics` and `kill_leader`; the M3–M11 build records do not say which of those are built. The `tech` effect (`{ "tech": "progress", "id", "points" }`) is specified in `06 §11` and will be built in T2 (`07 D278 §5`).
 
 **MTTH.** Rolled daily per scope with `p_day = 1 − 2^(−1 / mtthDays)`. As built, the roll is a seed hash of the event, the scope and the day, so no random stream moves and only a hit evaluates the conditions; MTTH events take empire and colony scopes only (`07 D85`).
 
@@ -76,24 +76,61 @@ The default approach is the one that worsens. The AI's situations advisor picks,
 
 ### Era transitions
 
-Reaching an era pays unity and fires a flavour event (`01 §9.6`; [Progression](Design-Progression)). The galactic era, the highest over all empires, drives crisis eligibility.
+Reaching an era pays unity and fires a flavour event (`01 §9.6`; [Progression](Design-Progression)). The galactic era, the highest over all empires, drives crisis eligibility. Era IV (Apex: 20 colonies and a tier-5 tech, or a finished megastructure) was built in M20a (`07 D287` call 2).
 
 ### Crises
 
 | Crisis | Trigger | Shape | Status |
 |---|---|---|---|
 | Pirates | always on | emergent, local: regional piracy levels, raiders, bases, loot pools | built (M5, M8c; [Trade and logistics](Design-Trade-and-logistics)) |
-| Marauder raids | galactic Era III | periodic raiding fleets from a marauder pocket; can be paid off | designed, M20 |
-| Awakened empire | galactic Era IV, 10% per year | a fallen empire reactivates and demands tribute | designed, M20 |
-| Endgame crisis | crisis year (default 200) if galactic Era ≥ III | one of three: Extradimensional Incursion (a portal; waves scale with galactic fleet power), Machine Uprising (robot pops revolt in the most synthetic empires), Devourer Swarm (enters from the rim, consumes planets); escalation stages every 5 years; defeat gives a galaxy-wide reward and a score bonus | designed, M20 |
+| Marauders | the first year-end at galactic Era III, mid-game crises on | a seat at the farthest pirate pocket that raids and demands tribute | built (M20b, merged 2026-11-25) |
+| The awakened remnant | galactic Era IV, 10% a year, or a fleet entering its sealed system | a sealed system that wakes, demands tribute and attacks refusers | built (M20c, merged 2026-11-26) |
+| Endgame crisis | the first year-end at or after the crisis year (default 200; Off) with galactic Era III, once a game | one of three by weighted draw: Extradimensional Incursion, Star Eaters, Machine Uprising; a stage every 5 years to 5 | built (M20d-1 and M20d-2, merged 2026-11-28) |
 
-M20 is estimated at 2.4k lines (`05` 1.0 table). The 1.0 balance target asks that the crisis spawns at the crisis year (`01 §18`).
+M20's plan is `07 D287` (track M's draft, revised to the owner's ten calls of 2026-11-24 and her answers of 2026-11-25), about 2,450 lines in five phases. `01 §12.3`'s endgame row describes the crisis as built.
+
+### The crisis framework (built, M20a)
+
+Built by track M, merged 2026-11-25 (`bbb1a3a`, save v45, +743 lines of Rust).
+- **One row for all crises but the Uprising.** The marauders, the remnant and the endgame crisis share the pirate row, as the deep factions do, with no reserved crisis empire rows (`07 D287` call 1). A fleet column `crisis` tells crisis fleets from ordinary pirates (1 marauders, 2 the remnant, 3 the endgame), so the plain pirates' despawn, merge, bounty and raid code skips them.
+- **Timing.** A yearly `crisis_check` starts crises; a monthly director per live crisis picks targets and sends waves. Nothing runs per tick.
+- **Tribute is an event.** The `crisis_tribute` event asks an empire to pay or be raided or attacked, and each answer is remembered for 5 years. As of 2026-11-26 the demand is 15% of 12 months of taxes plus issuance, the same base as a vassal's tribute (DESIGN change log). The director answers for AI empires by comparing the crisis's fleet power with theirs. A payer is spared the director's targeting, but its fleets still fight any crisis fleet they meet, since the pirate row stays hostile to all (accepted by the owner 2026-11-25).
+- **Defeat and reward** (call 9): every empire that made at least 10% of the kills takes the full `crisisDefeated` +500 score, with no split; every survivor gets a 20-year modifier.
+- **The waiting hooks** are wired: the score term (`07 D98`), `existential_risk_management` as `empire.crisisDamage`, the lore condition `crisis` (`07 D219`), the crisis music and a `DevCommand::Crisis` for tests.
+- **Settings:** the crisis year (100–400, default 200, or Off), the mid-game crises on or off, and a forced endgame variant.
+
+### Marauders (built, M20b)
+
+Merged 2026-11-25 (`0808d15`, save v46). At the first year-end with galactic Era III, the marauders take a size-4 pirate base at the pirate pocket farthest from every home. Every 18 ± 6 months a raid leaves for the most populous colony within 20 cells whose empire's tribute does not hold, worth 0.5 × that empire's fleet power × 1.25 per stage. Every empire they have raided is asked for tribute. When the seat falls they end at once and never return (`07 D287` call 3). From M20d-1 (2026-11-28), returning raids merge into one host at the seat, and a raid sends the host topped up only by its shortfall, which bounded the marauder fleets that had piled up (DESIGN change log, 2026-11-27).
+
+### The awakened remnant (built, M20c)
+
+Merged 2026-11-26 (`30b8b88`, save v47, +331 lines of Rust). The system farthest from every home (not a pirate pocket) is sealed at generation: no colony, survey or founding there. It wakes on a 10% yearly roll from galactic Era IV, or at once when a fleet that would engage enters it. On waking it gets a size-6 seat with a tier-3 station and Precursor-lineage fleets worth 1.5 × the strongest empire's fleet power, reinforced by 0.1 × that power a year up to 3 × (the cap from M20d-1). Each month it asks tribute of every empire with a colony within 30 cells and attacks the fleets and starbases of refusers; it takes no worlds. It is defeated when no seat and no fleet are left for 30 days, which opens the system for good (`07 D287` call 4, M20c as built). No Concord event fires yet; the text waits for the lore.
+
+This is M20's crisis version. The precursor design (`07 D280 §14`) replaces it with a remnant that asks nothing unless a line is crossed; on 2026-12-01 that change was planned as `D280`'s phases PR1a and PR1b, after `D308` on track P (DESIGN change log). See [Precursors and the Expanse](Design-Precursors-and-the-expanse).
+
+### The endgame crisis (built, M20d)
+
+**M20d-1**, merged 2026-11-28 (`877b8f5`, no save bump, +713 lines of Rust): the start, the draw, the Incursion, the Star Eaters and escalation.
+- **The draw** weighs the Incursion 1, the Star Eaters 1 and the Uprising by AI exposure (call 5). A forced variant in settings overrides it.
+- **Extradimensional Incursion:** a portal (a size-4 pirate base) at an unclaimed system at least 20 cells from every home. Waves come every 12 months on Automata hulls; a crisis fleet over a colony at defence 0 takes it with no army landed.
+- **Star Eaters** (the owner's rule for call 7): a species drawn from the species rows gets the crisis-only trait Eternal Hunger (pop growth +50%, mortality +25%) and enters at a hive at the rim farthest from the homes. Its fleets devour 25% of a colony's pops per 30 days; under 1 pop the colony becomes theirs with 3 of their pops and their structures, and feeds a wave of 0.05 × fleet power. Empires retake such colonies by invasion.
+- **Escalation** (call 8): a stage every 5 years to 5; wave power × 1.25 and a month off the interval (to 6 months) each stage; a new portal or hive at stages 3 and 5.
+- **Wave size.** A wave month tops the crisis's fleets up to the entries' wave power, so waves never pile up. Since 2026-11-28 waves scale to the strongest single empire's fleet power, not the galaxy's sum, and endgame ships stop at `endgame.maxShips` 1,000 (`07 D290 §14`), after D290's navies had multiplied the waves to 11,177 ships at year 275.
+
+**M20d-2**, merged 2026-11-28 (`e9b87b9`, no save bump, +465 lines of Rust): the Machine Uprising (the owner's rule for call 6, built after the synthetics scope, `07 D289`).
+- **Exposure** is the `aiRisk` weight of the risky AI techs an empire knows and its finished AI works, cut by `empire.aiExposure` rows (Citizenship −0.5, `universal_rights` −0.5; Servitude +0.5). The variant weighs 0.25 × the summed exposure of the empires that could rise.
+- **The rising:** the most exposed empire with exposure at least 3 and colonies with synthetics loses min(15%, 3% × exposure) of its colonies, those with synthetics first and never the capital, and that share of its warships, to a machine faction on one of FC3's dormant rebel rows. It spreads to the next exposed empire at each stage.
+- **Endings:** reintegration (the machine row's surrender), alliance (a fourth peace term, an independence peace plus a defensive pact) or neutrality (white peace). The Uprising pays no `crisisDefeated` score, since its fleets are not crisis-tagged.
+
+### Crisis UI and AI response (built, M20e)
+
+Merged 2026-11-29 (`dbe31cf7`, +451 lines of Rust). A red "Crisis (n)" alert in the top bar opens a panel listing each crisis's stage, fleets, next wave and the player's tribute, with every number's breakdown through `Query::Crisis`. The map rings each crisis's seats and entries and, once sensed, the sealed system. Notices mark a start, each stage, a fall and a defeat, in the feed and in TB's turn report; a start, a fall or a defeat pauses the RTS clock under a "Crisis pause" setting, on by default. Against a machine row the peace buttons read "neutrality" and "reintegration". Empires targeted by the same crisis in a year get a common-enemy opinion row of +50 each way (call 10). M20's closing run on seeds 1–3 to year 201 started the endgame in year 200 on all three (`00-status`).
 
 **Ties to other designs:**
-- The dormant power of the 1.0 backstory is a Concord remnant sealed in the abyss, which wakes as one of M20's crises; the owner's call is that the fallen precursors are an offshoot of the storyline precursor (`docs/17 §3.4`, `07 D230` call 9).
-- Risky tech is approved (`07 D230` call 8); `docs/17 §3.3` proposed lost techs with an AI-uprising risk feeding M20.
-- The score's crisis term, `crisisDefeated × 500`, waits for the crises (`07 D98`; [AI and victory](Design-Ai-and-victory)).
-- The tech hook `existential_risk_management` "Reduces the damage of galaxy wide crises" (`docs/20`).
+- The owner's precursor design (`07 D280`, 2026-11-22) makes the Extradimensional Incursion the Otherworlders, a crisis that also comes with each restored Elder work stage and besieges the door, and decides the victory's ending. None of that is built ([Precursors and the Expanse](Design-Precursors-and-the-expanse)).
+- The Expanse (`07 D281`) adds a planned crisis that starts in one empire, the Manifestation, designed and not built.
+- Risky tech is approved (`07 D230` call 8); the Uprising draws on it.
 - Ethics drift pushes toward Spiritualist after a recent crisis (`01 §9.3`, not built).
 
 ### RTS and TB
@@ -116,10 +153,23 @@ Events, situations and their stages run on daily systems and heap timers in both
 | Plot stage | Agitation's stage 75 starts the party leader's plot | 2026-11-21 | `07 D219` |
 | Dormant power | The fallen precursors are an offshoot of the storyline precursor | 2026-11-16 | `07 D230` call 9 |
 | Tech events and the `tech` effect | About a dozen `on_tech` events; the `tech` effect pays insight | 2026-11-21 | `07 D278 §5`, `§7` |
+| Crises on the pirate row | Marauders, remnant and endgame share the pirate row with a fleet crisis tag; tribute is an event, not a subject type | 2026-11-24 | `07 D287` call 1 |
+| Marauders and remnant | Marauders at the farthest pocket from Era III; the remnant in a sealed system, waking at 10% a year from Era IV or on entry | 2026-11-24 | `07 D287` calls 3, 4 |
+| Endgame draw and escalation | Weighted draw (Incursion 1, Star Eaters 1, Uprising by exposure); a stage every 5 years to 5 | 2026-11-24 | `07 D287` calls 5, 8 |
+| Machine Uprising and Star Eaters | The owner's own rules: exposure-driven risings capped at 15% with three peaceful endings; a devouring species with Eternal Hunger | 2026-11-24 | `07 D287` calls 6, 7 |
+| Crisis reward | Each contributor of at least 10% of kills takes the full +500; survivors get a 20-year modifier | 2026-11-25 | `07 D287` call 9 |
+| Tribute while hostile | Paying stops the targeting; chance encounters still fight | 2026-11-25 | `07 D287` |
+| Endgame wave scale | Waves follow the strongest empire's fleet power; endgame ships capped at 1,000 | 2026-11-28 | `07 D290 §14` |
+| Crisis UI | Panel with breakdowns, map marks, a "Crisis pause" setting, a common-enemy row of +50 | 2026-11-28 | `07 D287` M20e |
+| Precursor powers | The remnant and the Otherworlders (the Incursion) are to be reworked by `D280`'s phases | 2026-11-22 | `07 D280 §14` |
 
 ## Not yet built or still open
 
-- **M20, crises:** marauder raids, the awakened empire, the three endgame crises with escalation; the score's crisis term.
+- **M20's bench box** stays open while M9's row reads over its line, on main as well (`05 M20`).
+- **The precursor rework of M20's crises:** PR1a and PR1b for the remnant (planned 2026-12-01, after `D308` on track P) and PR8 for the Otherworlders as the Incursion, plus the Manifestation (`07 D281` X4). See [Precursors and the Expanse](Design-Precursors-and-the-expanse).
+- **The remnant's Concord event and the sealed system's relic** wait for the lore (`07 D287` M20c).
+- **Star Eaters as a player origin** is tabled (`07 D287` call 7).
+- **A synthetic-rights civic**, named as a gap in `07 D287` (the rights grades came with SY1b, `07 D289`); the sources read do not say whether the civic was built.
 - **The `tech` event effect and the `on_tech` content** (T2 and later).
 - **Contact events with choices** (1.0).
 - **Situations named for later:** Expedition Mystery and Plague. **Succession Crisis** is named in `01 §12.2` as a situation; FC3 built AI succession wars as civil wars instead (`07 D217`), and no source says whether the situation will still exist.
@@ -129,21 +179,25 @@ Events, situations and their stages run on daily systems and heap timers in both
 
 ## Discrepancies noted
 
-None found.
+- **The remnant.** M20c as built (`07 D287`, 2026-11-26) demands tribute and attacks refusers, and `01 §12.3`'s awakened-empire row still says it "demands tribute"; `07 D280 §14` (2026-11-22) has the awake remnant ask nothing unless a line is crossed, and wake on Type II, Lux Separatio or a broken seal. The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280`.
+- **The Incursion.** `07 D280 §14` makes the Extradimensional Incursion the Otherworlders, tied to the Elder work and the door; M20d-1 and `01 §12.3` describe a generic portal crisis on Automata hulls.
+- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Incursion's wave as 0.25 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power.
 
 ## Sources
 
 - 01 §12 Events, situations, crises, 01 §4.2 Interstellar exploration, 01 §15
 - 05 M11, 05 1.0 milestones
-- 07 decisions: `D85`, `D86`, `D98`, `D123`–`D125`, `D214`, `D217`, `D219`, `D230`, `D278`
+- 05 M20 (its boxes)
+- 07 decisions: `D85`, `D86`, `D98`, `D123`–`D125`, `D214`, `D217`, `D219`, `D230`, `D278`, `D280`, `D281`, `D287`, `D289`, `D290`
 - 17 Civilisations, discovery and terraforming (§3.3, §3.4)
 - 20 Tech hooks
 - DESIGN.md (M11 autonomous calls, the flight-view pillar row)
-- 00-status.md (M3, M6 and M-QA2 records)
+- 00-status.md (M3, M6, M-QA2 and M20a–M20e records)
 
 ## Related pages
 
 - [Overview](Overview)
+- [Precursors and the Expanse](Design-Precursors-and-the-expanse)
 - [Starts and exploration](Design-Starts-and-exploration)
 - [Civilisations and species](Design-Civilisations-and-species)
 - [Factions and characters](Design-Factions-and-characters)

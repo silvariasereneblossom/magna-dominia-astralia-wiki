@@ -1,6 +1,6 @@
 # Starts and exploration
 
-**Status:** built, as of 2026-11-23. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a.
+**Status:** built, as of 2026-12-02. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01). Lore and Sandbox galaxies (`07 D285`) are designed and not built.
 
 Every empire begins as a fledgling near-space civilisation with no faster-than-light travel: a homeworld, three small off-world colonies and four resource stations in one home system. The home system is the first map, and interstellar flight is earned by exploiting it and researching Hyperspace Drive, which leads to the First Jump. The player can instead start in a realistic Sol system. After the First Jump, science ships explore outward: systems move from unknown to sensed to surveyed, surveys roll anomalies, and sensors set what each empire can see.
 
@@ -69,7 +69,11 @@ See [economy-and-resources.md](Design-Economy-and-resources) and [colonies-and-s
 
 ### The Sol start
 
-A new-game option, `GameSettings.start = sol`, for the player's empire only (`07 D41`). The standard origin stays the default, and AI empires keep generated home systems. Sol takes the player's home position in hyperspace as any home system does. Body names are fixed (the system shows "Sol"), and the named major bodies are drawn with fixed NASA/USGS public-domain textures (`07 D41`, built in G3). The founding species is the player's choice, offered a Human preset (continental preference, no traits).
+A new-game option, `GameSettings.start = sol`, for the player's empire only (`07 D41`). The standard origin stays the default, and AI empires keep generated home systems. On the New game screen the choice (Standard or Sol) sits on the row named Start; the row was named Origin until 2026-12-01, when that name passed to the persona origins (`docs/23 §8`).
+
+**Sol's place in the galaxy** (`07 D305`, the owner's call "Milky Way shape", 2026-11-30; built on track M, merged 2026-11-30). Every Sol start uses a Milky Way galaxy (`Shape::MilkyWay`, which the creator's shape list does not offer), built from published measurements. Sol is fixed about 0.55 of the radius out, below the centre, in the Local arm (the Orion Spur). The home-eligible system nearest that point is moved onto it, and galaxy generation's farthest-first placement takes it as the fixed first pick, so the AI homes are placed after it (`galaxy::sol_point`). Sol's bodies are still the table below. The galaxy shapes are on [Galaxy and hyperspace](Design-Galaxy-and-hyperspace#the-galaxys-shape-and-sols-place).
+
+Before `07 D305`, Sol took the player's home position in hyperspace as any home system does. Body names are fixed (the system shows "Sol"), and the named major bodies are drawn with fixed NASA/USGS public-domain textures (`07 D41`, built in G3). The founding species is the player's choice, offered a Human preset (continental preference, no traits).
 
 | Body | Orbit | Class, size | Deposits | At start |
 |---|---|---|---|---|
@@ -100,6 +104,12 @@ A new-game option, `GameSettings.start = sol`, for the player's empire only (`07
 | Unworked deposits | Mercury ore 5 and energy 4; Venus gas 4; Luna ore 3; Mars ore 4 and rare ore 2; Jupiter research 3; Io energy 3; Europa research 4; Ganymede ore 3; Callisto ore 2; Titan gas 4; Uranus gas 3; Neptune gas 3; Triton ore 2 |
 
 The standard sanity line holds on the Sol start unchanged (`economy::sol_opening_passes_the_sanity_line`), and the First Jump pacing sits inside the required ±20% of the standard origin.
+
+### Origins and galaxy modes
+
+**Persona origins** (M15d, `07 D301` call 4, merged 2026-12-01, save v57): twelve placeholder backgrounds, each with credits, gear, skill ranks, permanent modifiers and a two-event story chain, chosen on the New game screen's Origin row (None or a background, with its description and effects shown; track U, merged 2026-12-01). They are the persona's origin, not a different home system; see [Factions and characters](Design-Factions-and-characters#persona-origins-m15d-07-d301-call-4).
+
+**Lore and Sandbox galaxies** (`07 D285`, the owner's calls of 2026-11-23) are designed and not built (phase SP1a): a new game will be either a Lore galaxy, seating the five core peoples and humanity (an AI humanity starting at Sol), or a Sandbox galaxy with none of the five; see [Civilisations and species](Design-Civilisations-and-species#the-peoples-sp1-designed).
 
 ### Dawn: the pre-FTL era
 
@@ -183,11 +193,15 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 | M11 exploration content | Contact in the sensor recovery pass; archaeology at 3 chapters, difficulty 4; precursor clues from sites and deep caches | 2026-11-14 | `07 D85`, `D86` |
 | Hyperspace Drive in research | No draw; Hyperspace Drive is every new empire's first goal, cost 150, First Jump at about two years; replaces the fixed slot among the first three options | 2026-11-21 | `07 D278` |
 | Allied sensors | Allies share sensor cover through an unsaved mask (the owner's fix A) | 2026-11-22 | `07 D279` |
+| Lore and Sandbox galaxies | Two modes at new game; humanity a core people, at Sol in a Lore galaxy | 2026-11-23 | `07 D285` |
+| Persona origins | About 12, each a start template, a story event chain and a modifier | 2026-11-29 | `07 D301` call 4 |
+| Sol's place | Every Sol start is a Milky Way from published measurements, Sol fixed about 0.55 of the radius out in the Orion Spur (option B, keeping the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
 
 ## Not yet built or still open
 
 - Contact events with choices (hostile, cautious, open) are 1.0. Espionage is 1.0.
-- Origins other than Standard are not in MVP (`01 §3`). The owner's post-MVP direction is persona origins rather than planet origins (`07 D230`).
+- Origins other than Standard are not in MVP (`01 §3`). The owner's post-MVP direction is persona origins rather than planet origins (`07 D230`); those were built in M15d (above), and all twelve backgrounds and their story events are placeholders until the owner writes them (`07 D301`).
+- Lore and Sandbox galaxies, the five core peoples and an AI humanity at Sol are not built (`07 D285`, SP1a–SP1d).
 - Post-MVP discovery (`docs/17`, `07 D230`): sites placed at generation with reveal, dig and deep dig, a fragment codex, relics as items or planet bonuses, and exploration by teams or the persona. This would change the current rule that anomalies are rolled at survey time.
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.
 - Free-text empire and species names are a hook; names come from each species' list (`07 D97`).
@@ -206,9 +220,10 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 - 01 §4.1 Dawn
 - 01 §4.2 Interstellar exploration
 - 01 §10.2 Movement and logistics
-- 07 Decisions: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D230, D278, D279
+- 07 Decisions: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D230, D278, D279, D285, D301, D305
 - 05 Milestones: M3, M9, M11, T
-- 00 Status (M-QA2, 2026-11-20; M18a merge, 2026-11-23)
+- 00 Status (M-QA2, 2026-11-20; M18a merge, 2026-11-23; D305 merge, 2026-11-30; M15d and the D307 controls with the Origin picker, 2026-12-01)
+- 23 The UI/UX pass §8 (the Origin picker)
 - 14 Resource model (crystal to rare ore)
 - DESIGN.md (pillar "Starts")
 

@@ -1,6 +1,6 @@
 # Flight view
 
-**Status:** built, as of 2026-11-23. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a.
+**Status:** built, as of 2026-12-02. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a. Its continuation into real space inside a system (`07 D296`, `docs/23 §4`, milestone RS on track U) is designed and not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -68,6 +68,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 Piloted travel covers the fleet the player flies in the view. There are no incident dice; what happens comes from what is there, and flying well is how trouble is avoided (the owner's call, 2026-11-14).
 
 - **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`.
+- **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
   - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
   - **Sighting:** a piloted route's sight event (`EV_SIGHT`) falls on the first day its sensor range reaches a group. The groups in sight then materialise at their home cells and are recorded for the month (the ledgers' `pmonth`, `pcells` and `pfleets`); a defeated group stays gone until the next month's placement; those far out of sight are dropped.
@@ -128,9 +129,20 @@ Three modifier keys, registered by M12a with their sources and read only aboard 
 |---|---|---|
 | `hyper.incident` | Navigation | the incident odds, −10 / 20 / 30% by rank |
 | `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`) |
-| `hyper.burn` | Logistics | fuel per day |
+| `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 
 The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).
+
+### Real space (designed, not built)
+
+Real space is designed and not built as of 2026-12-02. The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view continues inside a system, Starsector-style, on the new track U; the design is `docs/23 §4` and its milestone is RS.
+
+- **The flow** (`docs/23 §4.1`). The hyperspace view will be drawn in 3D with its rules unchanged. At a system's edge a short emergence (≤ 1.5 s, skippable, no loading screen) will open the system in 3D at a compressed scale, where the persona's fleet flies with F1's controls. Flying to the edge or pressing *Jump* will return to hyperspace.
+- **Other fleets** (`§4.2`). Every fleet in the system will be drawn at a position given by a pure function, `realspace::pos(seed, fleet id, day, anchor)`: parked fleets orbit their anchor, arriving and leaving fleets glide between the edge and the anchor, patrols loop. The simulation will not move them. Ambient freighters will be drawn from real shipments in the inbound ring, inspect-only in this pass.
+- **The simulation piece** (`§4.3`). Only the persona's fleet will get an in-system position: two fixed-point coordinates set by a `PilotTo` command and advanced on the day tick. It is saved, so the save version goes up. `realspace::pos` is evaluated only for the persona's current system, on its moves and on day change. A hostile fleet whose sensor range covers the persona at a day boundary will move to intercept.
+- **Interactions** (`§4.4`), all commands within range: hail, dock, follow or escort, attack (C1's tactical battle), scan, salvage and visit.
+- **RTS and TB.** In RTS, flight runs with the clock. In TB the persona's real-space moves are planned in the turn and resolve at *End turn*. Only the persona flies; the player's other fleets can be watched.
+- **Order and size.** Track U's order is A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3 (`docs/23 §8`, with UF placed by `07 D304`). RS is estimated at about 1.8k lines plus 0.4k in the simulation. Its persona position and in-system evaluation get a bench row (`docs/23 §9`).
 
 ### Budget
 
@@ -154,13 +166,15 @@ The `persona.aboard` stat lets incident conditions test for the persona, so comp
 | TB | Orders queue for the next turn; incidents in the turn report | 2026-11-14 | `07 D127` |
 | Persona hooks | Persona fleet as default subject; `hyper.incident`, `hyper.sensor`, `hyper.burn`; `persona.aboard` | 2026-11-14, wired 2026-11-15 | `07 D128`, `D137` |
 | Budget and size | Nothing while closed; ≤ 0.3 ms mesh; about 1.6k LOC after the owner's call (built at +1,302) | 2026-11-14 | `07 D129`, `05 F1` |
+| Real space | The flight view continues inside a system; other fleets drawn at deterministic positions and reached through commands; only the persona's fleet holds an in-system position (save version up); on a new track U ahead of the MVP | 2026-11-28 (the owner) | `07 D296` U-2, `docs/23 §4` |
+| Operational burn | Hyperspace travel, jumps and battle burn fuel on top of upkeep; the persona's fleet burns the same way in the flight view and real space | 2026-11-28 (the owner); built 2026-11-29 | `07 D299`, `07 D290 §15` |
 
 ## Not yet built or still open
 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- The presentation pass (`07 D231`, after the MVP) puts 3D models on the map; `docs/18` lists the flight view among the places ships would be drawn in 3D. Not started. See [presentation-and-ui.md](Design-Presentation-and-ui).
+- Real space (milestone RS, `07 D296`, `docs/23 §4`) is not built as of 2026-12-02; on track U's order it follows UL. The 3D hyperspace view of `docs/23 §4.1` is part of that work. `07 D296` moved the presentation pass ahead of the MVP, reversing `07 D231` #13. See [presentation-and-ui.md](Design-Presentation-and-ui).
 - Sensor and storm-forecast techs feeding `hyper.sensor` and `hyper.incident` are listed as hooks in the tech tree rework (`07 D278`).
 
 ## Discrepancies noted
@@ -172,7 +186,8 @@ The `persona.aboard` stat lets incident conditions test for the persona, so comp
 ## Sources
 
 - 16 The flight view (all sections; the calls in §3)
-- 07 Decisions: the owner's answer to D3 (2026-11-13, top of the file), D120–D129, D134, D137, D231, D278
+- 07 Decisions: the owner's answer to D3 (2026-11-13, top of the file), D120–D129, D134, D137, D231, D278, D290 (§15, D290b as built), D296, D299, D304
+- 23 The UI/UX pass, §4 Hyperspace to real space
 - 05 Milestones: F1, M12a
 - 00 Status (F1 merge, 2026-11-15; M-QA2, 2026-11-20)
 - 01 §2.1 Hyperspace

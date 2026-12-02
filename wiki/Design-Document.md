@@ -7,7 +7,7 @@ Every design page in one document. Generated from `docs/wiki/design/`; edit the 
 
 # Time and modes
 
-**Status:** built, as of 2026-11-23. The clocks in M2, the turn-based polish and parity in M13, the automation defaults across M3–M12b and M14.
+**Status:** built, as of 2026-12-02. The clocks in M2, the turn-based polish and parity in M13, the automation defaults across M3–M12b and M14; the crisis pause in M20e (2026-11-28) and the round time control in UF3 (merged 2026-12-01).
 
 The simulation advances in whole days (ticks), and every rule resolves on every tick. Two controllers drive that one deterministic loop: real-time-with-pause (RTS) and turn-based (TB), and the player can switch between them at any day in single-player without changing the game state. The automation defaults let a fresh game run with very little input, so the player can choose how much of the empire to manage by hand.
 
@@ -46,6 +46,12 @@ AI empires run their heavy planner once every 30 days, staggered across the mont
 | 5 | as fast as the budget allows, capped at 120 |
 
 At the default speed 3 one year takes about 90 s and a 300-year game about 7.5 h. Player commands apply at the start of the next tick. An event choice applies on the tick after the choice is made.
+
+**Crisis pause** (`07 D287` call 3, M20e, merged 2026-11-28). A crisis's start, the fall of one of its seats, portals or hives, and its defeat pause the RTS clock. A stage step only notifies. Before M20e no major event paused the game except the flight view's "Pause on incident", so this is its own Settings toggle, "Crisis pause", on by default. TB never pauses for it.
+
+### The round time control
+
+UF3 (`07 D309`, the owner's call of 2026-12-01, merged 2026-12-01) adds a round time control at the map's lower right (`docs/23 §8`). In RTS it holds pause and speed pips; in TB it holds End turn with the turn number. The owner chose that it replaces the top bar's speed buttons; those buttons stay until U2c, which is not built as of 2026-12-02. Otherwise both clocks show the same layout.
 
 ### The turn-based clock (TB)
 
@@ -112,7 +118,7 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 
 **Governor timing.** Governor decisions are evaluated when a colony's state changes or once every 30 days per colony (staggered by colony id), never every tick.
 
-**Stuck builds** (`07 D264`). A governor's own district or building that has made no progress for over `budget.cancelAfter` (360) days since it started drawing is cancelled on the colony's governor day. The slot and the hex are freed and nothing drawn comes back. The player's own orders are never cancelled. The AI cancels any district, building, ship or upgrade of its own stuck that long, on its planning day, in RTS and TB alike.
+**Stuck builds** (`07 D264`). A governor's own district or building that has made no progress for over `budget.cancelAfter` (360) days since it started drawing is cancelled on the colony's governor day. The slot and the hex are freed and nothing drawn comes back. The player's own orders are never cancelled. The AI cancels any district, building, ship or upgrade of its own stuck that long, on its planning day, in RTS and TB alike. Since 2026-11-30 a build still gathering its first stock is marked idle on its first waiting day, so it too is cancelled after `cancelAfter`; before, such a build held its slot forever (track M's construction deadlock fix, `00-status`).
 
 **Settings screen** (`07 D145`, built in M12b for M14). Three automation defaults, all on by default: research auto-pick, colony governors, and science ships' auto-explore. They are saved with the settings and passed to a new game as `GameSettings::manual`; the chosen ones start off for the player's colonies, science ships and research, including new colonies and new science ships. Each stays the per-colony, per-fleet or research toggle it was in play.
 
@@ -131,11 +137,14 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 | Stuck-build cancel | Governor and AI builds stuck 360 days are cancelled without refund; player orders never | 2026-11-19 | `07 D264` |
 | Research auto-pick | The research draw and its category focus are gone; a field with Auto on takes its cheapest researchable tech when no goal step is available. This replaces the "auto-pick by focus" wording of `07 D145` | 2026-11-21 | `07 D278` |
 | Threads | Threads only through `sim::par`, det hashing the same single- and multi-threaded; the harness is merged, the Cores setting is not built until a pass pays | 2026-11-18 | `07 D240`, `DESIGN.md` autonomous calls |
+| Crisis pause | A crisis's start, a fall and its defeat pause RTS under a "Crisis pause" toggle, on by default; stages only notify; TB never pauses | 2026-11-28 | `07 D287` call 3 |
+| Round time control | Replaces the top bar's speed buttons (removed in U2c); RTS pause and speed pips, TB End turn with the turn number | 2026-12-01 | `07 D309` call 3 |
 
 ## Not yet built or still open
 
 - The Cores setting for core offloading (`07 D240`) is not built; `sim::par` exists with no parallel caller.
 - Trade fleets' auto-assign is a 1.0 feature.
+- U2c, which removes the top bar's speed buttons in favour of the round time control, is not built as of 2026-12-02 (`07 D309`).
 - `05 M2`'s hidden-tab web check (ticks elapsed with the tab hidden) is owner-manual and not recorded as measured.
 - Whether TB research and tradition picks auto-pick if unanswered, as the `01 §15` table states, is not confirmed by the M13 build record, which lists auto end turn waiting on choices and battles only.
 
@@ -150,7 +159,9 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 - 01 §15 Turn-based vs real-time specifics
 - 01 §17 Automation defaults
 - SPEC.md (glossary: tick, month, turn, command, planning day)
-- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D278
+- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D278, D287, D309
+- 23 The UI/UX pass, §8 (UF3's round time control)
+- 00 Status (M20e, the construction deadlock fix, UF3)
 - 05 Milestones: M2, M9, M13, M14
 - DESIGN.md (pillar "Time and modes"; autonomous calls of 2026-11-14 and 2026-11-18)
 
@@ -172,9 +183,13 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 
 # Galaxy and hyperspace
 
-**Status:** built, as of 2026-11-23. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a.
+**Status:** built, as of 2026-12-02. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01).
 
 The galaxy is generated as a pure function of the seed and the settings. There are no hyperlanes: star systems sit in hyperspace, an open and dangerous medium that fleets cross from any system to any other along routes planned at departure. Its weather (storms and currents) is fixed by the seed and the month, so travel is forecast exactly but never stable. Empires build beacon corridors that the shifting currents keep bending, and later techs add warp and buildable wormholes (Hyperspace Locks). Beyond charted space, deep space grows more dangerous and more rewarding with distance.
+
+![A schematic of hyperspace: routes, storms, currents, corridors, Locks, anchors and deep space](img/hyperspace.svg)
+
+The schematic is not to scale. The rules behind each numbered item are in the sections below.
 
 ## How it works
 
@@ -187,7 +202,7 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 | Setting | Options (default bold) |
 |---|---|
 | Size | Tiny 150, Small 250, **Medium 400**, Large 700, Huge 1000 systems |
-| Shape | **Spiral-2**, Spiral-4, Elliptical, Ring, Clustered |
+| Shape | **Spiral-2**, Spiral-4, Elliptical, Ring, Clustered; a Sol start is always the Milky Way, which is not in the creator's list (`07 D305`) |
 | AI empires | 0–24, **8** on Medium |
 | Habitable density | Sparse 0.6×, **Normal 1×**, Dense 1.5× |
 | Hyperspace weather | Calm 0.5×, **Normal 1×**, Turbulent 1.5× (scales storm count and current strength) |
@@ -197,8 +212,8 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 
 ### Generation algorithm
 
-1. **Density mask** from the shape: spiral arms by a logarithmic spiral with noise; elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs.
-2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)` (45 units at Medium), until N systems. Neighbouring systems end up 45–90 units (2–4 cells) apart.
+1. **Density mask** from the shape: spiral arms by a logarithmic spiral, 0.08 + 0.06 r of an arm period wide with a 0.03 floor between arms (`07 D305`); elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs; the Milky Way for a Sol start (below).
+2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up 45–90 units (2–4 cells) apart.
 3. **Hyperspace clouds:** 6–12 cloud discs of radius 2–6 cells and 0.6–1.8 extra drag at the centre, rolled after empire placement (step 9) and moved off any home system, so no empire starts blind (`07 D46`).
 4. **Stars** by weight:
 
@@ -223,6 +238,23 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 9. **Empire placement:** greedy farthest-point by map distance, ties broken by the habitable count within 4 cells. The player picks "random" or a specific start quality.
 
 **Output:** systems, bodies, sectors, points of interest and the hyperspace grid with its clouds. At Medium: 400 systems, about 1,300 bodies, of which about 150 are habitable.
+
+### The galaxy's shape and Sol's place
+
+The owner asked (2026-11-30, to track U) that "the galaxy map should actually reflect the galaxy shape, and Sol starts should actually be fixed in the actual position that our solar system is in the galaxy" (`07 D305`). Track U had found that the 2- and 4-arm spirals read as a blob: their arms were wide (0.11–0.21 of a turn), the floor between arms was 0.08, and the packing filled the gaps to reach the system count. Her two calls: **"Milky Way shape"** for every Sol start, and **"Published numbers"** for that shape. Track M built it, merged 2026-11-30 (`00-status`).
+
+| Change | As built (`07 D305`) |
+|---|---|
+| Every spiral | Arm width 0.08 + 0.06 r of an arm period (was 0.11 + 0.1 r), with a 0.03 floor between arms (was 0.08): the spec session's middle setting, after a sharper one cost the year-50 expansion box. 59–64% of systems sit near an arm, against 27% before |
+| Every shape | The Poisson disc's first spacing comes from the mask's own area, `0.9 × √(area × fill / N)`, so a narrow mask packs its arms instead of spilling into the gaps. Elliptical, Ring and Clustered pack their masks tighter too |
+| The Milky Way (`Shape::MilkyWay`) | A central bar; Scutum–Centaurus and Perseus as the major arms; Sagittarius and Norma–Outer as the minor arms; the Local arm (the Orion Spur) between Sagittarius and Perseus. The arms are Reid et al. 2019's log-spiral fits, the bar is Wegg, Gerhard and Portail 2015's (half-length 5.0 kpc at 28° to the Sun–centre line), and R0 = 8.15 kpc is 0.55 of the disc. The bar and bulge pack at 0.5 of the Poisson spacing, the minor arms up to 1.5 |
+| Sol | Fixed 0.55 of the radius out, below the centre, in the Local arm (`galaxy::sol_point`). The home-eligible system nearest that point is moved onto it and taken as the first pick of empire placement; the AI homes follow farthest-first |
+
+The parameter table, its citations and the map's departures from the measurements (the major arms 1.5× wide, each arm carried 120° past its measured span except the Local arm, the 3-kpc arm left to the bar) are in `01 §2`. The shape was compared by eye with a published top-down illustration; nothing from it ships. `tools galaxy [--sol]` draws the map as a PNG. On the Sol start the player had 20 colonies outside home by year 50 against an AI median of 15, with the nearest rival 280 units away (`00-status`, 2026-11-30). Generation only: RTS and TB are the same.
+
+**Elliptical's central density** (track M, merged 2026-12-01): `galaxy::spacing` returns `1 / sqrt(max(density, 0.08))` for an Elliptical, so it is dense at the core and thins toward the rim. The spec session had noted that D305's area-based spacing still left an Elliptical filling its ellipse evenly (DESIGN open questions, 2026-11-30). No default seed uses Elliptical, so the goldens did not move (`00-status`).
+
+**The look.** How the galaxy is painted from this shape (`07 D306`, the artist's impression built in UF2b) and the dimmer stars with the shape carried by luminous dust (`07 D310`, UF2c, merged 2026-12-01) are on [Presentation and UI](Design-Presentation-and-ui).
 
 ### The hyperspace grid
 
@@ -386,13 +418,17 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 | Allied Hyperspace Locks | Read as open borders, since alliances were 1.0 at the time | 2026-11-14 | `07 D114` |
 | Hyperspace Anchor | Holds every corridor in its radius, not only its owner's | 2026-11-14 | `07 D78`, `DESIGN.md` |
 | Hyperspace Lock trade | A route shortcut for an empire's own hub pairs, as the Mass Driver's | 2026-11-23 | `07 D283` |
+| Galaxy shape for Sol starts | "Milky Way shape": a bar, two major and three minor arms with the Orion Spur, Sol fixed about 0.55 of the radius out; sharper arms for every spiral (option B, the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
+| How the Milky Way is drawn | "Published numbers": the arm and bar fits from the measurements, not traced from a picture | 2026-11-30 | `07 D305` |
+| Elliptical's falloff | Mask-scaled spacing, dense at the core | 2026-11-30 (open item); built 2026-12-01 | DESIGN open questions, `00-status` |
 
 ## Not yet built or still open
 
 - The `07 D46` call set (M8c's calls beyond the spec) is listed in `DESIGN.md` as still open for the owner's review.
 - The `01` passages that M8c converted from hops by ratio (5 route days per old hop, 2 cells per jump; listed at the end of `07 D46`) await the owner's eye.
 - `05 M8c`'s bench box (a route plan across Huge ≤ 200 µs × calibration, the monthly raster ≤ 2 ms, the full tick within 5% of M8b's) is unchecked: the full tick was 15–17% over M8b's, carried to P1.
-- No AI builds Hyperspace Locks yet; the AI's megastructure advisor is M19c (`07 D283`).
+- AI Hyperspace Locks: the AI orders great works through T2's `ai::works` advisor, which M19c took as its own (2026-11-23, `07 D283`); the sources read do not say whether that advisor ever picks a Hyperspace Lock.
+- **Elliptical homes on the rim.** With the falloff merged, home placement is unchanged: on Small seed 1 the player's home landed at r 0.88 among the sparse rim stragglers. Left as an open tweak for track M after `07 D282`: raise the 0.08 floor to about 0.15, or prefer homes inside r 0.7 on an Elliptical (DESIGN autonomous row of 2026-12-01; `docs/daily/2026-12-01.md`).
 - Storm suppression in the third age and storm-forecast techs are listed in the tech tree rework as future hooks (`07 D278`).
 
 ## Discrepancies noted
@@ -405,9 +441,11 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - 01 §2 Galaxy generation
 - 01 §2.1 Hyperspace
 - 01 §10.2 Movement and logistics
-- 07 Decisions: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D283
+- 07 Decisions: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D283, D305, D306, D310
 - 05 Milestones: M8c, S1, M19
-- 00 Status (M8c verification; M19a merge, 2026-11-23)
+- 00 Status (M8c verification; M19a merge, 2026-11-23; D305 merge, 2026-11-30; Elliptical falloff merge, 2026-12-01)
+- Research: game feel and UI (2026-11-29) §7 (track U's findings on the spiral shapes)
+- Daily summaries, 2026-11-30 and 2026-12-01
 - 13 Ships, fleets, megastructures (Hyperspace Anchor, Beacon Spire)
 - DESIGN.md (pillars "Galaxy and hyperspace" and "Deep space"; open questions)
 
@@ -425,13 +463,14 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - [progression.md](Design-Progression)
 - [events-and-crises.md](Design-Events-and-crises)
 - [architecture-and-performance.md](Design-Architecture-and-performance)
+- [presentation-and-ui.md](Design-Presentation-and-ui)
 
 
 ---
 
 # Starts and exploration
 
-**Status:** built, as of 2026-11-23. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a.
+**Status:** built, as of 2026-12-02. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01). Lore and Sandbox galaxies (`07 D285`) are designed and not built.
 
 Every empire begins as a fledgling near-space civilisation with no faster-than-light travel: a homeworld, three small off-world colonies and four resource stations in one home system. The home system is the first map, and interstellar flight is earned by exploiting it and researching Hyperspace Drive, which leads to the First Jump. The player can instead start in a realistic Sol system. After the First Jump, science ships explore outward: systems move from unknown to sensed to surveyed, surveys roll anomalies, and sensors set what each empire can see.
 
@@ -500,7 +539,11 @@ See [economy-and-resources.md](Design-Economy-and-resources) and [colonies-and-s
 
 ### The Sol start
 
-A new-game option, `GameSettings.start = sol`, for the player's empire only (`07 D41`). The standard origin stays the default, and AI empires keep generated home systems. Sol takes the player's home position in hyperspace as any home system does. Body names are fixed (the system shows "Sol"), and the named major bodies are drawn with fixed NASA/USGS public-domain textures (`07 D41`, built in G3). The founding species is the player's choice, offered a Human preset (continental preference, no traits).
+A new-game option, `GameSettings.start = sol`, for the player's empire only (`07 D41`). The standard origin stays the default, and AI empires keep generated home systems. On the New game screen the choice (Standard or Sol) sits on the row named Start; the row was named Origin until 2026-12-01, when that name passed to the persona origins (`docs/23 §8`).
+
+**Sol's place in the galaxy** (`07 D305`, the owner's call "Milky Way shape", 2026-11-30; built on track M, merged 2026-11-30). Every Sol start uses a Milky Way galaxy (`Shape::MilkyWay`, which the creator's shape list does not offer), built from published measurements. Sol is fixed about 0.55 of the radius out, below the centre, in the Local arm (the Orion Spur). The home-eligible system nearest that point is moved onto it, and galaxy generation's farthest-first placement takes it as the fixed first pick, so the AI homes are placed after it (`galaxy::sol_point`). Sol's bodies are still the table below. The galaxy shapes are on [Galaxy and hyperspace](Design-Galaxy-and-hyperspace#the-galaxys-shape-and-sols-place).
+
+Before `07 D305`, Sol took the player's home position in hyperspace as any home system does. Body names are fixed (the system shows "Sol"), and the named major bodies are drawn with fixed NASA/USGS public-domain textures (`07 D41`, built in G3). The founding species is the player's choice, offered a Human preset (continental preference, no traits).
 
 | Body | Orbit | Class, size | Deposits | At start |
 |---|---|---|---|---|
@@ -531,6 +574,12 @@ A new-game option, `GameSettings.start = sol`, for the player's empire only (`07
 | Unworked deposits | Mercury ore 5 and energy 4; Venus gas 4; Luna ore 3; Mars ore 4 and rare ore 2; Jupiter research 3; Io energy 3; Europa research 4; Ganymede ore 3; Callisto ore 2; Titan gas 4; Uranus gas 3; Neptune gas 3; Triton ore 2 |
 
 The standard sanity line holds on the Sol start unchanged (`economy::sol_opening_passes_the_sanity_line`), and the First Jump pacing sits inside the required ±20% of the standard origin.
+
+### Origins and galaxy modes
+
+**Persona origins** (M15d, `07 D301` call 4, merged 2026-12-01, save v57): twelve placeholder backgrounds, each with credits, gear, skill ranks, permanent modifiers and a two-event story chain, chosen on the New game screen's Origin row (None or a background, with its description and effects shown; track U, merged 2026-12-01). They are the persona's origin, not a different home system; see [Factions and characters](Design-Factions-and-characters#persona-origins-m15d-07-d301-call-4).
+
+**Lore and Sandbox galaxies** (`07 D285`, the owner's calls of 2026-11-23) are designed and not built (phase SP1a): a new game will be either a Lore galaxy, seating the five core peoples and humanity (an AI humanity starting at Sol), or a Sandbox galaxy with none of the five; see [Civilisations and species](Design-Civilisations-and-species#the-peoples-sp1-designed).
 
 ### Dawn: the pre-FTL era
 
@@ -614,11 +663,15 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 | M11 exploration content | Contact in the sensor recovery pass; archaeology at 3 chapters, difficulty 4; precursor clues from sites and deep caches | 2026-11-14 | `07 D85`, `D86` |
 | Hyperspace Drive in research | No draw; Hyperspace Drive is every new empire's first goal, cost 150, First Jump at about two years; replaces the fixed slot among the first three options | 2026-11-21 | `07 D278` |
 | Allied sensors | Allies share sensor cover through an unsaved mask (the owner's fix A) | 2026-11-22 | `07 D279` |
+| Lore and Sandbox galaxies | Two modes at new game; humanity a core people, at Sol in a Lore galaxy | 2026-11-23 | `07 D285` |
+| Persona origins | About 12, each a start template, a story event chain and a modifier | 2026-11-29 | `07 D301` call 4 |
+| Sol's place | Every Sol start is a Milky Way from published measurements, Sol fixed about 0.55 of the radius out in the Orion Spur (option B, keeping the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
 
 ## Not yet built or still open
 
 - Contact events with choices (hostile, cautious, open) are 1.0. Espionage is 1.0.
-- Origins other than Standard are not in MVP (`01 §3`). The owner's post-MVP direction is persona origins rather than planet origins (`07 D230`).
+- Origins other than Standard are not in MVP (`01 §3`). The owner's post-MVP direction is persona origins rather than planet origins (`07 D230`); those were built in M15d (above), and all twelve backgrounds and their story events are placeholders until the owner writes them (`07 D301`).
+- Lore and Sandbox galaxies, the five core peoples and an AI humanity at Sol are not built (`07 D285`, SP1a–SP1d).
 - Post-MVP discovery (`docs/17`, `07 D230`): sites placed at generation with reveal, dig and deep dig, a fragment codex, relics as items or planet bonuses, and exploration by teams or the persona. This would change the current rule that anomalies are rolled at survey time.
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.
 - Free-text empire and species names are a hook; names come from each species' list (`07 D97`).
@@ -637,9 +690,10 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 - 01 §4.1 Dawn
 - 01 §4.2 Interstellar exploration
 - 01 §10.2 Movement and logistics
-- 07 Decisions: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D230, D278, D279
+- 07 Decisions: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D230, D278, D279, D285, D301, D305
 - 05 Milestones: M3, M9, M11, T
-- 00 Status (M-QA2, 2026-11-20; M18a merge, 2026-11-23)
+- 00 Status (M-QA2, 2026-11-20; M18a merge, 2026-11-23; D305 merge, 2026-11-30; M15d and the D307 controls with the Origin picker, 2026-12-01)
+- 23 The UI/UX pass §8 (the Origin picker)
 - 14 Resource model (crystal to rare ore)
 - DESIGN.md (pillar "Starts")
 
@@ -663,7 +717,7 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 
 # Flight view
 
-**Status:** built, as of 2026-11-23. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a.
+**Status:** built, as of 2026-12-02. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a. Its continuation into real space inside a system (`07 D296`, `docs/23 §4`, milestone RS on track U) is designed and not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -731,6 +785,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 Piloted travel covers the fleet the player flies in the view. There are no incident dice; what happens comes from what is there, and flying well is how trouble is avoided (the owner's call, 2026-11-14).
 
 - **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`.
+- **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
   - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
   - **Sighting:** a piloted route's sight event (`EV_SIGHT`) falls on the first day its sensor range reaches a group. The groups in sight then materialise at their home cells and are recorded for the month (the ledgers' `pmonth`, `pcells` and `pfleets`); a defeated group stays gone until the next month's placement; those far out of sight are dropped.
@@ -791,9 +846,20 @@ Three modifier keys, registered by M12a with their sources and read only aboard 
 |---|---|---|
 | `hyper.incident` | Navigation | the incident odds, −10 / 20 / 30% by rank |
 | `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`) |
-| `hyper.burn` | Logistics | fuel per day |
+| `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 
 The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).
+
+### Real space (designed, not built)
+
+Real space is designed and not built as of 2026-12-02. The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view continues inside a system, Starsector-style, on the new track U; the design is `docs/23 §4` and its milestone is RS.
+
+- **The flow** (`docs/23 §4.1`). The hyperspace view will be drawn in 3D with its rules unchanged. At a system's edge a short emergence (≤ 1.5 s, skippable, no loading screen) will open the system in 3D at a compressed scale, where the persona's fleet flies with F1's controls. Flying to the edge or pressing *Jump* will return to hyperspace.
+- **Other fleets** (`§4.2`). Every fleet in the system will be drawn at a position given by a pure function, `realspace::pos(seed, fleet id, day, anchor)`: parked fleets orbit their anchor, arriving and leaving fleets glide between the edge and the anchor, patrols loop. The simulation will not move them. Ambient freighters will be drawn from real shipments in the inbound ring, inspect-only in this pass.
+- **The simulation piece** (`§4.3`). Only the persona's fleet will get an in-system position: two fixed-point coordinates set by a `PilotTo` command and advanced on the day tick. It is saved, so the save version goes up. `realspace::pos` is evaluated only for the persona's current system, on its moves and on day change. A hostile fleet whose sensor range covers the persona at a day boundary will move to intercept.
+- **Interactions** (`§4.4`), all commands within range: hail, dock, follow or escort, attack (C1's tactical battle), scan, salvage and visit.
+- **RTS and TB.** In RTS, flight runs with the clock. In TB the persona's real-space moves are planned in the turn and resolve at *End turn*. Only the persona flies; the player's other fleets can be watched.
+- **Order and size.** Track U's order is A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3 (`docs/23 §8`, with UF placed by `07 D304`). RS is estimated at about 1.8k lines plus 0.4k in the simulation. Its persona position and in-system evaluation get a bench row (`docs/23 §9`).
 
 ### Budget
 
@@ -817,13 +883,15 @@ The `persona.aboard` stat lets incident conditions test for the persona, so comp
 | TB | Orders queue for the next turn; incidents in the turn report | 2026-11-14 | `07 D127` |
 | Persona hooks | Persona fleet as default subject; `hyper.incident`, `hyper.sensor`, `hyper.burn`; `persona.aboard` | 2026-11-14, wired 2026-11-15 | `07 D128`, `D137` |
 | Budget and size | Nothing while closed; ≤ 0.3 ms mesh; about 1.6k LOC after the owner's call (built at +1,302) | 2026-11-14 | `07 D129`, `05 F1` |
+| Real space | The flight view continues inside a system; other fleets drawn at deterministic positions and reached through commands; only the persona's fleet holds an in-system position (save version up); on a new track U ahead of the MVP | 2026-11-28 (the owner) | `07 D296` U-2, `docs/23 §4` |
+| Operational burn | Hyperspace travel, jumps and battle burn fuel on top of upkeep; the persona's fleet burns the same way in the flight view and real space | 2026-11-28 (the owner); built 2026-11-29 | `07 D299`, `07 D290 §15` |
 
 ## Not yet built or still open
 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- The presentation pass (`07 D231`, after the MVP) puts 3D models on the map; `docs/18` lists the flight view among the places ships would be drawn in 3D. Not started. See [presentation-and-ui.md](Design-Presentation-and-ui).
+- Real space (milestone RS, `07 D296`, `docs/23 §4`) is not built as of 2026-12-02; on track U's order it follows UL. The 3D hyperspace view of `docs/23 §4.1` is part of that work. `07 D296` moved the presentation pass ahead of the MVP, reversing `07 D231` #13. See [presentation-and-ui.md](Design-Presentation-and-ui).
 - Sensor and storm-forecast techs feeding `hyper.sensor` and `hyper.incident` are listed as hooks in the tech tree rework (`07 D278`).
 
 ## Discrepancies noted
@@ -835,7 +903,8 @@ The `persona.aboard` stat lets incident conditions test for the persona, so comp
 ## Sources
 
 - 16 The flight view (all sections; the calls in §3)
-- 07 Decisions: the owner's answer to D3 (2026-11-13, top of the file), D120–D129, D134, D137, D231, D278
+- 07 Decisions: the owner's answer to D3 (2026-11-13, top of the file), D120–D129, D134, D137, D231, D278, D290 (§15, D290b as built), D296, D299, D304
+- 23 The UI/UX pass, §4 Hyperspace to real space
 - 05 Milestones: F1, M12a
 - 00 Status (F1 merge, 2026-11-15; M-QA2, 2026-11-20)
 - 01 §2.1 Hyperspace
@@ -860,7 +929,7 @@ The `persona.aboard` stat lets incident conditions test for the persona, so comp
 
 # Colonies and surfaces
 
-**Status:** built, as of 2026-11-23. Surfaces, placed districts and colonies in M4a, the economy around them in M4b, expeditions and features in M6, starbase colonies in M8b; terraforming (TF1) and planetary exploration (PX1) are designed for 1.0.
+**Status:** built, as of 2026-12-02. Surfaces, placed districts and colonies in M4a, the economy around them in M4b, expeditions and features in M6, starbase colonies in M8b; colony pacing in release 0.2.0 (2026-11-23); great works that found habitats or act on a colony in `07 D277` O1–O5 (merged 2026-11-27 to 2026-11-29); job priorities (`07 D307`, merged 2026-12-01). Terraforming (TF1) and planetary exploration (PX1) are designed and not built.
 
 A colony is a settled body with its own market, pops, jobs and a hex surface. The player develops it as a light citybuilder: districts are placed on surveyed hexes, neighbouring districts help or hurt each other, the capital's service radius decides which hexes work at full output, and zoned hexes are filled by private construction paid from the colony's wealth. Exploring the surface by expedition reveals features and raises what the colony can build.
 
@@ -879,12 +948,16 @@ A colony is a settled body with its own market, pops, jobs and a hex surface. Th
 - A habitat opens with 1 worker pop moved from an own colony in the system. As built, the donor is the lowest-id own colony in the system with a pop to spare (`07 D25`); see Discrepancies noted.
 - Stations exploit deposits without pops; they belong to [Starts and exploration](Design-Starts-and-exploration).
 
+### Great works and colonies
+
+Several great works found a habitat colony through the `habitat` hook: the Hanging Garden and the Cloudhold around a body with no colony, the Crown City on a planet of size 8–30 (+6 housing, +2 amenities and +1 building slot on its habitat), the Giant's Hearth on a gas giant, and the Ringworld and Topopolis around a star (`07 D277`). A multi-stage habitat work founds its habitat with its first stage (fixed 2026-11-28; the Ringworld had put its housing on the starbase colony). Others act on a colony the builder already holds: the Atmospheric Processor (+3 housing, +10% growth), the Soletta (+2 housing, +10% growth), the Skyhook (+0.1 accessibility), the Granary Ring (no food spoilage, a 180-day food buffer), the Second Sky (housing, a building slot and +25% City and Industrial caps a quadrant, colony pops −10% at the last) and the Psionic Singularity on a colony of 120+ pops. Seated works follow their colony when it is captured (`07 D277` O5, merged 2026-11-29). The full list, with sites, bills and stages, is on [Megastructures](Design-Megastructures).
+
 ### Founding by colony ship
 
 - A colony ship is built only in a system with an own starbase, from that system's stock by the local rule (`07 D39`): 120 alloys plus a cargo of 50 food, 20 goods, 100 ore and 50 alloys, 120 days. It is consumed on arrival at a body in an owned or unclaimed system.
 - On a habitable body it founds a surface colony with Capital I; on any other body, a domed colony with a Dome Core. Either way the colony starts with 1 worker pop of the ship's species, the centre ring surveyed, the cargo as its market stock and all policies `auto`.
 - In an unclaimed system the colony ship also founds the size-1 starbase at 75 influence (`07 D40`). New colonies fill by migration from the empire's own colonies: "colonies are settled, not bred" (`01 §6.2`).
-- **The founding gate** (`07 D273`, built 2026-11-21, every empire). Ordering a colony ship needs the empire's pops ≥ R(n), where n counts its planetary colonies (starbases aside) plus colony ships flying or queued. R(n) = `colonyStep` × m(m + 1)/2 × `empire.colonyPops`, with m = max(0, n + 1 − `colonyFree`). Content ships `colonyFree` 10 and `colonyStep` 16 (the draft's 8 was raised after host runs). The gate is checked when the ship is ordered, so a ship in flight is never stranded, and it moves no pops. The order greys out with "needs N pops (has M)". Mitigations (techs, the ringworld, the matrioshka brain, a ruler trait, persona skills) are listed on [Pops and society](Design-Pops-and-society#civil-upkeep-per-pop).
+- **The founding gate** (`07 D273`, built 2026-11-21, every empire). Ordering a colony ship needs the empire's pops ≥ R(n), where n counts its planetary colonies (starbases aside) plus colony ships flying or queued. R(n) = `colonyStep` × m(m + 1)/2 × `empire.colonyPops`, with m = max(0, n + 1 − `colonyFree`). Content ships `colonyFree` 10 and `colonyStep` 16 (the draft's 8 was raised after host runs). The gate is checked when the ship is ordered, so a ship in flight is never stranded, and it moves no pops. The order greys out with "needs N pops (has M)". Beside the gate, a sprawling empire pays a civil upkeep per pop; the empire panel shows the gate and the upkeep, and the player is warned two colonies ahead (release 0.2.0 notes, "Colony pacing"). Mitigations for both (techs, the ringworld, the matrioshka brain, a ruler trait, persona skills) are listed on [Pops and society](Design-Pops-and-society#civil-upkeep-per-pop).
 - **Food-supply resilience** (`07 D274`, built 2026-11-21). For any site, R = 1 if an own market in its system makes a daily food surplus, else min(1, accessibility × `importCapMul`) while the best route lands at least `landFloor` (0.5), else 0. The colony-ship target and the Colonize button show "Food supply: imports land N% of demand" with its terms; it informs and refuses nothing for the player. The AI scores sites × (1 − 0.5 × (1 − R)) and vetoes a site with R < 1 and no farmland.
 - **The food buffer** (`07 D274`, every empire, on by default for the player): on a colony's monthly governor timer, a market that makes less food than it uses, whose imports cannot land its demand (access × `importCapMul` under `governor.bufferMargin` 1.1) or which is starving (30-day food satisfaction under 0.5), and whose food stock plus inbound is under 60 days of demand, buys food on the spot market up to 90 days. It also tops up the system's starbase market. It is switched off per colony by the food row's Forbid import.
 
@@ -950,7 +1023,7 @@ Districts are placed, not counted; buildings stay in slots. A district occupies 
 | City | +1 housing per adjacent City (max +3); −1 amenity per adjacent Industrial, Mining, Gas or Crystal; +1 amenity per adjacent Park (+2 when the park is forest, wetland or ocean) |
 | Gas, Crystal | none |
 
-Jobs of a district type scale by the mean yield modifier of that type's districts. The tech Urban Planning (engineering tier 1) multiplies every bonus by +50% (`adjacency.scale`).
+Jobs of a district type scale by the mean yield modifier of that type's districts. Which jobs fill first is set by job priorities (off, low, normal, high; empire-wide with per-colony overrides, `07 D307`, merged 2026-12-01); see [Pops and society](Design-Pops-and-society#jobs-and-job-filling). The tech Urban Planning (engineering tier 1) multiplies every bonus by +50% (`adjacency.scale`).
 
 **Service.** The capital serves every hex within radius 2 (Capital II 3, Capital III 4); the tech Mass Transit (engineering tier 2) adds +1. A served City extends service to its neighbours (a flood fill on change). An unserved district yields −25% and takes no housing adjacency. Domes and habitats are always served.
 
@@ -1025,10 +1098,12 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 | Founding gate | Pops needed for the next colony rise past ten planetary colonies; ships at `colonyStep` 16 | 2026-11-21 | `07 D273` |
 | Supply resilience | Food-supply resilience weighs site choice; AI veto; food buffer as the backstop | 2026-11-21 | `07 D274` |
 | Terraforming placement | Left to TF1, not built as `01 §5.7`'s stopgap in M19 | 2026-11-23 | `07 D283` |
+| Great works' identities | The Hanging Garden and the Soletta take terraforming roles when TF1 is built; the Crown City a building slot on its habitat | 2026-11-26 | `07 D292` |
+| Job priorities | Player-set priorities, four levels, every job normal by default; the AI keeps the defaults until `D308` | 2026-11-30 (built 2026-12-01) | `07 D307` |
 
 ## Not yet built or still open
 
-- **Terraforming (TF1, 1.0, ≈ 1.8k LOC).** The design that will replace `01 §5.7`'s single class swap (2,000 credits + 200 gas, 1,800 days) is `docs/17 §3.6`: four parameters (temperature, atmosphere, hydrosphere, biosphere) from which the climate class is derived; projects that move one parameter at a time over years with physical inputs (machine tools, gas, hauled ice, exotic matter late) and energy; side effects such as a runaway greenhouse or melt-flooding of low hexes, with a chance rather than a certainty; habitability per species as a function of the parameters; gas giants terraformable late. Hexes will re-roll their terrain for the derived class while surveyed state and features persist. Milestone placement is the spec session's.
+- **Terraforming (TF1, 1.0, ≈ 1.8k LOC).** The design that will replace `01 §5.7`'s single class swap (2,000 credits + 200 gas, 1,800 days) is `docs/17 §3.6`: four parameters (temperature, atmosphere, hydrosphere, biosphere) from which the climate class is derived; projects that move one parameter at a time over years with physical inputs (machine tools, gas, hauled ice, exotic matter late) and energy; side effects such as a runaway greenhouse or melt-flooding of low hexes, with a chance rather than a certainty; habitability per species as a function of the parameters; gas giants terraformable late. Hexes will re-roll their terrain for the derived class while surveyed state and features persist. As of 2026-12-02 TF1 is not built and has no milestone date: `07 D283` (2026-11-23) took terraforming out of M19 and left it to TF1, and `docs/17` orders TF1 after SP1, CV1, DX1, LR1 and TT1. Two great works wait for it: the Hanging Garden will be the biosphere source for terraforming the body below, and the Soletta's mirror and shade upgrades will drive `docs/17 §3.6`'s temperature projects (`07 D292`, `D277`).
 - **Planetary exploration (PX1, 1.0, ≈ 2.0k LOC).** Expedition teams (a leader, a companion or the persona in person) will crawl hidden hexes on timers, finding rated resource nodes that boost districts, relics usable as items or planet bonuses, treasure caches, and dangers that hook into ground combat (`docs/17 §3.7`).
 - **The private sector's scope.** Private wealth is spent only on zoned construction in MVP.
 - **Per-colony tax override** and tiered or species-specific buildings are 1.0.
@@ -1047,7 +1122,8 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 - 01 §5 Planets and planetary exploration, especially §5.3, §5.5 and §5.8
 - 01 §10.1 Hulls (colonisation)
 - 01 §17 Automation defaults
-- 07 decisions: `D7`, `D20`, `D25`, `D29`, `D33`, `D35`, `D39`, `D40`, `D92`, `D100`, `D102`, `D162`, `D230`, `D242`, `D264`, `D273`, `D274`, `D283`
+- 07 decisions: `D7`, `D20`, `D25`, `D29`, `D33`, `D35`, `D39`, `D40`, `D92`, `D100`, `D102`, `D162`, `D230`, `D242`, `D264`, `D273`, `D274`, `D277`, `D283`, `D292`, `D307`
+- Release 0.2.0 notes (colony pacing)
 - 09 §4 Colonies as mild citybuilders
 - 17 §3.6 Terraforming, §3.7 Planetary exploration
 - 15 D92
@@ -1071,15 +1147,15 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 
 # Pops and society
 
-**Status:** built, as of 2026-11-23. Cohorts, jobs, happiness, migration, skill and taxation in M4b (`07 D24`, `D26`–`D28`); the per-colony stagger in HP1; halt growth in M-DEFICIT; civil upkeep with `07 D273`; party politics on cohorts in FC1. Ethics drift and Stellaris's eight ethics are designed for 1.0 (M15's remainder, CV1).
+**Status:** built, as of 2026-12-02. Cohorts, jobs, happiness, migration, skill and taxation in M4b (`07 D24`, `D26`–`D28`); the per-colony stagger in HP1; halt growth in M-DEFICIT; civil upkeep with `07 D273`; party politics on cohorts in FC1; robots and synthetics in SY1 (`07 D289`; SY1a merged 2026-11-26, SY1b 2026-11-27); Stellaris's eight ethics and ethics drift in M15a and M15b (`07 D301`; merged 2026-11-29 and 2026-11-30); player-set job priorities (`07 D307`; merged 2026-12-01). Genemodding (`07 D286`, GM1–GM4) is designed and not built.
 
-Population is held as fractional cohorts per colony, species and stratum rather than as individual pops. Cohorts are born and die as two separate flows, fill jobs by stratum, consume a basket that responds to prices, grow happier or unhappier toward a target, learn skill by working, migrate by gravity across hyperspace, and earn income that the state taxes and that builds the colony's private wealth. These are the levers through which the player's policies reach output, growth and stability.
+Population is held as fractional cohorts per colony, species and stratum rather than as individual pops. Cohorts are born and die as two separate flows, fill jobs by stratum, consume a basket that responds to prices, grow happier or unhappier toward a target, learn skill by working, migrate by gravity across hyperspace, and earn income that the state taxes and that builds the colony's private wealth. Two machine strata, robots and synthetics, work beside them. These are the levers through which the player's policies reach output, growth and stability.
 
 ## How it works
 
 ### Cohorts and strata
 
-A cohort is `{ planet, species, stratum, count: float, happiness: 0–100, skill: 0–1, ethics: float[8] }`. Strata are **worker**, **specialist** and **ruler** (1.0 adds slave and robot). A planet typically has 3–9 cohorts. A cohort's ethics vector is set at creation as `0.7 × empireVec + 0.3 × speciesVec` and does not change in MVP. Cohorts that exist at game start have skill 0.5. When pops join a cohort (births, promotion, migration) its happiness, skill and ethics become the count-weighted means. No per-pop entity exists anywhere (`07 D14`: fractional cohorts).
+A cohort is `{ planet, species, stratum, count: float, happiness: 0–100, skill: 0–1, ethics: float[8] }`. The organic strata are **worker**, **specialist** and **ruler**; SY1 appended **robot** and **synthetic** as indices 3 and 4 of `strata.json` (`07 D289`; see [Robots and synthetics](#robots-and-synthetics-built)). A slave stratum is named for 1.0 in `01 §6.1` and is not built. A planet typically has 3–9 cohorts. A cohort's ethics vector is set at creation as `0.7 × empireVec + 0.3 × speciesVec` and then drifts monthly (M15b; see [Ethics on cohorts](#ethics-on-cohorts)). Cohorts that exist at game start have skill 0.5. When pops join a cohort (births, promotion, migration) its happiness, skill and ethics become the count-weighted means. No per-pop entity exists anywhere (`07 D14`: fractional cohorts).
 
 If the cohorts table is full, new pops join the colony's cohort of the stratum, of any species, else any of its cohorts (`07 D175`).
 
@@ -1106,7 +1182,23 @@ starving   = foodSat < 0.5 for ≥ 90 consecutive days
 
 ### Jobs and job filling
 
-Jobs come from districts, buildings and the capital; each has a stratum. Filling runs for a colony whenever its jobs or pops change. Order: ruler jobs → specialist → worker; within a stratum by job priority (player-adjustable −1 / 0 / +1, default from designation), then in `jobs.json` order. A job is listed after every job of its stratum that makes one of its inputs, so producers fill ahead of their consumers (`07 D266`; `datacheck` enforces it).
+Jobs come from districts, buildings and the capital; each has a stratum. Filling runs for a colony whenever its jobs or pops change. Order: ruler jobs → specialist → worker; within a stratum by job priority (below), then in `jobs.json` order. A job is listed after every job of its stratum that makes one of its inputs, so producers fill ahead of their consumers (`07 D266`; `datacheck` enforces it). Machine strata fill after the organic ones (robots first in robot-flagged jobs under Full Automation; see [Robots and synthetics](#robots-and-synthetics-built)).
+
+**Job priorities** (`07 D307`, the owner's call "Player-set priorities", 2026-11-30; built on track M, merged 2026-12-01; the controls by track U, merged 2026-12-01). Track M had found that content order left admin offices unstaffed whenever specialists ran short.
+
+| Level | Meaning |
+|---|---|
+| 0 off | the job is never staffed, by organics or machines |
+| 1 low | |
+| 2 normal | every job's content default (`jobs.json` `priority`, datacheck 0–3) |
+| 3 high | |
+
+- The player sets a level empire-wide and may override it per colony, through `SetJobPriority { colony, job, priority }`; the command marks the touched colonies' jobs dirty, so the change takes effect at the next daily fill. The state stores each level plus one, with 0 meaning "inherit": a colony inherits its empire's level, and the empire the content's.
+- Fill walks a cached order: high to low, within a level the designation's jobs first, then content order, then id. The cache is dropped by the command and on load, never rebuilt per tick, and is not saved or hashed. Save v56 holds the levels.
+- **Government jobs at high by default was tried and dropped** on 2026-11-30: it failed the year-3 balance box on all 8 seeds because early specialists went to bureaucrats instead of researchers.
+- **The AI sets no priorities** as of 2026-12-02 (the spec session's call, 2026-12-01): every AI empire keeps the content defaults. A rule raising government jobs over 0.95 of the admin capacity was built and dropped; it starved producer jobs and raised the AI-plan row to 407 µs against its 315 µs tripwire. When the AI changes priorities is `07 D308`'s forecast (track P), not built.
+- **The controls:** a picker on each planet Jobs row (the colony override; "Empire's" clears it) and a collapsed "Job priorities" grid on the Empire screen, government jobs first. An "Offices unstaffed (N)" top-bar chip shows while sprawl is over the admin cap and government jobs stand open (`07 D307`, `docs/23 §8`).
+- **RTS and TB:** identical.
 
 | Mechanic | Rule (per 30 days, applied daily) |
 |---|---|
@@ -1199,7 +1291,8 @@ job output × (1 + (0.25 + Σ pop.skill_output) × (skill − 0.5))     // 0.875
 | Meritocracy civic | `pop.skill_gain` +15%, `pop.skill_output` +0.05 |
 | Governor trait Educator | planet `pop.skill_gain` +25% |
 | Prosperity perk Guilds | a skill modifier (`01 §6.8`) |
-| 1.0: Athenaeum; Synthetic ascension | empire `pop.skill_gain` +25%; synthetic cohorts start at 0.75 |
+| Synthetics (SY1b) | synthetic cohorts start at 0.75 (`machines.synthSkill`), then learn by the organic rule |
+| 1.0: Athenaeum | empire `pop.skill_gain` +25% |
 
 Whatever the modifiers, the factor is 1.0 at skill 0.5, so the opening is unchanged.
 
@@ -1249,22 +1342,68 @@ The AI takes the same rules with no handicap; only the persona's skills are the 
 
 ### Ethics on cohorts
 
-Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over four axes: Authoritarian–Egalitarian (M15a, `07 D301` call 6), Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. In MVP the vector is static and read only for `ethicsMatch`. FC1's monthly politics day drifts each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, not ethics drift (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
+Cohorts carry an 8-vector, two poles per axis, each axis summing to 1, over Stellaris's eight ethics (`07 D230` call 1) on four axes: Authoritarian–Egalitarian (renamed from Collectivist–Individualist in M15a, merged 2026-11-29, `07 D301` call 6), Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. The vector feeds `ethicsMatch` in happiness. FC1's monthly politics day also moves each cohort toward the material bloc of the jobs it works (Mining, Logistics, Researchers, Bureaucracy, Soldiers), its unemployed share back to unaffiliated; that is bloc membership, separate from ethics (`01 §9.4`; details on [Factions and characters](Design-Factions-and-characters)).
 
-**Ethics drift (1.0, designed).** Each cohort's vector will move 1% per 30 days toward a target from lived conditions, plus +2% per 30 days toward the empire's ethics and faction propaganda:
+**Ethics drift** (M15b, merged 2026-11-30; `07 D301`). Once a month per empire, on its staggered politics day, each cohort's axis moves 0.01 toward its colony's target from lived conditions, then 0.02 of the way toward the empire's ethic point on that axis; promoted and suppressed parties pull and push their pole by 0.02. The eleven conditions (war, peace, other species, raids, research, low stability, war exhaustion, the ruler–worker gap, a universal vote, a Comfortable living standard, no suppressed party) and their leans are content in `government.json` `politics.drift`; the table and the embrace rule are on [Civilisations and species](Design-Civilisations-and-species#ethics-built). Low tax and private robot ownership left the ethic poles for FC1's owners class (`07 D301` call 6).
 
-| Condition | Pushes toward |
-|---|---|
-| Empire at war in the last 12 months | Militarist |
-| 10+ years of peace | Pacifist |
-| ≥ 25% of planet pops other species, happiness ≥ 50 | Xenophile |
-| Foreign empire occupied or raided the planet | Xenophobe |
-| Research output per pop above empire median | Materialist |
-| Low stability or recent crisis | Spiritualist |
-| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
-| Democratic authority, a high living standard, open politics | Egalitarian |
+### Robots and synthetics (built)
 
-The owner chose Stellaris's eight ethics for 1.0 (`07 D230`), so Collectivist–Individualist will become Authoritarian–Egalitarian in CV1, and `docs/19 §3.2` proposes moving the economic rows of this table out of ethics and into the blocs.
+Built in SY1 on track M (`07 D289`, the owner's ten calls, 2026-11-25): SY1a (robots, the Assembly Plant, the automation and robot-ownership policies; merged 2026-11-26, save v48) and SY1b (synthetics, machine rights, upgrades, the AI and UI, the Uprising's draw; merged 2026-11-27, save v49). Machine cohorts are keyed by their maker's empire id, so captured machines keep it and serve the new owner's policies. Every name is a placeholder for the owner.
+
+| | Robots (`robot`, index 3) | Synthetics (`synthetic`, index 4) |
+|---|---|---|
+| What | non-sapient labour; count for housing, crowding and amenities | sapient machines, after the `synthetic_minds` tech (physics · computing · tier 4) |
+| Jobs | only worker jobs flagged `robot: true` (farmer, miner, technician, gas extractor, rare miner, depot worker, crew); never clerk or soldier | worker and specialist jobs (ruler jobs under Citizenship); never robot-flagged jobs |
+| Basket per 30 days | energy 0.5, alloys 0.05; no food | energy 1.0, goods 0.25 |
+| Income | 1.2, routed by the ownership policy | 1.8 |
+| Skill | fixed at 0.5 | 0.75 at assembly, then learnt by working |
+| Happiness and politics | none (happiness weight 0) | happiness weight 1.5; a voice under Citizenship |
+| Births, wear | no births; wear 0.003 per 30 days, × 5 after 90 days unpowered | no births; wear 0.002 |
+| Migration | none; `Resettle` at 0.5 influence a machine | by the rights grade |
+
+- **Output** of machine-held jobs is × `(1 + machine.output) × esat`, so an unpowered robot idles in proportion (`07 D289` SY1a, code fact 3). A job shared by organics and machines works at the employment-weighted mean skill of all who fill it.
+- **Exemptions:** machines pay no per-pop civil upkeep (`07 D273`) and do not count toward the founding gate or the politics cohorts, except that synthetics under Citizenship count as specialists for wage and vote (`07 D289` SY1b).
+- **The Assembly Plant** (tech `robotic_workforce`, engineering · industry · tier 2): 150 alloys and 20 components, 180 days, 2 credits upkeep as built, 2 Assembler jobs (specialist). An Assembler draws 2 alloys and 0.5 components per 30 days and makes 0.25 robots per 30 days, only while its colony has an open robot job; once `synthetic_minds` is known and the grade is Servitude or higher, with no robot job open, it makes 0.15 synthetics per 30 days at 1 component each. No machine is made into unemployment. The governor builds a plant after 3 open robot-eligible jobs for 90 days with the market's energy not in deficit.
+- **`UpgradeRobots { colony, count }`** turns robots into synthetics at 1 component each.
+
+**Three policy groups** (the owner's own rules on calls 3 and 5 made two of them):
+
+| Group | Grades (default in bold) | Lock | Effect |
+|---|---|---|---|
+| `machine_rights` | Outlawed, Servitude, **Limited rights**, Citizenship | 5 years; moving up ignores it | synthetics' happiness −25 / −15 / −5 / 0; `machine.output` −0.10 / +0.10 / 0 / 0; AI exposure 0 / +0.5 / 0 / −0.5. Outlawed makes no synthetics and reverts 10% of them to robots per 30 days; Servitude routes their income as robots', sets goods × 0, allows no movement; Citizenship gives ruler jobs, migration, luxuries 0.1 and a voice |
+| `automation` | **Assisted**, Labour Protection, Full Automation | 1 year | Assisted: robots take what organics leave. Labour Protection: robots capped at 25% of flagged jobs, plants idle while organics are unemployed. Full Automation: robots first in flagged jobs, displacing organic workers into unemployment; `machine.output` +0.05 |
+| `robot_ownership` | **Owners**, State, Social Ownership | 1 year | where the robot income `R` goes: Owners taxes it and adds the rest to private wealth as any income; State takes it whole into the ledger; Social Ownership taxes it and pays the rest as a dividend that adds happiness (at most 5) and cuts the unemployment penalty by `d / dividendRef` |
+
+- **Politics:** demand rows that count only for empires holding machines. Materialist wants rights not Outlawed and Spiritualist Outlawed or Servitude; after M15a, Authoritarian demands state robots, Egalitarian social robots, and the owners class private robots (`07 D301` M15a). Labour maps to FC1's wage-earners class and Rentiers to owners (DESIGN, 2026-11-26).
+- **Opinion:** Citizenship +5 with Materialist and Xenophile empires; Outlawed −10 with Materialist ones; Labour Protection +5 with Egalitarian ones (after M15a).
+- **The AI** takes a grade by personality (industrialist and militarist Servitude, expansionist and trader Limited rights, scholar Citizenship); a Spiritualist-ruled AI takes Outlawed; an Egalitarian-ruled AI owns its robots socially and never automates fully, and an Authoritarian-ruled one owns them by the state (`07 D301` M15a). Any AI leaves Full Automation once idle workers pass 10% of its workers.
+- **M20's Machine Uprising** draws its colonies from `pops::synth_colonies`: colonies with at least 1 synthetic pop, highest synthetic share first, never the capital, at most 15% of the empire's colonies; robots never rise ([Events and crises](Design-Events-and-crises)).
+- **The Synthetic ascension path** (`07 D289 §6`, three projects converting organics into synthetics) is designed and not built; it comes with the ascension paths' milestone after SY1.
+- **RTS and TB:** assembly, wear and reverting run daily inside the pops step; the grades, `UpgradeRobots` and `Resettle` are commands; both modes alike.
+
+### Genemodding (designed)
+
+Genemodding is designed and not built (`07 D286`, the owner's gene-pool model and nine calls, 2026-11-23; phases GM1–GM4, no track assigned as of 2026-12-02). The owner replaced a sub-species draft with a pool modelled on RimWorld's genetics, "except less restrictive". Every name is a placeholder.
+
+- **The gene pool.** Each species in an empire will have one pool: its founding traits at 100% plus up to eight genes (traits from the species trait list, every trait eligible). Each gene has a **share**, the fraction of that species' pops in the empire who carry it, and its effect scales with the share; at 99.5% it is fixed at 100%. Carriers are not split into separate cohorts, so genemodding never adds a cohort. A gene, or a founding trait, can be bred out the same way (`07 D286 §2`).
+- **Propagation** ("with births and with research"), settled once a month per empire: `share += (1 − share) × (births × reach + edit)`, where `reach` is 0.25 + 0.15 per Genetics Lab (at most 1.0) and `edit` is 0 / 0.01 / 0.025 for funding Off / Standard / Intensive. Funding costs 0.05 or 0.15 society research per pop of the species per 30 days. Immigrants dilute the share with their source pool's (`§3`).
+- **Cost.** Inserting a gene is a special project of at least 120 days costing `400 × |cost| × (1 + 0.012 × techsKnown) × 1.5^over` society research, where `over` is how far complexity (the sum of positive trait costs) exceeds the baseline (species points 2, plus the negative traits' costs, plus techs). Negative traits raise the baseline, and removing one is priced as inserting a positive (`§4`).
+- **Upkeep.** Traits carry their own upkeep in food, goods, luxuries, energy (a new `pop.energy` basket line) or credits, scaled by the share; founding traits are proposed upkeep-free so openings do not move (`§5`).
+- **Access.** A new tech, `genome_mapping` (society · biology · tier 3), opens the pool, 2 genes and the Genetics Lab (two Geneticist jobs, 3 society research each); later biology techs raise the cap to 4, 6 and 8 and the baseline (`§6`).
+- **Risk and politics.** A pool over its baseline rolls once a year at 1% per point over (the owner halved the proposed 2%) for an Unstable Genome entering at 10%. A **genetic stance** policy (Banned, Therapeutic by default, Directed, Unbound; 5-year lock) sets what is allowed, and Spiritualist, Materialist and Egalitarian parties gain demands on it (`§7`).
+- **The persona's genome** follows the same baseline and cost rule: a gene takes hold at 100% after a procedure at a colony with a Genetics Lab (90 days of convalescence, 10% rejection); 1, 2 and 3 genes by tech plus one from the path; children inherit the genome and clones keep it; eight persona-only traits (`§8`).
+- **The Biological path** is three special projects (Directed Evolution, Clade Mastery, Perfected Form), as the psionic path is, with no ascension-perk slot. Its capstone is the **Worldseed**, a new Grandia work that makes barren rocky worlds in its radius (6, 10, 14 cells by stage) settle as surface colonies for the builder's species. Biological combines with Psionic; Synthetic excludes it (`§9`; [Megastructures](Design-Megastructures)).
+- **Where effects land:** as empire modifier rows scaled by `share × the species' share of the empire's pops`, as founding traits are today; habitability traits are kept per species (call 7). The AI scores every eligible trait against its needs (call 9).
+
+| Phase | Contents | Est. LOC |
+|---|---|---|
+| GM1 Gene pools | the `genepools` table, insertion and removal, the monthly settlement, funding, effect rows, upkeep keys, habitability traits, the pool screen | ≈ 800 |
+| GM2 Risk and politics | instability, the stance policy, the demands, the opinion term | ≈ 300 |
+| GM3 The persona | the persona genome, the procedure, rejection, inheritance, clones, designed children | ≈ 350 |
+| GM4 The path | three projects, path traits, the Worldseed; built with M19b | ≈ 600 |
+| AI | across the phases | ≈ 400 |
+
+The total is about 2,450 lines of Rust. Order: GM1 → GM2 → GM3 after T1, then GM4 with M19b once the Psionic (`07 D281`) and Synthetic (`07 D289`) scopes are folded (`07 D286 §14`). `07 D285 §13` asks GM1 to fold the trait vector for every people, so pops living outside their founding empire carry their traits.
 
 ### RTS and TB
 
@@ -1288,31 +1427,41 @@ Every rule above runs inside the daily tick (or its 5-day stagger) and every pla
 | Halt growth | A command for player and AI; AI food-halt parameters | 2026-11-19 | `07 D264` |
 | Job order | Producers fill ahead of their consumers | 2026-11-20 | `07 D266` |
 | Empire size paced by pops | Per-pop civil upkeep rising past ten planetary colonies, with mitigations; same rules for the AI | 2026-11-21 | `07 D273` |
+| Genemodding | A gene pool per species in an empire (shares rising with births and research, cost climbing over the baseline, per-trait upkeep), the persona's genome, a genetic stance policy, the Biological path and the Worldseed | 2026-11-23 | `07 D286` |
+| Robots and synthetics | Two machine strata keyed by maker; the Assembly Plant building only for open jobs; four machine-rights grades; automation and robot-ownership policies (the owner's own rules); the Uprising drawn from colonies with synthetics | 2026-11-25 (built 2026-11-26/27) | `07 D289` |
+| M15 ethics and drift | Authoritarian–Egalitarian by lived conditions, the old poles mapped by meaning, drift monthly per empire | 2026-11-29 (built 2026-11-29/30) | `07 D301` |
+| Job priorities | Player-set priorities, empire-wide with colony overrides, four levels, every job normal by default; the AI keeps the defaults until `D308` | 2026-11-30 (built 2026-12-01) | `07 D307` |
 
 ## Not yet built or still open
 
-- **Ethics drift** (M15's remainder, 1.0) and **Stellaris's eight ethics** with the economic rows moved to blocs (CV1, 1.0).
+- **Genemodding** (`07 D286`, GM1–GM4): no track assigned. Open for the owner (`§16`): three readings of her words (energy carried by per-trait upkeep; every trait eligible with no hard complexity cap; founding traits free of upkeep), and the names.
+- **Robots and synthetics, the rest:** the Synthetic ascension path (`07 D289 §6`); whether it combines with Psionic, whether Citizenship's synthetics may lead parties or stand in elections, and the names, all the owner's (`§12`).
+- **The AI's use of job priorities** waits for `07 D308`'s forecast (track P).
 - **Wages** (jobs paying credits per pop, floating with vacancies) and **age bins** per cohort, deferred to 1.0 (`07 D24`).
-- Slave and robot strata, migration treaties, and migration routed through the inbound ring instead of same-day arrival (1.0).
+- A slave stratum, migration treaties, and migration routed through the inbound ring instead of same-day arrival (1.0).
 - A per-colony tax override (1.0).
-- 1.0 skill hooks: the Athenaeum and Synthetic ascension (the ascension paths left M19 for a later milestone, `07 D283`).
+- 1.0 skill hook: the Athenaeum (the ascension paths left M19 for a later milestone, `07 D283`).
 
 ## Discrepancies noted
 
 - **Update cadence.** `01 §6.2`, `§6.5`, `§6.6` and `§6.8` describe births, deaths, happiness, stability, migration and skill as daily ("daily, at 1/30 of these rates"; "happiness += ... each day"); `07 D175` and `00-status` (HP1, merged 2026-11-17) say "Pop growth and happiness run per colony every 5 days; jobs stay daily". The later decision is taken as current; `01 §6` has not been updated.
 - **Migrant split.** Within `01 §6.6`, the `leavers` line's comment says "per cohort, split across the cached destinations by attract", while the prose below says a cohort "sends its leavers in one packet to the best of them" (`07 D242`). The prose and `07 D242` are taken as current.
 - **Faction term.** `01 §6.5` lists "eventMods (+ factionMod, 1.0)" as a 1.0 term, while `01 §9.4` says "FC1 replaced this sketch" with members' happiness changing by ± (approval − 50) / 5, and `00-status` records FC1 merged into `main` on 2026-11-19.
+- **Job priority levels.** `01 §6.3` still reads "player-adjustable −1/0/+1, default from designation", while `07 D307` built four levels (0 off to 3 high, every job's default 2) merged on 2026-12-01 per `00-status`.
+- **Machine strata in `01`.** `01 §6.1` still lists "(1.0: slave, robot)" and says ethics drift is 1.0, while `00-status` records SY1a and SY1b (robot and synthetic strata) merged on 2026-11-26 and 2026-11-27 and M15b (drift) on 2026-11-30.
+- **The Robots and synthetics pillar.** `docs/DESIGN.md`'s Pillars row gives the status "designed (`D289` …); `05 SY1` … on track M between M20c and M20d", while `07 D289`'s "Built: SY1a / SY1b" blocks and `00-status` record both phases built and merged (2026-11-26, 2026-11-27).
 
 ## Sources
 
 - 01 §6 Pops, strata, jobs: §6.2, §6.3, §6.4, §6.5, §6.6, §6.8
 - 01 §7.9 Taxation, private wealth and vitality, §7.3 Jobs
 - 01 §9.3 Ethics and drift, §9.4 Factions, §9.5 Government, civics, policies, edicts
-- 07 decisions: `D14`, `D24`, `D26`, `D27`, `D28`, `D33`, `D86`, `D175`, `D214`, `D230`, `D241`, `D242`, `D264`, `D266`, `D273`
+- 07 decisions: `D14`, `D24`, `D26`, `D27`, `D28`, `D33`, `D86`, `D175`, `D214`, `D230`, `D241`, `D242`, `D264`, `D266`, `D273`, `D285`, `D286`, `D289`, `D301`, `D307`, `D308`
 - 09 §1, §2, §3 (rationale for D26–D28)
 - 17 §0 The owner's calls
 - 19 §3 Macro layer
-- 05 milestones (M4b, M15), 00 status, DESIGN tracker
+- 05 milestones (M4b, M15, SY1), 00 status, DESIGN tracker (Pillars: Genemodding, Robots and synthetics; change log)
+- 23 UX pass §8 (the D307 controls)
 
 ## Related pages
 
@@ -1325,15 +1474,16 @@ Every rule above runs inside the daily tick (or its 5-day stagger) and every pla
 - [Progression](Design-Progression)
 - [Events and crises](Design-Events-and-crises)
 - [Starbases](Design-Starbases)
+- [Megastructures](Design-Megastructures)
 
 
 ---
 
 # Starbases
 
-**Status:** built, as of 2026-11-23, with stations of sections designed. Starbases as colonies, sizes and physical logistics in M8b (`07 D39`, `D40`); capture in M10 (`07 D113`, fixed by `D149`); the Starsector-style station (`07 D284`) has no milestone placed yet.
+**Status:** built, as of 2026-12-02. Starbases as colonies, sizes and physical logistics in M8b (`07 D39`, `D40`); capture in M10 (`07 D113`, fixed by `D149`); the Starsector-style station of sections in ST1 (`07 D284`, `05 ST1`), merged into main on 2026-11-24 with save v43 (`00-status.md`).
 
-Every claimed system holds one starbase, and every starbase is a small colony with its own market, housing and crew. The starbase is the claim: a system belongs to whoever owns its starbase. Its size, from 1 to 8, scales everything it does (hull, yard, docking, storage, sensors, supply, repair, freight, security, upkeep), and the larger sizes are unlocked by general construction techs. Nothing reaches a starbase except by shipment, and a base fed from its own system earns a self-sufficiency bonus.
+Every claimed system holds one starbase, and every starbase is a small colony with its own market, housing and crew. The starbase is the claim: a system belongs to whoever owns its starbase. Its size, from 1 to 8, scales everything it does (hull, yard, docking, storage, sensors, supply, repair, freight, security, upkeep), and the larger sizes are unlocked by general construction techs. Its guns come from a separately built station of sections. Nothing reaches a starbase except by shipment, and a base fed from its own system earns a self-sufficiency bonus.
 
 ## How it works
 
@@ -1357,22 +1507,21 @@ A system without a starbase is unclaimed. Outposts and the construction ship's c
 
 ### Sizes
 
-| Size | Name | Unlocked by | Upgrade cost | Days | Hull | Batteries | Yard (largest hull, slots) | Docking | Storage | Sensor | Supply range | Repair /day | Freight | Housing, crew jobs | Security | Upkeep /30 d |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Outpost | founding | (founding) | 90 | 1,000 | 0 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
-| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | 0 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
-| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | 1 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
-| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | 2 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
-| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | 3 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
-| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | 4 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
-| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | 6 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
-| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | 8 | battleship, 5 | 56 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
+| Size | Name | Unlocked by | Upgrade cost | Days | Hull | Yard (largest hull, slots) | Docking | Storage | Sensor | Supply range | Repair /day | Freight | Housing, crew jobs | Security | Upkeep /30 d |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Outpost | founding | (founding) | 90 | 1,000 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
+| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
+| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
+| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
+| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
+| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
+| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
+| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | battleship, 5 | 56 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
 
-Each size is one row of `starbases.json`. Reading the columns:
+Each size is one row of `starbases.json`. Until ST1 the table also had a Batteries column (0, 0, 1, 2, 3, 4, 6 and 8 mounts of the mass accelerator from size 1 to 8; `07 D40`); ST1 removed it, and a starbase's guns are now its station's sections (below, `07 D284`). Reading the columns:
 
 | Column | Meaning |
 |---|---|
-| Batteries | mounts of the gun battery weapon (mass accelerator); the starbase fights as a stationary ship with the size's hull and those weapons, with no armour or shields (`07 D40`) |
 | Yard | builds civilian hulls (colony ships included) at every size and military hulls up to the named class, with that many constructions in parallel; ships past the slots are accepted and wait; pirate hulls never; one upgrade at a time (`07 D40`) |
 | Docking | the starbase's fleet capacity (×3.5 since `07 D290 §12`), the capital's also 16 + tech: past it, its supported fleets pay +2% ship upkeep a ship over, repair slower and fight at lower readiness (no hard stop) |
 | Storage | the stock capacity of the starbase's own market |
@@ -1410,39 +1559,52 @@ A fleet is in supply within its supply range of a friendly starbase: readiness +
 
 ### Combat and capture
 
-- A starbase fights as a stationary ship: hull from its size, its batteries, no armour or shields. The self-sufficiency bonus raises its maximum hull and its battery damage (as readiness `100 × (1 + bonus)`) (`07 D40`).
+- A starbase fights as its core (hull from its size, no armour or shields) plus its station's standing sections (below). The self-sufficiency bonus raises the core's maximum hull and the damage it deals (as readiness `100 × (1 + bonus)`) (`07 D40`), and since ST1 the sections' hull and weapon damage too (`07 D284`).
 - **Capture** (`07 D113`, as fixed by `D149`): a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire, with its system and its starbase colony, recorded as an occupation, with hull reset to 10%. It passes only once no armed ship hostile to the captor still fights in the battle; until then it stays in the fight at one hull point. Other colonies in the system still need an invasion. Pirates destroy a base at 0 instead.
+- **Retreat at capture** (ST1, `07 D284` call 3): every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`). The station's sections are kept with their lineage and damage, and its commander leaves the post and stays with the old owner (DESIGN, ST1's autonomous call 3).
 - A starbase colony cannot be invaded; it changes hands only by capture (`07 D40`, `D113`).
 
 ### Holdings (persona-owned)
 
 A **holding** (`07 D30`) is a starbase row with `kind: Holding`, owned by the persona, not an empire starbase. As designed in `01 §10.4`: built at a free orbit by the persona's construction ship (150 alloys + 20 parts, 90 days) or leased at an empire's starbase (50 credits per 30 days, reputation ≥ 30); tiers 1–3 with 2 / 4 / 6 modules (upgrades 200 / 500 alloys); modules Hangar (stores ships, fleet cap +2), Warehouse (cargo 500 units), Workshop (repair 10% per day while docked, refit), Barracks (hire crew and armies), Trade Post (sell cargo with no tariff), Comms (+1 sensor range), Battery (defence). Pirates raid an undefended holding by the piracy rule. As built in M12a (`07 D133`): holdings in systems that are unowned, the persona's or where it is favoured, with the Warehouse and Trade Post modules only; a raider at the holding's system with no armed persona fleet there takes the piracy share a day.
 
-### Stations of sections (designed, `07 D284`)
+### Stations of sections (built, ST1)
 
-The owner's calls of 2026-11-23 move starbases toward Starsector's stations. The size ladder keeps docking, storage, yard, supply range, sensor, repair, freight, crew, security and upkeep; the batteries column will leave the table and become a separately built **station** that fights in the tactical engine as a body of sections. The implementer session's first numbers, to be corrected by the milestone's headless matchups:
+The owner's calls of 2026-11-23 moved starbases toward Starsector's stations (`07 D284`). The size ladder keeps docking, storage, yard, supply range, sensor, repair, freight, crew, security and upkeep (call 1 A). The guns left the table and became a separately built **station** that fights as a body of sections. Track M built it as ST1, merged on 2026-11-24 with save v43 and +892 lines of Rust (`00-status.md`, `07 D284`'s as-built notes).
+
+**Tiers** are a `stations` block in `starbases.json`, not a separate file (a deviation the spec session accepted, `07 D284`):
 
 | Tier | Available from | Cost | Days | Section mounts |
 |---|---|---|---|---|
-| 1 | size 2 | 150 alloys + 20 parts | 120 | 2 |
-| 2 | size 4 | 400 alloys + 60 parts | 240 | 4 |
-| 3 | size 6 | 900 alloys + 140 parts | 360 | 6 |
+| 1 | size 2 | 150 alloys + 20 components | 120 | 2 |
+| 2 | size 4 | 400 alloys + 60 components | 240 | 4 |
+| 3 | size 6 | 900 alloys + 140 components | 360 | 6 |
 
-- **The core.** The size table's hull will stay as the starbase's own hull, so capture and the self-sufficiency bonus keep their meaning. A size-1 starbase, or one with no station, will fight as the bare core.
-- **Sections.** Each mount will take a lineage, Forge, Line or Lumen (the core lineages of `13 §3`), chosen per section so one station can mix them, and a role: **weapon** (the lineage's family: kinetic and missile, mixed, energy) or **defence** (Forge heavy armour, Line armour and shield, Lumen a capacitor shield). Each section: 40 alloys + 10 parts, 60 days, upkeep 0.5 credits + 0.25 alloys per 30 days, its own hull. A destroyed section stops working and is rebuilt at the starbase's repair rate, paid in alloys. While any defence section stands, hits on the core will take 50% less.
-- **Combat.** In the tactical engine the station will be the `starbase` class core with its sections as fixed, separately targetable bodies around it, weapon sections firing all round; the fast resolver will sum the sections as weapons and effective hull. Self-sufficiency's 25% will apply to section hull and weapon damage.
-- **Capture and retreat.** Capture on defeat stays. At capture, every fleet of the losing empire in the system will take the emergency jump to its nearest own system on the same tick, and that side's part of a tactical battle ends; fleets of personas in that empire's service retreat with it, allies' fleets fight on. Captured sections keep their lineage and damage; the core resets to 10% hull. This also closes `07 D157`'s capture ping-pong.
-- **Commander.** One character slot per station: an officer applies combat skills to every section; a governor gives half their administration bonus to section rebuild speed and no combat skills. One character cannot command a station and a ship at once.
-- **AI.** The AI will build the tier its size allows on its planning day, within its budget, and fill sections in its fleet's leading lineage, half weapons and half defence.
-- **RTS and TB.** Tiers, sections and the commander change by Command at tick boundaries; capture and retreat happen in the combat tick.
-- **Save.** A version bump: existing starbases get the tier their size allows, with Line weapon sections in place of their batteries.
-- **UI.** A station panel on the starbase view: tier, mounts with lineage and role, the commander slot, every number with its modifier breakdown.
-- **AI cores** are not station items: they go to the tech tree (a researchable tech improving characters' efficiency) and to the synthetic ascension, not to the station milestone.
-- Size about 1.4k lines plus content.
+- **The core.** The size table's hull stays as the starbase's own hull, so capture and the self-sufficiency bonus keep their meaning. A size-1 starbase, or one with no station, fights as the bare core (`07 D284`).
+- **Sections.** Six kinds: Forge, Line and Lumen (the core lineages of `13 §3`), each as a weapon section or a defence section, chosen per mount so one station can mix them (call 2 A). Each costs 40 alloys + 10 components, takes 60 days and has an upkeep of 0.5 credits + 0.25 alloys per 30 days. Defence sections carry heavy hull and armour (Forge), armour and shields (Line) or shields (Lumen). While any defence section stands, the core takes `coreShare` (0.5) of a hit (`07 D284`).
+- **Weapons.** At ST1's tuning round the weapon sections carried two mass accelerators (Forge), two mass accelerators (Line), and a particle lance and a heavy laser (Lumen) (`07 D284`). The content file on 2026-12-02 gives the Line weapon section a mass accelerator and a particle lance, and its `stations.dealt` factors are all 1: the combat rework's CW1 made the factor neutral (DESIGN, 2026-11-29; `docs/24 §6.2`).
+- **Orders.** Tiers and sections are constructions (`Work::Tier`, `Work::Section`) drawn from the starbase market under local sourcing. `starbase::station_ok` checks the order: the tier its size allows, a section on a mount the tier has, and one tier and one section per mount under way at a time (`07 D284`).
+- **The fight.** In the fast resolver the core and each standing section are units; a section's armour and shields wear in a battle as a ship's do. In the tactical engine the sections are fixed, separately targetable bodies around the core. The core's half damage is one flag pair (`guard`, `guarded`) in `crates/tactics` (`07 D284`).
+- **Repair.** The starbase repair pass rebuilds sections, a destroyed one included, at the core's rate and paid in alloys; shields regenerate at the ships' 10% a day (`07 D284`).
+- **Commander.** `Command::StationCommander` takes an own hired officer, admiral or governor serving nothing else (call 4 A). The effect is skill × `officerDamage`: an officer or admiral adds it to the sections' damage, a governor adds half of it to their rebuild rate. One character cannot command a station and a ship at once (`07 D284`).
+- **The Belt Redoubt.** The great work keeps adding its battery weapons to the core, since its batteries are a structure, not the size table's (DESIGN, ST1's autonomous call 2). See [Megastructures](Design-Megastructures).
+- **AI.** `ai::stations` makes one order a plan, with nothing of its own in flight, at its largest starbases: the tier their size allows, else a section on the first empty mount, in the lineage most of its warships are, weapon and defence by turns, within the month's margin (`07 D284`).
+- **Save.** v43. `starbase::migrate` gives an older save's starbases the tier their size allows and Line weapon sections for the batteries their size had, up to its mounts. New games' starbases get the tier of their founding size, so the home Station opens at tier 1 with no sections and `01 §3`'s opening keeps its numbers (`07 D284`).
+- **UI.** The starbase panel has a station line (mounts with lineage, role and hull; the core's share), a commander dropdown, and buttons for the next tier and for each section on the first empty mount. Upkeep includes the sections (`07 D284`).
+- **Tuning.** The target was that each tier's calibration fleet wins 40–70% and loses at least 30% of its hulls when it wins (DESIGN, 2026-11-24). Over 500 seeds (win rate tactical / resolver; the fleet's losses in its wins):
+
+| Station | Matchup fleet | Win | Losses in wins |
+|---|---|---|---|
+| size 2 | 6 corvettes | 46% / 51% | 41% |
+| size 4 | 4 destroyers + 1 cruiser | 40% / 34% | 35% |
+| size 6 | 3 cruisers + 1 battleship | 55% / 51% | 14.5% |
+
+The spec session accepted size 6's measured loss: the four-ship fleet withdraws at 20% losses, so one lost ship usually turns a win into a withdrawal (`07 D284`, DESIGN 2026-11-24). These figures predate the combat rework's recalibration (CW1, `docs/24`).
+- **AI cores** are not station items: they go to the tech tree (a researchable tech improving characters' efficiency) and to the synthetic ascension (`07 D284` call 5).
 
 ### RTS and TB
 
-Founding, upgrades, ship orders and colony-ship claims are Commands applied at tick boundaries. Commodity upkeep is drawn inside the existing per-colony market pass, and the only per-starbase work outside constructions is the heap timer of its 30-day turn (`07 D40`), so both modes behave alike.
+Founding, upgrades, ship orders and colony-ship claims are Commands applied at tick boundaries. Commodity upkeep is drawn inside the existing per-colony market pass, and the only per-starbase work outside constructions is the heap timer of its 30-day turn (`07 D40`), so both modes behave alike. Station tiers, sections and the commander change by Command at tick boundaries; capture and the retreat happen inside the combat tick (`07 D284`, `05 ST1`).
 
 ## Key decisions
 
@@ -1455,10 +1617,15 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 | Capture waits for defenders | Capture only once no armed hostile ship still fights in the battle (fixes the ping-pong of `D157`) | 2026-11-16 | `07 D149` |
 | Holdings as built | Warehouse and Trade Post only; leasing, the other modules and the tier-3 upgrade not built | 2026-11-15 | `07 D133` |
 | Stations on Starsector's model | The size ladder keeps the services; batteries become a station of sections in Forge, Line or Lumen, mixed per section; capture stays and the loser's fleets in the system retreat; an officer or governor commands; AI cores to the tech tree and synthetic ascension | 2026-11-23 | `07 D284` |
+| ST1 placed | On track M after M19c, then M20 | 2026-11-23 | DESIGN change log, `07 D284` |
+| ST1's build calls | Starbases get the tier their size allows, with Line weapon sections up to their old battery count; the Belt Redoubt keeps adding batteries to the core; a captured station's commander stays with the old owner | 2026-11-23 | DESIGN change log, `07 D284` |
+| ST1's tuning | Each tier's matchup fleet wins about 40–70% and loses at least 30% of its hulls in wins; the resolver gains a per-target-class factor on a station's shots (`stations.dealt`); size 6 accepted at 14.5% losses | 2026-11-24 | DESIGN change log, `07 D284` |
+| ST1 merged | Stations of sections, save v43 | 2026-11-24 | `00-status.md` |
+| Station factor neutral | CW1 sets `stations.dealt` to 1 for every class (it now scales expected hits, not their size) | 2026-11-29 | DESIGN change log, `docs/24 §6.2` |
 
 ## Not yet built or still open
 
-- **The station milestone** (`07 D284`): designed, about 1.4k lines; the spec session is to name and place it. Until it lands, the size table with its batteries column stays as built. The implementer session's numbers (tiers, section costs, the 50% core protection, commander effects) are proposals the owner may overturn.
+- **The station numbers** (tiers, section costs, the 50% core protection, commander effects) were the implementer session's proposals; the owner may overturn any (`07 D284`). DESIGN's list of ST1's autonomous calls stands for her review.
 - **Holdings**: leasing, the Hangar, Workshop, Barracks, Comms and Battery modules, and the tier-3 upgrade into a starbase colony are not built (`07 D133`).
 - **AI cores** as a researchable tech and as synthetic-ascension persona cores belong to the tech tree (`07 D278`) and the synthetic-ascension scope, not yet built.
 - `07 D40` is among the M-calls DESIGN lists as open for the owner's review.
@@ -1467,6 +1634,7 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 
 - **Repair at a starbase.** `01 §10.3` says "hull/armour repair at shipyards (5%/d) or 2%/d at a friendly starbase"; `01 §10.4`'s size table gives repair per day of 1.5% (size 1) rising to 5% (size 8), paid in alloys, and `07 D40` built that table's rate.
 - **Victory cross-reference.** `01 §10.4` says starbase colonies do not count toward "the colony counts of the era gates (§9.6) or victory (§15)"; in `01` victory is `§14` and `§15` is "Turn-based vs real-time specifics".
+- **Stations built or designed.** `00-status.md` and `07 D284`'s as-built notes record ST1 merged on 2026-11-24. `01 §10.4` still introduces the station as "Designed, not built (`07 D284`)" and still lists the Batteries column in its size table, and DESIGN's pillar row for Starbases still reads "stations designed (`D284`), milestone not yet placed". `05 ST1` lists `01 §10.4` among the docs to be brought in line when built.
 - **Modules.** `01 §10.4` says "There are no modules and no buildings" for starbases, and the same section gives persona Holdings (also starbase rows) "2 / 4 / 6 modules". Read here as the empire starbase against the persona's holding, but the two statements sit in one section without that distinction.
 
 ## Sources
@@ -1475,7 +1643,9 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 - 07 D39, 07 D40, 07 D284; also `D30`, `D113`, `D133`, `D149`, `D157`, `D273` in the same file
 - 09 §5 Starsector-style basebuilding
 - 13 §3 Design lineages, species and civics
-- 05 milestones (M8b, M10), 00 status, DESIGN tracker
+- 05 milestones (M8b, M10, ST1), 00 status (ST1's merge), DESIGN tracker (ST1's calls and tuning, CW1's calibration)
+- 24 The combat rework (§6.2, CW1's calibration)
+- `data/content/starbases.json` (sizes and the `stations` block)
 
 ## Related pages
 
@@ -1495,9 +1665,75 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 
 # Economy and resources
 
-**Status:** built, as of 2026-11-23. The resource model shipped in E1 (merged 2026-11-14, save v20); the governor and AI economic governance in M9, the economy balance pass and the later balance rulings (`07 D100`–`D109`, `D162`, `D237`, `D264`, `D273`, `D274`).
+**Status:** built, as of 2026-12-02. The resource model shipped in E1 (merged 2026-11-14, save v20); the governor and AI economic governance in M9, the economy balance pass and the later balance rulings (`07 D100`–`D109`, `D162`, `D237`, `D264`, `D273`, `D274`); piracy at scale (`07 D291`, merged 2026-11-26), gas as a limit on navies (`07 D299`, merged 2026-11-29 and 2026-11-30) and job priorities (`07 D307`, merged 2026-12-01). The economy AI of `07 D308` (2026-12-01) is designed and not built.
 
 The economy is the game's spine (`SPEC.md` pillar 1). Every colony and starbase is a market holding physical commodities with stock, production, demand and a price; goods are always somewhere, never "in the empire". On top of the markets sits an empire ledger of non-physical numbers (credits, influence, unity, research, administrative capacity). Seventeen commodities form a production chain from raw ore, gas, food and energy up to components, machine tools, charged cells and four fuel tiers, and energy is itself a physical commodity that backs the currency. The player sees alloys on one world at a given price, a shipment arriving in three days, and a shortage stalling a shipyard elsewhere; the governor and the AI read the same markets to decide what to build.
+
+```mermaid
+flowchart LR
+    subgraph RAW["Raw: mined, grown or generated"]
+        FOOD["Food"]
+        ORE["Minerals"]
+        RORE["Rare ore"]
+        GAS["Volatiles"]
+        EXO["Exotic matter"]
+        EN["Energy"]
+    end
+    subgraph MADE["Manufactured"]
+        RM["Rare metals"]
+        AL["Alloys"]
+        CO["Components"]
+        MT["Machine tools"]
+        CG["Consumer goods"]
+        LX["Luxuries"]
+        BA["Batteries"]
+        CE["Charged cells"]
+        CF["Crude fuel"]
+        RF["Refined fuel"]
+        XF["Exotic fuel"]
+    end
+    subgraph USE["Where it goes"]
+        POPS["Pops: baskets and services"]
+        BUILD["Construction, ships, great works"]
+        FLEET["Fleets: fuel and upkeep"]
+        CR["Credits: energy backs the currency"]
+    end
+    ORE --> RM
+    RORE --> RM
+    ORE --> AL
+    RM --> AL
+    EN --> AL
+    AL --> CO
+    RM --> CO
+    AL --> MT
+    EN --> MT
+    ORE --> CG
+    EN --> CG
+    CG --> LX
+    RM --> LX
+    AL --> BA
+    RM --> BA
+    BA --> CE
+    EN --> CE
+    GAS --> CF
+    GAS --> RF
+    EN --> RF
+    EXO --> XF
+    EN --> XF
+    FOOD --> POPS
+    CG --> POPS
+    LX --> POPS
+    AL --> BUILD
+    CO --> BUILD
+    MT --> BUILD
+    CF --> FLEET
+    RF --> FLEET
+    XF --> FLEET
+    CE --> FLEET
+    EN --> CR
+```
+
+The diagram shows which goods feed which, from the job recipes in `data/content/jobs.json`; the quantities are in the tables below. Every arrow is a physical flow: the goods sit in a market's stock and move between markets only as shipments. Energy moves between systems only as charged cells.
 
 ## How it works
 
@@ -1615,6 +1851,17 @@ Four tiers in MVP (`07 D73` option A; numbers `docs/14 §4`, `01 §10.2`). Each 
 
 The tank holds units by tier and burns the preferred tier first, then down, then up; the effects follow the tier burning. Docked, a fleet refuels with its preferred tier from the market, falling back down. Fuel is a bottleneck by design: a large mid- or late-game navy needs either a strong refinery chain (volatiles plus energy) or a large energy surplus charged into cells (the owner's design note, `07 D73`). Fleet movement and supply are on [Ships and fleets](Design-Ships-and-fleets).
 
+### Gas as a limit on navies
+
+D290 merged with fuel never binding: the median Era IV empire fielded 89 capitals (12–304), held back by credits and components. The owner had said "gas should be a limiter on fleet size as well", and on 2026-11-28 she chose both of the ways offered (`07 D299`):
+
+- **A moderate upkeep tightening:** refinery and synthesizer output and capital fuel upkeep retuned so that about the top third of empires' navies meet their gas supply by Era IV. Gas giants become worth fighting over.
+- **Operational burn**, as in Starsector: moving through hyperspace, jumping and fighting burn fuel on top of upkeep, so gas also limits how far and how long a large navy can project. The AI plans fuel for its war targets and patrols. The persona's fleet burns fuel the same way.
+
+**As built (D290b, track C, merged 2026-11-29, save v53):** capital fuel upkeep 2.5 and super-capital 5.5; departures, emergency jumps and battle days burn fuel; one-way reach is capped at one tank; refiner output ×1.5. The AI sizes refiners to fleet need, chains gas, ships fuel to docking markets and refuses warships "short of fuel". The census on the merged tree: the top third of empires bind at year 125 and the middle third at year 200, refusals start from year 175, and Era IV capitals sit at a median of 141 at year 200 and 156 at year 275 (`00-status`).
+
+**D290c (track C, merged 2026-11-30):** an empire whose markets make no fuel is not refused a warship for its fuel while its navy's power is under `navy.defence` 0.5 of its threat floor (0.6× the strongest foreign fleet near home). Such an empire, with the Fuel Synthesizer unknown, buys the fuel where its yard draws it (`07 D299`, "D290c as built"). Both modes behave the same; it is AI planning only.
+
 ### Daily market resolution
 
 Every market resolves every tick in this order (`01 §7.5`, `02 §3.4`): **production → trade dispatch → arrivals and allocation → prices**. Construction draws its materials in the separate daily `construction` system. Daily quantities are the per-30-day rates divided by 30.
@@ -1684,7 +1931,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 - **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, fleet readiness falls 5 per 30 days, and after 180 consecutive days the Recession situation starts. The owner kept the −25% rule (DESIGN change log, 2026-11-17).
 - **Taxation, private wealth and vitality** (`07 D28`): tax rates Low 0.10, Standard 0.25, High 0.40, Punitive 0.60 with a one-year lock; vitality drifts toward `clamp(1 + (fairTax − taxRate), 0.5, 1.2)` with a half-life of about 3 years and multiplies every job output. Gross commerce `G = 4 × trade value` is collected at the hub (see [Trade and logistics](Design-Trade-and-logistics)). The full rules are on [Pops and society](Design-Pops-and-society).
 - **Influence:** +3 base, +0.5 per administrator, +0.5 per rivalry (max 2); spent on claims, edicts, reforms, diplomacy and hub designation; hard cap 1,000.
-- **Unity:** from bureaucrats, administrators, entertainers and monuments; spent on traditions and ascension perks.
+- **Unity:** from bureaucrats, administrators, entertainers and monuments; spent on institutions (traditions until `07 D282`'s I1, merged 2026-12-01) and ascension perks.
 - **Research:** per field, from researchers, the capital bonus, research stations and events.
 - **Administrative capacity:** base 30 plus bureaucrats, offices and tech. `sprawl = colonies × 2 + systems × 0.5 + pops × 0.1 + districts × 0.2`. Each 1% of sprawl over the cap adds 1% to tech and tradition costs and 0.5% to all upkeep.
 - **Civil upkeep** (`07 D273`, the owner's call of 2026-11-21, built): each day an empire pays `pops × u(n) ÷ 30` credits, where `u(n) = popUpkeep × max(0, n − colonyFree) × empire.popUpkeep`, with `popUpkeep` 0.01 credits a pop a month, `colonyFree` 10, and `n` the planetary colony count (starbases aside). It is booked on the sprawl row and not surcharged by sprawl. Wide costs more than tall. The founding gate that goes with it is on [Colonies and surfaces](Design-Colonies-and-surfaces); the statecraft techs, the Ringworld, the Matrioshka Brain, the `centralizer` ruler trait and the persona's administration skills reduce both.
@@ -1701,6 +1948,26 @@ Any market trades credits for goods with an off-map spot market at the local pri
 - **Draw order.** Manufacturing holds back each market's next daily construction draw, so builds rank ahead of job inputs; builds draw in a daily rotation, and a build stalled on a missing commodity yields its slot (`07 D57`).
 - **Bills carry credits** where content says so (`07 D102`): the mining district costs 10 alloys and 100 credits, since a mine billed in the ore it makes deadlocked ore-short markets.
 - **Stuck builds are cancelled** (`07 D264`): a district, building, ship or upgrade that has started drawing and made no progress for over 360 days (`budget.cancelAfter`) is cancelled by the AI for its own builds, and by the governor for the builds it ordered. The slot and hex are freed and nothing drawn is refunded (no cancel refund exists). The player's own orders are never cancelled.
+
+### Deliveries to great works and piracy at scale (P-DELIV)
+
+On 300-year runs, 30–51% of ordered builds waited over a year for stock. Every waiting great work's starbase market held none of what it waited for, while a maker elsewhere in the empire sat full on a direct route of 13–60 days. The cause was piracy saturating as the economy grew: a region's exposure grew without limit while security was capped near 1.6, so every cross-system route to a waiting market landed under half its cargo (`landFloor` 0.5) and the dispatcher refused it (`07 D291`).
+
+The owner's calls (2026-11-26, `07 D291`): option C plus the AI's response; a flatter starbase security curve (the spec session set `0.252 × size^1.2`); the best beacon in a region counts (Beacon Spire 0.5, Hyperspace Anchor 1.0). Built by track P and merged 2026-11-26:
+
+- starbase security 0.25 / 0.58 / 0.94 / 1.32 / 1.72 / 2.15 / 2.59 / 3.06 for sizes 1–8 (`starbases.json`); a size-8 hub alone holds about 510 units a month;
+- `economy.json` `lossMul` from 0.05 to 0.02 (cargo lost a day per level of piracy);
+- the AI, on its planning day, upgrades a hub starbase in a region at piracy 0.6 or more toward the top size first, and ranks a beacon first among the great works after the Kardashev gate while any of its starbases sits in such a region.
+
+Measured over eight seeds × 300 years: builds waiting over a year fell from a median of 45.8% to about 5.5–6.5%; unmet demand went from a miss on all eight seeds (median 17.4%) to holding on all eight (median 8.8%); colonies outside home at year 100 rose from 16 to 23.5 (`07 D291`, `00-status`). The cost was CPU: the owner set new lines (the Medium year-150 tick about 6.5 µs a colony, wasm 228 ticks/s), and PERF-D won part of it back. The piracy rules are on [Trade and logistics](Design-Trade-and-logistics).
+
+### Job priorities
+
+Players set which jobs fill first, at four levels (off, low, normal, high), empire-wide with per-colony overrides, through `SetJobPriority` (`07 D307`, the owner's call of 2026-11-30; sim side merged 2026-12-01, save v56; controls merged 2026-12-01); every AI job keeps the content default. The rules are on [Pops and society](Design-Pops-and-society).
+
+### The economy AI (planned)
+
+The economy AI is designed and not built (`07 D308`, the owner's direction of 2026-12-01). She asked for an AI that balances energy construction, materials and goods production and trade, and tunes job priorities ahead of projected shortages with a cheap predictive calculation. The spec session's reading: a forecast of every commodity's net flow over 6–12 months, once per AI plan, from totals the economy already keeps; three levers driven by it (job priorities through `07 D307`'s command, construction weighted by projected deficits, and trade with a cash reserve sized from the forecast); hysteresis, a cap on priority commands per plan, and reason codes. Its acceptance is an arena win against the current AI, the 8-seed balance with Type II back inside its window, and the AI-plan row inside its tripwire. Track P builds it after K-pace (the Type II regression), as AS5's economy part. Details are on [AI and victory](Design-Ai-and-victory).
 
 ### Governance: the colony governor
 
@@ -1761,6 +2028,10 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 | Producers fill first | Rare-metal producers and the battery maker ahead of their consumers in the job order; `datacheck` enforces it | 2026-11-20 | `07 D266` |
 | Empire size | A founding gate that steepens with colonies, and civil upkeep per pop rising with colony count; `colonyStep` shipped at 16. The owner declined a harsher sprawl cost (`D242`) | 2026-11-21 | `07 D273` |
 | Supply resilience | Food resilience weighs AI site choice and vetoes farmless unreachable sites; a food buffer as the backstop for every empire | 2026-11-21 | `07 D274` |
+| Piracy at scale | Option C (a starbase curve, beacons, `lossMul` 0.02) plus the AI's response; the flatter curve; the best beacon in a region counts | 2026-11-26 | `07 D291` |
+| Gas limits navies | A moderate upkeep tightening and operational burn, both | 2026-11-28 | `07 D299` |
+| Job priorities | Player-set priorities per job, four levels; the AI keeps the defaults until `D308` | 2026-11-30; amended 2026-12-01 | `07 D307` |
+| The economy AI | A forecast once per AI plan driving job priorities, construction and trade | 2026-12-01 | `07 D308` |
 
 ## Not yet built or still open
 
@@ -1773,6 +2044,9 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **A per-colony tax override** is listed for 1.0 (`01 §7.9`).
 - **Difficulty extras:** Grand Admiral's free hub and full map are not built (`07 D55`).
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
+- **The economy AI** (`07 D308`) is not built; it waits for track P's K-pace, which as of 2026-12-01 was blocked on the AI-plan bench row (`docs/daily/2026-12-01.md`).
+- **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
+- **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
 ## Discrepancies noted
 
@@ -1798,7 +2072,9 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - 01 §17 Automation defaults
 - 01 §18 Default numbers and targets
 - 05 Milestones (E1, M9, the 1.0 table)
-- 07 Decisions: `D4`, `D28`, `D33`, `D39`, `D55`, `D57`, `D58`, `D73`, `D100`–`D108`, `D162`, `D194`, `D195`, `D237`, `D242`, `D264`, `D266`, `D273`, `D274`, `D284`
+- 07 Decisions: `D4`, `D28`, `D33`, `D39`, `D55`, `D57`, `D58`, `D73`, `D100`–`D108`, `D162`, `D194`, `D195`, `D237`, `D242`, `D264`, `D266`, `D273`, `D274`, `D284`, `D290`, `D291`, `D299`, `D300`, `D307`, `D308`, `D313`
+- 00-status.md (merge records for D291, D290b, D290c, D307)
+- Daily summary, 2026-12-01
 - 14 The resource model
 - DESIGN.md (pillars, open questions, change log)
 - Research: supply diagnosis (2026-11-16)
@@ -1827,7 +2103,7 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 
 # Trade and logistics
 
-**Status:** built, as of 2026-11-23. The network, dispatcher and piracy shipped in M5 and were moved onto the hyperspace grid in M8c; physical logistics in M8b; trade fleets, subsidies and embargo, the Galactic Exchange and smuggling in M17a–d (merged 2026-11-22 to 2026-11-23); lock trade in M19a (merged 2026-11-23).
+**Status:** built, as of 2026-12-02. The network, dispatcher and piracy shipped in M5 and were moved onto the hyperspace grid in M8c; physical logistics in M8b; trade fleets, subsidies and embargo, the Galactic Exchange and smuggling in M17a–d (merged 2026-11-22 to 2026-11-23); lock trade in M19a (merged 2026-11-23). P-DELIV, piracy at scale (`07 D291`), merged 2026-11-26; the dispatch rework PERF-D merged in two parts on 2026-11-27; the Hyperspace Lock's energy draw (`07 D277` O3) merged 2026-11-28; the war-time route refresh merged 2026-11-30.
 
 Goods move between markets only by shipment. Every empire runs a hub-and-spoke trade network over the hyperspace grid, and a daily dispatcher ships surplus to deficit along it, paying freight, transit days and losses to piracy, under each market's accessibility and import cap. Nothing teleports: a construction draws only from its own system, so a remote starbase upgrade waits for its alloys to arrive. On top of the abstract network sit commercial pacts with tariffs, physical trade convoys, subsidies and embargoes, a neutral Galactic Exchange, smuggling, and gateway shortcuts. Trade is drawn on the map, so the player sees where goods flow, where pirates feed and where a blockade has cut a route.
 
@@ -1871,12 +2147,14 @@ spend     = amount × (routeDays + 2 × 2.5) × 0.05      // the corridor share 
 - **Utilisation** is the 30-day rolling share of capacity spent. The governor builds a Spaceport at the busiest market when it exceeds 80% (`01 §17`).
 - Starting capacity is 295 per 30 days (base 100, the homeworld's size-2 Station 100, Highport's Spaceport 75, two merchants 20).
 
-Starbase freight and piracy security by size (`01 §10.4`):
+Starbase freight and piracy security by size (`01 §10.4`; security from `07 D291`, 2026-11-26, the owner's flatter curve `0.252 × size^1.2`; `data/content/starbases.json`):
 
 | Size | 1 Outpost | 2 Station | 3 Starport | 4 Starhold | 5 Bastion | 6 Fortress | 7 Citadel | 8 Bulwark |
 |---|---|---|---|---|---|---|---|---|
 | Freight | 25 | 100 | 150 | 200 | 250 | 300 | 350 | 400 |
-| Security | 0.15 | 0.30 | 0.35 | 0.45 | 0.50 | 0.55 | 0.60 | 0.70 |
+| Security | 0.25 | 0.58 | 0.94 | 1.32 | 1.72 | 2.15 | 2.59 | 3.06 |
+
+Before `07 D291` the security row ran from 0.15 at size 1 to 0.70 at size 8.
 
 ### Accessibility and the import cap
 
@@ -1892,16 +2170,17 @@ accessibility = clamp(0.3 + 0.7 × (1 − daysToHub / 80) − 0.5 × maxPiracyOn
 
 Per empire, then cross-empire, each tick after production (`01 §8.3`, with `07 D164`, `D236`, `D265`, `D272`; content `economy.json` `trade`):
 
-1. **Positions.** Only markets below target or above 1.5 × target are considered. For each market and commodity: target = the policy target (default 90 × daily demand); position = stock + Σ inbound + 30 × (potential production − demand); deficit = max(0, target − position); surplus = min(stock, max(0, position − 0.5 × target)), keeping a half-target reserve and never promising unproduced goods.
+1. **Positions.** Only markets below target or above 1.5 × target are considered. A market reorders once it is 20% under target (`trade.band` 0.20, raised from 0.10 by `07 D291` B, the spec session's call), so it refills in one lot about every 18 days. For each market and commodity: target = the policy target (default 90 × daily demand); position = stock + Σ inbound + 30 × (potential production − demand); deficit = max(0, target − position); surplus = min(stock, max(0, position − 0.5 × target)), keeping a half-target reserve and never promising unproduced goods.
 2. **Push (extraction colonies).** A market with zero demand for a commodity and more than 10 in stock ships the excess to the nearest same-empire market that demands it (its hub if the hub demands it), without waiting for a deficit there. This is how a mining dome's ore reaches the homeworld every day.
 3. **Order.** Deficits are sorted by price ÷ base price, most stressed first (subsidised markets first, see below).
 4. **Candidates.** Each deficit takes up to k = 6 candidate surplus markets reachable in the network, ordered by cost per unit landed:
    ```
    cost = (0.02 × routeDays + (1 − accessibility) + (blockaded ? ∞ : 0) + 0.06 × Σ (level × days)) / landedShare
-   landedShare = Π (1 − min(1, lossMul × level × days)) over the regions crossed,  lossMul = 0.05
+   landedShare = Π (1 − min(1, lossMul × level × days)) over the regions crossed,  lossMul = 0.02
    ```
    A route landing under `landFloor` (0.5) is not used, the push included (`07 D164`). The shipment is min(deficit, surplus, source stock, the day's freight left ÷ the per-unit freight, the import cap). Stock is deducted from the source at dispatch.
-5. **Losses.** In each region crossed at piracy level p for d days the shipment loses min(1, 0.05 × p × d) of what is left (`07 D265`); the goods vanish and their value at the source price goes to the loot pool of the sector of the region's nearest system. Blockaded routes carry nothing. The remainder lands in the destination's inbound ring at slot routeDays + 1.
+   **Pooling** (PERF-D step 3, a `sim-change`, merged 2026-11-27): freight from another hub is pooled by hub and drawn from that hub's cheapest spoke first, so a deficit walks hub heads priced from stored spoke and hub-pair parts instead of pricing a route per source. The pooled dispatcher costs 11–12% less a ship call (`00-status`, DESIGN 2026-11-27).
+5. **Losses.** In each region crossed at piracy level p for d days the shipment loses min(1, 0.02 × p × d) of what is left (`07 D291`, 2026-11-26; 0.05 from `07 D265` before it); the goods vanish and their value at the source price goes to the loot pool of the sector of the region's nearest system. Blockaded routes carry nothing. The remainder lands in the destination's inbound ring at slot routeDays + 1.
 6. **Cross-empire** (after the domestic dispatch, against the partner's stocks as they stand): see commercial pacts below.
 7. **Flows** are recorded per leg (30-day rolling) for the map layer and the market screens.
 
@@ -1936,18 +2215,27 @@ Per **region** of 6 × 6 hyperspace cells (12 × 12 regions at Medium with the m
 
 ```
 exposure = (unitsThrough30d + tradeValueThrough30d) / 100     // only cargo that survives the region counts (07 D165)
-security = starbaseTerm (the best own starbase in the region; 0.15 at size 1 to 0.70 at size 8)
+security = starbaseTerm (the best own starbase in the region; 0.25 at size 1 to 3.06 at size 8, 07 D291)
          + min(0.6, 0.2 × patrollingShipsInRegion)
          + 0.1 × claimedSystems / systems
          + (an intact corridor through the region ? 0.2 : 0)
+         + the best active beacon whose radius reaches the region   // Beacon Spire 0.5 (3 cells), Hyperspace Anchor 1.0 (6)
 piracy   = clamp(piracy + (0.05 × exposure − 0.08 × security − 0.01) / 30, 0, 1)
 ```
 
-- **Loot and raiders.** Losses go to the loot pool of the sector of the region's nearest system. When a sector's pool exceeds 2,000, a system in it has piracy over 0.5 and no friendly fleet is there, `clamp(lootPool / 1,000, 1, 8)` raiders appear with stance raid, joining a raider fleet already there up to 8 ships; the pool loses 1,000 per raider (`07 D174`). Raid fleets were bounded as a bug fix after Huge galaxies grew to 58,717 pirate ships (`07 D174`).
+**Piracy at scale** (P-DELIV, `07 D291`, the owner's calls of 2026-11-26; built by track P, merged 2026-11-26). On 300-year runs, 30–51% of ordered builds waited over a year for stock. Every cross-system route to a waiting great work's market landed 0.00–0.47 of its cargo, under `landFloor`, so the dispatcher refused it. The cause was saturated piracy: a region's exposure grows with the economy without limit, while security was capped near 1.6. The owner chose option C plus the AI response (call 1), a flatter starbase curve (call 2) and the best beacon in a region counting (call 3):
+- `lossMul` 0.05 → 0.02 in the landed share and the losses;
+- the starbase security row above;
+- the best active beacon (an anchor with a `security` value) in reach of a region adds to its security. `hyper::refresh_depth` folds it into `Hyper::region_beacon` when an anchor goes active or falls to ruin, and on load; it is derived and not saved;
+- **the AI's answer** (planner only, on its planning day, `ai.json` `caps.piracyHigh` 0.6): a hub starbase in a region at that level upgrades toward the top size before its other upgrades, and while any of its starbases sits in such a region a beacon ranks first among its great works after the Kardashev gate, built at the most pirated of its largest starbases.
+
+Measured over eight seeds × 300 years (`07 D291`): builds waiting over a year fell from a median of 45.8% to about 5.5–6.5%; unmet demand fell from a median of 17.4% to 8.8%; colonies outside home at year 100 rose from a median of 16.0 to 23.5. Regions stay saturated (the saturated share of regions with traffic at year 300 went from 60% to 65%), so piracy keeps its bite as cost and loot. Twice the freight now lands, which raised the dispatcher's cost; see [Architecture and performance](Design-Architecture-and-performance).
+
+- **Loot and raiders.** Losses go to the loot pool of the sector of the region's nearest system. A pool over 2,000 drains 5% of its excess a month (`07 D288 §8`, merged 2026-11-25). When a sector's pool exceeds 2,000, a system in it has piracy over 0.5 and no friendly fleet is there, `clamp(lootPool / 1,000, 1, 8)` raiders appear with stance raid, joining a raider fleet already there up to 8 ships; the pool loses 1,000 per raider (`07 D174`). Raid fleets were bounded as a bug fix after Huge galaxies grew to 58,717 pirate ships (`07 D174`).
 - **Pirate behaviour.** Raiders engage civilian ships and weaker fleets and flee stronger ones; in raid stance they take 10% of a market's stock per 30 days; after 180 days unchallenged they found a pirate base (+0.3 to the region's piracy, once, until destroyed); after 360 days unchallenged they retire, returning 1,000 per ship to the pool.
 - **Route exposure** is Σ level × days over the regions crossed; it feeds the solver's cost and the landed share.
-- **Worked examples** (`01 §8.5`, 50 units per 30 days through one region): an unclaimed region climbs from 0 to 0.5 in about 33 months; two patrolling corvettes (security 0.4) bring 0.5 down to 0.2 in about 18 months. Inside owned space a size-1 starbase alone holds piracy flat below about 44 units per 30 days (60 with the region fully claimed), a size-2 Station below about 68 (84). Heavy hub spokes need patrols, hangars, corridors or Starholds even in owned space.
-- **Player counters:** patrol-stance fleets, starbase sizes and hangar modules, shorter spokes (more hubs), fewer trade-dependent planets. Rising piracy shows on the trade layer as red haze.
+- **Worked examples** (`01 §8.5`, 50 units per 30 days through one region): an unclaimed region climbs from 0 to 0.5 in about 33 months; two patrolling corvettes (security 0.4) bring 0.5 down to 0.2 in about 18 months. Inside owned space a size-1 starbase alone holds piracy flat below about 60 units per 30 days (76 with the region fully claimed), a size-2 Station below about 113 (129), a size-4 Starhold below about 231 and a size-8 Bulwark below about 510. An intact corridor adds about 32 units, a Beacon Spire about 80 and a Hyperspace Anchor about 160. Heavy hub spokes (several hundred units per 30 days) need developed starbases, patrols, corridors or beacons even in owned space.
+- **Player counters:** patrol-stance fleets, starbase sizes and hangar modules, beacons, shorter spokes (more hubs), fewer trade-dependent planets. Rising piracy shows on the trade layer as red haze.
 
 ### Blockade
 
@@ -1959,7 +2247,7 @@ The owner's calls of 2026-11-21 (`07 D275`), built and merged 2026-11-22:
 
 - **Routes.** `AssignTradeRoute` gives a freighter fleet (any fleet with cargo room; escorts merged into it ride along) a route between two own markets, or an own market and a pact partner's. The player picks up to three priority commodities; by default the destination's three most stressed commodities the source can spare.
 - **Loading and unloading.** Docked at the source it loads each priority's stock above half its target (the dispatcher's reserve). Docked at the destination it unloads into stock **outside the import cap and the freight allowance**, which is what a convoy is for. A convoy adds nothing to freight capacity (call 1 A; `01 §8.2`'s trade-fleet capacity term was dropped).
-- **The leg** is an ordinary fleet move with fuel, storms, intercepts and incidents. A convoy destroyed loses its cargo to the sector's loot pool.
+- **The leg** is an ordinary fleet move with fuel, storms, intercepts and incidents. A convoy destroyed loses its cargo to the sector's loot pool. A war declared or joined while fleets fly hyperspace routes planned at peace reruns `hyper::refresh` for the new side's fleets in hyperspace, so routes that cross on a cell and day intercept instead of passing through each other; the cost falls on the war's first day only (the war-time route refresh, the owner's call, track C, merged 2026-11-30; `00-status`).
 - **Cross-empire** unloading pays as the dispatcher's pact flows do (source price × the indices' ratio, no tariff cash); no pact, no route.
 - **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its lead hull's alloys. Premiums and payouts book on the ships expense row.
 - **Automation.** An idle freighter with automation on takes a route from its capital's market to an own market in another system that cannot land its demand (`07 D274`'s test). The AI builds up to two freighters (`ai.caps.tradeFleets`) while it has capped markets.
@@ -1992,7 +2280,11 @@ Built and merged 2026-11-23 (`07 D275` call 4 B):
 
 ### Hyperspace Lock trade (M19a)
 
-The owner's call of 2026-11-23 (`07 D283` call 1 A: a route shortcut, as the Mass Driver's), merged the same day. An empire's own hub pair jumps when both hubs' systems hold a Hyperspace Lock it may use (its own, or an open-borders partner's, as fleets use them) and the jump is quicker than the flown route. The jump's leg takes the gateway's days, crosses no piracy region, loses nothing, has no corridor share, and is closed by a blockade at either gate. Freight is paid on the shorter days only. It is derived at route time, with no field rebuild when a gate is built or falls. Pact routes and the Exchange's legs still fly (their hub pairs are two empires'). No AI builds a Hyperspace Lock yet (that waits for M19c).
+The owner's call of 2026-11-23 (`07 D283` call 1 A: a route shortcut, as the Mass Driver's), merged the same day. An empire's own hub pair jumps when both hubs' systems hold a Hyperspace Lock it may use (its own, or an open-borders partner's, as fleets use them) and the jump is quicker than the flown route. The jump's leg takes the gateway's days, crosses no piracy region, loses nothing, has no corridor share, and is closed by a blockade at either gate. Freight is paid on the shorter days only. It is derived at route time, with no field rebuild when a gate is built or falls. Pact routes and the Exchange's legs still fly (their hub pairs are two empires').
+
+**Energy** (`07 D277` O3, the `D292` rider; merged 2026-11-28): a Lock is shut, for fleets and trade, while its starbase market holds no energy. A fleet's crossing needs 20 energy a unit of its hull size at that market and debits it (`07 D277 §23`). The sources read do not say that a trade jump draws energy.
+
+**The AI.** M19c (`07 D283` call 5 A, merged 2026-11-23) made T2's great-works advisor rank works by the personality's need after the Kardashev gate, with gates among the works it ranks under the economy weight, so an AI may order a Hyperspace Lock (`07 D283`, M19c build record). M19's other phases moved out: the ascension paths (M19b) go to a later milestone and terraforming (M19d) to TF1 (`05` M19 row, `07 D283`). The sources read do not say how often an AI builds a Hyperspace Lock.
 
 ### Map visualisation
 
@@ -2019,13 +2311,19 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 | M17's six calls | Convoys physical only (capacity term dropped); insurance for every empire at 1.2 × expected loss; the Exchange a neutral unowned station with a 5% fee; smuggling with AI smugglers (B); three subsidy levels; embargo as `§8.7` with the AI using it | 2026-11-21 | `07 D275` |
 | Exchange as a pseudo pact partner | Members trade with the Exchange through step 5 over lossy legs (A), not an off-map spot market (B) | 2026-11-22 | `07 D275`, DESIGN |
 | Hyperspace Lock trade | A route shortcut for an empire's own hub pairs (A), not lock edges in the fields (B) | 2026-11-23 | `07 D283` |
+| AI megastructure advisor | M19c folded into T2's works advisor (need by personality, a first-stage upkeep reserve); ascension paths moved out of M19, terraforming to TF1 | 2026-11-23 | `07 D283` |
+| Piracy at scale (P-DELIV) | Option C plus the AI response: `lossMul` 0.02, a flatter starbase security curve (`0.252 × size^1.2`), the best beacon in a region counting (Spire 0.5, Anchor 1.0); `trade.band` 0.20 | 2026-11-26 | `07 D291` |
+| New CPU lines, then PERF-D | Merge D291 with new year-150 lines (6.77 µs a colony after correction) and win the cost back in a dispatch rework (PERF-D, track P) | 2026-11-26 | `07 D291`, DESIGN |
+| PERF-D pooling | Freight from another hub pooled by hub, drawn from that hub's cheapest spoke first; aimed at the D291 line, since the pre-D291 lines were out of reach | 2026-11-27 | DESIGN, `00-status` |
+| Lock energy | A Lock is shut while its market holds no energy; a fleet's crossing pays 20 energy a unit of hull size | 2026-11-28 (built) | `07 D277` O3, `D292` |
+| War-time route refresh | A war declared in transit reruns the new side's hyperspace routes so they can intercept | 2026-11-30 (built) | `00-status` (track C) |
 
 ## Not yet built or still open
 
-- **The AI builds no Hyperspace Locks** until M19c, the AI's megastructure advisor (`07 D283`), so lock trade appears only for the player in AI-only runs.
 - **AI patrols against refused routes** (R2 of `07 D265`) are kept as a later design option.
 - **Narrowing each field's pact targets** (S2 of `07 D267`) would change pact routes and is not built.
-- **A walk cut in the dispatcher** (compacting spent sources, "C2 at this scale") was proposed by track M and not built (`07 D274`); dispatch leads the design-scale Huge worst tick (see [Architecture and performance](Design-Architecture-and-performance)).
+- **The dispatcher's cost.** PERF-D (merged 2026-11-27) brought the Medium year-150 tick back to `07 D291`'s line of 6.77 µs a colony, not to the owner's original 5.09 µs or a web build at 300 ticks/s (`07 D300`). An event-driven wake for cells that shipped nothing (at most about 6% of the tick) was measured and not built (`07 D291`). A walk cut proposed by track M ("C2 at this scale", `07 D274`) is not built either.
+- **PERF-2** (`07 D300`, the owner's call of 2026-11-28) will come once the systems are final. Its first listed lever is trade dispatch driven by change instead of re-planned daily, with piracy losses applied by region. It is designed and not built.
 - **Hub food forwarding** and a **perishable stock target** are not built; long-spoke food stays a probe for the MVP (`07 D194`, `D195`).
 - **The 1.0 Freighter** (cargo 200) is listed in `01 §10.1`.
 - **Owner review still open:** the M5 calls (`07 D34`) and the M8c calls (`07 D46`) stay on DESIGN's open list.
@@ -2034,7 +2332,7 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 
 - **Do embargoes close Exchange trade?** `07 D275` call 6 A reads "also closes the target's Exchange trade with the embargoing empire and any route between them". The M17c build record in `07 D275` and the DESIGN autonomous-calls row (2026-11-23) say "embargoes leave Exchange trade alone, since its stock is pooled" (alternative listed: "embargoes closing the target's Exchange trade"). `docs/00-status.md`'s M17c merge line says "embargoes close it between the parties". Which is current is not clear from the sources; this page does not state either as the rule.
 - **Where the Exchange stands.** `01 §7.7` says "at the unclaimed system nearest the first three's capitals"; `07 D275` call 3 A and the M17c build say "the unclaimed system nearest the centroid of the first three pact-linked empires' capitals". This page follows the build record.
-- **Piracy loss weight in `01 §8.3`.** `01 §8.3` steps 3–4 still write the landed share as `Π (1 − min(1, 0.1 × level × days))` and losses as "lose min(1, 0.1 × p × d)". `01 §8.5` says losses are "`0.05 × level` per day in each region (`07 D265`)", and `data/content/economy.json` has `"lossMul": 0.05`. `07 D265` is later, so this page uses 0.05.
+- **Piracy loss weight in `01 §8.3`.** `01 §8.3` step 3 writes the landed share with 0.02, but step 4 still writes the losses as "lose min(1, 0.1 × p × d)". `01 §8.5` gives `0.02 × level` per day (`07 D291`), and `data/content/economy.json` has `"lossMul": 0.02`. This page uses 0.02.
 - **Trade fleets, subsidies and the Exchange labelled 1.0.** `01 §8.6` and `§8.7` are headed "(1.0)", `01 §7.7` says "1.0 adds a Galactic Exchange", `01 §17` lists "Trade fleets (1.0)" and `01 §10.1` says empires build the Freighter "for the 1.0 trade fleets". `docs/00-status.md` records M17a–d merged on 2026-11-22 and 2026-11-23. This page treats them as built.
 - **Hyperlanes in the spec.** `SPEC.md` pillar 2 says goods "travel along hyperlanes"; `07 D43` replaced hyperlanes with hyperspace (DESIGN: "No hyperlanes").
 - **The import cap's wording in `01 §8.2`.** It reads "Imports into a market are capped at `accessibility × 2 × demand` per day", without `07 D272`'s rule that the cap counts landed tonnage. This page states D272's rule as current.
@@ -2059,9 +2357,10 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 - 01 §10.6 Raid stance and cargo
 - 01 §17 Automation defaults
 - 05 Milestones (M5, M8b, M8c, the 1.0 table: M17, M19)
-- 07 Decisions: `D39`, `D43`, `D46`, `D55`, `D57`, `D78`, `D116`, `D164`, `D165`, `D174`, `D193`–`D195`, `D235`, `D236`, `D242`, `D265`, `D267`, `D268`, `D272`, `D274`, `D275`, `D283`
+- 07 Decisions: `D39`, `D43`, `D46`, `D55`, `D57`, `D78`, `D116`, `D164`, `D165`, `D174`, `D193`–`D195`, `D235`, `D236`, `D242`, `D265`, `D267`, `D268`, `D272`, `D274`, `D275`, `D277` (O3), `D283`, `D288` (§8), `D291`, `D292`, `D300`
 - 14 The resource model
-- 00 Status (merge records, 2026-11-21 to 2026-11-23)
+- 00 Status (merge records, 2026-11-21 to 2026-11-30)
+- 08 CPU budget §1 (the D291 lines)
 - DESIGN.md (pillars, autonomous calls, change log)
 - Research: supply diagnosis (2026-11-16)
 - Research: shortage diagnosis (2026-11-19)
@@ -2088,7 +2387,7 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 
 # Ships and fleets
 
-**Status:** built, as of 2026-11-23. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b.
+**Status:** built, with capital complements in progress, as of 2026-12-02. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b; the AI navy scale-up (`07 D290`) merged 2026-11-28, with gas limits (`07 D299`: D290b 2026-11-29, D290c 2026-11-30). Capital complements (`05 H2`, `07 D288`): H2a, H2b and H2c merged 2026-11-30 to 2026-12-01; H2d (the AI's capital lean) and H2e (the UI) are not built.
 
 Ships are known by named hulls (94 in the catalogue) while six general size classes carry the rules, in the manner of Starsector. Each hull belongs to one of six design lineages, is fitted from an ordnance-point budget with weapons, fighter wings and hull mods, and carries one ship system. Ships sail in fleets that are divided automatically into squadrons and task groups under a doctrine, supplied with fuel and readiness from starbases and support ships. The persona's own fleet is the only one fitted ship by ship; navies use designs.
 
@@ -2193,7 +2492,7 @@ A hull row holds (`13 §4`, `05 H1`): size class, lineage, role, tech unlock and
 | Hull mods | 32 | base OP 0–4; d-mods exist as mods flagged `dmod`, refused in a design (`07 D69`) |
 | Combat computers | 3 | picket, line, artillery |
 
-Weapon families follow `01 §10.1`: kinetic (high damage, low accuracy, good against armour), energy (high accuracy, good against shields), missile (long range, counterable by point defence). Each weapon has a range band, damage, cooldown in days, accuracy, tracking and penetration.
+Since CW1 (merged 2026-11-30) each weapon carries a damage type in place of its penetration values: kinetic ×1.5 against shields and ×0.6 against armour, energy the reverse, and the missile family explosive at ×1 / ×1; a few may carry `pierce` (`07 D298`). Each weapon has a range band, damage, cooldown in days, accuracy and tracking. The rework's CW3 will replace these 12 with a 125-weapon roster in `weapons.json` (designed, not built; see [combat.md](Design-Combat)).
 
 **The computer stays the hull's**, set by its role, with no computer slot (`07 D69`). In the resolver the computer type picks targets (smallest, largest, nearest in band) and the preferred band (`01 §10.3`).
 
@@ -2228,6 +2527,33 @@ Only the persona's personal fleet gets per-ship state (`07 D44`, `01 §19.1`):
 - **Templates** (`Captain::Template`) make a ship's fit an empire design with its d-mods cleared and no s-mods, which the empire's yards build like any design (`07 D135`).
 - **Officers** (M12b): a leader class `officer`, assigned to a ship of the personal fleet, with two traits that add skill. There are 2 slots plus `persona.officers` (Coordination ranks, the neural link implant). Each officer's skill adds 2% to the personal fleet's damage, spread over its ships. A lost ship frees its officer; a companion officer whose loyalty reaches 0 leaves and takes their ship (`07 D140`).
 - **Size cap.** The personal fleet holds at most `4 + renown / 50` ships; merges past it are refused (`07 D134`, `01 §19.2`).
+
+### Capital complements (H2)
+
+The owner's direction of 2026-11-24 (`07 D288`): bias the AI toward large capital ships; from the mid game, corvettes (the 18 military frigates) ride inside capitals as escorts instead of separate ships; the persona's fleet and live battles are unchanged; the goal is far fewer ship rows in big wars, against AI corvette spam. Her model is Starsector's carriers and fighter wings. "Carriers over battleships" is a fitting choice on the same capital hulls, not a class. She made ten calls the same day (`07 D288 §1`). The milestone `05 H2` was split into H2a to H2e (`05 H2`).
+
+**Built (H2a 2026-11-30, H2b and H2c 2026-12-01; save v59):**
+
+| Rule | As built | Source |
+|---|---|---|
+| Escort clamps | Component kind `escort`: `escort_clamp` (M mount, 1 frigate, 10 OP) and `escort_clamp_heavy` (L mount, 2 frigates, 20 OP), sharing the fit's OP budget with weapons | `07 D288 §10` |
+| Escort cap | cruiser 2, capital 6, super-capital 12 (`escortCap`); a design over it is refused | `07 D288 §1` call 3, `§10` |
+| State | `Ships::esc` (12 health bytes), `Designs::escort`, `Fleets::escorts`, `Ships::refit` | `07 D288 §10`, `§12` |
+| Terms | a live escort adds its design's power × its health share, its hull's credit and fuel upkeep and tank, half a ship to the docking booking, and a whole ship to patrol strength | `07 D288 §10` |
+| The switch | the tech Integrated Escorts (engineering tier 3, after nanocomposites) unlocks the clamps; the AI's auto-design fills `escortShare` (0.3–0.6 by personality) of the cap | `07 D288 §12` |
+| Conversion | on the research's tick: pickets kept (up to 3 per region), other military frigates fold into free clamps, the overflow retires for 0.5 × its hull's bill at base prices, the rest fly to a carrier within 4 cells or wait as reserves at the nearest own starbase; previewed in the tech's tooltip and reported in one notice | `07 D288 §12` |
+| A carrier dies | its escorts fight on as frigates; at the battle's end they regroup into free clamps or fly on as above | `07 D288 §11`, `§12` |
+| Refills | docked at an own yard that builds the escort hull, every empty clamp refills at the hull's build days; elsewhere in supply, one escort per 90 days from the fleet's support stock | `07 D288 §12` |
+| Pickets | after the switch a new military frigate is a picket on patrol stance, capped per region (`Reason::Cap`) | `07 D288 §12` |
+| In battle | see [combat.md](Design-Combat) (escorts worn down before the hull; real frigates in live battles) | `07 D288 §11` |
+
+Pirates keep their small hulls. The persona's fleet is exempt from the conversion and keeps frigates as real ships (`07 D288 §1` calls 7 and 8). By year 100 few AI empires research Integrated Escorts (the year-100 leader holds it on 1 of 16 seeds), so the switch mostly waits for H2d (`07 D288 §12`).
+
+**Designed, not built (H2d, H2e).** As of 2026-12-02 these parts of `07 D288` (2026-11-24) are not built (`05 H2`; `07 D288 §12`, "Not built"):
+- **H2d, the AI's capital lean:** no frigate fallback in the AI's warship pick, saving for the largest buildable hull, consolidation (idle merges, a sortie floor of 1.5 × the target's defender power, at most `1 + navy power / (8 × one capital's power)` fleets), and collecting reserves (`07 D288 §5`).
+- **H2e, the UI:** clamps and the escort design in the designer, escort pips in the fleet manager.
+- Also left from H2c: escort health repair, Mk II pirate cruisers leading pirate fleets from galactic Era III, the AI building pickets, keeping pickets to own space, the per-ship list behind the conversion notice.
+- **Stacked squadrons** wait until after H2 and a measurement of real AI navies (`07 D288 §1` call 10).
 
 ### Fleet hierarchy
 
@@ -2279,6 +2605,7 @@ Fleets cross hyperspace on routes planned at departure at the slowest ship's spe
 |---|---|
 | Tank | `10 × Σ fuelPerJump` (`tankJumps` 10), starts full, plus tankers |
 | Burn | `Σ fuelPerJump / 5` per hyperspace day, × `1 + storm` and the depth factor |
+| Operational burns (D290b) | a departure 0.25 × `fuelPerJump`, an emergency jump 1 ×, a battle day 0.05 ×; pirates take none of these (`07 D290 §15`, `D299`) |
 | Fuel upkeep | drawn from the tank daily at 1/30 of the per-30-day figure |
 | Docked top-up | every day in a system with a friendly market holding fuel stock, from that stock |
 | Short route | the route beyond the fleet's fuel at departure runs at 25% speed; a fleet that departs dry crawls the whole route (`07 D46`) |
@@ -2293,7 +2620,22 @@ Fleets cross hyperspace on routes planned at departure at the slowest ship's spe
 | Battery | charged cells | 4 | speed +15%; shield regeneration +20% |
 | Exotic | exotic fuel | 0.5 | speed +10%; damage, engines and regeneration +10% |
 
-The Logistics skill cuts the personal fleet's fuel by 10 / 20 / 30% (`hyper.burn`, `07 D134`).
+The Logistics skill cuts the personal fleet's fuel by 10 / 20 / 30% (`hyper.burn`, `07 D134`). Since D290b, `hyper.burn` (the fuel techs) cuts every fleet's use, upkeep and burns alike (`07 D290 §15`).
+
+### Gas as a limit on navies (D299)
+
+D290 merged with fuel never binding: the median Era IV empire fielded 89 capitals, held by credits and components (`07 D299`). The owner's call (2026-11-28) was **both** of two levers: a moderate upkeep tightening, so that about the top third of empires' navies meet their gas supply by Era IV while the median stays about 90–150 capitals, and Starsector-style operational burn, so that moving, jumping and fighting cost fuel on top of upkeep (`07 D299`). It was built on track C as D290b, merged 2026-11-29 (save v53), and D290c, merged 2026-11-30 (`00-status.md`):
+
+| Rule | As built | Source |
+|---|---|---|
+| Fuel upkeep | military capital 2.5 and super-capital 5.5 fuel per 30 days (D290 had set 2 and 4.5) | `07 D290 §15` |
+| Refiners | output ×1.5: refiner 3.75 fuel, Catalytic Refinery 5.25, Fuel Synthesizer 1.5 | `07 D290 §15` |
+| Burns | the operational burns in the fuel table above | `07 D290 §15` |
+| The AI's forecast | fuel and gas are budget commodities; a warship's price draws its fuel (upkeep × 1.25), and a build short of it is refused "short of fuel" | `07 D290 §15` |
+| The AI's fuel calls | an undocked fleet under a quarter of its tank docks to refuel; an attack or patrol first refuels when its tank is under the one-way reach to its target | `07 D290 §15` |
+| Minimum defence (D290c) | an empire whose markets make no fuel is not refused a warship for fuel while its navy is under 0.5 of its threat floor, and buys fuel at the yard when it cannot make it | `07 D299` |
+
+The final census (seed 1, 275 years) put Era IV capitals at a median 156 at y275 (low 24, high 357); the top third's fuel forecast reaches zero at y125 and the middle third's at y200, and "short of fuel" refuses hulls from y175 (`07 D290 §15`).
 
 ### Supply and readiness
 
@@ -2310,7 +2652,7 @@ Readiness sets battle performance: in the tactical engine, rate of fire × `0.25
 
 ### Fleet capacity and upkeep
 
-Fleet capacity is per starbase (`07 D290 §12`, the owner's call; `01 §10.4`): each starbase supports its size's docking (×3.5: 7 … 56), and the capital's starbase also `fleetCap` 16 with the empire's fleet-capacity rows. A military fleet is supported by the own starbase it is docked at, else by its home (set with `FleetHome` in the fleet manager; a new ship's fleet takes its yard). Past a starbase's capacity its fleets pay ship upkeep +2% a ship over (`overCap`, weighted by ships across the empire), repair at capacity / load and fight at readiness × max(`overFloor` 0.5, capacity / load); there is no hard stop. The fleet manager's support line shows the base's load against its capacity with the penalties on hover. The Coordination skill adds +2 / 4 / 6 empire fleet capacity, and its elite rank exempts the personal fleet from the over-capacity upkeep (`01 §19.2`). Upkeep per hull is credits and fuel per 30 days (`01 §10.1`).
+Fleet capacity is per starbase (`07 D290 §12`, the owner's call; `01 §10.4`): each starbase supports its size's docking (×3.5: 7 … 56), and the capital's starbase also `fleetCap` 16 with the empire's fleet-capacity rows. A military fleet is supported by the own starbase it is docked at, else by its home (set with `FleetHome` in the fleet manager; a new ship's fleet takes its yard). Past a starbase's capacity its fleets pay ship upkeep +2% a ship over (`overCap`, weighted by ships across the empire), repair at capacity / load and fight at readiness × max(`overFloor` 0.5, capacity / load); there is no hard stop. The fleet manager's support line shows the base's load against its capacity with the penalties on hover. An H2 escort counts as half a ship in a starbase's load (`07 D290 §12`, `D288 §10`). The Coordination skill adds +2 / 4 / 6 empire fleet capacity, and its elite rank exempts the personal fleet from the over-capacity upkeep (`01 §19.2`). Upkeep per hull is credits and fuel per 30 days (`01 §10.1`). D290 cut military upkeep for the player and the AI alike: capital / super-capital / cruiser 4 / 9 / 3 credits (from 8 / 18 / 4), with fuel halved for those classes (`07 D290 §12` call 2, `§14`); D299 later raised capital and super-capital fuel again (above).
 
 ### Fleet power
 
@@ -2319,6 +2661,19 @@ Fleet power, shown in the UI and used by the AI and pirates, is `Σ (dps × ehp)
 ### The AI's navy
 
 An AI empire that makes no components buys them at the yard within the governor's reserve and builds a warship from the bill on hand, but only at war or with its navy under half its target power, so losses are replaced (`07 D116`). Its war orders send the strongest idle fleet against the enemy system nearest its capital once its power is twice what stands there (`07 D116`; see [ai-and-victory.md](Design-Ai-and-victory)).
+
+**The navy scale-up (D290, built, merged 2026-11-28).** The owner's target (2026-11-25): "I'd expect hundreds of capital ships per empire at late game", read by the spec session as hundreds of capitals per major AI empire by the late game on Huge (`07 D290`). Her four calls (`07 D290 §12`) and the build (`§14`, save v52):
+
+| Rule | As built | Source |
+|---|---|---|
+| Navy budget | income × 6 / 12 / 20 / 26% by era × the personality's `navy` (Expansionist 0.9, Industrialist 1.0, Militarist 1.4, Trader and Scholar 0.8) × 1.5 at war, plus a term for credits hoarded above the reserve; the threat floor stays | `07 D290 §12` call 1, `§14` |
+| Mix | slots by class: capital 60%, cruiser 25%, destroyer 10%, frigate 5%; from era 3, one capital slot in 8 (Militarist 5) is a super-capital | `07 D290 §14`, `ai.json` `navy` |
+| "Major" | the top third of AI empires by income | `07 D290 §12` call 4 |
+| Throughput | each yard with a free ship slot takes one warship a plan; components are a forecast commodity of the budget (drawn from Era IV) | `07 D290 §14` |
+| Capacity | the owner's per-starbase rule (above); the AI rehomes fleets from overflowing bases, splits fleets too large for any room, orders a docking upgrade when its free capacity runs short, and orders no warship while docking is full | `07 D290 §14` |
+| Retirement | in debt, with navy upkeep over budget, it retires its weakest idle warships (`Command::FleetRetire`, no refund) | `07 D290 §14` |
+
+D290's final census (seed 1, 275 years) put Era IV capitals at a median 89 (low 12, high 304); D290b's gas rules moved that to 156 (`07 D290 §14`, `§15`). The four balance boxes of `07 D290 §8` are not built: they stay census lines until H2's AI part tunes the navy (`07 D290 §14`).
 
 ### RTS and TB
 
@@ -2340,11 +2695,17 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 | Fuel tiers | Four tiers with a preferred fuel and fallback; fuel as a real bottleneck for fleets | 2026-11-13 | `07 D73`, `D57` |
 | Calibration | The owner accepted H1's reached resolver calibration ("accept and hold"), enforced at 26 / 26 | 2026-11-13 | `07 D72` |
 | Officers per ship | Built in M12b with the companions (deferred from M12a) | 2026-11-16 | `07 D135`, `D140` |
+| Capital complements | Corvettes ride as escorts in capitals from the mid-game tech Integrated Escorts; caps 2 / 6 / 12; conversion at once with the overflow refunded; the owner's carrier-death rule; Starsector's damage and rebuild; pirates and pickets keep small hulls; the persona exempt; AI consolidation; stacked squadrons later | 2026-11-24 | `07 D288` |
+| AI navy scale-up | Navy share 6 / 12 / 20 / 26% of income by era; capital, super-capital and cruiser upkeep cut for everyone; fleet capacity per starbase (her own rule); "major" is the top third by income | 2026-11-25 | `07 D290 §12` |
+| Gas limits navies | Both a moderate upkeep tightening and operational burn | 2026-11-28 | `07 D299` |
 
 ## Not yet built or still open
 
+- **H2d and H2e** (the AI's capital lean, consolidation and reserve collection; the designer and fleet-manager UI) and the items H2c left (escort repair, Mk II pirate leads, AI pickets): designed (`07 D288`), not built as of 2026-12-02. See "Capital complements (H2)" above.
+- **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes, until H2 tunes the navy (`07 D290 §14`).
+- **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
-- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 26 points of win rate and 26 of loss share; the full bounds of `11 §2` wait for a structural resolver term that no milestone carries (`07 D72`). See [combat.md](Design-Combat).
+- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 26 points of win rate and 26 of loss share (`CAL_BOUNDS`); CW1 built the structural terms (`07 D298`), and the combat rework's CW6, not built as of 2026-12-02, aims for the full bounds of `11 §2` (`07 D298` call 12). See [combat.md](Design-Combat).
 - **Boarding capture.** Automata hulls are to be captured by Boarding (`13 §3`, `01 §19.2`); M12a registered the boarding keys as rows with no reader (`07 D134`), so exotic hulls come only from derelicts.
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
@@ -2354,8 +2715,13 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Discrepancies noted
 
+- **Weapon families in `01 §10.1`.** `01 §10.1` still reads "kinetic: high damage, low accuracy, good vs armour; energy: high accuracy, good vs shields" and lists armour and shield penetration; `07 D297` and CW1 as built (`07 D298`) make kinetic strong against shields and energy strong against armour, with the penetration fields gone. `01 §10.3` already carries CW1's shared hit. `docs/24 §8.4` lists `01 §10.1` among the docs to bring in line.
+
 - **Two squadron definitions.** `13 §5`: "Squadrons form automatically from ships of one class and lineage, 5–20 strong". `07 D72` (fleet hierarchy): "form squadrons by class and lineage, up to `squad` (20) each". `07 D65` (small tactical action): "By side and hull class in order of battle, 10 ships each" (`tactics.squad` 10). `07 D67` (large action): "Squadrons of up to 20 ships of one class" (`tactics.squadLarge` 20). The sources do not say whether the hierarchy's squadrons and the battle squadrons are meant to be the same groups.
 - **The tracker's Character row.** `docs/DESIGN.md` (Pillars, "Character") gives the persona's personal fleet, per-ship fitting and templates as "designed (M12a, M12b)", while `00-status.md` records M12a merged on 2026-11-15 and M12b on 2026-11-16. The tracker's header reads "Last updated 2026-11-13", so its row may predate the merges.
+
+- **The tracker's Ship progression row.** `docs/DESIGN.md` (Pillars, "Ship progression and count") gives capital complements as "designed (the owner's ten calls of 2026-11-24)", while `00-status.md` and `07 D288 §10`–`§12` record H2a, H2b and H2c built and merged on 2026-11-30 and 2026-12-01.
+- **An escort's weight in fleet capacity.** `07 D288 §2` calls "an escort counts as half a ship" a spec proposal, not an owner call; `07 D290 §12` and H2a as built (`07 D288 §10`) apply it. No source read records the owner confirming it.
 
 ## Sources
 
@@ -2365,9 +2731,11 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - 01 §10.4 Starbases (yards, supply range, fleet capacity)
 - 01 Game design: §19.1 (the personal fleet), §19.2 (skills)
 - 13 §2 Size classes, §3 Lineages, §4 Hulls, systems and fitting, §5 Fleet hierarchy
-- 07 Decisions: D38, D44, D45, D46, D57, D65, D69, D70, D71, D72, D73, D116, D134, D135, D140, D191
-- 05 Milestones: M8, H1, G2
-- 00 Status (M12a, M12b merges)
+- 07 Decisions: D38, D44, D45, D46, D57, D65, D69, D70, D71, D72, D73, D116, D134, D135, D140, D191, D288, D290, D299
+- 05 Milestones: M8, H1, H2 (H2a–H2e), G2
+- 00 Status (M12a, M12b, D290, D290b, D290c, H2a, H2b, H2c merges)
+- Daily summary 2026-12-01
+- `data/content/ai.json` (`navy`)
 - DESIGN.md (pillars "Ships" and "Fleets"; open questions)
 - `data/content/hulls.json` (classes, lineages, systems, components, rules) and `data/content/strings/en.json` (hull names)
 
@@ -2390,7 +2758,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 # Combat
 
-**Status:** built, as of 2026-11-23. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1; the resolver's calibration bounds are held below the original target.
+**Status:** built, with a rework in progress, as of 2026-12-02. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), on `main`; CW2 to CW6 are not built (CW2 was started on track C on 2026-12-01). Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
 
 Space battles run on two engines. Every battle the player's empire is in runs on one deterministic tactical engine, which the player can **play** (pilot a ship or command squadrons), **watch** in real time, or **simulate** headless, all three giving the same result. Every other battle runs on a fast daily resolver of range bands and stances, calibrated against the tactical engine. Small actions put up to 100 ships a side at per-ship fidelity; large actions put thousands of ships into squadrons, with a drop-in to a small action inside them.
 
@@ -2436,7 +2804,7 @@ One combat tick per day per contested system or cell (`01 §10.3`):
 
 Each ship and the starbase shoot from a stream derived from (seed, unit, tick) against the start-of-tick state, hits applied in (target, shooter, slot) order (`02`). The resolver fires every one of a unit's 16 slots (`07 D72`).
 
-**Calibration coefficients** (`hulls.json` `rules.resolver`, `07 D68`): damage 1.454, evasion 1.148, disengage 1.35 (the scaled threshold capped at 0.95), size 0.002; damage dealt by class 0.75, 1.409, 1.0, 1.274; damage taken by class 1.0, 1.73, 0.902, 1.0; the jump's loss chance 0.387; focus 0.457; and a **closing term** 4.0: a ship whose weapons cannot yet reach the day's band takes damage × `(100 / speed)^4`, so small fast hulls spend fewer exchanges under fire while they close. H1 added per-class dealt and taken for the six classes and per-lineage dealt and taken (`07 D72`); the per-class values in `hulls.json` (`tactics.classes`) are listed on [ships-and-fleets.md](Design-Ships-and-fleets).
+**Calibration coefficients** (`hulls.json` `rules.resolver`). C2 set seven coefficients (`07 D68`): damage, evasion, disengage (the scaled threshold capped at 0.95), size, the jump's loss chance, focus, and a **closing term**: a ship whose weapons cannot yet reach the day's band takes damage × `(100 / speed)^closing`, so small fast hulls spend fewer exchanges under fire while they close. H1 added per-class and per-lineage dealt and taken (`07 D72`). CW1 retuned them (`07 D298`, CW1 as built): the resolver vector is `[0.925, 0.768, 1.3171, 0, 0.387, 1.1232, 4.9401]`, with the size term `c3` fixed at 0; class dealt / taken is frigate 0.9767 / 1.5304, destroyer 0.6097 / 1.1683, cruiser 0.8736 / 0.936, capital 1.7383 / 1.3312, super-capital 2.4817 / 1.1056. The lineage factors were held at their content values (`tools calibrate --tune --hold-lineages`). H1's values (damage 1.454, evasion 1.148, disengage 1.35, size 0.002, focus 0.457, closing 4.0) no longer apply.
 
 **Repair.** `01 §10.3`'s closing line gives hull and armour repair at shipyards 5% a day or 2% at a friendly starbase. `01 §10.4`'s size table (`07 D39`, later) sets repair per starbase size, 1.5% to 5% a day, paid in alloys; that table is the current rule. Repair tenders mend 1% a day outside docks (`07 D72`).
 
@@ -2462,7 +2830,7 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
 
 **Shields and capacitor** (simplified flux, `11 §3`, `07 D65`). A ship's capacitor holds 3 × its design's shields, drawn 4% a second while shields are up and recharged 8% a second while down; emptied, it overloads for 3 s. Ships raise shields when an enemy is within long range or they took damage in the last second. There is no per-weapon flux for the player to manage. Unspent OP adds 6 shields per point (`07 D69`).
 
-**Armour.** Six 60° sectors per ship, each holding 0.4 × the design's armour; the resolver's armour formula applies per sector, and the result folds the sectors back to the design's scale (`07 D65`).
+**Armour.** Six 60° sectors per ship, each holding 0.4 × the design's armour (`07 D65`). Since CW1 the engine normalises the facing sector to the design's scale (`armour / sector`), so an intact sector presents the full rating to the shared hit (`07 D298`, CW1 as built; `docs/24 §2.2`).
 
 **Readiness and manning** (`07 D65`). Rate of fire × `0.25 + 0.75 × readiness`, accuracy × `0.5 + 0.5 × readiness`; there is no peak-performance timer (`11 §3`). A hull short of its commanders (cruiser 1, capital 2, super-capital 3) has its rate of fire, thrust and turn rate × 0.75.
 
@@ -2521,10 +2889,91 @@ The harness (`tools calibrate`) runs matched setups through both engines (`07 D6
 - 20 matchups (C2's twelve: corvette and destroyer mirrors, swarms against capitals, mixed fleets, the player's fleet against the first AI empire's; plus eight across the catalogue: every lineage, carriers, super-capitals), 500 seeds each, in open space for the tactical runs.
 - The win share is the side that holds the field; each side's loss share is ships destroyed or lost in the jump over ships at the start, counting strategic ships only (fighters are not resolver units).
 - **Bounds.** `11 §2` set ±5 points of win rate and ±10% of loss share. C2 reached 7.6 / 24.9 on twelve matchups (`07 D68`). H1, with the refit catalogue, reached 25.8 / 25.2 on twenty, where the search plateaued; the worst win-rate gap is the 20-corvette swarm against 4 destroyers and 2 cruisers (27% wins on the engine, 0% in the resolver). The owner's call (2026-11-13) was **accept and hold**: `tools calibrate` and `tools bench` enforce 26 / 26 (`CAL_BOUNDS`) (`07 D72`).
+- **After CW1** (2026-11-30): 15.0 / 21.8 points over the 20 matchups and the three stations × 500 seeds. The carrier matchup (Pyreholt and Glintcrown against two cruisers) is carried out of the bounds to CW2's fleet screen, since the resolver's fighters never die (`07 D298`, CW1 as built).
+- **After H2b** (2026-12-01): four capital-plus-complement matchups join, 24 rows in all, worst 18.0 / 22.6 within 26 / 26. A mixed complement row is carried at a 28.7-point win gap (`07 D288 §11`). On 2026-12-01 a separate merge pinned the calibration's battlefield outside both sides' supply, after main's galaxy had put it inside one side's supply and moved the resolver column to 22.3 / 31.5 (`07 D288 §12`).
+- `CAL_BOUNDS` stays at 26 / 26 through CW1 to CW5 (`docs/24 §10`). CW6 aims for ±5 / ±10 (below).
+
+### Escorts in battle (H2b)
+
+Built 2026-12-01 (`07 D288 §11`). A carrier, a cruiser or larger with frigates in escort clamps, is one resolver unit; its escort design's weapons fire once per live escort, aimed with the escort's own computer. A shot that picks a screened carrier takes its front escort, unless it is aimed by an artillery computer, which hits the hull. A lost carrier's live escorts become frigate rows of its fleet and fight on. A fleet's disengage health counts its carriers' escort hull. In the tactical engine each live escort joins as a frigate ship after its carrier and folds back into its clamp at the battle's end. The fleet rules for escorts are on [ships-and-fleets.md](Design-Ships-and-fleets).
+
+### The combat rework (`docs/24`)
+
+The owner asked to see combat's numbers beside the reference games (Stellaris 4.x, Starsector 0.98) and made four calls on 2026-11-28 (`07 D297`). She then took all thirteen recommendations of the scope's calls the same day (`07 D298`, `docs/24 §9`). The rework runs on track C after D290, in seven milestones (`docs/24 §8.1`, about 6.5k lines plus content):
+
+| Milestone | Contents | State as of 2026-12-02 |
+|---|---|---|
+| CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | built, merged 2026-11-28 |
+| CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | built, merged 2026-11-30 |
+| H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a, H2b, H2c merged 2026-11-30 to 2026-12-01; H2d and H2e not built |
+| CW2 | Statuses and synergy | not built; started on track C 2026-12-01 |
+| CW3 | The 125-weapon roster, the spinal mount | not built |
+| CW4 | The tech curve | not built |
+| CW5 | Doctrine, refits and the persona's weapon skills | not built |
+| CW6 | Recalibration | not built |
+
+Sources for the states: `00-status.md` (CW0, CW1, H2a to H2c merges), `git log main`, `docs/daily/2026-12-01.md` (CW2 started).
+
+### Damage types and armour by hit size (CW1, built)
+
+Built 2026-11-30 (`07 D298`, CW1 as built). The rules are in the resolver's "Damage" item above. In short:
+
+| Type | Against shields | Against armour | Against hull |
+|---|---|---|---|
+| Kinetic | ×1.5 | ×0.6 | ×1 |
+| Energy | ×0.6 | ×1.5 | ×1 |
+| Explosive | ×1 | ×1 | ×1 |
+
+- The types replace the old `shieldPen` and `armourPen`. Before the rework, kinetic passed armour and energy passed shields, the reverse of both reference games (`07 D297`).
+- An optional `pierce` (at most 0.4, on about one weapon in ten) lets part of a hit pass shields (`07 D298` call 1).
+- Armour takes `max(Da² / (Da + Aeff), 0.15 × Da)`, with `Aeff = max(A_local, 0.05 × rating)` (`07 D297` call 2, `D298` call 2). Small guns fade against heavy plate; big guns punch through.
+- One hit function, `tactics::Rules::hit`, serves both engines (`docs/24 §10`).
+- The 12 existing weapons were typed (the missile family explosive) and re-statted to the tier 1 to 2 bases, for example laser 20, torpedo 180, mass accelerator 324, particle lance 259.
+- Precursor harmonic weapons will count as kinetic against shields and energy against armour (`07 D298` call 9); they arrive with CW3.
+
+### Statuses and synergy (CW2, designed)
+
+Designed and not built as of 2026-12-02 (`07 D298` call 8, 2026-11-28; `docs/24 §4.4`, `§8.1`). Weapons will apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses will combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also adds the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It adds `Ships::status` (4 bytes a ship) and a save version bump (`docs/24 §8.2`).
+
+### The 125-weapon roster (CW3, designed)
+
+Designed and not built as of 2026-12-02 (`07 D297` call 4, `D298` calls 6, 7 and 10, 2026-11-28; `docs/24 §4`). Weapons will move to a new `weapons.json` with 125 weapons over tiers 1 to 7 (15 / 18 / 19 / 19 / 19 / 18 / 17 by tier), 14 of them fighter wings. They fall into seventeen classes:
+
+| Group | Classes |
+|---|---|
+| Kinetic | ballistic, rail, ion |
+| Energy | beam, plasma, disruptor, arc, phase (Veil) |
+| Explosive | missile, torpedo, flak, siege, nanite (Automata) |
+| Other | fighter wing (by wing), point defence (kinetic or energy), spinal (by weapon), harmonic (Precursor, dual) |
+
+A new spinal mount, one on every capital and one or two on every super-capital, takes the spinal class: a fixed forward weapon with a 10° arc (`docs/24 §4.2`). The siege class deals ×2 against starbases and feeds bombardment. CW3 changes component indices, so it bumps the save; old designs are refitted by auto-design (`docs/24 §8.2`).
+
+### The escalating tech curve (CW4, designed)
+
+Designed and not built as of 2026-12-02 (`07 D297` call 3, `D298` calls 3 and 4, 2026-11-28; `docs/24 §3`). The owner's words: "Tier 1 can beat Tier 2 fairly often, Tier 5 would need an overwhelming numbers advantage to beat Tier 6." The targets, at equal numbers and hull budget, measured in both engines:
+
+| Step | The higher tier wins |
+|---|---|
+| 1 → 2 | about 60–65% |
+| 2 → 3 | about 70% |
+| 3 → 4 | about 80% |
+| 4 → 5 | about 90% |
+| 5 → 6 | ≥ 97%; the lower tier needs about 2.5–3× the numbers to win half the time |
+| 6 → 7 | ≥ 97%, a little gentler in numbers than 5 → 6 |
+
+The starting quality ladder is q = 1.08 / 1.15 / 1.25 / 1.40 / 1.70 / 1.60, to be tuned by `tools tiers`. Weapons will carry offence, so new guns need a refit; the `ship.armour`, `ship.hull` and `ship.shields` tech keys will carry durability at once; damage, accuracy and evasion keys stay small (call CW-4).
+
+### Doctrine, refits and the persona (CW5, designed)
+
+Designed and not built as of 2026-12-02 (`07 D298` calls 5 and 11, 2026-11-28; `docs/24 §5`). Designs will upgrade in place at the next dock for the difference in cost, with a toggle per design; the player and the AI keep their own manual designs. The AI will fit by personality packages and counter-fit on its planning day. The persona gains type mastery on Gunnery, deeper stacking on Tactics and four weapon talents, held to `07 D295`'s 55% / 70%.
+
+### Recalibration (CW6, designed)
+
+Designed and not built as of 2026-12-02 (`07 D298` call 12, 2026-11-28; `docs/24 §6`). CW6 adds 10 matchups and retunes the coefficients, aiming for `11 §2`'s ±5 / ±10 with the structural terms CW1 put in (the class armour spread, the day capacitor, the side-level withdrawal, `c3` at 0). It enforces whatever it reaches if tighter than 26 / 26, and goes back to the owner if ±5 / ±10 is not met.
 
 ### Starbases in battle
 
-A starbase fights as a stationary ship with its size's hull and its batteries (`01 §10.4`; the `starbase` class in `tactics.classes`). A starbase at hull 0 in a battle with an empire at war with its owner passes to that empire with its system and starbase colony, at 10% hull (`07 D113`), but only once no armed ship hostile to that empire still fights in the battle; until then it stays in the fight at one hull point (`07 D149`). Pirates destroy a base at 0 instead (`07 D113`). The owner's station redesign (`07 D284`) is on [starbases.md](Design-Starbases).
+A starbase fights as a stationary ship with its size's hull and its batteries (`01 §10.4`; the `starbase` class in `tactics.classes`). A starbase at hull 0 in a battle with an empire at war with its owner passes to that empire with its system and starbase colony, at 10% hull (`07 D113`), but only once no armed ship hostile to that empire still fights in the battle; until then it stays in the fight at one hull point (`07 D149`). Pirates destroy a base at 0 instead (`07 D113`). Since ST1 (merged 2026-11-24) a starbase's batteries are replaced by a station of mixed Forge, Line and Lumen sections at three tiers, which fights as a body of sections; its capture makes the loser's fleets in the system retreat, and the calibration harness has three station matchups (`07 D284`, `00-status.md`). Details are on [starbases.md](Design-Starbases).
 
 ### Battles and war
 
@@ -2553,9 +3002,9 @@ A committed battle fixture (Tiny, seed 7) writes one line per combat tick and is
 | Small action simulated, a 5-minute battle | ≤ 5 s native, ≤ 15 s web | 0.23 s (H1) |
 | Large action step, 2,000 ships | ≤ 1.5 ms native, ≤ 4 ms web | 135.1 µs / 377.4 µs (H1) |
 | Battle frame GPU, 2,000 ships, 1080p, GTX 1060 | ≤ 4 ms native | 0.071 ms p50 (C2) |
-| Resolver, 60 ships | ≤ 60 µs | 39.2 µs (H1) |
+| Resolver, 60 ships | ≤ 60 µs × calibration | 39.2 µs (H1); 45.5 µs against a line of 70 (CW1) |
 
-Measured values from `05 C2` and `05 H1`. Combat is not a candidate for `sim::par` threading (`07 D262`).
+Measured values from `05 C2`, `05 H1` and `07 D298` (CW1's bench, which also measured one tactical step at 200 ships at 53.6 / 196.7 µs). Combat is not a candidate for `sim::par` threading (`07 D262`).
 
 ### Presentation
 
@@ -2582,21 +3031,29 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 | Emergency jump | A straight 3-day jump to the nearest own system, 10% loss per ship | 2026-11-12 | `07 D46` |
 | Starbase capture | At hull 0 to an empire at war with the owner, only after the last armed defender falls | 2026-11-14, 2026-11-16 | `07 D113`, `D149` |
 | Duels | None (the owner chose C over a flagship duel in the tactical engine) | 2026-11-21 | `DESIGN.md`, `07 D219` |
+| Combat's numbers | Three damage types (kinetic against shields, energy against armour, explosive neutral); armour reduces each hit by its size; an escalating tech curve; a 125-weapon roster with synergies | 2026-11-28 | `07 D297` |
+| The rework's thirteen calls | All recommendations: 1.5 / 0.6 multipliers, a 5% armour floor, the tier targets, weapons carry offence, refits in place plus manual designs, seventeen classes, 14 wings in the 125, eight statuses, three types only, a spinal mount, the persona's weapon skills, calibration aimed at ±5 / ±10, CW1 then H2 then CW2–CW6 | 2026-11-28 | `07 D298`, `docs/24 §9` |
+| Capital complements in battle | Escorts worn down before the hull, artillery computers excepted; escorts fight as real ships in live battles | 2026-11-24 | `07 D288` |
 
 ## Not yet built or still open
 
-- **The resolver's structural term.** The full ±5 / ±10 calibration waits for a structural resolver term (battle length, or a side-level withdrawal mirroring the engine's), which no milestone carries (`07 D72`; DESIGN.md, open questions).
+- **The combat rework, CW2 to CW6** (statuses, the 125-weapon roster and spinal mount, the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), not built as of 2026-12-02. CW2 was started on track C on 2026-12-01.
+- **The resolver's structural terms.** `07 D72` left the full ±5 / ±10 calibration waiting for a structural term that no milestone carried. CW1 built the side-level withdrawal, the day capacitor and the measured class spread (`07 D298`), and CW6 is the milestone that aims for ±5 / ±10 (call CW-12). It is not built.
+- **Carried calibration rows.** The Pyreholt carrier row (to CW2's fleet screen) and H2b's mixed complement row (to H2c and CW2; H2c left its fix untaken) are outside the bounds (`07 D298`, `D288 §11`, `§12`).
+- **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in.** `07 D67` says "elite Tactics joins with M12"; the M12a record (`07 D134`) lists Tactics only as squad damage, and no source read records the drop-in through elite Tactics as built.
 - **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; no source read records the tactical flagship changing to the persona's ship.
 - **Captures and officer XP from battles.** `07 D66` left ship captures to M12's Boarding and officer XP to M11's leaders; Boarding's keys have no reader (`07 D134`), and no source read records officer XP from tactical battles.
 - **Debris salvage.** Debris is recorded per system; its salvage by a construction ship is not built (`05 M8`).
-- **Stations.** The owner's station of sections (`07 D284`) is designed, its milestone not yet placed; when built, the tactical engine and the resolver will fight it as a body of separately targetable sections and the calibration harness will add station matchups.
 
 ## Discrepancies noted
 
 - **Range bands in large actions.** The owner's answer to D5 (`07`, top, 2026-11-13): "Large fleet actions use A's range bands and stances inside C2's squadron simulation, which is kept." `07 D67` (C2 as built, 2026-11-13): "Every ship's due weapon fires at a ship of its squadron's target ... within range and within the squadron's heading arc. Every family uses the beam formula". `07 D67` and `05 C2` do not mention range bands or stances in the large action, so whether the built large action follows the D5 answer is not stated.
 - **The TB battle prompt.** `11 §2`: in TB a battle "resolves inside the turn with a prompt". `07 D66`: "The driver runs no tick while the battle waits, in RTS and in a TB turn alike; the result applies on the next tick, also inside a TB turn." `07 D94` (cited in the tracker) has auto end turn wait on a waiting battle. The two may describe the same behaviour, but `11 §2` was not updated to the as-built wording.
+
+- **The tracker's Combat row.** `docs/DESIGN.md` (Pillars, "Combat") reads "the D297 rework scoped and decided ... to build on track C after D290", while `00-status.md` records CW0 merged on 2026-11-28 and CW1 on 2026-11-30. The row predates those merges.
+- **The Line station's battery type.** `docs/24 §4` gives the Line station section an explosive L weapon; `07 D298` (CW1 as built) arms it with a mass accelerator and a particle lance, since no explosive L shell exists until CW3's siege class. Recorded there as a deviation carried to CW3.
 
 ## Sources
 
@@ -2604,9 +3061,11 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - 01 §10.4 Starbases
 - 11 §1 The owner's calls, §2 One core, three modes, §3 Small actions, §4 Large actions, §5 Budgets
 - 02 Architecture (daily system 5, `combat`)
-- 07 Decisions: D5 (the owner's answers of 2026-11-13 at the top), D46, D48, D57, D65, D66, D67, D68, D69, D72, D93, D112, D113, D134, D140, D149, D219, D231, D262, D284
-- 05 Milestones: M8, C1, C2, H1, G2
-- 00 Status (pass 21)
+- 07 Decisions: D5 (the owner's answers of 2026-11-13 at the top), D46, D48, D57, D65, D66, D67, D68, D69, D72, D93, D112, D113, D134, D140, D149, D219, D231, D262, D284, D288, D295, D297, D298
+- 24 The combat rework: §1 types, §2 armour, §3 tech curve, §4 roster and synergy, §5 fitting and the persona, §6 recalibration, §8 milestones, §9 the owner's calls, §10 the spec session's calls
+- 05 Milestones: M8, C1, C2, H1, H2, G2
+- 00 Status (pass 21; the CW0, CW1, H2a, H2b, H2c merges)
+- Daily summary 2026-12-01 (CW2 started)
 - DESIGN.md (pillar "Combat"; open questions; autonomous calls of 2026-11-21)
 - `data/content/hulls.json` (`tactics`, `rules.resolver`)
 
@@ -2629,9 +3088,15 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 
 # Megastructures
 
-**Status:** built, as of 2026-11-26. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4a (2026-11-28) added nine Grandia works, the Brain's Chorus and Dark Matter; O4b (2026-11-28) added the two weapons; O5 (2026-11-29, gate pending) added the four restore-only works, Grandia ruins, captured and razed works and the Ascendant state; O6 is still to come.
+**Status:** built, as of 2026-12-02. The shared model with 8 Prima and 8 Maiora works and ruins in S1, the 5 Magna works and their ruins in S2 (both 2026-11-14), Hyperspace Lock trade links in M19a and the AI's orders for great works in T2 (both 2026-11-23); eleven works took the game's own names on 2026-11-26; `07 D277`'s first phase, O1 (2026-11-27), renamed the tiers to scales, raised the registry to 128 works, made five works produce goods at a place and removed the Nicoll-Dyson Lance; O2 (2026-11-27) added the 22 Prima and Maiora works below; O3 (2026-11-28) added six Magna works and the Brain's augur; O4a (2026-11-28) added nine Grandia works, the Brain's Chorus and Dark Matter; O4b (2026-11-28) added the two weapons; O5 (merged 2026-11-29, with its seat fix the same day) added the four restore-only works, Grandia ruins, captured and razed works and the Ascendant state; O6a (the AI side) and O6b (the UI side), both merged 2026-11-30, closed `D277`'s phases (`00-status.md`).
 
-Megastructures, the great works, are large staged constructions in three scales: Prima, Maiora and Magna Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Sixty-three of them are data in `megastructures.json`: they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
+Megastructures, the great works, are large staged constructions in four scales: Prima, Maiora, Magna and Grandia Opera Astralia. The first set was inspired by the Stellaris mod Gigastructural Engineering & More; the names and identities here are the game's own. Sixty-three of them are data in `megastructures.json` (21 Prima, 19 Maiora, 11 Magna and 12 Grandia, four of them restore-only): they place by rules on stars, bodies or starbases, draw each stage's bill from their own system's markets like any construction, and act through modifier rows and a few code hooks (corridor anchors, yards, mass-driver links, habitats, the Hyperspace Lock). Ruined structures lie mostly in deep space and the abyss, guarded by automata, and can be restored at a quarter of their cost.
+
+![The great works in four scales](img/great-works.svg)
+
+The chart lists every work in `data/content/megastructures.json` on 2026-12-02 and is drawn from it by `.github/scripts/wiki_charts.py`. Three works gate the Kardashev types:
+
+![The Kardashev climb from Type 0 to Ascendant](img/kardashev.svg)
 
 ## How it works
 
@@ -2674,12 +3139,12 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | `habitat` | founds a habitat colony around the body; on a star-anchored structure, around the system's star (the Ringworld) |
 | `batteries` | adds batteries to the system's starbase |
 
-### Prima Opera Astralia (8)
+### S1's Prima works (8 of the 21 Prima)
 
 | Structure | Placement | Bill | Days | Upkeep /30 d | Effect |
 |---|---|---|---|---|---|
 | Belt Foundry | an asteroid belt, no colony | 2 stages × 400 alloys, 40 components | 240 | 3 cr a stage | 30 ore and 8 alloys a month a stage at the system's starbase market (`07 D277`) |
-| Belt Redoubt | an asteroid belt, no colony | 500 alloys, 60 components | 240 | 2 cr, 0.5 components | +0.05 piracy security and 4 batteries on the system's starbase |
+| Belt Redoubt | an asteroid belt, no colony | 500 alloys, 60 components | 240 | 2 cr, 0.5 components | +0.05 piracy security and 4 batteries on the system's starbase core, kept beside the station's sections since ST1 (DESIGN, ST1's autonomous call 2; `07 D284`) |
 | Hanging Garden | a barren, molten, toxic or frozen body, no colony | 600 alloys, 60 components, 200 food | 300 | 3 cr | founds a habitat-like colony around the body |
 | Atmospheric Processor | a planet with an own colony | 500 alloys, 50 components, 200 gas | 360 | 3 cr, 1 gas | +3 housing and +10% growth on the colony below |
 | Cloudhold | a gas giant, no colony | 700 alloys, 80 components, 100 gas | 360 | 4 cr | a colonisable gas giant (`13 §6`): its habitat hook founds a habitat around the body |
@@ -2687,7 +3152,7 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | Crown City | a planet of size 8–30, no colony | 900 alloys, 100 components, 200 goods | 420 | 5 cr | +6 housing, +2 amenities and +1 building slot on its habitat (`07 D292`) |
 | Beacon Spire | a starbase of size ≥ 2 | 300 alloys, 30 components | 180 | 2 cr | a small hyperspace anchor: radius 3, holding corridors, no depth change |
 
-### Maiora Opera Astralia (8)
+### S1's Maiora works (8 of the 19 Maiora)
 
 | Structure | Placement | Stages × bill | Days a stage | Upkeep /30 d | Effect |
 |---|---|---|---|---|---|
@@ -2700,7 +3165,7 @@ Nothing runs per tick: stages run on construction timers, effects are rows, fail
 | Core Auger | a molten body, no colony | 1 × 1,500 alloys, 200 components, 50 machine tools | 540 | 8 cr, 0.5 machine tools | 20 rare ore a month at the system's starbase market (`07 D277`) |
 | Athenaeum | a starbase of size ≥ 4; 1 per empire | 2 × 2,000 alloys, 300 components, 200 rare ore | 540 | 15 cr a stage | +15% to each research field and +10% skill gain; a quantum-core upgrade (+10% physics) |
 
-### Magna Opera Astralia (4)
+### S2's Magna works (4 of the 11 Magna)
 
 Each Magna work is one per empire, with long staged builds and large upkeep (`13 §6`, `07 D82`).
 
@@ -2740,7 +3205,7 @@ Placement, bills, days and upkeep are from `data/content/megastructures.json`; t
 | Snare | a starbase of size 3 | 1 | drag +1 within 3 cells |
 | Cenotaph | a body with the builder's colony | 1 | one for each dead persona: the heir gains a quarter of its renown; stability +5 |
 
-The AI builds all but the paired works, the persona works and the Breaker's Yard, which wait for O6's advisor; it orders research works ahead of works of a kind it holds none of. Not yet built: the Cloudhold's gas districts (it needs a vent rule for habitats), the Breaker's Yard's scrapping and the Soletta's two upgrades (with TF1).
+O2 left the paired works, the persona works and the Breaker's Yard to O6; O6a's advisor orders them (below); the AI orders research works ahead of works of a kind it holds none of. O2 did not build the Cloudhold's gas districts, which O3 answered with gas vents on its habitat's deck (`07 D277 §23`, call O3-h). Not yet built: the Breaker's Yard's scrapping and the Soletta's two upgrades (with TF1) (`07 D277 §22`).
 
 ### O3's Magna works (`07 D277 §6`, `§23`)
 
@@ -2753,7 +3218,7 @@ The AI builds all but the paired works, the persona works and the Breaker's Yard
 | Pharos | a deep cell (depth 6–9), raised by a construction ship; one an empire | 3 | an anchor of 4, 6, then 8 cells (security 1.0), a dock for its owner's fleets; outposts in its radius ship to the nearest market |
 | Stormcaller | a size-5 starbase; one an empire | 2 | a weapon: a year's storm at a cell within 20, every 360 days, for 400 charged cells; −40 opinion with everyone in contact |
 
-The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first research goal a tech in use. A Hyperspace Lock draws energy at its market for each crossing and is shut when that market is empty; a Cloudhold's deck has gas vents from its giant's gas. The AI leaves the Stormcaller; neither the Stormcaller's order nor the Pharos has a UI yet.
+The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first research goal a tech in use. A Hyperspace Lock draws energy at its market for each crossing and is shut when that market is empty; a Cloudhold's deck has gas vents from its giant's gas. O3 left the Stormcaller to O6; O6a has a militarist AI call storms at war (below). O3 left the Stormcaller's `CallStorm` and the Pharos's `BuildWork` without a UI for want of a cell picker (`07 D277 §23`); the UI cell picker, merged on 2026-11-28, added Call storm to the starbase panel and Raise Pharos to the fleet orders (`00-status.md`).
 
 ### O4a's Grandia works (`07 D277 §7`, `§24`)
 
@@ -2769,7 +3234,7 @@ The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first
 | Umbral Harvester | a size-5 starbase in a nebula; two an empire | 3 | Dark Matter 2, 4, 6 a month to 240, hauled by ship; the cloud thins |
 | Psionic Singularity | a body with the builder's colony of 120+ pops | 3 | unity, stability, fewer route incidents, the persona's lifespan, scaled by that colony's pops |
 
-The Matrioshka Brain gains the Chorus as its upgrade. `SetCurrent` and hauling have no UI yet.
+The Matrioshka Brain gains the Chorus as its upgrade. O4a left `SetCurrent` and hauling without a UI; O6b added the Heading and Haul controls (below).
 
 ### O4b's weapons (`07 D277 §8`, `§25`)
 
@@ -2778,7 +3243,7 @@ The Matrioshka Brain gains the Chorus as its upgrade. `SetCurrent` and hauling h
 | Lux Separatio | a size-6 starbase; one an empire | `Sever { cell }` within 30 cells; 40 Dark Matter, 2,000 charged cells; 720 days to charge | for 360 days within 5 cells the corridors fall, gates go dark, anchors and beams fail; −80 opinion and war with the owners cut off |
 | Degenerative Collapse | a size-6 starbase with the builder's Dyson or Penrose Sphere; one an empire | `Collapse { system }` within 6 cells plus 1 for every 4 Dark Matter (36 at most); 20,000 charged cells; 1,080 days to charge | every empire is told; 180 days on the star becomes a black hole and everything in the system dies; −200 opinion and every treaty with the firer ends. Never a capital's system or a dead star |
 
-Neither leaves a ruin, and the AI uses neither yet.
+Neither leaves a ruin. Since O6a a militarist AI at war fires the Lux Separatio, and an AI holding a Degenerative Collapse may fire it at its own empty star to site a Penrose Sphere (below, `07 D277 §28`).
 
 ### The game's own names (2026-11-26)
 
@@ -2838,11 +3303,36 @@ Every structure names its tech in `megastructures.json` (`tech`). Under the tech
 
 ### The AI and megastructures
 
-S1 left the AI building no structures (`07 D79`). T2 (merged 2026-11-23) has the AI order great works: once a year, with none of its own under construction and its month's margin not negative, an AI empire orders the first work it knows whose first stage its markets hold `worksStock` (2) times over, with the treasury's credits and influence for it; the next Kardashev type's structure before the others; at the first of its eight largest starbases whose system takes it (`ai::works`, `07 D278` call 8). After the gate's structure it orders a kind it holds none of before a kind it already holds (the owner, 2026-11-25, `07 D278 §16` call 20), and within each group the work its personality needs most (M19c, `07 D283`). T5b (`07 D278 §16` items 24 to 26): the reserve of twice the bill stays strict for what expansion spends (the colony ship's and the starbases' bills) and is met for the rest by what the empire holds and makes over the stage's build days; a Type 0 AI leaves its Swarm until it holds three colonies outside home (`worksColonies`); and an AI's half-built work does not start its next stage on its own: its plan orders each one under the same reserve, the type's own work first. T5c (`07 D293`): an AI orders a further work of a stacking kind only while it would still add `worksGain` (5%) of its largest effect, which stops it at three Coronal Colliders; before, AIs finished 138 of them in eight 300-year games while rare ore kept 21 empires from a first Athenaeum.
+S1 left the AI building no structures (`07 D79`). T2 (merged 2026-11-23) has the AI order great works: once a year, with none of its own under construction and its month's margin not negative, an AI empire orders the first work it knows whose first stage its markets hold `worksStock` (2) times over, with the treasury's credits and influence for it; the next Kardashev type's structure before the others; at the first of its eight largest starbases whose system takes it (`ai::works`, `07 D278` call 8). After the gate's structure it orders a kind it holds none of before a kind it already holds (the owner, 2026-11-25, `07 D278 §16` call 20), and within each group the work its personality needs most (M19c, `07 D283`). T5b (`07 D278 §16` items 24 to 26): the reserve of twice the bill stays strict for what expansion spends (the colony ship's and the starbases' bills) and is met for the rest by what the empire holds and makes over the stage's build days; a Type 0 AI leaves its Swarm until it holds three colonies outside home (`worksColonies`); and an AI's half-built work does not start its next stage on its own: its plan orders each one under the same reserve, the type's own work first. T5c (`07 D293`): an AI orders a further work of a stacking kind only while it would still add `worksGain` (5%) of its largest effect, which stops it at three Coronal Colliders; before, AIs finished 138 of them in eight 300-year games while rare ore kept 21 empires from a first Athenaeum. O6a (2026-11-30) widened the advisor to every deferred kind, ruins and the weapons (below).
+
+### O6a: the AI uses the great works (2026-11-30)
+
+O6a is the AI side of `07 D277`'s last phase, built on the spec session's rulings O6-a to O6-h (`07 D277 §27`, `§28`; merged 2026-11-30, `00-status.md`). It adds no saved state.
+
+- **The works advisor** (yearly, `ai::works`). It may order every deferred kind: the paired works (Radiant Causeway, Trunkway) at the two ends of a standing own corridor, the Praetorium, Cenotaph, Breaker's Yard, Current Engine, Grand Lock and Psionic Singularity, each under its existing site rule. The three weapons stay out for every personality below `weaponsMilitary` (1.5), which is all but the militarist and the machine row. Cell works (the Pharos, the Abyssal Well) and restore-only works stay out (`§28`, O6-c).
+- **Three needs** sort the advisor's choices after the gate work and the beacon: while short of the next Kardashev type's rating, the energy work with the best output over its first stage's bill; then a Vault or a Causeway while an own market holds `storeFull` (0.95) of its energy storage; then a work whose output answers what the empire lacks (`§28`, O6-b).
+- **Restoration.** One ruin at a time: the nearest known ruin it may restore under the works' reserve, ranked as a build of that kind, carried by an idle construction ship; with no construction ship, it orders one (`§28`, O6-d).
+- **The weapons step** (monthly, after the works). At war, a militarist's charged Stormcaller and Lux Separatio target the enemy system in range whose region has the most 30-day trade units. A charged Degenerative Collapse fires only at the nearest own system with no colony and no work, to site a Penrose Sphere it knows and holds none of (O6-e). A Lux Separatio short of Dark Matter for its next shot sends one idle fleet to haul one shot's worth from the fullest Harvester (O6-f). At war, an idle armed fleet standing at an enemy's gate work (Swarm, Sphere, Lattice) or Grandia work razes it, and each Waygate is kept shut to the holder's rivals (O6-g). A finished Current Engine is aimed at the capital, and re-aimed only if the capital moves (O6-h) (`§28`).
+- **Measured.** Over eight seeds to year 300 against main, empires at Type I fell from 57 to 40 and at Type II rose from 3 to 13; one Radiant Causeway stands at year 300, and no AI holds a weapon (`§28`). On the AI-plan bench neither new step is among any empire's three slowest; the AI plan read 185.5 / 278.9 µs against the 294 µs tripwire (`§28`, `00-status.md`).
+
+### O6b: the great works' interface (2026-11-30)
+
+O6b is the UI and tools side (`07 D277 §29`, rulings O6-i to O6-m; merged 2026-11-30 with no sim change, `00-status.md`).
+
+| Part | What it does |
+|---|---|
+| Domains | the systems layer's mark list tints a ring on systems within an own Lattice's radius, an own Conveyor's, or holding an own active Waygate; unknown systems are skipped and sensed ones dimmed (O6-i) |
+| The rating by work | `Query::Rating` gives the Kardashev tooltip's energy by work: the top ten as "Name at System: N", then "N other works" (O6-j) |
+| The build list | sorted by scale, under Prima, Maiora, Magna and Grandia headers; restore-only works stay hidden (O6-k) |
+| Controls | on the starbase panel, Heading… (`SetCurrent`, a map pick), Close… (`CloseWaygate`, to everyone or one empire), Haul… (`HaulDarkMatter`) and Raze… (`RazeWork`, at a foreign work where an own armed fleet stands); `Query::Order` runs the sim's validation, and a refused control is greyed with its reason (O6-l) |
+| datacheck | two rules: a Kardashev gate no work can build or restore, and a work spending Dark Matter that none makes (O6-m) |
+| Bench | two rows: the S1 world at 400 works, and the monthly raster with 8 storms and 40 calm, snare or current works (O6-m); merged before they ran, and both later passed (`docs/daily/2026-11-30.md`) |
+
+Left out: razing a deep cell's work from the panel, which is per system (`§29`).
 
 ### Ownership
 
-Structures stay with their builder; S1 built no transfer, on the premise that no MVP path moved a starbase to a new owner (`07 D78`).
+S1 built no transfer, on the premise that no MVP path moved a starbase to a new owner (`07 D78`). Since O5 (2026-11-29), works follow their colony row when it is captured, at the end of `combat::conquer`, so capture, peace, rebels and the court are covered. A non-Grandia work's rows and upkeep move to the new owner. A captured Grandia work goes dormant for 1,800 days and then stands again. A cell work follows nothing (`07 D277 §26`, O5-a, O5-c).
 
 ### RTS and TB
 
@@ -2871,28 +3361,34 @@ Orders, stages and restorations are constructions and commands that resolve on t
 | AI advisor | M19c: one structure at a time | 2026-11-23 | `07 D283` call 5 |
 | Own names | Eleven works and five techs take the game's own names, display names only with every id kept; each renamed work's own effect rides on the great-works phases; the docs stop using kilo, mega and giga | 2026-11-26 | `07 D292` |
 | O1 | Scales for tiers, 128 works and 4,096 rows, five works making goods at a place, the Lance removed; save v50 | 2026-11-27 | `07 D277 §21` |
+| Belt Redoubt under ST1 | Its batteries stay on the starbase core, since they are a structure's, not the size table's | 2026-11-23 | DESIGN (ST1's autonomous call 2), `07 D284` |
+| O5's calls | O5-a to O5-m, each A: works follow their colony, `RazeWork` once the owner's starbase is gone, a captured Grandia work sleeps, Waygates closed at war and closable by their holder, Ascendancy counted with no victory code | 2026-11-29 | `07 D277 §26` |
+| O5's seat fix | A deep ruin of a star, body or system work is seated at its restorer's nearest own starbase market, not system 0 | 2026-11-29 | `07 D277 §26` |
+| O6's calls | O6-a to O6-m, each A: two phases (AI, then UI and tools); every deferred kind for the advisor; restoration one at a time; weapons at war for militarists only; one Collapse for a Penrose; razing only where a fleet stands | 2026-11-29 | `07 D277 §27` |
+| O6a's own calls | Energy lost to storage read as a market at 0.95 of its storage; the Collapse's "at most one" approximated without saved state; hauling for the Lux Separatio only; cell works left out | 2026-11-30 | `07 D277 §28`, DESIGN |
 
 ## Not yet built or still open
 
-- **The great works roster.** `07 D277` sets it (63 works, 64 with the Automata core, aligned with main in its §20); O1 is built and O2–O6 are to come. How the eras of `01 §9.6` sit beside the Kardashev ages is open (`07 D278`; DESIGN.md open questions).
+- **The great works roster.** `07 D277` sets it (63 works, 64 with the Automata core, aligned with main in its §20); its phases O1 to O6b are built, the last two merged on 2026-11-30 (`00-status.md`). What `07 D277` leaves open: the victory check for Ascendancy and the Elder work's placement and guards (both `D280`'s PR4, O5-g, O5-l), and `D280 §3`'s captured Automata core (`§26`). How the eras of `01 §9.6` sit beside the Kardashev ages is open (`07 D278`; DESIGN.md open questions).
+- **UI gaps:** no razing of a deep cell's work from the panel (`07 D277 §29`); the Stormcaller's 20-cell range circle and a depth readout for the cell picker are not done (`00-status.md`, 2026-11-28). The AI builds no cell work, so it never builds a Pharos or an Abyssal Well (`§28`). The Stormcaller's casus belli is not built (O3-b, `§23`).
 - **Capstone structures** for the three ascension paths will be designed with the paths, after the Expanse, precursor and genemodding scopes (`07 D283`).
-- **The Belt Redoubt under the station redesign.** `07 D284` removes the batteries column from starbases in favour of a station of sections; no source read says what becomes of the Belt Redoubt's `batteries` hook.
-- **The renamed works' own effects** (`07 D292`) are not built: each rides on a phase of the great-works roster (`07 D277`) or on the station and terraforming milestones, and is measured on the host when its phase is. Built in O1: the World Quarry's output by its body's size, the Sun Dredge's by its star's luminosity, the Coronal Collider's failure tied to hyperspace weather and the Crown City's slot. Still to come: the Hyperspace Lock drawing energy for a crossing (O3), the Core Auger as the second step of a Mantle Tap and the Cloudhold's gas districts (O2).
+- **The renamed works' own effects** (`07 D292`): built in O1 (the World Quarry's output by its body's size, the Sun Dredge's by its star's luminosity, the Coronal Collider's failure tied to hyperspace weather, the Crown City's slot), O2 (the Core Auger built on a Mantle Tap) and O3 (the Hyperspace Lock drawing energy for a crossing, the Cloudhold's gas vents) (`07 D277 §21`–`§23`). Not built: the Breaker's Yard's scrapping and the Soletta's upgrades (`§22`).
 - **Star ageing** (the Sun Dredge) and the **World Quarry's shrinking** were cut (`07 D79`, `D82`).
 
 ## Discrepancies noted
 
-- **Two AI rules for building structures.** `07 D278` call 8 (2026-11-23, built in T2 and merged): an AI orders great works once a year, the first work it knows whose first stage its markets hold twice over, the next Kardashev type's structure first. `07 D283` call 5 (2026-11-23, owner's answer A): M19c will add "an advisor on the planning day: the highest-value structure it can afford within its budget's reserve (energy, research, trade and defence weights by personality), one at a time". `D283`'s survey also states "the AI builds none (`D78`'s gap)". The sources do not say how M19c's advisor relates to T2's `ai::works`.
-- **Structures in a captured system.** `07 D78` (2026-11-14): "No MVP path moves a starbase to a new owner (conquest takes colonies), so no transfer was built." `07 D113` (2026-11-14, M10, later): "A starbase at hull 0 in a battle with an empire at war with its owner passes to that empire: the starbase, its system and its starbase colony". The sources do not say what happens to the old owner's structures in a system whose starbase changes hands.
+- **Two AI rules for building structures.** `07 D278` call 8 (2026-11-23, built in T2 and merged): an AI orders great works once a year, the first work it knows whose first stage its markets hold twice over, the next Kardashev type's structure first. `07 D283` call 5 (2026-11-23, owner's answer A): M19c will add "an advisor on the planning day: the highest-value structure it can afford within its budget's reserve (energy, research, trade and defence weights by personality), one at a time". `D283`'s survey also states "the AI builds none (`D78`'s gap)". Later sources treat T2's yearly `ai::works` as the works advisor: `07 D277 §27`–`§28` add O6's needs to "the advisor" inside `works`, and M19c's personality weighting sits within its groups. `D283` call 5 still places the advisor "on the planning day", while `works` runs once a year.
+- **Structures in a captured system (settled 2026-11-29).** `07 D78` built no transfer, while `07 D113` passes a starbase at hull 0 to its captor. O5 settled it: works follow their colony row on capture (`07 D277 §26`, O5-a; see Ownership above).
 
 ## Sources
 
 - 13 §6 Megastructures
 - 13 §7 Milestones
 - 01 §9.8 Megastructures and ascension
-- 07 Decisions: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D278, D283, D284, D292
+- 07 Decisions: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D277 (§21–§29, O1 to O6b), D278, D283, D284, D292
 - 05 Milestones: S1, S2, M19
-- 00 Status (S2, M19a and T2 merges)
+- 00 Status (S2, M19a, T2, O5, O6a and O6b merges)
+- Daily summary 2026-11-30 (O6a, O6b, O6b's bench rows)
 - DESIGN.md (pillar "Megastructures"; open questions; autonomous calls of 2026-11-14; change log)
 - `data/content/megastructures.json` (placement, stages, hooks, ruins) and `data/content/strings/en.json` (names)
 
@@ -2915,7 +3411,7 @@ Orders, stages and restorations are constructions and commands that resolve on t
 
 # Ground combat
 
-**Status:** built, as of 2026-11-23. GC1 (2026-11-14) on M8's armies and invasion; the AI's invasions in M10; the persona's and companions' bonuses in M12a and M12b.
+**Status:** built, as of 2026-12-02. GC1 (2026-11-14) on M8's armies and invasion; the AI's invasions in M10; the persona's and companions' bonuses in M12a and M12b. A 3D ground view, in-person real-time ground battles and the persona's hero brigade are designed (`07 D294`, 2026-11-28) and not built; see [ground-exploration.md](Design-Ground-exploration).
 
 Colonies change hands by invasion. An empire recruits brigades of data-defined kinds at its colonies, carries them on transports, and lands them on an enemy colony whose system is not contested. The invasion is then fought as a front across the colony's own hex surface, one daily step at a time, shaped by terrain, districts, the fortress, morale and fire support from fleets in orbit. The colony falls when its core hex falls or its defence pool is spent, and the surviving brigades garrison it. Orbital bombardment can soften a colony first.
 
@@ -3011,6 +3507,19 @@ During a war, every colony taken is recorded as an occupation with its owner bef
 
 The AI fights its ground battles on the default orders (`07 D91`). Its war AI (M10) chooses invasions (`07 D116`): at war, the enemy colony needing the least force (`force_needed`) among those it can reach in space that are not contested (no battle, no armed enemy fleet, no hostile starbase, so a captured or absent starbase first). Transports at home load `force_needed × 1.5` of the home system's brigades and invade together; one brigade is recruited at the capital each plan, and transports are built up to the force, four at most. These numbers were left untuned until the economy balance pass (`07 D116`).
 
+When the seven `ship.*` keys began to act in both space combat engines (track M, merged 2026-11-28, `07 D295`), invasions in an eight-seed balance run rose from 11 to 54 and colonies changing hands from 47 to 138, almost all on seeds 1 and 2, where tech now decides the wars (`07 D295`; `DESIGN.md` change log, 2026-11-28). The ground rules themselves did not change.
+
+### Ground combat in 3D (designed, not built)
+
+The 3D ground view is designed and not built as of 2026-12-02 (`07 D294`, the owner's calls of 2026-11-28 on `docs/22`). It will be built in milestones GR0–GR6 after R1, extending the project's own `wgpu` renderer. For ground combat it means:
+
+- **A 3D diorama over the hex simulation** (GR1–GR4). The daily front stays the rule; the diorama shows it (G3D-2 A).
+- **In-person real-time ground battles** (GR5, G3D-2 B), with third-person free roam on the surface as a later goal (C).
+- **The persona's hero brigade** built with GR3 (G3D-7 A): strength from skills, gear and boons, present on its hex, with a death roll saved by a story point. Companions lead brigades as heroes.
+- **The web fallback.** The 3D ground view needs WebGPU; WebGL2 browsers keep the 2D Ground and surface tabs (G3D-4 A).
+
+The renderer, editor, asset and graphics calls are on [ground-exploration.md](Design-Ground-exploration).
+
 ### Budget
 
 A ground battle's day costs ≤ 25 µs native for 91 hexes and 20 brigades, and nothing while no colony is invaded; there is no per-tick polling (`07 D92`). GC1 measured 23.9 µs against its 30 µs line (25 µs × calibration 1.19) on the AI's largest surface (61 hexes) with 20 brigades (`05 GC1`).
@@ -3039,12 +3548,14 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 | RTS and TB | A. One daily step in both | 2026-11-14 | `07 D92` |
 | Surface exploration | A. Out of MVP, with hooks | 2026-11-14 | `07 D92` |
 | Owner review | The owner kept all of GC1's recommended calls ("Keep all") | 2026-11-14 | `07 D89`–`D92`, `DESIGN.md` |
+| Ground in 3D | Own `wgpu` renderer extended; a 3D diorama over the hex sim, then in-person real-time ground battles, free roam later; the persona's hero brigade with GR3; WebGPU only, 2D tabs as the web fallback; after R1 | 2026-11-28 | `07 D294` |
 
 ## Not yet built or still open
 
-- **The persona's own brigade.** Leading an assault in person as a brigade with the persona's bonus and a death roll, saved by a story point (`15 §3`, D91), was not built in M12a or M12b (`07 D137`, `D145`); FC2's plan moved it to M16 and FC3 (`07 D216`). No source read records it as built; only the ×1.25 leading-in-person bonus exists.
+- **The persona's own brigade.** Leading an assault in person as a brigade with the persona's bonus and a death roll, saved by a story point (`15 §3`, D91), was not built in M12a or M12b (`07 D137`, `D145`); FC2's plan moved it to M16 and FC3 (`07 D216`). On 2026-11-28 the owner placed the persona's hero brigade in GR3 (`07 D294` G3D-7). No source read records it as built; only the ×1.25 leading-in-person bonus exists.
+- **The 3D ground view and real-time ground battles** (GR0–GR6, `07 D294`) are not built as of 2026-12-02.
 - **Revolts, resistance and partisan brigades** come with M11's situations, a hook in GC1 (`15 §3`, `07 D91`); no source read records them as built for occupied colonies.
-- **Surface exploration** (sites, ruins and encounters on hexes) stays a later call for the owner (`07 D92`; `07` D7).
+- **Surface exploration** (sites, ruins and encounters on hexes) was left out of the MVP with hooks (`07 D92`; `07` D7). `07 D294` (2026-11-28) makes third-person free roam on the surface a later goal of the 3D ground work; see [ground-exploration.md](Design-Ground-exploration).
 - **AI invasion tuning.** M10's invasion numbers were left to the economy balance pass (`07 D116`).
 
 ## Discrepancies noted
@@ -3057,7 +3568,8 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 - 01 §10.5 Armies and invasion
 - 01 §5.2 Surface hexes
 - 15 §1 What exists, §2 The reference games, §3 The calls, §4 How GC1 builds it
-- 07 Decisions: D7 (the owner's answers of 2026-11-13 at the top), D38, D89, D90, D91, D92, D112, D113, D116, D134, D137, D140, D145, D216
+- 07 Decisions: D7 (the owner's answers of 2026-11-13 at the top), D38, D89, D90, D91, D92, D112, D113, D116, D134, D137, D140, D145, D216, D294, D295
+- 22 Ground in 3D: scoping
 - 05 Milestones: M8, GC1
 - 00 Status (M-QA merge, 2026-11-19)
 - DESIGN.md (pillar "Ground combat"; autonomous calls of 2026-11-14 and 2026-11-19)
@@ -3066,6 +3578,7 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 ## Related pages
 
 - [Overview](Overview)
+- [ground-exploration.md](Design-Ground-exploration)
 - [combat.md](Design-Combat)
 - [colonies-and-surfaces.md](Design-Colonies-and-surfaces)
 - [diplomacy-and-war.md](Design-Diplomacy-and-war)
@@ -3081,9 +3594,15 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 
 # Progression
 
-**Status:** in progress, as of 2026-11-25. Traditions, government, policies, edicts, eras I–III and the modifier system are built (M7); the tech tree rework is on track T, with T1 to T4 and T5a (hooks and bench rows) built; T5b (the Dyson line and the pace) waits for the owner's answers on five design points.
+**Status:** in progress, as of 2026-12-02. Government, policies, edicts, eras I–III and the modifier system are built (M7). The tech tree rework of `07 D278` is built and merged in phases T1 to T5c (2026-11-23 to 2026-11-27). Institutions replaced traditions in `07 D282`'s phases I1 and I3 (merged 2026-12-01); I2, I4 and I5 are not built. The research rework of `07 D314` (2026-12-02) is scoped and not built.
 
-Progression is how an empire changes what it is and what it can do over a 300-year game. Technology is an open tree of 403 techs climbing toward Kardashev Type III; traditions buy perks with unity and lead to ascension perks; authority, civics, policies and edicts set the rules of government; eras unlock systems as an empire grows. Every effect of all of these reaches the simulation through one path, the modifier system, so every number on screen can show the stack that made it.
+Progression is how an empire changes what it is and what it can do over a 300-year game. Technology is an open tree of 404 techs climbing toward Kardashev Type III; institutions (which replaced traditions on 2026-12-01) are policy trees bought with unity and gated by administrative capacity, and finished trees lead to ascension perks; authority, civics, policies and edicts set the rules of government; eras unlock systems as an empire grows. Every effect of all of these reaches the simulation through one path, the modifier system, so every number on screen can show the stack that made it.
+
+![The Kardashev climb from Type 0 to Ascendant](img/kardashev.svg)
+
+![The tech tree: one mark per tech, by category and tier](img/tech-tree-overview.svg)
+
+The chart shows the tree as content holds it on 2026-12-02. The same chart with every tech named: [the full tech tree](img/tech-tree.svg). Both are drawn from `data/content/techs.json` by `.github/scripts/wiki_charts.py`.
 
 ## How it works
 
@@ -3106,6 +3625,20 @@ Designed and not built: under the tech rework, tech modifiers will stop being ro
 
 The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 §9.1` as rewritten for it.
 
+**What is built.** Track T built the rework in phases, each merged into `main` after its gate (`00-status`; `07 D278`'s "Built" blocks; `07 D293`):
+
+| Phase | What it holds | Merged into `main` |
+|---|---|---|
+| T1 | the open tree: 399 techs in the first content pass, goals, deeds, no draw | 2026-11-23 |
+| T2, first slice | the Kardashev rating and type gates, tier 3's doubled cost, the idle bank cap | 2026-11-23 |
+| T2, second slice | insight, tech skipping, reverse engineering of a fleet (save v41) | 2026-11-24 |
+| T2, keys slice | five keys the tree raises (`survey.speed`, `dig.speed`, `anomaly.chance`, `structure.cost`, `structure.speed`) | 2026-11-24 |
+| T3 | the AI researches by goals from need and personality | 2026-11-24 |
+| T4 | the tree view | 2026-11-25 (built 2026-11-24) |
+| T5a | six keys on trade and intrigue, two bench rows, a pace line in `tools balance` | 2026-11-25 |
+| T5b | the Dyson line (`07 D278 §16`): a basic Swarm known at the start, six sections, the Sphere and the Aperture; tier 3 at 4,600; new energy anchors | 2026-11-26 |
+| T5c | the pace after the delivery fix (`07 D293`): the count gates at 178 and 222 techs, the AI's Coronal Collider floor, the knowledge lines at about 70% | 2026-11-27 |
+
 **Fields and categories.** Three fields, physics, society and engineering, with four categories each (twelve in all). Physics gained astrogation, society gained security, engineering gained voidcraft (`07 D278 §1`). Each field has one active project, and its daily research points go to it.
 
 **Researchable.** There is no draw. An empire may research any tech that is researchable:
@@ -3116,7 +3649,7 @@ The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 �
 | Tier | tier t + 1 of a field opens once 6 of its tier-t techs are known (was 4 before the rework) |
 | Deed | its `when` condition holds, when it has one: a dig, a first contact, a battle, a great work, a finished tradition tree; the tree shows the deed in words |
 | Age | its age's Kardashev type is reached: Type I for tiers 4–5, Type II for tiers 6–7 |
-| Insight (not built, T2) | or its insight has reached half, which waives all of the above (tech skipping) |
+| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping) |
 
 No prerequisite sits in a higher tier, and there are no forks: nothing an empire researches closes anything else (`07 D278 §3`).
 
@@ -3130,7 +3663,16 @@ No prerequisite sits in a higher tier, and there are no forks: nothing an empire
 
 All tier-0 techs are known at game start.
 
-**Counts.** 403 techs (134 in physics, 133 in society, 136 in engineering since T5b's Dyson Swarms at tier 0 and Dyson Aperture at tier 6, SY1a's Robotic Workforce at tier 2 and SY1b's Synthetic Minds at tier 4), distributed 7 / 54 / 67 / 72 / 61 / 54 / 49 / 39 over tiers 0–7. 51 are gated (49 by deeds; two by the number of techs known, `07 D278 §16`), and 4 are found rather than researched (reached by insight from salvage once T2 is built). No empire is meant to finish the tree in a 300-year game: a strong one reaches Type III around years 280–320 knowing about 70% of it (the owner, 2026-11-26; `01 §9.1`, `07 D293`). Techs grant buildings, districts' extra caps, ship hulls and components, modifiers, policies and the great works.
+**Counts** (counted in `data/content/techs.json` on `main`, 2026-12-02). 404 techs: 134 in physics, 133 in society and 137 in engineering.
+
+| Field | Tier 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| Physics | 2 | 18 | 22 | 24 | 21 | 18 | 16 | 13 | 134 |
+| Society | 2 | 18 | 22 | 24 | 20 | 18 | 16 | 13 | 133 |
+| Engineering | 3 | 18 | 23 | 25 | 20 | 18 | 17 | 13 | 137 |
+| All | 7 | 54 | 67 | 73 | 61 | 54 | 49 | 39 | 404 |
+
+By category: computing 35, particles 36, astrogation 32 and field manipulation 31 (physics); biology 34, statecraft 37, economics 31 and security 31 (society); industry 36, materials 35, propulsion 33 and voidcraft 33 (engineering). The techs added after T1's 399 are T5b's Dyson Swarms (tier 0) and Dyson Aperture (tier 6), SY1a's Robotic Workforce (tier 2), SY1b's Synthetic Minds (tier 4) and H2c's Integrated Escorts (engineering, tier 3, materials; it unlocks the escort clamps; `07 D288 §2`, merged 2026-12-01). 51 techs carry a `when` gate: 49 deeds and two counts of techs known (`swarm_fabrication` at 178 and `sphere_closure` at 222, `07 D293`). 4 are `found` rather than researched, reached only by insight (`phase_shielding`, `cosmic_string_harvest`, `guardian_intelligences`, `living_metal`). No empire is meant to finish the tree in a 300-year game: a strong one reaches Type III around years 280–320 knowing about 70% of it (the owner, 2026-11-26; `01 §9.1`, `07 D293`). Techs grant buildings, districts' extra caps, ship hulls and components, modifiers, policies and the great works.
 
 **Goals are the queue.** An empire keeps up to six goals in order. A field with no project takes the cheapest researchable tech of its own field on the way to the first goal that has one (a prerequisite or the goal itself; from an `any` group with none known, any of them). When the way holds a tech in a tier still shut, the field takes the cheapest researchable tech of the tier under the lowest shut one, so a goal opens its own tiers. With no such step, a field on Auto takes its cheapest researchable tech; with Auto off it waits and prompts. Every empire starts with the Hyperspace Drive as its first goal. `PickResearch` takes any researchable tech of the field at any time, and the field's banked points stay. Goals and picks are commands (`SetResearchGoals`, `PickResearch`) in both RTS and TB.
 
@@ -3146,22 +3688,22 @@ The Hyperspace Drive carries an explicit cost of 150. `research.speed.<category>
 
 **Diffusion.** A tech costs 4% less for each empire in contact that knows it, 8% for a commercial-pact partner, and 12% for a pact partner while the empire's trade policy has no tariff (Free), times `research.diffusion`, capped at 50%. Free trade with empires ahead is the fastest way to catch up (the owner's call 4, `07 D278 §15`). As built, diffusion is summed over the contact mask at the cost check (track T's call).
 
-**The Kardashev rating and types** (built in T2's first slice).
+**The Kardashev rating and types** (built in T2's first slice; anchors re-set in T5b, `07 D278 §16`).
 
 | Rating | Energy made by the empire's markets a month |
 |---|---|
 | K 0.73 | 45 |
-| K 1.0 | 2,000 |
-| K 2.0 | 50,000 |
+| K 1.0 | 1,200 (a full Dyson Swarm on a G star) |
+| K 2.0 | 15,000 (a K star's closed Sphere, 18,000, clears it alone) |
 | K 3.0 | 1,000,000 |
 
-The rating is read once a year, interpolated on the logarithm between the anchors (`research.kardashev.energy`). A type is a latch: an empire takes the next type when its rating reaches it and it holds that type's finished structure (the Dyson Swarm for Type I, the Dyson Sphere for Type II, none for Type III), checked yearly and when a work is finished. It keeps the type whatever happens to its energy afterwards. The same rule holds for AI empires, which order the great works themselves (below).
+The anchors were 45 / 2,000 / 50,000 / 1,000,000 after T2's first slice; T5b set them from the Dyson line's yields (`01 §9.1`, `07 D278 §16`). The rating is read once a year, interpolated on the logarithm between the anchors (`research.kardashev.energy`). A type is a latch: an empire takes the next type when its rating reaches it and it holds that type's finished structure, checked yearly and when a work is finished. The structures are the Dyson Swarm for Type I, the Dyson Sphere for Type II and the Star Lattice for Type III (`research.kardashev.types`, `07 D277`). An empire keeps the type whatever happens to its energy afterwards. The same rule holds for AI empires, which order the great works themselves (below). Two techs wait for breadth as well as prerequisites: the Swarm's last section's tech (`swarm_fabrication`) for 178 known techs and Sphere Closure for 222 (160 and 210 until T5c), so a type cannot be had by a beeline (`07 D293`).
 
 **An idle field's bank** holds at most the cost of one tech of the next age's first tier at that day's price: tier 4 before Type I, tier 6 before Type II, tier 7 after.
 
 **Pacing.** The starting empire makes 7 points a field per 30 days (2 researchers × 6 / 3 plus Capital I's 3 per field). The Hyperspace Drive costs `150 × (1 + 0.012 × 6) = 161`, so it lands at about 2 years. Opening tier 2 takes six tier-1 techs at about 123 each, about 740 points a field. On the T2 host runs, by year 100 between 1 and 4 of the 8 AI empires had reached Type I, depending on the seed (`07 D278`, "Built: T2, the first slice").
 
-**The three ways to learn a tech** (designed, T2; the owner's call 2, `07 D278 §5`):
+**The three ways to learn a tech** (the owner's call 2, `07 D278 §5`; built in T2's second slice, 2026-11-24, except taking a captured building apart):
 
 | Way | Rule |
 |---|---|
@@ -3177,16 +3719,42 @@ The rating is read once a year, interpolated on the logarithm between the anchor
 
 **Bigger without power creep.** Over tiers 0–3, the stacked bonus on every modifier key the old tree had equals the old tree's; `07 D273`'s two size levers (`empire.colonyPops`, `empire.popUpkeep`) stay on their own techs (track T's call, `07 D278 §15`).
 
-### Traditions and ascension
+### The research rework (planned)
 
-Built in M7 (`01 §9.2`).
+The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. The scope was merged into `main` as documents on 2026-12-02, and nothing of it is built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
 
-- **Trees.** The MVP has three: Expansion, Prosperity and Discovery. 1.0 adds Harmony, Supremacy, Diplomacy, Mercantile and Adaptability (`05`'s M22 lists 8 trees).
-- **Structure.** Each tree has an adoption effect, 5 perks (taken in an order within simple prerequisites) and a finisher.
-- **Cost** in unity: `cost = 150 × (1 + 0.4 × perksTaken) × (1 + 0.01 × pops) × sprawlPenalty`.
-- The Prosperity tree's perks include Guilds (`pop.skill_output` +0.05) and Fair Levies (`tax.tolerance` +0.05) (`07 D27`, `D28`).
-- A second tree concurrently needs Era II.
-- **Ascension perks.** Completing a tree grants an ascension perk slot. Built: three perks (Technological Ascendancy, Interstellar Dominion, One Vision). Master Builders and the ascension path openers are 1.0.
+What the scope proposes (`docs/26`):
+
+- **Disciplines.** The tree's twelve categories become the disciplines that research is divided among. The three fields stay as groupings: a colour, a band on the tree, and the breadth the tier gate counts (six techs of a field's tier still open the next). No tech moves (`docs/26 §3`).
+- **One pool, six slots.** Researchers make one research pool; the `research_split` policy goes. The pool is divided between six slots, each with a project, a share in steps of 5% (the shares sum to 100%) and optionally a lead. Progress is kept on the tech, so moving a slot loses nothing. Goals stay the queue, walked per slot (`docs/26 §3`).
+- **Knowledge and implementation.** Knowledge is a share from 0 to 100% held on every tech; insight folds into it, and the tree's gates read it. Once any faction knows a tech, every other faction gains knowledge of it each year through a link term (contact, commercial pact, research pact, free trade) and a new Openness policy (Open, Guarded, Sealed); this replaces the diffusion discount. Implementation makes a known tech usable: a project billed in credits and commodities by tier and by what the tech opens, with a queue and a budget, 10% cheaper for each faction that has implemented it, to half. A persona can implement a tech for her own company or buy a licence (`docs/26 §4`).
+- **Specialisation.** Leads on slots (3% a level, 10% more in the lead's trait discipline), civics, authorities, origins, institutions, factions and great works act on the per-discipline keys (`research.speed.<discipline>` exists for all twelve) (`docs/26 §5`).
+- **Synergy.** Pairs: each discipline has two to four partners taken from the tree's cross-category prerequisite lines (398 of 917 lines cross categories); two slots on partner disciplines, each with at least 10% of the pool, both run 10% faster. Paths: eight named arcs across two or three disciplines, each a tag on about a dozen techs, with bonuses at three, six and nine implemented (`docs/26 §6`).
+- **Phases.** RR1 (one pool, slots, knowledge, the goal walk per slot, 700–900 lines), RR2 (implementation, 600–800), RR3 (spread and the Openness policy, 250–350), RR4 (leads, discipline keys, pairs and paths, 300 lines and content), RR5 (the persona's implementation and licences, 250–350), RR6 (balance on eight seeds) (`docs/26 §8`). The spec session's placement: track T plans RR1 and builds nothing until K-pace and `07 D282` I2a are on `main`; RR1 and RR2 come before I5's re-tune and `07 D308`'s final acceptance (`07 D314`).
+
+**The owner's four calls** (2026-12-02; `docs/26 §9`):
+
+| Call | Her answer |
+|---|---|
+| What each slot holds | "6 free slots, and you gain an extra slot for a given amount of admin capacity" (her own words; the recommended option was a discipline with its own project) |
+| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs (buildings, hulls, parts, policies, great works); research costs stay as they are |
+| The form of synergy | "Pairs and named paths (Recommended)" |
+| How fast knowledge spreads | "Slow, still needs the capital/implementation component" (her own words): about forty years for a tier-3 tech from one commercial-pact partner, and a tech that opens a thing still needs implementing |
+
+Track T's readings, to confirm with the owner: "free" means a slot is not bound to a discipline and takes any tech; one more slot at each institution capacity breakpoint, to ten slots at most (`docs/26 §9`). `07 D293`'s knowledge target (about 70% at year 300) needs restating once knowing and using are two things (`docs/26 §10`).
+
+### Institutions (formerly traditions) and ascension
+
+The owner replaced the Stellaris-style traditions with Civilization 5-style policy trees named **institutions**, gated by administrative capacity (`07 D282`, 2026-11-23). Phases I1 (rules and content) and I3 (the AI) were built by track M and merged into `main` on 2026-12-01 (save v58, `00-status`). The traditions of `01 §9.2` (three trees of an adoption effect, five perks and a finisher, built in M7) are gone from the game; saves convert them on load.
+
+- **Trees.** Twelve: the owner's seven (Exploration, Expansion, Commerce, Internal Development, Research, Industrialism, Militarism) and the five she added (Diplomacy, Statecraft, Intrigue, Great Works, Commonwealth) (`07 D282 §6–§7`, call 1).
+- **Shape.** Each tree has an opener, 15 institutions in five tiers of three, and a finisher: 17 choices a tree, 204 in all. An institution needs its tree open, its tier unlocked by capacity, and one institution of the tier before. Every institution can be taken in time; there are no exclusive picks (call 2). A finished tree grants an ascension perk slot (`07 D282 §2`).
+- **Capacity tiers.** Tier I is open from the start. `07 D282 §3` set tiers II to V at administrative capacity 60 / 110 / 180 / 270; as built they are provisionally 45 / 57 / 120 / 220, read off the AI's median capacity curve, for I5 to re-tune. After 30 days under a breakpoint the tiers above go dormant: their effects stop, they stay held, and they wake at no cost when capacity returns (call 3). No institution grants capacity.
+- **Cost** in unity: `150 × (1 + 0.15 × held) × (1 + 0.20 × breakpointsReached) × sprawlPenalty`. Taking an institution spends no capacity (`07 D282 §4`).
+- **Opening.** Every tree is open from the start except Diplomacy and Intrigue (a first contact) and Great Works (one finished great work) (`07 D282 §5`).
+- **What I1 left pending.** 137 of the 204 choices need a rule or key the game does not have (the "daggered" ones). In I1 they are shown as "(coming)" and cannot be taken until I2. A tree finishes in I1 only with at least 8 live institutions, so only Expansion, Internal Development, Research and Industrialism can finish. Two interim opener effects stand until I2: Expansion's opener gives pop growth +10% and Internal Development's gives job output +5% on every job (`07 D282`, "I1 and I3 as built").
+- **Other built rules.** The command is `AdoptInstitution`; the third civic slot opens at 8 institutions held; the AI takes the available option with the best personality weight and builds an administrative office when capacity is within 10 of a breakpoint (I3). The Institutions tab on the research screen is plain; I4 will draw the grid and the capacity bar.
+- **Ascension perks.** Built: three perks (Technological Ascendancy, Interstellar Dominion, One Vision), unchanged by I1. Master Builders and the ascension path openers are 1.0.
 
 **Ascension paths** are designed and not built. `01 §9.8` describes Biological, Synthetic and Psionic paths, each a 3-perk chain with special projects and events. The owner revised this on 2026-11-23 (`07 D283`, call 2): the Psionic path is the path to the Singularity (the Expanse scope); a Synthetic path opens after contact with the Automata; Biological ties to genemodding, which a new scoping session will plan for both the persona and the empire's species. The capstones will be new structures designed with the paths (call 3, option B). M19b, the ascension phase, left M19 and will be built once those three scopes land. Full AI persona cores belong to the synthetic ascension; AI cores as a researchable tech that improves characters' efficiency are the owner's call of 2026-11-23 (`07 D284`).
 
@@ -3204,7 +3772,7 @@ Built in M7 (`01 §9.5`).
 
 Reform costs 200 influence and has a 10-year cooldown. 1.0 adds Hive, Machine and Corporate authorities (`01 §3`); machine and hive species are NPC only (`07 D230`). The authority also sets whose weight counts in politics, the agitation rate and suppression price ([Factions and characters](Design-Factions-and-characters)).
 
-**Civics.** Two per empire, a third from a perk. Each is a set of data-driven modifiers. Built (8):
+**Civics.** Two per empire, a third once 8 institutions are held (`07 D282` I1; it was a finished tradition tree). Each is a set of data-driven modifiers. M15c (`07 D301` call 3, merged 2026-11-30) grew the civics from 8 to 30, each gated by ethics and authority, set with `Command::SetCivic` (see [Civilisations and species](Design-Civilisations-and-species)). The eight built in M7:
 
 | Civic | Effect |
 |---|---|
@@ -3217,7 +3785,7 @@ Reform costs 200 influence and has a 10-year cooldown. 1.0 adds Hive, Machine an
 | Corporate Charter | `tax.tolerance` +0.05, +5% trade value |
 | Feudal (FC4) | no modifier rows; NPC fiefs. Open to autocracy and oligarchy only; a seeded 25% share of AI empires hold it (`07 D219`) |
 
-About 30 civics are proposed for 1.0 in CV1 ([Civilisations and species](Design-Civilisations-and-species)).
+Ethics drift (`01 §9.3`) was built in M15b (merged 2026-11-30): each cohort moves 1% a month toward its colony's lived-conditions target (`00-status`).
 
 **Policies.** Free to set, with a 10-year lock unless stated:
 
@@ -3246,7 +3814,7 @@ Built for eras I–III in M7 (`01 §9.6`); Era IV is 1.0.
 | Era | Gate | Unlocks |
 |---|---|---|
 | I Dawn | start (pre-FTL) | in-system colonies, domes, habitats, stations |
-| II Expansion | Hyperspace Drive known, First Jump completed, and ≥ 1 colony outside the home system | hub designation beyond the capital, starbase size 4, a second tradition tree concurrent, edicts |
+| II Expansion | Hyperspace Drive known, First Jump completed, and ≥ 1 colony outside the home system | hub designation beyond the capital, starbase size 4, a second tradition tree concurrent (dropped by `07 D282 §2`: capacity is the gate for institutions), edicts |
 | III Consolidation | 8 colonies across ≥ 4 systems or a federation, and any tier-3 tech | factions active (1.0), trade fleets (1.0), mid-game crisis timer (1.0), Galactic Exchange (1.0), starbase size 6 |
 | IV Apex (1.0) | any tier-5 tech and 20 colonies or a megastructure | megastructures, ascension paths, endgame crisis eligible, Apex buildings, Citadel tier |
 
@@ -3269,6 +3837,10 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 | The Dyson line | A basic Swarm known from the start; techs raise its enclosure; a full Sphere takes the star's whole output; a Dyson Aperture later; Type I is a full Swarm, Type II a closed Sphere; anchors and costs re-set to the pace | 2026-11-25 | `07 D278 §16` |
 | The AI and the great works | The AI builds the great works as part of development, triggered by having the resources; a type needs its structure for every empire | 2026-11-23 | `07 D278 §15` call 8 |
 | Track T's cost calls | Tier 3 at twice its first cost (base 2,400, tier 4 4,800, tier 5 10,000), replacing `07 D278 §6`'s starting base of 1,200 / 3,400 / 9,000; energy anchors 45 / 2,000 / 50,000 / 1,000,000 (**T5b, `07 D278 §16`:** tier 3 at 4,600, carrying Type I's timing, and the anchors 45 / 1,200 / 15,000 / 1,000,000, set from the Dyson line's yields); idle bank capped | 2026-11-23 | `07 D278 §15` |
+| Institutions | Traditions replaced by twelve institution trees of 17 choices, every choice takeable in time, tiers unlocked by administrative capacity, dormant after a month under a breakpoint, named "Institutions" (replaces `01 §9.2`'s traditions) | 2026-11-23 | `07 D282 §13` calls 1–4 |
+| The Dyson line's open points | Each ladder tech opens the Swarm's next section and "fully built" means every section; six sections; a tier-6 Aperture | 2026-11-25 | `07 D278 §16` calls 7–10, DESIGN change log |
+| Knowledge target and the count gates | Strongest empire about 70% of the tree at year 300 (was 80%); the Swarm's and the Sphere's gate techs at 178 and 222 techs known, section costs unchanged; the AI's Collider floor at 5% | 2026-11-26; 2026-11-27 | `07 D293` |
+| Research rework | Disciplines from the twelve categories; one pool divided between six free slots, more from administrative capacity; knowledge that spreads slowly and implementation for "Only techs that open a thing"; pairs and named paths | 2026-12-02 | `07 D314`, `docs/26 §9` |
 | Ethics model | Stellaris's eight ethics (replaces `01 §9.3`'s Collectivist–Individualist axis with Authoritarian–Egalitarian in CV1) | 2026-11-16 | `07 D230` call 1 |
 | Ascension paths | Psionic is the Singularity path; Synthetic after Automata contact; Biological with genemodding; new capstones; M19b leaves M19 (replaces `01 §9.8`'s three generic paths) | 2026-11-23 | `07 D283` calls 2–3 |
 | Election intervals | 5 years for democracies, 10 for oligarchic councils (replaces `01 §9.5`'s 10 and 20) | 2026-11-18 | `07 D241` call 5 |
@@ -3276,22 +3848,22 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 
 ## Not yet built or still open
 
-- **Left from T2 to T4** (all three are built, 2026-11-24; `07 D278`'s "Built" blocks): taking a captured building apart and the colony screen's unknown-tech mark, which wait for a recorded capture (`07 D284`); `unlocks.deposits`, left out of T5 for T4's field readout or the exotic chain.
-- **T5a** (built 2026-11-25, awaiting merge): six modifier keys on trade and intrigue (`exchange.fee`, `subsidy.cost`, `smuggle.detect`, `insurance.premium`, `intel.ops`, `intel.defence`) on thirteen techs, the two bench rows of `07 D278 §13`, and a pace line in `tools balance`. One tracked `07 D147` line still misses: no empire knows every MVP tier-3 tech by year 200 on seeds 1–2.
-- **T5b, the Dyson line and the pace** (the owner, 2026-11-25; `07 D278 §16`): measured over 300 years, Type I came in years 56–86 against the 100–140 wanted and nobody reached Type II, because a Swarm and a Sphere were percentages, not energy. Every empire will know a basic Dyson Swarm from the start; a ladder of techs raises how much of the star it captures; a full Sphere takes the star's whole output; a Dyson Aperture later removes the Sphere's cost to its system. Open with the owner: how the ladder works, the section count, the Aperture's place, what the dimming is, and Type III's anchor before the great works land. Also found: no AI can order a Sphere, because none holds machine tools.
-- **T5c, the pace after the delivery fix** (`07 D293`): with goods reaching the great works (`07 D291`) the first Type I of a seed came at a median of year 86 and the first Type II at 184.5 (96.5 and 196.5 once track C's debt stack was in), against windows of 100–140 and 200–240. A leading AI takes Type I five to ten years after it knows the techs the Swarm's last section waits for, so the two tech-count gates moved from 160 and 210 to 178 and 222; the section costs stayed. The owner lowered the knowledge target from about 80% to about 70% (`01 §18`'s year-300 line).
+- **Left from T2 to T4:** taking a captured building apart and the colony screen's unknown-tech mark, which wait for a recorded capture (`07 D284`); `unlocks.deposits`, left out of T5 for T4's field readout or the exotic chain; tech modifiers read from an index instead of rows (`07 D278 §13`).
+- **The Type II pace (K-pace).** As of 2026-12-01 AS0's audit found Kardashev Type II reached by 2 of 64 AI empires, against T5c's 27–29 (`07 D308`). Track P's K-pace, which finds the merge that broke the pace, restores 8–10 Type II empires and is blocked on the AI-plan bench row (worst case 532.6 µs against a 283 µs limit) as of 2026-12-01 (`docs/daily/2026-12-01.md`). It is not on `main`.
+- **Institutions, phases I2, I4 and I5** (`07 D282 §12`): I2 makes the 137 daggered institutions live, tree by tree as their systems exist (track M built I2a off `main` by 2026-12-01: finisher grants and `empire.buildSpeed` wired, `docs/daily/2026-12-01.md`); I4 draws the grid, the capacity bar and the turn report's dormant lines; I5 re-tunes the breakpoints and the cost. Carried to I5 from the I1 merge: the typical tree share at 48.8% against the 55% line, fewer AI empires at Type I (25 against 33), tiers opening at years 13 / 22 / 69 / 100 against §3's 15 / 40 / 90 / 160, and institutions held far ahead of pace (all 74 by year 200 against 35–50 by year 300) (`00-status`, 2026-12-01).
+- **The research rework** (`07 D314`): nothing built; RR1 waits for K-pace and I2a on `main`. Open with the owner: track T's two readings of her slot answer ("free" slots, one more slot at each capacity breakpoint to ten).
+- **Type III.** T5b timed Types I and II and the knowledge shares only; Type III's 1,000,000 anchor and the Star Lattice gate were left to the great works' O4 (DESIGN, 2026-11-25). The sources read do not say whether any empire reaches Type III on the host runs.
 - **Ascension paths, their capstones and the ascension victory**, after the Expanse (`D281`), the precursors and Automata worldbuilding (`D280`) and a genemodding scope. `D280` and `D281` are named in `07 D283` but have no entry in `07` yet.
 - **Era IV** (Apex) and its unlocks are 1.0.
 - **Open with the owner:** how the eras of `01 §9.6` sit beside the tech tree's three Kardashev ages. Era IV's gate names a tier-5 tech and a megastructure, which under the rework reads as Type I (`07 D278 §15`; DESIGN's open questions).
 - **The great works' roster** and their four scales are scoped in a separate session.
-- **The civic count** for 1.0: about 30 stands as the proposal; the owner has not answered (`07 D230`).
-- **Ethics drift** (`01 §9.3`) is M15's remainder and not built; cohort ethics vectors are static.
-- **Stale text to fold:** `01 §4.1` still says the Hyperspace Drive is "always among the first three physics options offered"; `01 §3`'s research row prices it at 168 points (the old `1 + 0.02 × techsKnown` multiplier), where `01 §9.1` gives 161; `01 §9.5` still gives election intervals of 10 and 20 years; `05`'s M22 row still plans 250 techs.
+- **Stale text to fold:** `01 §4.1` still says the Hyperspace Drive is "always among the first three physics options offered"; `01 §3`'s research row prices it at 168 points (the old `1 + 0.02 × techsKnown` multiplier), where `01 §9.1` gives 161; `01 §9.5` still gives election intervals of 10 and 20 years; `05`'s M22 row still plans 250 techs; `01 §9.2` still describes the traditions that `07 D282` replaced; `01 §9.1`'s header note says "Still to build (T5)", though T5a to T5c are merged.
 
 ## Discrepancies noted
 
 - **Era III's unlocks against systems built without an era gate.** `01 §9.6` lists "Factions active (1.0), trade fleets (1.0), ... Galactic Exchange (1.0)" as Era III unlocks. FC1's parties form on every empire's politics day with no era condition in its plan or build record (`07 D214`); M17c founds the Galactic Exchange "on the third pact or monthly when absent" (`00-status`, 2026-11-23); M17a's trade fleets name no era. The sources do not say whether these systems are gated by Era III as built.
-- **Tech counts gated by deeds.** `01 §9.1`: "49 are gated by deeds". `07 D278 §4`: "About 60 techs are gated." The T1 build record gives 399 techs but no deed count.
+- **Tech counts gated by deeds.** `01 §9.1`: "49 are gated by deeds". `07 D278 §4`: "About 60 techs are gated." The content on `main` (2026-12-02) has 51 `when` gates, 49 of them deeds and 2 counts of techs known, which matches `01 §9.1`; `07 D278 §4`'s figure was the scope's estimate.
+- **The tech count.** `01 §9.1` gives "403 techs (134 in physics, 133 in society, 136 in engineering)" and 72 at tier 3. `data/content/techs.json` on `main` has 404, 137 in engineering and 73 at tier 3, since H2c added Integrated Escorts (`07 D288 §2`, merged 2026-12-01). `docs/26 §2` also counts 404. This page uses the content's numbers.
 
 ## Sources
 
@@ -3299,11 +3871,14 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 - 01 §3 Empires and species (opening research row)
 - 02 §5 Modifiers
 - 05 M7, 05 T and the 1.0 milestones
-- 07 decisions: `D27`, `D28`, `D36`, `D219`, `D230`, `D241`, `D278`, `D283`, `D284`
+- 07 decisions: `D27`, `D28`, `D36`, `D219`, `D230`, `D241`, `D277`, `D278`, `D282`, `D283`, `D284`, `D288`, `D293`, `D301`, `D308`, `D314`
+- 26 Research rework
+- `data/content/techs.json`, `data/content/megastructures.json` (counts and the Type III structure)
+- Daily summary, 2026-12-01 (K-pace, I2a)
 - 20 Tech hooks
 - 17 Civilisations, discovery and terraforming (§0, §1)
 - DESIGN.md (open questions, change log)
-- 00-status.md (merge records for T1 and T2's first slice)
+- 00-status.md (merge records for T1 to T5c, D282 I1+I3, M15b, M15c, H2c)
 
 ## Related pages
 
@@ -3323,9 +3898,9 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 
 # Civilisations and species
 
-**Status:** designed, as of 2026-11-23. The MVP species, traits, ethics on cohorts and the precursor chain are built (M11, M14); the 1.0 scopes of `docs/17` (CV1 ethics and civics, SP1 species, LR1 lore and precursors, DX1 discovery sites) carry the owner's calls but are not placed on a track.
+**Status:** in progress, as of 2026-12-02. The MVP species, traits and the precursor chain are built (M11, M14). `docs/17`'s CV1 is built as M15 (`07 D301`): the eight-ethics rename (M15a, merged 2026-11-29), ethics drift (M15b, merged 2026-11-30), 30 civics (M15c, merged 2026-11-30) and 12 placeholder persona origins (M15d, merged 2026-12-01). The peoples (`07 D285`, phases SP1a–SP1d), lore and precursors (LR1) and discovery sites (DX1) are designed and not placed on a track.
 
-This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. In the MVP an empire picks a species and traits in the creator and finds one precursor chain across the galaxy. The 1.0 design adds eight baseline species including humans, a persona with a species of its own, Stellaris's eight ethics, about 30 civics, and a Starsector-style backstory told only through what players dig up.
+This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. As built, an empire picks a species, traits, ethics, an authority and civics in the creator, the persona picks an origin, and the galaxy holds one precursor chain. The design adds five authored core peoples and humanity beside a Stellaris-style species creator, Lore and Sandbox galaxies, a persona whose people may differ from its empire's, and a Starsector-style backstory told only through what players dig up.
 
 ## How it works
 
@@ -3359,50 +3934,82 @@ The species' own traits are combat traits because economic defaults (Industrious
 
 The Sol start offers a Human preset: continental preference, no traits (`01 §3.1`, [Starts and exploration](Design-Starts-and-exploration)).
 
+As of 2026-12-02 a species has no homeworld, history, ship set or lifespan of its own: its climate comes from the generated home, and the AI empires take species by index, so one species repeats across empires in a galaxy with more than four empires (`07 D285`, "What exists").
+
 ### The empire (built)
 
-An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority**, 2 **civics** and an origin (MVP: Standard only) (`01 §3`). Authority, civics and policies are described on [Progression](Design-Progression).
+An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). The new-game screen's old "Origin" row (Standard or Sol) was renamed "Start" on 2026-12-01, and "Origin" now names the persona's background (DESIGN, 2026-12-01; see below). Authority, civics and policies are described on [Progression](Design-Progression).
 
-### Ethics
+### Ethics (built)
 
-**As built** (`01 §9.3`, `§6.1`; renamed in M15a, `07 D301` call 6): four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier. In the MVP the vectors are static; FC1's parties read them, and FC4's ideology spread pushes them ([Factions and characters](Design-Factions-and-characters)).
+**The axes** (`01 §9.3`; M15a, merged 2026-11-29, `07 D301` call 6): Stellaris's eight ethics (`07 D230` call 1) on four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. M15a renamed Collectivist–Individualist to Authoritarian–Egalitarian; the pole indices did not change, so no save column moved. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier ([Pops and society](Design-Pops-and-society)).
 
-**As decided for 1.0** (`07 D230` call 1): **Stellaris's eight ethics**, not the four-axis proposal of `docs/17`. Collectivist–Individualist becomes **Authoritarian–Egalitarian** in CV1 (`docs/19 §1`). The economic drift conditions of `01 §9.3` (austerity toward Collectivist, high trade value toward Individualist) move out of ethics and into the material blocs of the faction system, so the new axis is about hierarchy and liberty while economic interest is read from jobs (`docs/19 §3.2`).
+**The old poles were mapped by meaning, rule by rule** (`07 D301` call 6): Authoritarian takes order (the stability demand), a new demand for an Autocratic or Oligarchic authority, state ownership of robots, and the patrol and stabilise missions. Egalitarian takes democracy, provision (Standard or Comfortable living), social ownership of robots and labour protection. Low tax and private ownership of robots left the ethic poles: they are material interests, carried by FC1's owners class ([Factions and characters](Design-Factions-and-characters)).
 
-**Drift** (`01 §9.3`, 1.0, not built): each cohort's vector will move 1% per 30 days toward a target computed from lived conditions:
+**Drift** (M15b, merged 2026-11-30; `07 D301` calls 1, 2 and 5). Drift runs once a month per empire on its staggered politics day, inside the loop that FC1 and FC4 already run over every cohort; it never runs daily. Per colony, each axis's target starts at 0.5 and adds the leans of the conditions that hold, clamped to 0–1. Each cohort's axis moves 0.01 toward the target, then 0.02 of the way toward the empire's ethic point on that axis; a promoted party's pole pulls 0.02 and a suppressed party's pole pushes as much. The conditions are content (`government.json` `politics.drift`):
 
-| Condition | Pushes toward |
-|---|---|
-| Empire at war in the last 12 months | Militarist |
-| 10+ years of peace | Pacifist |
-| ≥ 25% of planet pops are other species, happiness ≥ 50 | Xenophile |
-| Foreign empire occupied or raided the planet | Xenophobe |
-| Research output per pop above empire median | Materialist |
-| Low stability or recent crisis | Spiritualist |
-| Low stability, war exhaustion, or a wide gap between the ruler and worker strata's living standards | Authoritarian |
-| Democratic authority, a high living standard, open politics | Egalitarian |
+| Condition | Pole and lean | Reading |
+|---|---|---|
+| war | Militarist +0.4 | at war within 1 year |
+| peace | Pacifist +0.4 | no war for 10 years |
+| aliens | Xenophile +0.4 | other species ≥ 25% of the colony's pops, at a mean happiness ≥ 50 |
+| raided | Xenophobe +0.4 | raided within the year, or invasion losses standing |
+| research | Materialist +0.3 | the colony's share of researchers' jobs over the empire's mean share |
+| unstable | Spiritualist +0.3, Authoritarian +0.2 | stability under 30 |
+| exhaustion | Authoritarian +0.2 | a war's exhaustion ≥ 50 |
+| gap | Authoritarian +0.2 | the rulers' mean happiness 25 over the workers' |
+| democracy | Egalitarian +0.2 | a universal vote |
+| comfort | Egalitarian +0.2 | a living standard consuming ≥ 1.2× (Comfortable) |
+| open | Egalitarian +0.1 | no party suppressed |
 
-plus +2% per 30 days toward the empire's ethics and faction propaganda. The last two rows are the ones `docs/19 §3.2` moves into the blocs under the eight-ethics remap.
+**Government ethics change only by embrace** (call 2). An embrace costs `embrace × (1 − 0.5 × lean)`, where `lean` is the empire's pops' mean weight on the pole over a half, doubled; the terms show on the party's tooltip (`07 D301` M15b). Drift moves parties and happiness in the meantime. The AI reads drift only through parties and happiness.
 
-### Civics and origins (CV1, designed)
+### Civics (built)
 
-- **Civics** will grow from the built 8 (`government.json`; seven from M7 plus FC4's Feudal) to about 30, two per empire with a third unlocked by tradition. Each will be a modifier set plus at most one unique rule, all in data, gated by ethics and authority (`docs/17 §3.1`). The owner has not answered the count; about 30 stands until she does (`07 D230`).
+M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
+
+- **30 civics** (8 before), each a modifier set on existing keys in `government.json` `civics`. None has a unique rule yet; the "at most one unique rule" stays open for content.
+- **Gates:** `ethics` (the empire holds a point on one of the listed poles) and `forbid` (on none of them), beside the authority gate. Examples: Police State and Imperial Cult need Authoritarian; Beacon of Liberty needs Egalitarian; Exalted Priesthood needs Spiritualist; Parliamentary System needs Democratic; Technocracy needs Materialist; Corporate Charter forbids Egalitarian. Efficient Bureaucracy, Functional Architecture and Masterful Crafters are ungated.
+- **Slots:** two, plus a third. M15c opened the third with the first finished tradition tree; since D282's institutions replaced traditions (I1, merged 2026-12-01) it opens at 8 institutions held, openers and finishers counted (`07 D282` I1; [Progression](Design-Progression)). FC4's seeded Feudal still takes the third slot from the start.
+- **`Command::SetCivic { slot, civic }`:** an empty slot fills free; a held civic is replaced at a reform's `reformInfluence` and cooldown; the civic must fit the authority and the ethic points, and an empire never holds one twice. A civic that stops fitting after an embrace or a reform is kept.
+- **The AI** takes its pair at world generation from its personality's list in `ai.json`, else the first fitting civics in content order, and fills an open third slot on its plan.
 - There is no xenophobe civic in the content; closed immigration plays its part in refusing foreigners (`07 D139`).
-- **Origins** are **persona origins, not planet origins** (`07 D230` call 2): an origin is the persona's background, not an empire's start world. `docs/17`'s proposal of about 12 start scenarios (Lost Colony, Ruined Gateway Home, Precursor Heirs, Void Dwellers, Shattered Ring and others) was offered as planet origins and is not the decided form.
 
-### Baseline species and the persona's species (SP1, designed)
+### Persona origins (built, placeholders)
 
-The owner's calls (`07 D230` calls 4–6):
+Origins are **persona origins, not planet origins** (`07 D230` call 2): an origin is the persona's background. M15d (merged 2026-12-01; `07 D301` call 4) built **12 backgrounds** in `persona.json`, called "background" in code and "Origin" in the UI. Each gives credits, gear, skills raised to a rank (1–3), modifier rows and a two-event story chain whose first event fires 30 days after the player takes the persona. **All 12 are placeholders** (`placeholder: true`): their names, effects and stories are the owner's to rename and write. Examples: Concord Archivist (society research +5%, Research 1), War Veteran (persona damage +5%, Tactics 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1). The full list is in `07 D301` M15d. Save v57 holds the chosen background.
 
-- **Humans plus seven core species**, expandable by mods.
-- **The persona has a species:** a lifespan and core traits, plus traits picked at creation.
-- **Machine and hive species are NPC only:** they exist in the galaxy as non-playable species.
+### The peoples (SP1, designed)
 
-The `docs/17 §3.2` proposal within those calls: a species row will carry a climate preference, a lifespan in years, a trait set from the point budget, a ship set (G2's generator parameters), a portrait set and name lists, plus an AI personality bias and a home template. The seven alien species will span the climate groups and include one lithoid and one aquatic. The persona's lifespan will feed its mortality (M12b) and interact with Life Extension; species traits will apply to the persona as character modifiers where they make sense (intelligent → science skill XP); a short list of persona-only birthright traits will be picked at creation.
+The peoples are designed and not built (`07 D285`, the owner's fifteen calls, 2026-11-23). This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. Every name is a placeholder for the owner.
+
+| Kind of people | Written by | Origin in the lore | Where it appears |
+|---|---|---|---|
+| Five core peoples | the owner | Concord member peoples, stranded on one world each by the Severance | every Lore galaxy; never a Sandbox |
+| Humanity | the owner | arose alone, after the Severance | every Lore galaxy, at Sol; a Sandbox too |
+| Created peoples | the player in the creator, or the game's generator | arose alone, always | the seats left, in both modes |
+| Mod peoples | a mod | the mod declares it | as core peoples |
+
+- **One people, one empire, one homeworld** at the start of a game. A default Lore game (the player and 8 AI empires) seats the six authored peoples and two or three created ones (`07 D285 §1`).
+- **"People fixed, empire free"** (call 6): the player may play a core people and may not change its traits, climate, looks, ship set or homeworld; the empire's ethics, authority, civics, flag and persona stay free. A core people has an authored homeworld and history, traits from the ordinary list and budget (no signature trait), a lifespan, a portrait set and ship set reserved to it, name lists, a default government for the AI, and its own event chain. Each of the five stranded peoples also has a Concord site in its home system that opens its own codex thread; humanity has none (`07 D285 §2`).
+- **The species creator** (call 5, "the full set"): free-text names, a generic portrait set (one of them humanoid), a generic ship set, a home world type that sets the climate, traits on the point budget, and a lifespan through traits (a base of 80 years moved by Long-lived and Fleeting). A created people is saved as a file the player can keep and share; a saved people marked to appear is used by the AI. The generator builds the AI's peoples from the same parts in one seeded draw (`07 D285 §3`).
+- **Lore and Sandbox galaxies** (call 2), a choice at new game. A Lore galaxy seats all six authored peoples, so its lowest AI count is five when the player plays an authored people and six otherwise. A Sandbox seats none of the five, with a switch for the story: with it, the Concord's ruins and the Ascendancy victory stay and the heirs' thread ends with the line lost; without it, precursor ruins are generic content and the story victories are off (`07 D285 §4`).
+- **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`).
+- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona, and birthright traits are picked on top (`07 D285 §6`).
+- **Genemodding** (call 12): a core people can be gene-modded in play like any other; a clade of it still counts as that people for the lore (`07 D285 §7`; see genemodding below).
+
+| Phase | Contents | Est. LOC |
+|---|---|---|
+| SP1a Peoples and the two modes | the `species` registry, the `peoples` table, one people an empire, Lore and Sandbox seating, home world type and lifespan, an AI humanity at Sol, the four placeholders retired | ≈ 500 |
+| SP1b The creator | names, the pickers, lifespan traits, saved people files, the generator | ≈ 600 |
+| SP1c Core extras and the story | home Concord sites, event-chain hook, the heirs' draw, the Sandbox story switch; needs DX1 and LR1 | ≈ 350 |
+| SP1d The persona's people | the persona's people and picker, `persona` trait rows, lifespan into M12b, the stateless people, birthright traits | ≈ 400 |
+
+The total is about 1,850 lines of Rust and one save bump, against `docs/17` SP1's ≈ 1.0k. The habitability function that SP1 carried stays with TF1 (`07 D285 §10`). The content asks for twelve portrait sets (six reserved, about six generic), which `07 D285 §14` names as the largest art ask so far.
 
 **Habitability per species** will become a function of the planet's four terraforming parameters against the species' preference, replacing the climate-group table, recomputed only when a parameter changes (`docs/17 §3.6`, TF1; [Colonies and surfaces](Design-Colonies-and-surfaces)).
 
-**Genemodding** for both the persona and the empire's species is unscoped; the owner tied it to the Biological ascension path on 2026-11-23 (`07 D283`). Techs that point at it already exist as hooks: `gene_tailoring` (changes to species traits), `xeno_hybridisation` (traits taken from other known species), `clade_engineering` (a subspecies suited to a chosen world type) (`docs/20`).
+**Genemodding** of the empire's species and of the persona is designed and not built (`07 D286`, 2026-11-23, phases GM1–GM4): a gene pool per species in an empire, a genome for the persona, and the Biological ascension path with its capstone, the Worldseed. The rules are on [Pops and society](Design-Pops-and-society#genemodding-designed).
 
 ### Precursors and the layered backstory
 
@@ -3455,15 +4062,15 @@ FC4 built the hooks for the owner's 20–30 authored characters: a condition lis
 
 | # | Milestone | Contents | Est. LOC |
 |---|---|---|---|
-| CV1 | Ethics, civics and origins | the ethics remap, about 30 civics, origins; merges into M15 | ≈ 1.8k (+ content) |
-| SP1 | Species | about 8 baseline species, the persona's species and birthright, the habitability function | ≈ 1.0k (+ content, portraits) |
+| CV1 | Ethics, civics and origins | built as M15a–M15d, 2026-11-29 to 2026-12-01 (`07 D301`) | ≈ 1.8k (+ content); M15 proposed at ≈ 1.9k |
+| SP1 | Species | replaced by `07 D285`'s SP1a–SP1d (the peoples, the creator, the story extras, the persona's people); the habitability function moves to TF1 | ≈ 1.85k (was ≈ 1.0k) |
 | TT1 | Tech tree to 1.0 | replaced by track T's rework (`07 D278`, T1–T5) | ≈ 1.2k |
 | LR1 | Lore and precursors | the eras, the codex, fragment chains, the dormant remnant hook into M20 | ≈ 1.0k (+ lore) |
 | DX1 | Discovery sites | the site registry, layered digs, planet condition ratings, anomalies re-pooled | ≈ 1.6k |
 | TF1 | Terraforming | the parameter model, projects with physical inputs, side effects, new Prima works | ≈ 1.8k |
 | PX1 | Planetary exploration | expedition teams, hex crawl, resource nodes, relics as items, surface dangers | ≈ 2.0k |
 
-Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1, TF1 and PX1 (`docs/17 §4`). FC1–FC4's build order put CV1 first, but FC1 shipped on the four built axes with the rename left as "a content and string change on top" (`07 D214`).
+Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1, TF1 and PX1 (`docs/17 §4`). FC1 shipped on the four built axes with the rename left as "a content and string change on top" (`07 D214`); track M found the rename was not only strings, which led to call 6's mapping by meaning (`07 D301`). `07 D285 §10` orders SP1a, then SP1b and SP1d, with SP1c with or after LR1 and DX1.
 
 ## Key decisions
 
@@ -3473,8 +4080,8 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 | Precursor chain as built | Clues from the six precursor sites and every opened deep cache; the home is the lowest-id site's system (the alternative, clues from anomaly outcomes, was not taken) | 2026-11-14 | `07 D85` |
 | Ethics | Stellaris's eight ethics (replaces the four-axis set of `01 §9.3` and the `docs/17` proposal) | 2026-11-16 | `07 D230` call 1 |
 | Origins | Persona origins, not planet origins | 2026-11-16 | `07 D230` call 2 |
-| Civic count | Not answered; about 30 stands | 2026-11-16 | `07 D230` call 3 |
-| Baseline species | Humans plus seven core species, expandable by mods | 2026-11-16 | `07 D230` call 4 |
+| Civic count | Not answered; about 30 stands (answered by `07 D301` call 3) | 2026-11-16 | `07 D230` call 3 |
+| Baseline species | Humans plus seven core species, expandable by mods (replaced by `07 D285`) | 2026-11-16 | `07 D230` call 4 |
 | The persona's species | Yes: lifespan, core traits, traits picked at creation | 2026-11-16 | `07 D230` call 5 |
 | Machine and hive species | NPC only | 2026-11-16 | `07 D230` call 6 |
 | Research shape | A visible tree plus lost technology discovered manually (realised by `07 D278`) | 2026-11-16 | `07 D230` call 7 |
@@ -3485,21 +4092,28 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 | Planetary exploration | By teams or by the persona; relics as items or planet bonuses; rated nodes that boost districts | 2026-11-16 | `07 D230` calls 18–20 |
 | Authored characters | Hooks now, the owner's characters later | 2026-11-21 | `07 D219` call 6 |
 | Genemodding | To be scoped for persona and species, tied to the Biological path | 2026-11-23 | `07 D283` call 2 |
+| The peoples | Five core peoples plus humanity, authored and fixed; a species creator with the full set; Lore and Sandbox galaxies; created peoples arose alone; the heirs drawn each game from the five; the persona of any people, even a stateless one; mods declare their peoples' origin | 2026-11-23 | `07 D285` |
+| Genemodding scoped | A gene pool per species in an empire, the persona's genome, the Biological path with the Worldseed | 2026-11-23 | `07 D286` |
+| Institutions replace traditions | Policy trees gated by administrative capacity; the third civic slot opens at 8 institutions held (I1) | 2026-11-23 (I1 built 2026-12-01) | `07 D282` |
+| M15 calls | Authoritarian–Egalitarian driven by lived conditions; government ethics change only by reform (embrace); about 30 civics; about 12 persona origins; drift monthly, never daily | 2026-11-29 | `07 D301` calls 1–5 |
+| Pole mapping | The old poles map onto Authoritarian–Egalitarian by meaning; low tax and private robots move to the owners class | 2026-11-29 | `07 D301` call 6 |
 
 ## Not yet built or still open
 
-- **CV1:** the eight-ethics remap, about 30 civics, persona origins. The civic count awaits the owner.
-- **SP1:** the eight baseline species, the persona's species, birthright traits, the habitability function. Species art (portrait ids) is a hook left by M14.
+- **The peoples** (`07 D285`, SP1a–SP1d): no track assigned as of 2026-12-02. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
+- **Persona origins:** all 12 backgrounds are placeholders for the owner's names, effects and stories (DESIGN open questions).
 - **LR1:** the codex, fragment chains, the dormant remnant; the lore itself, which the owner writes.
 - **DX1:** the site registry, layered digs and condition ratings.
-- **Ethics drift** (M15's remainder).
-- **Genemodding** has no scope yet.
+- **Genemodding** (`07 D286`, GM1–GM4) is designed and not built; see [Pops and society](Design-Pops-and-society#genemodding-designed).
 - **The precursors and Automata worldbuilding** (`D280`) is named in `07 D283` as a scope that the Synthetic ascension path waits on; it has no `07` entry.
-- **Stale text to fold:** `docs/17 §1` describes the built precursor chain as "6 clues from survey and anomaly outcomes", where `07 D85` built clues from the six precursor sites and opened deep caches; `01 §3`'s trait examples (Industrious +10% ore, Thrifty, Sedentary, Nonadaptive) are not the built traits of `07 D99`.
+- **Stale text to fold:** `docs/17 §0` row 4 and `§3.2` still read "humans plus seven core species", which `07 D285 §13` replaces with five core peoples and humanity. `docs/17 §1` describes the built precursor chain as "6 clues from survey and anomaly outcomes", where `07 D85` built clues from the six precursor sites and opened deep caches; `01 §3`'s trait examples (Industrious +10% ore, Thrifty, Sedentary, Nonadaptive) are not the built traits of `07 D99`.
 
 ## Discrepancies noted
 
 - **Whether the three-era backstory is adopted.** `docs/17 §3.4` call 9 offered "A (recommended): three eras (Elders, Concord, Successors) plus one dormant remnant power", B one precursor empire, C two eras with no dormant power. The owner's recorded answer (`docs/17 §0` row 9 and `07 D230`) is "The fallen precursors are an offshoot of the storyline precursor (the dormant power is a Concord offshoot)". The answer confirms a dormant power descended from the Concord but does not say whether the Elders layer stands.
+- **The civic count as an open question.** `docs/DESIGN.md`'s open questions still list "`docs/17`'s civic count (about 30 stands as the proposal)", while `07 D301` call 3 (2026-11-29) records the owner's answer, about 30, and M15c built 30 (merged 2026-11-30 per `00-status`).
+- **Drift's cadence in `01`.** `01 §9.3`'s heading reads "Drift (1.0, daily at 1/30)" and `01 §6.1` says "drift is 1.0", while the "As built (M15b)" block under `01 §9.3`, `07 D301` and `00-status` (merged 2026-11-30) say drift runs monthly on each empire's politics day.
 
 ## Sources
 
@@ -3507,8 +4121,8 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 - 17 Civilisations, discovery and terraforming: §0 the owner's calls, §3 proposals
 - 19 Factions and characters (§1, §3.2)
 - 20 Tech hooks
-- 07 decisions: `D45`, `D85`, `D86`, `D97`, `D99`, `D139`, `D214`, `D216`, `D219`, `D230`, `D278`, `D283`
-- DESIGN.md (open questions, change log)
+- 07 decisions: `D45`, `D85`, `D86`, `D97`, `D99`, `D139`, `D214`, `D216`, `D219`, `D230`, `D278`, `D282`, `D283`, `D285`, `D286`, `D301`
+- DESIGN.md (Peoples row, open questions, change log), 00 status (M15a–M15d, D282 I1)
 
 ## Related pages
 
@@ -3530,7 +4144,7 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 
 # Factions and characters
 
-**Status:** built, as of 2026-11-23. The persona's character and personal fleet (M12a), service, people and legacy (M12b), the Employee modes (M16), and the four faction slices FC1–FC4 are merged; ethics drift and the eight-ethics rename remain.
+**Status:** built, as of 2026-12-02. The persona's character and personal fleet (M12a), service, people and legacy (M12b), the Employee modes (M16), the four faction slices FC1–FC4, the persona as force multiplier (M12c phase 2, merged 2026-11-28) and the persona origins (M15d, merged 2026-12-01, all twelve placeholders) are merged. The ethics rename (M15a, 2026-11-29), drift (M15b, 2026-11-30) and civics (M15c, 2026-11-30) are merged too and are described on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -3593,12 +4207,12 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 
 | Aptitude | Skill | Grows by | Rank effects (1 / 2 / 3; elite adds the last clause) |
 |---|---|---|---|
-| Command | Tactics | battles the personal fleet fights | squad damage +5 / 10 / 15%; empire admirals' XP +10 / 20 / 30%; elite: readiness counts +10 in combat |
+| Command | Tactics | battles the personal fleet fights | squad damage +0.5 / 1 / 2.5%; empire admirals' XP +10 / 20 / 30%; elite: readiness counts +10 in combat |
 | Command | Logistics | days in hyperspace | squad fuel −10 / 20 / 30%; empire supply range +1 / 2 / 3 cells; elite: no attrition at fringe depth |
 | Command | Coordination | battles with ≥ 3 ships | officer slots +1 / 2 / 3; empire fleet capacity +2 / 4 / 6; elite: no over-capacity upkeep on the personal fleet |
 | Command | Inspiration | victories | readiness recovery +25 / 50 / 75%; empire army strength +5 / 10 / 15%; elite: companions' loyalty never below 30 |
-| Piloting | Gunnery | flagship damage dealt | flagship weapon damage +10 / 20 / 30%; elite: first volley ignores shields |
-| Piloting | Helm | combat ticks on the flagship | evasion +5 / 10 / 15%, speed +5 / 10 / 15%; elite: always disengages |
+| Piloting | Gunnery | flagship damage dealt | squad damage +0.5 / 1 / 1.5%; elite: first volley ignores shields |
+| Piloting | Helm | combat ticks on the flagship | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6%; elite: always disengages |
 | Piloting | Damage Control | hull repaired | repair +25 / 50 / 75%; a d-mod removed for 50 / 35 / 20 alloys; elite: survives one lethal hit per battle |
 | Piloting | Boarding | derelicts and stashes claimed | capture after victory 5 / 10 / 15%; salvaged hulls one fewer d-mod; elite: automata caches boarded without a fight |
 | Administration | Governance | days running ungoverned colonies | attention +1 / 2 / 3; stability +2 / 4 / 6 where the persona runs; elite: presence operations remote within 4 cells |
@@ -3606,7 +4220,7 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Administration | Bureaucracy | decrees and edicts issued | administrative capacity +10 / 20 / 30; edict cost −10 / 20 / 30%; elite: one extra edict slot |
 | Administration | Planning | colonies and starbases founded | colony ship cost −10 / 20 / 30%; new colonies grow +10 / 20 / 30% for 5 years; elite: founds with 2 pops |
 | Trade & Intrigue | Haggling | units traded | spread −1 / 2 / 3 points; tariffs −10 / 20 / 30%; elite: buy cap 0.3 × stock |
-| Trade & Intrigue | Rhetoric | deals, contracts, conversations | AI opinion of the persona +10 / 20 / 30; relation gains +25 / 50 / 75%; elite: one deal a year at score ≥ −20 |
+| Trade & Intrigue | Rhetoric | deals, contracts, conversations | AI opinion of the persona +2 / 4 / 5; relation gains +10 / 20 / 30%; elite: one deal a year at score ≥ −20 |
 | Trade & Intrigue | Smuggling | trades where outlaw or transponder off | sensor profile −1 / 2 / 3 cells; raiding reputation loss −25 / 50 / 75%; elite: outlaw markets still trade |
 | Trade & Intrigue | Espionage | intel gathered | intel radius +2 / 4 / 6 cells; exact foreign fleet power from rank 2; elite: foreign planning-day intent visible |
 | Exploration | Navigation | cells crossed at fringe depth or deeper | deep attrition −20 / 40 / 60%; storm damage −20 / 40 / 60%; elite: `cautious` routes cost no extra days |
@@ -3614,11 +4228,47 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Exploration | Salvage | stashes and derelicts looted | loot +25 / 50 / 75%; derelict recovery +10 / 20 / 30%; elite: caches also yield research |
 | Exploration | Research | caches, anomalies, precursor sites | empire research +3 / 6 / 9% while ruler or minister; elite: precursor tech cost −25% |
 
-Espionage also trains from FC4's operations, and Smuggling from M17d's smuggling (`07 D219`, `00-status`).
+Espionage also trains from FC4's operations, and Smuggling from M17d's smuggling (`07 D219`, `00-status`). The Tactics, Gunnery, Helm and Rhetoric values are M12c's retuned ones (`01 §19.2`, `persona.json` `skills`); see the force-multiplier subsection below.
 
 **Story points** come one per level and one per 5 caches resolved. Uses: personal (make a skill elite; recruit a companion or notable who would refuse; survive a death roll once), squad (an s-mod; recover a ship lost in battle; evade one rolled deep encounter), empire (an event option's best outcome; +20 stability on one colony for a year; one AI deal at score ≥ −20; a construction 50% sooner).
 
-**Gear**, twelve items in three slots (`gear.json`): Implant (neural link +1 officer slot; combat cortex flagship damage +10%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules).
+**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%) (`01 §19.2`, `persona.json`).
+
+### The persona as force multiplier (M12c, `07 D295`)
+
+Track M's probe found that the persona's combat skills had acted on empire-wide `ship.*` keys that no code read. The owner set the persona's edge on 2026-11-28 (`07 D295`):
+
+| Call | What the owner set |
+|---|---|
+| Win rate | at equal tech and hull budget, the persona's fleet wins about 55% of battles at mid level (level 10) and 70% late (level 20), in the resolver and the tactical engine alike |
+| Scope | combat skills, gear and implants act on the persona's own fleet only (squad scope, read only for the personal fleet with the persona aboard) |
+| Talents | four picks, one at each of levels 5, 10, 15 and 20, from twelve talents (three offered a level) |
+| Late edge | at late level a light economy and diplomacy edge of +8% output and +15 AI opinion |
+
+M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`).
+
+**Talents** (`01 §19.2`, `persona.json` `talents`), modifier rows on the persona's empire, shown in the captain screen with their stacks:
+
+| Level | War | Economy | Diplomacy |
+|---|---|---|---|
+| 5 | Line Breaker: squad damage +0.5% | Steward: job output +2% | Envoy: AI opinion +2 |
+| 10 | Iron Discipline: squad evasion +0.5% | Quartermaster: build speed +5% | Patron: relation gains +10% |
+| 15 | Vanguard: army strength +5%, squad speed +3% | Magnate: job output +3% | Statesman: AI opinion +3 |
+| 20 | Admiral of the Line: squad damage +1.5% | Sovereign: job output +3% | Peacemaker: AI opinion +3 |
+
+A successor loses the picks and picks again as its levels allow (`01 §19.2`).
+
+**The seven `ship.*` keys galaxy-wide** (track M, 2026-11-28, the spec session's call): `ship.*.damage`, `ship.accuracy`, `ship.evasion`, `ship.speed`, `ship.shields`, `ship.armour` and `ship.hull` are read by both engines for every empire, from 46 techs (52 rows), Warrior Culture, the Soldiers row and six +5% traits. With both empires' factors at 1 the persona duels are exactly phase 2's; at empire 0's opening factors they read mid 53.5% and 56.3%, late 66% and 70.3% (`07 D295`). Weapon skills and talents added by the combat rework stay inside these targets (`07 D298`).
+
+### Persona origins (M15d, `07 D301` call 4)
+
+The owner called for about 12 persona origins on 2026-11-29, each a start template, a story event chain and a modifier (`07 D301` call 4). M15d built them (track M, merged 2026-12-01, save v57). In code they are "backgrounds"; the UI calls them "Origin".
+
+- **All 12 are placeholders** (`placeholder: true` in `persona.json` `backgrounds`): their names, effects and stories are the owner's to rename and write. Each row sets credits, gear, skills raised to a rank (1–3), modifier rows and its story's first event (`07 D301`).
+- **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Void-born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
+- **Stories:** two placeholder events each (`origin_<id>`, `origin_<id>_2` in `events/people.json`). The first offers unity or credits and fires the second, a small reward, a year later.
+- **Start:** the first event fires 30 days after the player takes the persona: day 30 in the Empire framework, 30 days after the pre-run for a kit. The modifier rows carry the source `PERSONA` and show in every breakdown.
+- **The picker:** `Query::Origins` lists the backgrounds; track U added the Origin row to the New game screen on 2026-12-01, and the old Standard/Sol row was renamed Start (`docs/23 §8`).
 
 **Renown** grows with victories (+power / 100), contracts (+5), discoveries (+10 a cache) and titles. It gates the personal fleet's size, which companions will join, and the offers below.
 
@@ -3751,19 +4401,25 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 | Lord's tax | A lord owes 10% of the fief's tax | 2026-11-21 | `07 D219` (spec call A) |
 | Fanatic parties | Left to 1.x (no effect specified) | 2026-11-20 | `07 D217` call 7 |
 | Persona mortality | Mortal by default, with an immortal setting (replaces `01 §19`'s "exempt from the yearly death roll by default") | 2026-11-13 | `07 D47`, `D144` |
+| Persona as force multiplier | About 55% wins at mid level and 70% late at equal tech; combat skills, gear and implants on the persona's own fleet only; four talent picks at levels 5, 10, 15 and 20; +8% output and +15 opinion late | 2026-11-28 | `07 D295` |
+| Persona's hero brigade | Built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
+| Persona origins | About 12, each a start template, a story event chain and a modifier | 2026-11-29 | `07 D301` call 4 |
 
 ## Not yet built or still open
 
-- **Ethics drift** (M15's remainder) and the **eight-ethics rename** (CV1); parties use the four built axes ([Civilisations and species](Design-Civilisations-and-species)).
 - **Fanatic parties** are left to 1.x.
+- **The origins' content:** all twelve backgrounds, their names, effects and story events are placeholders until the owner writes them (`07 D301`). The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.
-- **Not built inside the shipped slices:** holdings leasing, other modules and the tier-3 holding upgrade (`07 D133`); the persona's own brigade with a death roll (`07 D145`); lending a house guard by a favour; replacing a destroyed guard (`07 D219` calls 24–25); a defection test (`07 D219`).
-- **The persona's species, birthright traits and origins** wait for SP1 and CV1 (`07 D230`).
+- **Not built inside the shipped slices:** holdings leasing, other modules and the tier-3 holding upgrade (`07 D133`); the persona's own brigade with a death roll (`07 D145`; decided for GR3 by `07 D294` G3D-7, see [Ground exploration in 3D](Design-Ground-exploration)); lending a house guard by a favour; replacing a destroyed guard (`07 D219` calls 24–25); a defection test (`07 D219`).
+- **The persona's species and birthright traits** wait for SP1 (`07 D230`); the origins were built in M15d (above).
 - **Stale text to fold:** `01 §19` still says the persona "is exempt from the yearly death roll by default" and lists employee kits as commander and leader with the Scientist inside the Leader kit; `01 §9.5` still gives election intervals of 10 and 20 years; `docs/19` still describes duels and the draft blocs (Labour, Industry, Commerce, Rentiers, Intelligentsia), superseded by `07 D241` and `D219`.
 
 ## Discrepancies noted
 
 - **The Commander kit's ships.** `01 §19` Start: "Commander (1.0) an Admiral at level 1 with 2 corvettes and 20 credits per 30 days salary". `07 D218` Builds: "The persona starts in it at Ensign with a corvette (Commander)". The salary matches (20 a month, `07 D218` call 8); the number of corvettes does not, and the build record does not restate it.
+- **The gear list.** `01 §19.2`'s Equipment paragraph names ten items (four implants, three kits, three regalia) while calling them "Twelve MVP items"; `persona.json` `gear` has twelve, adding salvage tools (kit) and the merchant charter (regalia).
+- **What trains three skills.** `01 §19.2` says Gunnery grows by "damage dealt by the flagship", Helm by "combat ticks on the flagship" and Rhetoric by "deals, contracts and conversations"; `persona.json` `skills` says "battles the personal fleet wins", "combat days of the personal fleet" and "contracts completed". This page's table follows `01`.
+- **M12c's late economy and opinion edge.** The phase 2 merge record gives late output +8.7% and opinion +15.8 (`00-status`, 2026-11-28); `07 D295`'s re-measure after the `ship.*` wiring gives +7.2% and +12.5 (medians of 8) and calls the difference seed noise, since the wiring does not touch the economy.
 
 ## Sources
 
@@ -3771,7 +4427,9 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - 19 Factions and characters: §3 macro layer, §4 micro layer, §5 the bridge
 - Research: Starsector and Mount & Blade
 - 05 M12a, M12b and the 1.0 table
-- 07 decisions: `D31`, `D44`, `D47`, `D85`, `D86`, `D130`–`D145`, `D214`, `D216`, `D217`, `D218`, `D219`, `D241`, `D271`
+- 07 decisions: `D31`, `D44`, `D47`, `D85`, `D86`, `D130`–`D145`, `D214`, `D216`, `D217`, `D218`, `D219`, `D241`, `D271`, `D294`, `D295`, `D298`, `D301`
+- 23 The UI/UX pass (§8, the Origin picker)
+- `data/content/persona.json` (`skills`, `gear`, `talents`, `backgrounds`)
 - DESIGN.md (FC2–FC4 autonomous calls, change log)
 - 00-status.md (merge records for M12b, FC1–FC4, M16)
 
@@ -3788,6 +4446,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - [Trade and logistics](Design-Trade-and-logistics)
 - [Flight view](Design-Flight-view)
 - [Ground combat](Design-Ground-combat)
+- [Ground exploration in 3D](Design-Ground-exploration)
 - [Pops and society](Design-Pops-and-society)
 
 
@@ -3795,7 +4454,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 
 # Diplomacy and war
 
-**Status:** in progress, as of 2026-11-24. M10 (opinion, treaties, claims, wars, peace, the war AI), M18a (defensive pacts, alliances, migration treaties, calls to war) and M18b (vassalage) are built, with M17b's embargo; M18c (federations) is built on track C and waits for its merge; M18d–e (federation laws, intel) are designed on the owner's answers and wait for the build.
+**Status:** in progress, as of 2026-12-02. M10 (opinion, treaties, claims, wars, peace, the war AI), M18a (defensive pacts, alliances, migration treaties, calls to war), M18b (vassalage, merged 2026-11-24) and M18c (federations, merged 2026-11-24) are built, with M17b's embargo, ST1's retreat at capture (2026-11-24) and the war-time route refresh (2026-11-30); M18d–e (federation laws, intel) are designed on the owner's answers and not built (`00-status.md`, `07 D279`).
 
 Diplomacy is how empires, and the persona, deal with each other: an opinion that every party can read term by term, treaties that link trade networks and research, claims and wars over systems, and peace terms that move colonies. Wars are paid for by the economy and bounded by exhaustion, so no war runs forever. Late in the design come alliances that join each other's wars, vassals on negotiable terms, and federations that vote by fleet, diplomatic and economic weight.
 
@@ -3824,7 +4483,12 @@ Diplomacy needs comms. Sensing an unknown empire's ship or starbase starts a 60-
 | Insulted | −50, recovering by 1 per 30 days |
 | At war | −50 |
 | Cancelled treaty | −30 for 120 months |
-| The Lance | −100 with every knowing empire (`07 D80`) |
+| The Lance | −100 with every knowing empire (`07 D80`); the Lance was removed in O1 on 2026-11-27, and its standing rows run out (`07 D277 §8`) |
+| Stormcaller fired | −40 with every empire in contact (`07 D277 §23`) |
+| Lux Separatio fired | −80, and war with the owners cut off (`07 D277 §25`) |
+| Degenerative Collapse fired | −200, and every treaty with the firer ends (`07 D277 §25`) |
+| Common enemy (M20e) | +50 each way while one crisis targeted both empires this year (`07 D287`, DESIGN 2026-11-28) |
+| Vassal terms (M18b) | "Terms" −10 per tax step, −10 per levy step, −15 for no diplomacy; "Terms imposed" −50 over 10 years (`07 D279`) |
 | Embargo (M17b) | −50 with the target, −10 with its partners |
 | Caught spying (FC4) | −30, decaying by months |
 | Ruler's relation with the persona | × 0.25 (`07 D142`) |
@@ -3861,10 +4525,12 @@ The AI's diplomacy advisor runs on its planning day (`07 D116`): peace first (st
 
 - **Claims** cost `50 + 25 × claimsHeld` influence, halved on systems within 4 cells of an own system. They lapse at peace (`07 D112`).
 - **Declaring war** needs comms, no NAP, no truce, and for conquest a claim on the target. The target's guarantors (and from M18a its pact partners and allies, by their answers) join; treaties across the sides end.
-- **War goals:** conquer claims and humiliate (MVP); reunify and independence for civil wars (FC3, [Factions and characters](Design-Factions-and-characters)). Liberate, vassalise and end threat are designed (M18b).
+- **War goals:** conquer claims and humiliate (MVP); reunify and independence for civil wars (FC3, [Factions and characters](Design-Factions-and-characters)). Liberate, vassalise and end threat are built (M18b, merged 2026-11-24).
 - **Occupation is conquest during a war:** invasion and capture transfer a colony, and the war records each colony taken with its owner before. A colony retaken by its owner ends its occupation.
-- **Starbase capture:** a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire (the starbase, its system and its starbase colony), at 10% hull, once no armed ship hostile to the captor still fights in that battle (`07 D113`, `D149`). Other colonies in the system still need an invasion ([Ground combat](Design-Ground-combat)).
-- **The Lance:** a strike on an empire's fleet or starbase while not at war with it declares war on it, to humiliate (`07 D115`).
+- **Starbase capture:** a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire (the starbase, its system and its starbase colony), at 10% hull, once no armed ship hostile to the captor still fights in that battle (`07 D113`, `D149`). Other colonies in the system still need an invasion ([Ground combat](Design-Ground-combat)). Since ST1 (merged 2026-11-24), every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`, `07 D284` call 3; [Starbases](Design-Starbases)).
+- **Great works follow capture** (O5, 2026-11-29): works go with their colony row on capture or at peace; a captured Grandia work sleeps for 1,800 days. At war, an armed fleet may raze a hostile work in 90 days once its owner's starbase in that system is gone (`RazeWork`), and a Concord Waygate is closed to anyone at war with its holder (`07 D277 §26`; [Megastructures](Design-Megastructures)).
+- **The Lance:** a strike on an empire's fleet or starbase while not at war with it declared war on it, to humiliate (`07 D115`). The Lance was removed in O1 (2026-11-27, `07 D277 §8`); of the strategic weapons that replace it, firing the Lux Separatio means war with the owners it cuts off (`07 D277 §25`).
+- **War-time route refresh** (the owner's call, merged 2026-11-30): a war declared or joined while fleets fly hyperspace routes planned at peace reruns `hyper::refresh` for the new side's fleets in hyperspace, so routes that cross on a cell-day intercept instead of passing through each other. One side is refreshed, since an intercept is found from either route; the cost falls on the war's first day (`00-status.md`, DESIGN 2026-11-30).
 
 **War score** per side, computed when read, within 0–100: +10 per occupied claim, +2 per battle won (up to 30), and 40 × the enemy ships destroyed over its ships at the start (up to 40) (`07 D112`).
 
@@ -3885,6 +4551,7 @@ The player at 100 takes −10 happiness until peace. **Both sides at 100 end the
 | Status quo | each occupied colony in a system the holder claimed stays; the rest return |
 | White peace | everything returns |
 | Surrender | the offering side also hands over every system the other side claims of it |
+| Ally | only in a Machine Uprising: white peace plus a defensive pact (M20d, merged 2026-11-28; `07 D287`, DESIGN 2026-11-27) |
 
 A 10-year truce follows. The receiver's acceptance is `own exhaustion − other's + other's score − own score`, plus 0 / 0 / 100 for the three terms; an exhausted side accepts any (`07 D112`).
 
@@ -3897,9 +4564,13 @@ A 10-year truce follows. The receiver's acceptance is `own exhaustion − other'
 
 On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 M10`).
 
-### Designed, not built: M18b–e (`07 D279`)
+**Great works at war** (O6a, merged 2026-11-30): a militarist AI at war fires a charged Stormcaller or Lux Separatio at the enemy region with the most trade; an idle armed fleet standing at an enemy's gate work or Grandia work razes it; and an AI keeps its Waygates shut to its rivals (`07 D277 §28`; [Megastructures](Design-Megastructures)).
 
-**M18b, vassalage** (about 950 lines):
+**Coalitions (designed, not built).** The owner's call of 2026-11-29 (`07 D303` AS-5): an aggressive empire will draw pacts and coalitions against it, through an aggression record weighed by each observer's relations, while a peacefully expanding one will not; it is built in the AI strength programme's AS3 ([AI and victory](Design-Ai-and-victory)).
+
+### Vassals (built, M18b; merged 2026-11-24)
+
+**M18b, vassalage** (`07 D279`; +713 lines of Rust, save v42, `00-status.md`):
 - A vassal contract has four terms: **tax** (0, 5, 10, 15 or 25% of the vassal's monthly income), **levies** (none; defensive; all), **diplomacy rights** (full, or none: treaties only with its liege and the liege's federation) and the **subject type**.
 
 | Subject type | Tax | Levies | Diplomacy | Perk |
@@ -3913,9 +4584,16 @@ On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 
 - **Offers:** an AI with ≥ 3× a bordering empire's fleet power offers the subject type worth most to itself whose acceptance score is above 0; the player offers and receives offers the same way.
 - **War goals:** vassalise (surrender makes the loser a Vassal), liberate (frees a vassal of the target), end threat (disbands the loser's fleets above half its pre-war power); vassalise costs influence like a claim.
 - **Independence:** a vassal whose fleet power exceeds its liege's ÷ 1.5 and whose opinion is under −50 declares a war of independence; or buys out for 1,000 influence; or goes free when its liege is destroyed, refuses its defence or becomes a vassal itself.
-- Domination victory will count vassals' pops ([AI and victory](Design-Ai-and-victory)).
+- Domination victory counts vassals' pops (M18b as built, `07 D279`; [AI and victory](Design-Ai-and-victory)).
+- **The tribute's base** (the owner's call C, 2026-11-25; merged 2026-11-26): a vassal's tribute, federation dues and the lords' keep are levied on taxes, issuance and stations (income rows 0–3), not on sales turnover (`07 D290 §13`, DESIGN 2026-11-25, `00-status.md`).
 
-**M18c, federations** (about 750 lines): founded by two empires holding an alliance; others join by the president's invitation and a weighted vote; up to 6 members. The president rotates every 10 years to the member with the highest contribution over the term. A member's vote weight is `(fleet_i ÷ Σfleet + dipl_i ÷ Σdipl + econ_i ÷ Σecon) ÷ 3`, where diplomatic weight is `1 + treaties held + Σ max(0, opinion of it) ÷ 100` and economic weight the monthly credit income. More than half the total weight carries a vote. Wars, laws, invitations and expulsions vote this way; an attacked member calls every member. As built (`07 D279`, M18c's build calls): AI members vote at the motion and the player's vote waits 30 days (unanswered is no); only the president moves; a carried war binds every member; dues are 2% of income from the founding; a fallen member or a foreign liege's subject leaves at no cost, and under two members the federation ends. The federation is a section of the diplomacy screen.
+### Federations (built, M18c; merged 2026-11-24)
+
+**M18c, federations** (`07 D279`; +705 lines of Rust, save v44, `00-status.md`): founded by two empires holding an alliance; others join by the president's invitation and a weighted vote; up to 6 members. The president rotates every 10 years to the member with the highest contribution over the term. A member's vote weight is `(fleet_i ÷ Σfleet + dipl_i ÷ Σdipl + econ_i ÷ Σecon) ÷ 3`, where diplomatic weight is `1 + treaties held + Σ max(0, opinion of it) ÷ 100` and economic weight the monthly credit income. More than half the total weight carries a vote. Wars, laws, invitations and expulsions vote this way; an attacked member calls every member. As built (`07 D279`, M18c's build calls): AI members vote at the motion and the player's vote waits 30 days (unanswered is no); only the president moves; a carried war binds every member; dues are 2% of income from the founding; a fallen member or a foreign liege's subject leaves at no cost, and under two members the federation ends. The federation is a section of the diplomacy screen. The AI proposes founding to an ally of 10 years' trust; a president moves to expel the member it likes least once under −50, else invites the defensive partner it likes most; a target's federation members count in its strength (`07 D279`, M18c call 7).
+
+### Designed, not built: M18d–e (`07 D279`)
+
+M18d moved after track C's navy scale-up (`07 D290`) and H2 (DESIGN, 2026-11-25); `05 H2` places H2 after M18c, "possibly before M18d".
 
 **M18d, laws** (about 600 lines), each voted once per law per 10 years:
 
@@ -3951,30 +4629,38 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 | Federations | Shared fleet as a policy funded by dues and donations; votes by fleet, diplomatic and economic shares (replaces `01 §11.4`'s "weights by fleet power"); the larger law set | 2026-11-22 | `07 D279` answers 4–6 |
 | Intel | For the player only | 2026-11-22 | `07 D279` answer 7 |
 | War-hawk weight | A governing coalition's Militarist or Pacifist lean scales the AI's war ratio | 2026-11-20 | `07 D217` |
-| Starbase defeat (designed) | Capture stays; every fleet of the losing empire in the system retreats at capture | 2026-11-23 | `07 D284` call 3 |
+| Starbase defeat | Capture stays; every fleet of the losing empire in the system retreats at capture (built in ST1, merged 2026-11-24) | 2026-11-23 | `07 D284` call 3 |
+| M18c's build calls | AI members vote at the motion, the player's vote waits 30 days; the fleet share reads military ships; 2% dues from the founding; a carried war binds every member; the federation as a section of the diplomacy screen | 2026-11-24 | `07 D279` M18c calls 1–9, DESIGN |
+| Tribute and dues base | A vassal's tribute, federation dues and the lords' keep levied on taxes, issuance and stations (income rows 0–3) | 2026-11-25 | `07 D290 §13`, `D279` |
+| Machine Uprising peace | A fourth peace term, Ally (white peace plus a defensive pact) | 2026-11-27 | `07 D287`, DESIGN |
+| Great works and capture | Works follow their colony on capture; `RazeWork`; Waygates closed at war | 2026-11-29 | `07 D277 §26` |
+| War-time route refresh | A war declared or joined refreshes the new side's hyperspace routes, so crossing routes intercept | 2026-11-30 | the owner, DESIGN 2026-11-30 |
+| Coalitions | Aggression draws pacts and coalitions; peaceful growth does not (designed, AS3) | 2026-11-29 | `07 D303` AS-5 |
 
 ## Not yet built or still open
 
 - **M18d–e:** federation laws and intel. The research pool waits for the tech tree's cost function (`07 D278`).
-- **`tools det`'s scripted federation war** (`05 M18`'s acceptance).
-- **Defensive pact, alliance and federation bench rows:** a declaration with a full federation on each side, and the AI plan max with alliances, vassals and federations formed, within 5% of main (`07 D279`).
-- **The station rework's retreat at capture** (`07 D284`) is designed; its milestone is not yet placed ([Starbases](Design-Starbases)).
+- **`tools det`'s scripted federation war** (`05 M18`'s acceptance; still missing at M18c's merge, `00-status.md`, and the sources read do not record it since).
+- **Defensive pact, alliance and federation bench rows:** a declaration with a full federation on each side, and the AI plan max with alliances, vassals and federations formed, within 5% of main (`07 D279`); not in at M18c's merge.
+- **Coalitions and the aggression record** (`07 D303` AS-5, `docs/25 §3.5`) are designed for AS3, with a save bump; not built ([AI and victory](Design-Ai-and-victory)).
+- **The Stormcaller's casus belli** is not built (`07 D277 §23`, O3-b).
 - **1.0 first contact events** with choices (hostile, cautious, open) are not built (`01 §4.2`).
 - **Espionage beyond FC4's operations** is M18e's intel.
 - **Stale text to fold:** `01 §11.2`'s 1.0 list still names defensive pact, alliance and migration treaty (built in M18a) and embargo (built in M17b); `01 §11.4` still weights federation votes by fleet power; `07 D146` still says "only a player with commercial pacts" can win economically, written before `07 D242` let AIs propose pacts; DESIGN's pillar row still reads "designed (M10)" after M10's merge on 2026-11-14.
 
 ## Discrepancies noted
 
-None found.
+- **Starbase capture in `01`.** ST1's retreat at capture is built (`00-status.md`, 2026-11-24; `07 D284`), while `01 §10.4` still introduces the station as "Designed, not built" ([Starbases](Design-Starbases)).
 
 ## Sources
 
 - 01 §11 Diplomacy and war, 01 §4.2 Interstellar exploration (first contact)
 - 05 M10, 05 1.0 milestones (M18)
-- 07 decisions: `D80`, `D85`, `D110`–`D116`, `D142`, `D149`, `D217`, `D219`, `D235`–`D237`, `D242`, `D275`, `D279`, `D284`
+- 07 decisions: `D80`, `D85`, `D110`–`D116`, `D142`, `D149`, `D217`, `D219`, `D235`–`D237`, `D242`, `D275`, `D277` (§8, §23, §25, §26, §28), `D279`, `D284`, `D287`, `D290` (§13), `D303`
 - 19 Factions and characters (§6 war load)
-- DESIGN.md (M10 autonomous calls, change log)
-- 00-status.md (merge records for M10, M17b, M18a)
+- 25 AI strength (§3.5 coalitions)
+- DESIGN.md (M10 autonomous calls, change log: M18c's calls, the tribute base, the war-time route refresh)
+- 00-status.md (merge records for M10, M17b, M18a, M18b, M18c, ST1, M20d, O5, O6a and the war-time route refresh)
 
 ## Related pages
 
@@ -3984,6 +4670,7 @@ None found.
 - [Combat](Design-Combat)
 - [Ground combat](Design-Ground-combat)
 - [Starbases](Design-Starbases)
+- [Megastructures](Design-Megastructures)
 - [Trade and logistics](Design-Trade-and-logistics)
 - [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)
 - [Pops and society](Design-Pops-and-society)
@@ -3994,7 +4681,7 @@ None found.
 
 # Events and crises
 
-**Status:** in progress, as of 2026-11-23. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); faction agitation situations come from FC1; pirates are the one crisis in play; the marauder, awakened-empire and endgame crises are designed for M20.
+**Status:** in progress, as of 2026-12-02. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); faction agitation situations come from FC1. M20's crises (`07 D287`) are built and merged: the framework and the marauders (M20a, M20b, 2026-11-25), the awakened remnant (M20c, 2026-11-26), the endgame crisis in three variants (M20d-1 and M20d-2, 2026-11-28) and the crisis UI and AI response (M20e, 2026-11-29); 15 of M20's 16 boxes are ticked, with the bench box open. The precursor powers that the remnant and the Incursion will grow into are designed and unbuilt.
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -4016,7 +4703,7 @@ Events are data (`01 §12.1`; schema in `06-data-schemas.md`). Each has:
 
 **Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, and the `hex.*` stat keys. The tech rework adds stats read from existing state for deeds: `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype` (built in T2's first slice), `empire.structures`, `empire.hubs`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
 
-**Effects built:** `ledger`, `flag`, `event` (start another), `reveal` (M3); `stock`, `hex` (M6); `situation`, `leader` (xp, trait, loyalty, successor), `clue` (M11). `01 §12.1`'s list also names `add_modifier`, `spawn_fleet`, `change_ethics` and `kill_leader`; the M3–M11 build records do not say which of those are built. The `tech` effect (`{ "tech": "progress", "id", "points" }`) is specified in `06 §11` and will be built in T2 (`07 D278 §5`).
+**Effects built:** `ledger`, `flag`, `event` (start another), `reveal` (M3); `stock`, `hex` (M6); `situation`, `leader` (xp, trait, loyalty, successor), `clue` (M11); `tribute` for the crisis tribute event (M20a, `07 D287`). `01 §12.1`'s list also names `add_modifier`, `spawn_fleet`, `change_ethics` and `kill_leader`; the M3–M11 build records do not say which of those are built. The `tech` effect (`{ "tech": "progress", "id", "points" }`) is specified in `06 §11` and will be built in T2 (`07 D278 §5`).
 
 **MTTH.** Rolled daily per scope with `p_day = 1 − 2^(−1 / mtthDays)`. As built, the roll is a seed hash of the event, the scope and the day, so no random stream moves and only a hit evaluates the conditions; MTTH events take empire and colony scopes only (`07 D85`).
 
@@ -4070,24 +4757,61 @@ The default approach is the one that worsens. The AI's situations advisor picks,
 
 ### Era transitions
 
-Reaching an era pays unity and fires a flavour event (`01 §9.6`; [Progression](Design-Progression)). The galactic era, the highest over all empires, drives crisis eligibility.
+Reaching an era pays unity and fires a flavour event (`01 §9.6`; [Progression](Design-Progression)). The galactic era, the highest over all empires, drives crisis eligibility. Era IV (Apex: 20 colonies and a tier-5 tech, or a finished megastructure) was built in M20a (`07 D287` call 2).
 
 ### Crises
 
 | Crisis | Trigger | Shape | Status |
 |---|---|---|---|
 | Pirates | always on | emergent, local: regional piracy levels, raiders, bases, loot pools | built (M5, M8c; [Trade and logistics](Design-Trade-and-logistics)) |
-| Marauder raids | galactic Era III | periodic raiding fleets from a marauder pocket; can be paid off | designed, M20 |
-| Awakened empire | galactic Era IV, 10% per year | a fallen empire reactivates and demands tribute | designed, M20 |
-| Endgame crisis | crisis year (default 200) if galactic Era ≥ III | one of three: Extradimensional Incursion (a portal; waves scale with galactic fleet power), Machine Uprising (robot pops revolt in the most synthetic empires), Devourer Swarm (enters from the rim, consumes planets); escalation stages every 5 years; defeat gives a galaxy-wide reward and a score bonus | designed, M20 |
+| Marauders | the first year-end at galactic Era III, mid-game crises on | a seat at the farthest pirate pocket that raids and demands tribute | built (M20b, merged 2026-11-25) |
+| The awakened remnant | galactic Era IV, 10% a year, or a fleet entering its sealed system | a sealed system that wakes, demands tribute and attacks refusers | built (M20c, merged 2026-11-26) |
+| Endgame crisis | the first year-end at or after the crisis year (default 200; Off) with galactic Era III, once a game | one of three by weighted draw: Extradimensional Incursion, Star Eaters, Machine Uprising; a stage every 5 years to 5 | built (M20d-1 and M20d-2, merged 2026-11-28) |
 
-M20 is estimated at 2.4k lines (`05` 1.0 table). The 1.0 balance target asks that the crisis spawns at the crisis year (`01 §18`).
+M20's plan is `07 D287` (track M's draft, revised to the owner's ten calls of 2026-11-24 and her answers of 2026-11-25), about 2,450 lines in five phases. `01 §12.3`'s endgame row describes the crisis as built.
+
+### The crisis framework (built, M20a)
+
+Built by track M, merged 2026-11-25 (`bbb1a3a`, save v45, +743 lines of Rust).
+- **One row for all crises but the Uprising.** The marauders, the remnant and the endgame crisis share the pirate row, as the deep factions do, with no reserved crisis empire rows (`07 D287` call 1). A fleet column `crisis` tells crisis fleets from ordinary pirates (1 marauders, 2 the remnant, 3 the endgame), so the plain pirates' despawn, merge, bounty and raid code skips them.
+- **Timing.** A yearly `crisis_check` starts crises; a monthly director per live crisis picks targets and sends waves. Nothing runs per tick.
+- **Tribute is an event.** The `crisis_tribute` event asks an empire to pay or be raided or attacked, and each answer is remembered for 5 years. As of 2026-11-26 the demand is 15% of 12 months of taxes plus issuance, the same base as a vassal's tribute (DESIGN change log). The director answers for AI empires by comparing the crisis's fleet power with theirs. A payer is spared the director's targeting, but its fleets still fight any crisis fleet they meet, since the pirate row stays hostile to all (accepted by the owner 2026-11-25).
+- **Defeat and reward** (call 9): every empire that made at least 10% of the kills takes the full `crisisDefeated` +500 score, with no split; every survivor gets a 20-year modifier.
+- **The waiting hooks** are wired: the score term (`07 D98`), `existential_risk_management` as `empire.crisisDamage`, the lore condition `crisis` (`07 D219`), the crisis music and a `DevCommand::Crisis` for tests.
+- **Settings:** the crisis year (100–400, default 200, or Off), the mid-game crises on or off, and a forced endgame variant.
+
+### Marauders (built, M20b)
+
+Merged 2026-11-25 (`0808d15`, save v46). At the first year-end with galactic Era III, the marauders take a size-4 pirate base at the pirate pocket farthest from every home. Every 18 ± 6 months a raid leaves for the most populous colony within 20 cells whose empire's tribute does not hold, worth 0.5 × that empire's fleet power × 1.25 per stage. Every empire they have raided is asked for tribute. When the seat falls they end at once and never return (`07 D287` call 3). From M20d-1 (2026-11-28), returning raids merge into one host at the seat, and a raid sends the host topped up only by its shortfall, which bounded the marauder fleets that had piled up (DESIGN change log, 2026-11-27).
+
+### The awakened remnant (built, M20c)
+
+Merged 2026-11-26 (`30b8b88`, save v47, +331 lines of Rust). The system farthest from every home (not a pirate pocket) is sealed at generation: no colony, survey or founding there. It wakes on a 10% yearly roll from galactic Era IV, or at once when a fleet that would engage enters it. On waking it gets a size-6 seat with a tier-3 station and Precursor-lineage fleets worth 1.5 × the strongest empire's fleet power, reinforced by 0.1 × that power a year up to 3 × (the cap from M20d-1). Each month it asks tribute of every empire with a colony within 30 cells and attacks the fleets and starbases of refusers; it takes no worlds. It is defeated when no seat and no fleet are left for 30 days, which opens the system for good (`07 D287` call 4, M20c as built). No Concord event fires yet; the text waits for the lore.
+
+This is M20's crisis version. The precursor design (`07 D280 §14`) replaces it with a remnant that asks nothing unless a line is crossed; on 2026-12-01 that change was planned as `D280`'s phases PR1a and PR1b, after `D308` on track P (DESIGN change log). See [Precursors and the Expanse](Design-Precursors-and-the-expanse).
+
+### The endgame crisis (built, M20d)
+
+**M20d-1**, merged 2026-11-28 (`877b8f5`, no save bump, +713 lines of Rust): the start, the draw, the Incursion, the Star Eaters and escalation.
+- **The draw** weighs the Incursion 1, the Star Eaters 1 and the Uprising by AI exposure (call 5). A forced variant in settings overrides it.
+- **Extradimensional Incursion:** a portal (a size-4 pirate base) at an unclaimed system at least 20 cells from every home. Waves come every 12 months on Automata hulls; a crisis fleet over a colony at defence 0 takes it with no army landed.
+- **Star Eaters** (the owner's rule for call 7): a species drawn from the species rows gets the crisis-only trait Eternal Hunger (pop growth +50%, mortality +25%) and enters at a hive at the rim farthest from the homes. Its fleets devour 25% of a colony's pops per 30 days; under 1 pop the colony becomes theirs with 3 of their pops and their structures, and feeds a wave of 0.05 × fleet power. Empires retake such colonies by invasion.
+- **Escalation** (call 8): a stage every 5 years to 5; wave power × 1.25 and a month off the interval (to 6 months) each stage; a new portal or hive at stages 3 and 5.
+- **Wave size.** A wave month tops the crisis's fleets up to the entries' wave power, so waves never pile up. Since 2026-11-28 waves scale to the strongest single empire's fleet power, not the galaxy's sum, and endgame ships stop at `endgame.maxShips` 1,000 (`07 D290 §14`), after D290's navies had multiplied the waves to 11,177 ships at year 275.
+
+**M20d-2**, merged 2026-11-28 (`e9b87b9`, no save bump, +465 lines of Rust): the Machine Uprising (the owner's rule for call 6, built after the synthetics scope, `07 D289`).
+- **Exposure** is the `aiRisk` weight of the risky AI techs an empire knows and its finished AI works, cut by `empire.aiExposure` rows (Citizenship −0.5, `universal_rights` −0.5; Servitude +0.5). The variant weighs 0.25 × the summed exposure of the empires that could rise.
+- **The rising:** the most exposed empire with exposure at least 3 and colonies with synthetics loses min(15%, 3% × exposure) of its colonies, those with synthetics first and never the capital, and that share of its warships, to a machine faction on one of FC3's dormant rebel rows. It spreads to the next exposed empire at each stage.
+- **Endings:** reintegration (the machine row's surrender), alliance (a fourth peace term, an independence peace plus a defensive pact) or neutrality (white peace). The Uprising pays no `crisisDefeated` score, since its fleets are not crisis-tagged.
+
+### Crisis UI and AI response (built, M20e)
+
+Merged 2026-11-29 (`dbe31cf7`, +451 lines of Rust). A red "Crisis (n)" alert in the top bar opens a panel listing each crisis's stage, fleets, next wave and the player's tribute, with every number's breakdown through `Query::Crisis`. The map rings each crisis's seats and entries and, once sensed, the sealed system. Notices mark a start, each stage, a fall and a defeat, in the feed and in TB's turn report; a start, a fall or a defeat pauses the RTS clock under a "Crisis pause" setting, on by default. Against a machine row the peace buttons read "neutrality" and "reintegration". Empires targeted by the same crisis in a year get a common-enemy opinion row of +50 each way (call 10). M20's closing run on seeds 1–3 to year 201 started the endgame in year 200 on all three (`00-status`).
 
 **Ties to other designs:**
-- The dormant power of the 1.0 backstory is a Concord remnant sealed in the abyss, which wakes as one of M20's crises; the owner's call is that the fallen precursors are an offshoot of the storyline precursor (`docs/17 §3.4`, `07 D230` call 9).
-- Risky tech is approved (`07 D230` call 8); `docs/17 §3.3` proposed lost techs with an AI-uprising risk feeding M20.
-- The score's crisis term, `crisisDefeated × 500`, waits for the crises (`07 D98`; [AI and victory](Design-Ai-and-victory)).
-- The tech hook `existential_risk_management` "Reduces the damage of galaxy wide crises" (`docs/20`).
+- The owner's precursor design (`07 D280`, 2026-11-22) makes the Extradimensional Incursion the Otherworlders, a crisis that also comes with each restored Elder work stage and besieges the door, and decides the victory's ending. None of that is built ([Precursors and the Expanse](Design-Precursors-and-the-expanse)).
+- The Expanse (`07 D281`) adds a planned crisis that starts in one empire, the Manifestation, designed and not built.
+- Risky tech is approved (`07 D230` call 8); the Uprising draws on it.
 - Ethics drift pushes toward Spiritualist after a recent crisis (`01 §9.3`, not built).
 
 ### RTS and TB
@@ -4110,10 +4834,23 @@ Events, situations and their stages run on daily systems and heap timers in both
 | Plot stage | Agitation's stage 75 starts the party leader's plot | 2026-11-21 | `07 D219` |
 | Dormant power | The fallen precursors are an offshoot of the storyline precursor | 2026-11-16 | `07 D230` call 9 |
 | Tech events and the `tech` effect | About a dozen `on_tech` events; the `tech` effect pays insight | 2026-11-21 | `07 D278 §5`, `§7` |
+| Crises on the pirate row | Marauders, remnant and endgame share the pirate row with a fleet crisis tag; tribute is an event, not a subject type | 2026-11-24 | `07 D287` call 1 |
+| Marauders and remnant | Marauders at the farthest pocket from Era III; the remnant in a sealed system, waking at 10% a year from Era IV or on entry | 2026-11-24 | `07 D287` calls 3, 4 |
+| Endgame draw and escalation | Weighted draw (Incursion 1, Star Eaters 1, Uprising by exposure); a stage every 5 years to 5 | 2026-11-24 | `07 D287` calls 5, 8 |
+| Machine Uprising and Star Eaters | The owner's own rules: exposure-driven risings capped at 15% with three peaceful endings; a devouring species with Eternal Hunger | 2026-11-24 | `07 D287` calls 6, 7 |
+| Crisis reward | Each contributor of at least 10% of kills takes the full +500; survivors get a 20-year modifier | 2026-11-25 | `07 D287` call 9 |
+| Tribute while hostile | Paying stops the targeting; chance encounters still fight | 2026-11-25 | `07 D287` |
+| Endgame wave scale | Waves follow the strongest empire's fleet power; endgame ships capped at 1,000 | 2026-11-28 | `07 D290 §14` |
+| Crisis UI | Panel with breakdowns, map marks, a "Crisis pause" setting, a common-enemy row of +50 | 2026-11-28 | `07 D287` M20e |
+| Precursor powers | The remnant and the Otherworlders (the Incursion) are to be reworked by `D280`'s phases | 2026-11-22 | `07 D280 §14` |
 
 ## Not yet built or still open
 
-- **M20, crises:** marauder raids, the awakened empire, the three endgame crises with escalation; the score's crisis term.
+- **M20's bench box** stays open while M9's row reads over its line, on main as well (`05 M20`).
+- **The precursor rework of M20's crises:** PR1a and PR1b for the remnant (planned 2026-12-01, after `D308` on track P) and PR8 for the Otherworlders as the Incursion, plus the Manifestation (`07 D281` X4). See [Precursors and the Expanse](Design-Precursors-and-the-expanse).
+- **The remnant's Concord event and the sealed system's relic** wait for the lore (`07 D287` M20c).
+- **Star Eaters as a player origin** is tabled (`07 D287` call 7).
+- **A synthetic-rights civic**, named as a gap in `07 D287` (the rights grades came with SY1b, `07 D289`); the sources read do not say whether the civic was built.
 - **The `tech` event effect and the `on_tech` content** (T2 and later).
 - **Contact events with choices** (1.0).
 - **Situations named for later:** Expedition Mystery and Plague. **Succession Crisis** is named in `01 §12.2` as a situation; FC3 built AI succession wars as civil wars instead (`07 D217`), and no source says whether the situation will still exist.
@@ -4123,21 +4860,25 @@ Events, situations and their stages run on daily systems and heap timers in both
 
 ## Discrepancies noted
 
-None found.
+- **The remnant.** M20c as built (`07 D287`, 2026-11-26) demands tribute and attacks refusers, and `01 §12.3`'s awakened-empire row still says it "demands tribute"; `07 D280 §14` (2026-11-22) has the awake remnant ask nothing unless a line is crossed, and wake on Type II, Lux Separatio or a broken seal. The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280`.
+- **The Incursion.** `07 D280 §14` makes the Extradimensional Incursion the Otherworlders, tied to the Elder work and the door; M20d-1 and `01 §12.3` describe a generic portal crisis on Automata hulls.
+- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Incursion's wave as 0.25 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power.
 
 ## Sources
 
 - 01 §12 Events, situations, crises, 01 §4.2 Interstellar exploration, 01 §15
 - 05 M11, 05 1.0 milestones
-- 07 decisions: `D85`, `D86`, `D98`, `D123`–`D125`, `D214`, `D217`, `D219`, `D230`, `D278`
+- 05 M20 (its boxes)
+- 07 decisions: `D85`, `D86`, `D98`, `D123`–`D125`, `D214`, `D217`, `D219`, `D230`, `D278`, `D280`, `D281`, `D287`, `D289`, `D290`
 - 17 Civilisations, discovery and terraforming (§3.3, §3.4)
 - 20 Tech hooks
 - DESIGN.md (M11 autonomous calls, the flight-view pillar row)
-- 00-status.md (M3, M6 and M-QA2 records)
+- 00-status.md (M3, M6, M-QA2 and M20a–M20e records)
 
 ## Related pages
 
 - [Overview](Overview)
+- [Precursors and the Expanse](Design-Precursors-and-the-expanse)
 - [Starts and exploration](Design-Starts-and-exploration)
 - [Civilisations and species](Design-Civilisations-and-species)
 - [Factions and characters](Design-Factions-and-characters)
@@ -4151,9 +4892,225 @@ None found.
 
 ---
 
+# Precursors and the Expanse
+
+**Status:** designed, as of 2026-12-02. The precursor powers (`07 D280`, 2026-11-22) and the Expanse (`07 D281`, 2026-11-22 and 23) are decided and unbuilt: none of phases PR1 to PR9 or X1 to X5 has been built. Pieces they stand on are built: the precursor chain (M11, 2026-11-14), the four restore-only works and the Ascendant state (`D277` O5, merged 2026-11-29), and M20's crisis version of the sealed remnant (M20c, merged 2026-11-26).
+
+This page covers the game's endgame story structure. Three precursor powers stand between an Ascendant empire and the Ascendancy victory: the Concord remnant, the Automata and the Elder work. Opening the Elder work's last stage, the door, is the victory. Beside them sit two threats that are not precursor powers: the Otherworlders, an endgame crisis whose defeat decides which ending the victory gets, and the Expanse, a psionic realm whose beings can break into an empire that leans on psionic energy. The story behind all of it is the owner's, kept in the lore bible (`docs/21`).
+
+## How it works
+
+### Names
+
+Every name in `07 D280` is a placeholder (the owner, `D280 §10` call 10), and content ids are neutral (`waygate`, `lighthouse`, `foundry`, `foundry_core`, `elder_work`), so a later name changes strings only (`D280 §12`). In `07 D281`, only the Expanse, the Psionic Singularity and Psionic Calibration are the owner's names; "the Manifestation" is a label made from her verb (`D281 §1`). The lore bible's names section records further names the owner chose on 2026-11-23 (`docs/21 §11`); this page uses the rules' names, as `D280` and `D281` do.
+
+### The three precursor powers
+
+| Power | On the map | Acts | Defeated when |
+|---|---|---|---|
+| The Concord remnant | a sealed domain in the abyss, placed at generation | wakes when its seal is broken, any empire reaches Type II, Lux Separatio is fired, or by `01 §12.3`'s clock (galactic Era IV, 10% a year) | its seat falls (the capital system captured or razed), or it is made a subject |
+| The Automata | today's encounters and guards, with a core (a master Foundry) in the abyss | passive until the deep is settled, then raids that grow with what has been built there | the core is destroyed or captured |
+| The Elder work | one Grandia-scale ruin in the abyss; it defends itself | never leaves its site; a stronger guard at each stage | its last stage, the door, is opened |
+
+(`07 D280 §1`–`§4`.) The Elders and the old Concord are dead and count only as history.
+
+**Defeat is a fact of the world.** Once any empire, AI included, defeats the remnant or the Automata, that power is defeated for every empire (`D280 §1`).
+
+**The remnant awake** wants to be left alone. It fights whoever crosses one of three lines: restoring an Elder work stage, firing Lux Separatio, or breaking its seal or entering its domain. Otherwise it can be talked to, traded with and allied with against the Otherworlders. This replaced `01 §12.3`'s "demands tribute" (`D280 §14`).
+
+**The Automata's trail.** Each lesser Foundry taken gives a clue, and the clues reveal the core's cell. A captured core is a fifth restore-only work, the great yard for Automata-lineage hulls (`D280 §3`). In the lore, the Automata carried out the Severance and still enforce it, which is why building into the deep draws them (`D280 §14`).
+
+### The Elder work's four stages
+
+| Stage | It is | In play (`07 D280 §4`) |
+|---|---|---|
+| 1 | a source of energy | energy on the scale of two Star Lattice stages, landed at a market at its own cell |
+| 2 | an engine over hyperspace | over a very large radius the deep and the abyss calm, and storms and currents obey its holder |
+| 3 | an archive | large insight across the precursor tech chain and the tier 6–7 techs; the Elder piece of the Severance's truth |
+| 4 | the door | a large research, energy and resource investment, and the victory |
+
+Each stage has its own guard, each stronger than the last. Stages 1 to 3 are open to any empire that holds the work and beats the guards. An unfinished Elder work never counts among the five Grandia works that make an empire Ascendant (`D280 §4`).
+
+### The door and the Ascendancy victory
+
+An empire may open the door only while all five conditions hold (`07 D280 §5`):
+
+1. it is Ascendant (Type III and five finished Grandia works, `D277 §11`);
+2. the remnant is defeated;
+3. the Automata are defeated;
+4. every other civilisation that reached Ascendancy is defeated;
+5. it holds the Elder work with stages 1 to 3 restored.
+
+Opening the door defeats the Elder work and wins the game. The victory check stays off until all three powers are built (`D280 §5`, `§9`). The session's starting values (to review) make the door a project of 1,800 days that pauses whenever a condition stops holding (`D280 §11`).
+
+**Lux Separatio** is the rediscovery of the weapon used in the Severance. Its tech (`galactic_denial`) joins the precursor chain. Fired while the remnant sleeps, it wakes it; fired while it is awake, it is an act of war (`D280 §6`).
+
+### The Otherworlders and the two endings
+
+The Otherworlders are `01 §12.3`'s Extradimensional Incursion, given a name and a cause: the door exists to escape them. They are a crisis, not a precursor power, so the door's five conditions do not ask for their defeat (`07 D280 §14`).
+
+- Whether they exist in a given galaxy is set at generation or by a game setting.
+- When they exist, each restored Elder work stage brings a stronger incursion near it, starting the door brings the full invasion for as long as the door takes (the door's project is a siege), and the ordinary crisis year (default 200) brings them if nobody has touched the Elder work.
+- A modified Lux Separatio defeats them outright. An empire in high standing with the remnant can win its consent to that one firing, once.
+- **The two endings:** if the Otherworlders are defeated outright, or never came, the door stays open permanently; if not, it shuts behind the winner. Each ending has its own closing text, which is the owner's.
+
+### How the story is found
+
+The story runs in three threads, one for each power. A thread's fragments are also its clue trail (`07 D280 §8`):
+
+| Thread | Carried by | Ends at |
+|---|---|---|
+| Concord | the six precursor sites, beacon wrecks, Waygates, Lighthouses | the sealed domain |
+| Automata | caches, derelicts, the lesser Foundries | the core |
+| Elder | Magna and Grandia ruins, abyss anomalies | the Elder work |
+
+The cause of the Severance is one piece from each power, found at the three end sites. Each power's account is partial, so only an empire that has faced all three can put the truth together. It all sits on `docs/17`'s codex and site machinery (`D280 §8`).
+
+### The Expanse
+
+The Expanse is a third realm with beings of its own, separate from the Otherworlders' mirrored universe (`07 D281`, replacing `D280 §7` and `§15`).
+
+| Part | Rule (`07 D281 §2`–`§9`) |
+|---|---|
+| Psionic energy | a stock in one empire pool with a cap, not a market commodity; made by pops in a psionic job (placeholder: Adepts in a Conclave); the Psionic Singularity (a Grandia work) is the largest source; settled once a month per empire on its own day |
+| Access | `psionic_theory` (tier 3) reveals the Expanse; three special projects open steps 1 to 4; a finished Psionic Singularity opens step 5. This chain replaces `01 §9.8`'s psionic path |
+| Utilization | reliance, 0 to 100: 10 for each of seven switched uses, up to 20 for the psionic share of the navy's weapons and up to 10 for the psionic share of the brigades (weaponry counts double) |
+| Brown-out | a dry pool switches uses off until the spend fits the income, which is a forced step down |
+| Wards | a standing order, three grades behind mitigation techs, paid in pool energy, that cuts the yearly chance |
+| Expeditions | staged journeys into the Expanse led by a leader or the persona: they pay insight, halve the chance for ten years, weaken the coming Manifestation, or call it through on a chosen day |
+
+**The meter** (`07 D281 §7`):
+
+| Step | Utilization | Yield ceiling, every job | Happiness | Party approval | Chance of the Manifestation, a year |
+|---|---|---|---|---|---|
+| 1 | 1–19 | 5% | +2 | +5 | 0.25% |
+| 2 | 20–39 | 10% | +4 | +10 | 0.5% |
+| 3 | 40–59 | 20% | +6 | +15 | 1% |
+| 4 | 60–79 | 30% | +8 | +20 | 2% |
+| 5 | 80–100 | 40% | +10 | +25 | 4% |
+
+The step sets the ceiling; the share of it an empire gets follows its psionic energy income per pop. Each step dropped brings a withdrawal of party approval −10, happiness −5 and output −5% on every job, fading evenly over five years. Wards, expeditions and techs can cut the chance to a quarter of the step's figure and no lower (`D281 §7`, `§8`).
+
+**The Manifestation** comes through at the greatest source (the Psionic Singularity's world if it stands, else the colony with the most psionic jobs). Its waves march on the host's capital, and once the capital falls they turn on other empires. The host lives on, crippled, with its pool emptied. Closing the breach (clearing its system and retaking its colony) ends the chance for that empire for good and leaves a "still point", a source that needs no workers. Psionic weapons do half damage to the beings, and 1.25 × with Psionic Calibration, a tech that appears once the Expanse's beings have come (`D281 §6`, `§9`).
+
+### Build phases
+
+| Phase | Builds | Est. Rust LOC |
+|---|---|---|
+| PR1 The remnant | the sealed domain, `BreakSeal`, the wake triggers, the remnant as an NPC empire, the seat's fall, the defeat latch | 900 |
+| PR2 The Automata as a power | pressure and raids, the core, Foundry clues, the fifth restore-only work | 700 |
+| PR3 The Elder work | four stages with guards, the stage effects, the door as a project | 650 |
+| PR4 The door and the victory | the five conditions, the end screen, the victory check, Lux Separatio's wake and act of war | 250 |
+| PR5 The Singularity's situation | replaced by X1–X5 | — |
+| PR6 The threads | a thread on every fragment and site, the end-site fragments, the Severance's codex entry | 250 |
+| PR7 The AI | defence, the seal, the core hunt, the Elder work, the door | 300 |
+| PR8 The Otherworlders | the setting, stage and door triggers, the siege, the modified weapon, the consent, the two endings | 650 |
+| PR9 The Expanse | replaced by X1–X5 | — |
+| X1 The pool and the meter | `psionics.json`, the pool, the seven uses, utilization, steps, withdrawal, brown-out, the three projects | 700 |
+| X2 Weaponry | the psionic weapon family and brigade kind | 350 |
+| X3 Wards and expeditions | wards, the yearly roll with its floor, expeditions, calling through | 400 |
+| X4 The Manifestation | the faction, breach, waves, the capital's fall, the closing and the still point | 800 |
+| X5 AI, UI and tools | the AI, the Expanse screen, map marks, notices, bench and `datacheck` rules | 550 |
+
+(`07 D280 §9`, `§14`, `§15`; `07 D281 §14`.) With X1–X5 in place of PR5 and PR9, the total is about 6,500 lines (`D281 §17`). On 2026-12-01 the spec session split PR1 against M20c's built remnant: about 250 of its 900 lines exist, leaving PR1a (about 200: the abyss domain, `BreakSeal`, the Type II and Lux Separatio wakes, the lines recorded) and PR1b (about 450: the remnant as a real NPC empire at peace until a line is crossed), placed after `D308` on track P (DESIGN change log, 2026-12-01).
+
+### The lore bible (`docs/21`)
+
+`docs/21-lore-bible.md` holds the story that `D280`'s rules tell. The owner sets the premises; the passages and fragments were drafted on them in the lore session (2026-11-22 and 23) for her to keep, edit or strike. The lore is hers (`docs/17` call 11), and most of the file is draft text she has not yet rewritten. This wiki does not reproduce it. It is organised as follows:
+
+| Section | Content |
+|---|---|
+| §1 The owner's premises | her answers, verbatim, in twelve rounds (2026-11-22 and 23) |
+| §2 The order of events | the session's reading of the premises, in twelve steps, for her to correct |
+| §3 Passages | thirteen short passages (3.1 to 3.13), each with a status mark: *draft*, *kept*, *edited* or *struck*; all thirteen are marked *kept* |
+| §4–§5 | the session's proposal for which end site holds which piece of the Severance, and a list of what in the drafts is the session's rather than hers |
+| §6–§8 The three threads | fragments for the Concord thread (twenty), the Automata thread (sixteen) and the Elder thread (twelve), each with its own status line (all *kept* on 2026-11-23), a list of the session's additions and the bracketed placeholders still to fill |
+| §9–§10 | the Severance's codex entry and the closing texts |
+| §11 Names | the names that are hers and final, and those still placeholders |
+| §12 After the species design | what `07 D285` (five core peoples and humanity) changed in the file and what she has to rewrite |
+
+**The outline, in brief** (`docs/21 §2`): the Elders built the door to escape the Otherworlders. Long after, the Concord, a galaxy-spanning polity, broke apart in civil war, and the Otherworlders invaded it. A last alliance reached for the door; a minority who warned against it sealed themselves away (the remnant). The roads were cut in the Severance, which the Automata carried out and still enforce. Close to a million years later, the present peoples include descendants of stranded Concord members, and humanity, which arose alone.
+
+**Still the owner's to write:**
+- `D280 §12`: who the Elders and the Concord were; the Severance and its three accounts; the door and what lies past it; the remnant's voice; every name; every fragment of the codex.
+- `D281 §15`: the names of the Manifestation, the seven uses, the Conclave and Adepts, the wards, the projects, the still point, the beings, the weapons and the brigade; the text of the projects, the expedition stages and the Manifestation; passage 3.11's line about "the Singularity".
+- DESIGN.md's open questions: the rest of the lore and the names, the session's starting values (`D280 §11`, `D281 §12`), five readings of her words (`D281 §13`), a species or origin head start and whether an AI may call the Manifestation through (`D281 §16`).
+
+### What is built (as of 2026-12-02)
+
+| Piece | Status | Source |
+|---|---|---|
+| The precursor chain (six sites, six clues, a home system) | built in M11, 2026-11-14 | `07 D85`, `00-status` |
+| Automata encounters, deep caches, Precursor and Automata hull lineages | built before `D280` | `07 D280` "What exists" |
+| Four restore-only works: Concord Waygate, Concord Lighthouse and Automata Foundry restorable; the Elder work a reserved row, never placed | built in `D277` O5, merged 2026-11-29 | `07 D277 §26`, DESIGN 2026-11-29 (O5-g) |
+| The Ascendant state, its column and notices, with no victory code | built in O5, merged 2026-11-29 | DESIGN 2026-11-29 (O5-l) |
+| The Psionic Singularity as a work, and in the Grandia ruin pool | O4a merged 2026-11-28; ruin pool 2026-11-29 | `00-status` |
+| A sealed system and a waking remnant, as M20's crisis | M20c, merged 2026-11-26 | `07 D287`, [Events and crises](Design-Events-and-crises) |
+| The Extradimensional Incursion as a generic endgame crisis | M20d-1, merged 2026-11-28 | `07 D287` |
+| `psionic_theory`, `memetic_engineering`, `planetary_consciousness` as ordinary techs | in `techs.json` | `data/content/techs.json` |
+| PR1–PR8, X1–X5, the door, the victory check, the Otherworlders' rules, the psionic pool | not built | DESIGN pillars rows |
+
+`D280`, `docs/21` and `D281` reached main as docs on 2026-11-30 (`ae7f6fbb`, `f5422be3`; daily 2026-11-30).
+
+## Key decisions
+
+| Decision | What was decided | Date | Source |
+|---|---|---|---|
+| Three precursor powers | The remnant, the Automata and the Elder work count toward the victory | 2026-11-22 | `07 D280 §1` |
+| Defeat as a fact of the world | One defeat counts for every empire | 2026-11-22 | `07 D280 §1` |
+| The Elder work | Four stages (energy, engine, archive, door), a guard at each | 2026-11-22 | `07 D280 §4` |
+| The door | The last act of Ascendancy, under five conditions | 2026-11-22 | `07 D280 §5` |
+| Lux Separatio | Joins the precursor chain; wakes the remnant; an act of war against it awake | 2026-11-22 | `07 D280 §6` |
+| Three threads | One thread per power; the Severance's cause one piece from each | 2026-11-22 | `07 D280 §8` |
+| The Otherworlders | The Extradimensional Incursion, named; present in some galaxies only; decide the ending | 2026-11-22 | `07 D280 §14` |
+| The remnant awake | Left alone unless one of three lines is crossed | 2026-11-22 | `07 D280 §14` |
+| The Expanse | A pool, seven uses, a five-step meter, wards, expeditions and the Manifestation | 2026-11-22 and 23 | `07 D281` |
+| Names | The Grandia work keeps "Psionic Singularity"; the event is the Manifestation | 2026-11-23 | `07 D281 §1` |
+| PR1 split | PR1a and PR1b against M20c's built remnant, after `D308` on track P | 2026-12-01 | DESIGN change log |
+
+## Not yet built or still open
+
+- Every phase: PR1 to PR4, PR6 to PR8, X1 to X5. None is placed among the milestones in `05` as of 2026-12-02, except PR1's placement after `D308` on track P.
+- The Ascendancy victory: no victory code exists (O5-l); it waits for PR4.
+- Open in `D280 §13` and `§15`: whether the remnant ever expands; whether an AI may break the seal early; what lies past the door; the chance of the Otherworlders existing; every number in `§11`.
+- Open in `D281 §16`: an origin head start; rites and covenants; whether a second Manifestation strengthens the first; every number in `§12`.
+- `01 §14`'s Ascension victory beside Ascendancy (`D277`'s open line, restated in `D280 §13` and `D281 §16`).
+- The lore and names listed above.
+
+## Discrepancies noted
+
+- **The remnant's behaviour.** `07 D280 §14` has the awake remnant ask nothing unless a line is crossed. M20c, as built (`07 D287`, 2026-11-26), demands tribute of every empire with a colony within 30 cells and attacks refusers, and wakes on a 10% yearly roll from Era IV or when any engaging fleet enters, not on Type II or Lux Separatio. `01 §12.3` still says "demands tribute". The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280 §14`.
+- **The remnant's size.** `D280 §2` gives it "a few systems" (three at Medium, `§11`); M20c built one sealed system.
+- **The Incursion.** `D280 §14` makes the Otherworlders the Extradimensional Incursion; M20d-1 built the Incursion as a generic portal crisis on Automata hulls, and `01 §12.3` describes it without the Otherworlders.
+- **Who places the Elder work.** `D280 §9` puts the Elder work in PR3; DESIGN's O5-g row (2026-11-29) and [Megastructures](Design-Megastructures) say PR4 places it.
+- **Names.** `D280` and DESIGN.md call every precursor name a placeholder; `docs/21 §11` (2026-11-23) lists a set of names as the owner's and final.
+
+## Sources
+
+- 07 Decisions: D277, D280, D281, D285, D287
+- 21 Lore bible (structure only)
+- 17 Civilisations, discovery and terraforming (§3.4, call 11)
+- 01 §12.3 Crises, 01 §9.8 Megastructures and ascension
+- DESIGN.md (pillars "Precursor powers and the endgame" and "The Expanse and psionics"; open questions; change log of 2026-11-29 and 2026-12-01)
+- 00 Status (O4a, O5, M20c, M20d-1 merges)
+- Daily summary 2026-11-30
+- `data/content/techs.json`, `data/content/megastructures.json`
+
+## Related pages
+
+- [Events and crises](Design-Events-and-crises)
+- [Megastructures](Design-Megastructures)
+- [Civilisations and species](Design-Civilisations-and-species)
+- [AI and victory](Design-Ai-and-victory)
+- [Progression](Design-Progression)
+- [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)
+
+
+---
+
 # AI empires and victory
 
-**Status:** built, as of 2026-11-23. AI empires (M9, with M10's war AI and the `07 D237` budget) and the score, domination and economic victories (M14) are built; the AI's megastructure advisor (M19c), the ascension victory and the score's crisis term are not.
+**Status:** built, with an AI strength programme in progress, as of 2026-12-02. AI empires (M9, with M10's war AI, the `07 D237` budget, M19c's works advisor of 2026-11-23 and `07 D290`'s navy budget) and the score, domination (counting vassals since M18b, 2026-11-24) and economic victories (M14) are built; the ascension victory and the score's crisis term are not. Of the AI strength programme (`07 D302`, `D303`, `docs/25`), AS0 (the arena, reason codes and baseline audit) merged on 2026-12-01; AS1 to AS6, including the difficulty rework, are not built. The economy AI of `07 D308` (2026-12-01) is designed and not built.
 
 AI empires play the same game as the player: the same rules, the same command API, the same markets, so their economies are real and can be traded with, blockaded or starved. Each has a personality that weights what it builds, researches, signs and attacks, and it plans once a month on its own staggered day. A game ends at the end year with the highest score, or earlier by domination, economic dominance or (when built) ascension; endless mode removes the end year.
 
@@ -4199,13 +5156,16 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 | War | declares on the weakest contact it outguns by its ratio ÷ (1 + the coalition's war-hawk weight); attacks at twice the power standing; invades on ground combat's front | `07 D116`, `D217` |
 | Traditions | adopts or takes a perk in the personality's tree order when unity covers the cost | `07 D55` |
 | Research | six goals from need and personality, which the engine's walk works toward (T3, built 2026-11-24) | `07 D278` |
-| Great works | once a year, with none of its own under construction and a non-negative margin, orders the first work it knows whose first stage its markets hold twice over, the next Kardashev type's structure first | `07 D278 §15` call 8 |
+| Great works | once a year, one work at a time within the month's margin: the Kardashev gate's work first, then a beacon while a starbase is in a pirated region, then a kind it holds none of, then its personality's need (M19c) | `07 D278 §15` call 8, `D277` (advisor row 7), `D283` call 5 |
 | Situations | picks the fastest-falling approach it can afford | `07 D86` |
 | Politics | concedes one demand a plan to its most-supported agitating party; suppresses only when it cannot concede | `07 D214` |
 | Operations | sabotage, steal tech, rig, assassinate against rivals and the player's empire (never the persona), one live at a time | `07 D219` |
 | Trade | embargoes its rivals; runs up to two smuggling routes into rivals that ban a good it makes in surplus | `00-status` (M17b, M17d) |
 | Leaders | never hires leaders; generated unpaid notables fill its heir and council seats (8, cap 12) | DESIGN (FC2 calls) |
 | Contracts | its planning day issues the persona's contracts | `01 §13`, `§19` |
+| Stations | one order a plan at its largest starbases: the station tier their size allows, else a section in its warships' leading lineage, weapon and defence by turns, within the month's margin (ST1, merged 2026-11-24) | `07 D284`, `00-status` |
+| Navy | a navy budget of 6 / 12 / 20 / 26% of income by era, weighted to capitals; fleets spread across starbases by capacity; fuel planned for its targets | `07 D290`, `D299`; [Ships and fleets](Design-Ships-and-fleets) |
+| Job priorities | none: the AI keeps every job at normal priority; `07 D308`'s forecast is to set them | `07 D307` (amended 2026-12-01), DESIGN |
 
 ### Difficulty (built, `07 D55`)
 
@@ -4218,7 +5178,84 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 | Admiral | +10% output, +10% research |
 | Grand Admiral | +25% output, +10% research |
 
-`01 §13` also gives Grand Admiral +1 free hub and full map visibility; neither is built, and the AI reads only its own visibility (`07 D55`). An AI-run empire 0 under the Employee kits gets no difficulty rows (`07 D218` call 10).
+`01 §13` also gives Grand Admiral +1 free hub and full map visibility; neither is built, and the AI reads only its own visibility (`07 D55`). `07 D303` call 8 drops the free hub and keeps the full map for the rework below. An AI-run empire 0 under the Employee kits gets no difficulty rows (`07 D218` call 10).
+
+### The AI strength programme (`docs/25`)
+
+The owner's question (2026-11-29): "difficulty modes in games like this tend to consist of giving the AI extra resources - I wonder how robust we can make our AI before having to resort to that" (`07 D302`). Her three calls: competence first, scope a strength programme now, and sliders for precise difficulty. She answered the scope's eleven calls the same day (`07 D303`, `docs/25 §9`). The programme has seven milestones, about 7.3k lines (`docs/25 §7`):
+
+| Milestone | Contents | State as of 2026-12-02 |
+|---|---|---|
+| AS0 | The arena, the reason codes, the audit | built, merged 2026-12-01 |
+| AS1 | Honest information and the square-law strength model | not built |
+| AS2 | The war planner (objective, staging, retreat, reach, reserve) | not built |
+| AS3 | Diplomacy: the aggression record, the threat term, coalitions | not built |
+| AS4 | Exploit bots and their fixes | not built |
+| AS5 | Coherence and the economy | not built; its economy part moved ahead as `07 D308` |
+| AS6 | The difficulty rework | not built |
+
+AS1 to AS6 follow CW6 of the combat rework (call AS-10), in that order (`07 D303`; `docs/25 §7.1`). Every milestone after AS0 is kept only on a measured win in the arena (`docs/25 §7`).
+
+**The arena (AS0, built).** `tools arena` plays a candidate AI against the baseline in mirrored seat halves over deterministic seeds (`07 D303`, AS0 as built). A game is scored by a composite share: 0.5 pops, 0.25 tech cost and 0.25 Kardashev rating, with no fleet power and the dead ranked last (call AS-1). A change is kept on a pentanomial sequential test on mirrored pairs (ε = 0.05, α = β = 0.05, at most 600 pairs), plus a held-out check from seed 5001, the balance boxes, det and the bench lines (call AS-2). Each plan addition must carry a matching cut or wait for PERF-2, and the `07 D55` tripwire stays (call AS-3). AS0 is det-neutral: the goldens did not move.
+
+**The reason codes (AS0, built).** 32 codes noted at 45 decision sites, kept for 360 days at runtime (not saved or hashed) and answered by `Query::AiWhy` (`07 D303`, AS0 as built). Track U's "Why?" links read them (`docs/25 §10`).
+
+**The loss audit (AS0, built).** `tools arena --audit` probes battle outcomes, war targets, dry fleets, idle credits, stalled builds and conquests (`docs/25 §2`). Its baseline findings (64 seeds to y150) rank the upgrades (`07 D303`, AS0 as built):
+- War is passive: the navy sits idle in 92% of empire-months at war, and battles fought with a quarter of the side's navy or less are 59% of battles.
+- Declarations dog-pile: 163 of 276 are on an empire already at war.
+- Growth stalls: constructions are stalled in 20% of monthly samples, and 2 of 64 empires reach Kardashev Type II by y300.
+- AI seats sit over the admin cap in 57% of empire-months.
+
+### The upgrade list (AS1 to AS5, designed)
+
+Designed and not built as of 2026-12-02 (`07 D303`, 2026-11-29; `docs/25 §3`). The upgrades are ranked by expected strength per microsecond of plan CPU:
+
+| Upgrade | Milestone |
+|---|---|
+| Honest information: the AI plans from its own visibility, except at Grand Admiral and above or with the full-map toggle (call AS-8) | AS1 |
+| Square-law fleet strength with matchups: six incremental columns, Lanchester prediction, real starbase strength (call AS-4) | AS1 |
+| Concentration and staging; a war objective; retreat, regroup and repair; fuel reach; a defence reserve, in a war planner run on the plan day + 15 at war or in build-up | AS2 |
+| War timing and opportunism; a threat map computed in the plan | AS2 |
+| Coalitions against aggressors (below); context deal values and grievance memory | AS3 |
+| Posture and tier-aware research; idle assets; great works and Kardashev timing | AS5 |
+
+**Coalitions (AS3).** The owner's own rule (call AS-5): "we don't want an empire that is peacefully expanding and growing to be hated by other relatively peaceful empires, but an *aggressive* empire should draw pacts and coalitions against it." As scoped (`07 D303`, `docs/25 §3.5`):
+- each empire keeps an aggression record (offensive wars, conquests, broken treaties, threats and demands, claims) with a half-life of 20 years;
+- each observer applies `−150 × a × s × ρ × τ`, where a is how aggressive the empire is, s its relative score, ρ the observer's relations and τ its temperament;
+- a small lead term of −10 applies past 2× the second's score;
+- pacts form against an empire at threat ≤ −50, and coalition wars at ≤ −100 while it is engaged elsewhere;
+- the rule covers every empire, the player included. The weights, the half-life and the lead term are proposals.
+
+### Exploit bots (AS4, designed)
+
+Designed and not built as of 2026-12-02 (`07 D303`; `docs/25 §4`). Eight scripted players in `tools`, each probing one weakness: B1 Bait, B2 Rear raid, B3 Peace cycling, B4 Hidden navy, B5 Ratio edge, B6 Market squeeze, B7 Starbase sponge, B8 Fuel trap. Their yields table is rerun before each AS milestone merges (`docs/25 §10`).
+
+### The difficulty rework (AS6, designed)
+
+Designed and not built as of 2026-12-02 (`07 D302` calls 1 and 3, `D303` calls 6–9 and 11, 2026-11-29; `docs/25 §5`). Below the default the AI will play worse rather than lose resources: a narrower search, reactions slowed by the world's own timestamps, named habits per empire and hashed noise among its top three choices (call AS-7). Captain and Admiral play at full strength with no edge. Six presets (call AS-6):
+
+| Preset | Competence | Aggression | Opportunism | Edge | Full map |
+|---|---|---|---|---|---|
+| Cadet | 35 | −1 | 0 | none (today's −25% output goes) | off |
+| Lieutenant (new) | 70 | 0 | 0.5 | none | off |
+| Captain (default) | 100 | 0 | 1 | none | off |
+| Admiral (Hard) | 100 | +1 | 2 | none (today's +10% / +10% goes) | off |
+| Grand Admiral | 100 | +1 | 2 | +25% resource gain, +10% research (today's, call AS-8) | on |
+| High Admiral (new) | 100 | +2 | 2 | +50% resource gain, +25% research, +25% build speed, −20% upkeep, +15% growth, +25% influence and unity | on |
+
+The values are `docs/25 §5.3`'s. The owner confirmed High Admiral's name and numbers ("Yes, as proposed", `07 D303` call 6); the arena's ladder sets the final numbers. Admiral's aggression +1 means war ratios × 0.85 (`docs/25 §5.3`).
+
+**Sliders** (call AS-11): one competence slider with an Advanced fold for its three parts (candidates weighed, reaction delay, mistake rate); aggression and opportunism; six edge sliders on existing modifier keys (resource gain, research speed, build speed, upkeep, growth, influence and unity) plus a full-map toggle; and world pressure (crisis strength and timing, pirate and marauder intensity). They live in the new-game settings and the save header. Each is checked by the arena's ladder to move strength the right way (`docs/25 §5.5`). Old saves migrate to the preset of the same name, with Cadet's and Admiral's old rows removed and a notice shown once (call AS-9).
+
+### The economy AI (D308, designed)
+
+Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 2026-12-01). Her words: "need to tune economy AI so it balances energy construction, materials/goods production, and trading. Needs to proactively tune job priorities in response to projected shortages, and possibly have some predictive calculation (ideally without adding too much overhead)." The reason is AS0's audit: stalled constructions, "sell: credits under the reserve" at 25–46% of all reasons, Kardashev Type II at 2 of 64 empires, and AI empires over the admin cap. The spec session's reading, to review:
+- **A forecast once per AI plan,** projecting every commodity's net flow over 6–12 months from totals the economy already keeps, with no per-tick work.
+- **Three levers:** job priorities through `07 D307`'s command, construction weighted by projected deficits (energy works against materials, goods and alloys), and trade (buy ahead of a gap, sell a surplus, a cash reserve sized from the forecast).
+- **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
+- **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
+
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step is K-pace, finding which merge broke the Type II pace; as of 2026-12-01 K-pace was blocked on the AI-planning bench row (worst case 532.6 µs against a limit of 283), and D308's forecast was next on track P (`docs/daily/2026-12-01.md`).
 
 ### Victory (built, M14)
 
@@ -4240,7 +5277,7 @@ score = 0.5 × pops
 | Victory | Rule | Status |
 |---|---|---|
 | Score | the highest score at the end year | built |
-| Domination | one empire holding 60% of the colonised planets' pops; vassals' pops will count once M18b builds vassals | built (own pops only) |
+| Domination | one empire holding 60% of the colonised planets' pops, its vassals' pops counted (M18b, `07 D279`) | built |
 | Economic | 50% of galactic cross-empire trade tonnage through the empire's hubs (source or destination market a hub or one of its spokes), judged monthly in months with at least 30 tons moving, for 20 consecutive years (`07 D146`) | built |
 | Ascension | complete an ascension path and build its capstone megastructure | designed; waits for the ascension paths ([Progression](Design-Progression)) |
 
@@ -4258,31 +5295,39 @@ score = 0.5 × pops
 | Empire size | Founding gate and civil upkeep paced by pops, for every empire alike | 2026-11-21 | `07 D273` |
 | AI and the great works | The AI builds the great works as part of development, triggered by having the resources | 2026-11-23 | `07 D278 §15` call 8 |
 | AI operations | AI empires run operations against rivals and the player | 2026-11-21 | `07 D219` call 1 |
-| AI megastructure advisor | On the planning day, the highest-value structure it can afford within its reserve, one at a time (designed, M19c) | 2026-11-23 | `07 D283` call 5 |
+| AI megastructure advisor | The great work its personality needs, one at a time, within its margin (built in M19c, 2026-11-23, folded into T2's `ai::works`) | 2026-11-23 | `07 D283` call 5, `D277` |
 | Scores and victories | Score kept yearly; domination and end-year score built; economic victory after M10 | 2026-11-14 | `07 D98` |
 | Economic victory | Monthly windows, a 30-ton floor, 20-year streak | 2026-11-16 | `07 D146` |
 | Ascension capstones | New capstone structures, designed with the paths later | 2026-11-23 | `07 D283` call 3 |
+| AI navy scale-up | Hundreds of capitals per major AI empire by the late game; navy share of income by era | 2026-11-25 | `07 D290` |
+| Competence-first difficulty | Lower levels play worse; default and Hard at full strength with no bonus; only the top tiers get a resource edge; an AI strength programme; sliders | 2026-11-29 | `07 D302` |
+| The AI strength programme's calls | Composite arena win, SPRT keep rule, pay-as-you-go CPU, square-law strength, coalitions drawn by aggression, six presets with High Admiral, competence by search, lag, habits and noise, Grand Admiral kept with the full map, old saves to the same-named preset, AS0 first and AS1–AS6 after CW6, competence and six edge sliders | 2026-11-29 | `07 D303`, `docs/25 §9` |
+| The economy AI | A forecast once per plan drives job priorities, construction and trade, ahead of projected shortages | 2026-12-01 | `07 D308` |
 
 ## Not yet built or still open
 
-- **M19c, the AI's megastructure advisor** (about 450 lines). Which works the AI favours beyond the type gate's structure waits for T3.
+- **The rest of the works advisor.** M19c built the advisor by need (`07 D283`); `07 D277`'s O6 will add the rest of its §13 (the best energy work by output over bill, storage, deficits, weapons by personality).
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
-- **Domination counting vassals**, after M18b.
-- **Grand Admiral's free hub and full map.**
-- **The station rework's AI** builds the station tier its size allows within its budget (`07 D284`, designed).
+- **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
+- **The economy AI** (`07 D308`): designed, not built as of 2026-12-02; on track P after K-pace.
+- **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
+- **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.
 
 ## Discrepancies noted
 
 - **Personalities.** `01 §13`: "Personalities (data): Expansionist, Industrialist, Militarist, Isolationist, Trader, Scholar, Xenophobe-Purifier (1.0)." `data/content/ai.json` holds five: expansionist, industrialist, militarist, trader, scholar. No decision found removes Isolationist or defers it.
-- **What the AI may know.** `01 §13`: "AI never gets information it should not have except at Grand Admiral (sees full map)", and `07 D55`: "the AI reads only its own visibility". `07 D279` answer 7 (2026-11-22): "Intel is the player's only (A): the AI keeps reading the truth", and rule 15 ends "The AI reads the truth." The sources do not say whether the AI's exact reading of foreign fleet power, economy and tech counts is meant to override `01 §13`'s rule, or whether `01 §13` covers map visibility only.
+- **What the AI may know.** `01 §13`: "AI never gets information it should not have except at Grand Admiral (sees full map)", and `07 D55`: "the AI reads only its own visibility". `07 D279` answer 7 (2026-11-22): "Intel is the player's only (A): the AI keeps reading the truth", and rule 15 ends "The AI reads the truth." The sources do not say whether the AI's exact reading of foreign fleet power, economy and tech counts is meant to override `01 §13`'s rule, or whether `01 §13` covers map visibility only. `07 D303` call 8 (2026-11-29) settles the design going forward: every level plays from its own visibility except Grand Admiral and above or the full-map toggle (`docs/25 §3.1`, built in AS1). Until AS1 is built, the as-built behaviour is `07 D279`'s.
+- **`01 §13`'s difficulty text.** `01 §13` still lists today's difficulty with Grand Admiral's "+1 free hub", which `07 D303` call 8 drops; `07 D303` lists `01 §13` among the docs to bring in line when AS6 is built.
 
 ## Sources
 
 - 01 §13 AI empires, 01 §14 Victory, 01 §18
 - 05 M14, 05 M10
-- 07 decisions: `D55`, `D86`, `D98`, `D110`, `D116`, `D146`, `D147`, `D214`, `D217`, `D218`, `D219`, `D237`, `D242`, `D273`, `D274`, `D278`, `D279`, `D283`, `D284`
+- 07 decisions: `D55`, `D86`, `D98`, `D110`, `D116`, `D146`, `D147`, `D214`, `D217`, `D218`, `D219`, `D237`, `D242`, `D273`, `D274`, `D278`, `D279`, `D283`, `D284`, `D277`, `D290`, `D299`, `D302`, `D303`, `D307`, `D308`
+- 25 The AI strength programme: §1 the arena, §2 the audit, §3 the upgrade list, §4 exploit bots, §5 difficulty, §7 milestones, §9 the owner's calls, §10 the spec session's calls
+- Daily summary 2026-12-01 (K-pace, D308's placement)
 - `data/content/ai.json` (the personality list)
 - DESIGN.md (autonomous calls, change log)
 - 00-status.md (M14, M17b, M17d records)
@@ -4305,7 +5350,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-11-23. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller yet.
+**Status:** built, as of 2026-12-02. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); the save stands at version 59 since H2c (2026-12-01). PERF-2 and a code-shortening pass (`07 D300`) are planned for after the systems are final.
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game uses no CPU. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -4325,7 +5370,7 @@ From `02 §1`:
 
 ### Crates
 
-The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crates/lint-fixture` (a crate that must fail clippy, linted separately in CI). Checked on 2026-11-23, the workspace has **nine member crates**:
+The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crates/lint-fixture` (a crate that must fail clippy, linted separately in CI). Checked on 2026-12-02 (`crates/` holds the same ten folders as on 2026-11-23), the workspace has **nine member crates**:
 
 | Crate | Depends on | Must not depend on | Contents |
 |---|---|---|---|
@@ -4334,7 +5379,7 @@ The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crate
 | `tactics` | `serde`, `schemars`, `postcard`, `libm` | every game crate, `std::time`, threads, I/O | the tactical battle engine: a battle as a pure function of setup, seed and input log (added in C1) |
 | `data` | `serde`, `schemars` | `sim` | content JSON, schema types, registry loader and interning, derived tables |
 | `view` | `data` | `sim` internals | the `SimView` snapshot layout, the `Command` and `TickEvent` enums, the `table!` macro, the hash and the UI-visible tables |
-| `render` | graphics backend, `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport |
+| `render` | `wgpu` and `egui-wgpu` (since R1, 2026-11-28), `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport, the HDR, bloom and 3D mesh passes of R1 |
 | `ui` | `egui`, `view`, `render` | `sim` | screens, store, tooltips, hex surface widget |
 | `app` | all | none | the `eframe` shell (native and web), sim thread and web stepper, saves, settings, PWA assets |
 | `tools` | `sim`, `ai`, `data` | graphics | headless runner, `bench`, `datacheck`, `det`, `replay`, balance, sprites, smoke |
@@ -4375,7 +5420,20 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 
 Both clocks are one `Driver` (`crates/app/src/driver.rs`). Player commands in both modes go through `pending_commands` at `World.tick`, so they are saved while paused and revocable until the next tick (`02 §8`).
 
-**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: a plan costs 15–50 µs at Medium year 150, below a pool's round trip (`07 D55`). Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`).
+**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). The heaviest plan has grown since: H2c's post-merge row on main (2026-12-01) reads 177.6 µs p50 and 203.1 µs max (`00-status`).
+
+### The renderer (R1)
+
+M0 measured both backends and chose `glow` (`07 D19`, `03 §3`). R1 (track U, merged 2026-11-28, `07 D296`, `07 D231` #4) replaced it: `wgpu` through `egui-wgpu`, with WebGPU on the web and WebGL2 as the fallback, HDR targets, bloom and tone mapping, PBR glTF meshes, instancing and the 3D camera. `glow` was removed once parity was shown, within 1.3/255 mean pixel difference apart from bloom (`02 §11.1`, `crates/render/Cargo.toml`, `00-status`). Its measured costs were accepted (DESIGN, 2026-11-28):
+
+| Measure | `glow` | `wgpu` (R1) |
+|---|---|---|
+| Empty shell working set | 71 MB | 117 MB; the line raised from ≤ 100 MB to ≤ 128 MB |
+| Start | 0.33 s | 0.77–0.80 s |
+| GPU frame at 1440p on the GTX 1060 | none recorded here | 0.72–2.04 ms over all scenes |
+| Web y150 throughput, wasm-to-native ratio | 77–78% | 70% (196 ticks/s), from WebGL2's frame cost on the page's one thread; carried with the `D291` web debt (`08 §1`) |
+
+The GPU rows and the look are on [Presentation and UI](Design-Presentation-and-ui).
 
 ### Multi-core (`sim::par`)
 
@@ -4384,8 +5442,9 @@ The history, in order:
 1. Through M8c, an optional native `parallel` feature ran some loops on `rayon`.
 2. P1 removed `rayon`, the `parallel` feature and `tools-par`: a `rayon` region cost 35–180 µs against the economy's 10–50 µs regions. A spin pool with a throttle was built, measured (4–5 ms spikes when a worker was descheduled on the loaded host) and dropped. The economy runs on one thread (`07 D51`).
 3. On 2026-11-18 the owner asked for core offloading as a capability that changes speed only, never results (`07 D239`), and approved track P's scope (`07 D169`, `D240`).
-4. `sim::par` merged on 2026-11-18 (P-par-0): a map over items whose results the caller applies in item order, `rayon` on native only. `det` hashes the goldens alike on pools of 1, 2, 3 and 8 threads, through `tools --threads N` and `--min-items N`, and the test `threads_change_nothing` (`00-status`). The module is 38 lines (`crates/sim/src/par.rs`).
+4. `sim::par` merged on 2026-11-18 (P-par-0): a map over items whose results the caller applies in item order, `rayon` on native only. `det` hashes the goldens alike on pools of 1, 2, 3 and 8 threads, through `tools --threads N` and `--min-items N`, and the test `threads_change_nothing` (`00-status`). The module is 38 lines (`crates/sim/src/par.rs`, unchanged since 2026-11-18).
 5. Phase 1 (production and markets per colony) was exact but slower at Huge (a year 4.16 → 4.47 s at six threads), so it was reverted and the work stops there (`07 D261`, `00-status`). The war-storm bench found no worthwhile parallel pass either (`00-status`, P-WS).
+6. As of 2026-12-02 the only references to `sim::par` outside the module are in `tools`, the app's smoke test and the det test, which set the pool; no simulation system calls it (checked by search of `crates/`). `07 D300` (2026-11-28) holds threads through `sim::par` in reserve for PERF-2, "since they cut wall time, not CPU".
 
 The rules that keep results identical (`07 D169`): fixed partitions by id range; per-item writes only, with no atomics or shared accumulators; sums in the serial order; creation and removal applied serially in id order; no RNG in a parallel body.
 
@@ -4399,7 +5458,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | save version 13 at P2's foundation; 38, 39 and 40 across the 2026-11-23 merges (T1, M17d, T2's first slice) | `07 D50`, `00-status` |
+| Version | save version 13 at P2's foundation; 38, 39 and 40 across the 2026-11-23 merges (T1, M17d, T2's first slice); 59 as of 2026-12-01 (H2c's `Ships::refit`, after D307's v56, M15d's v57 and D282's v58 the same day) | `07 D50`, `00-status` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -4427,7 +5486,7 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 | Large-action step, 2,000 ships, 30 Hz | ≤ 1.5 ms | ≤ 4 ms |
 | Ground battle day (91 hexes, 20 brigades) | ≤ 25 µs | none |
 | Flight view frame data | ≤ 0.3 ms | none |
-| Empty shell resident memory | ≤ 100 MB | none |
+| Empty shell resident memory | ≤ 100 MB in `08 §1`; raised to ≤ 128 MB working set for R1's `wgpu` shell (DESIGN, 2026-11-28) | none |
 | Resident memory, Huge year 300 | ≤ 150 MB | ≤ 250 MB |
 | Save, Huge | ≤ 300 ms | ≤ 1 s |
 | Cold start to main menu | ≤ 1 s | ≤ 3 s after download |
@@ -4442,10 +5501,26 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 | Full daily tick of that world | 300 µs | 574 (`D51`), 780 (`D57`) |
 | Dispatcher, steady state | 80 µs (M5) | 115 (`D54`), 195 (`D57`) |
 | Dispatcher, worst case | 600 µs fixed | 441 (`D57`) |
-| M9 Medium year 150 tick | 300 µs | 882 (`D51`), 986 (`D82`), 1,145 (`D57`), 1,345 (`D105`), 1,546 (`D108`), 1,505 (`D151`) |
-| M9 speed-5 throughput floor | 1,500 ticks/s | 1,063, 944, 794, 722, 630, 628 ticks/s (same decisions) |
+| M9 Medium year 150 tick | 300 µs | 882 (`D51`), 986 (`D82`), 1,145 (`D57`), 1,345 (`D105`), 1,546 (`D108`), 1,505 (`D151`); per colony 5.09 µs (M-BASE, `D57`), then 6.77 µs (`D291`) |
+| M9 speed-5 throughput floor | 1,500 ticks/s | 1,063, 944, 794, 722, 630, 628 ticks/s (same decisions); 193,000 ticks × colonies a second (M-BASE), then 143,600 (`D291`) |
+| Web throughput on M9's world (uncalibrated) | 300 ticks/s | 228 ticks/s (`D291`) |
 
-The AI plan's CI tripwire is 250 µs × calibration, judged on the heaviest empire's median of nine timings at Medium year 150 (`07 D55`, `D110`).
+Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
+
+The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
+
+### PERF-D and PERF-2
+
+**PERF-D** (the dispatch rework, track P, `07 D291`; the owner's call of 2026-11-26) was to win back D291's cost: the year-150 row under the old 5.09 µs a colony and the web build at 300 ticks/s or more, at D291's trade volume.
+- Steps 1–2 (merged 2026-11-27): the flow-row index by open addressing, spawn's one-pass sector targets and the hub-field search's cell mask; exact, det unchanged. They merged by exception to the bench rule, since the -Bench failed only main's own rows (DESIGN).
+- Step 3, pooling (merged 2026-11-27, a `sim-change`): freight from another hub is pooled by hub and drawn from that hub's cheapest spoke first; 11–12% less a ship call. Bench9 read 6.68 µs a colony against the 6.77 line (`00-status`). See [Trade and logistics](Design-Trade-and-logistics).
+- Result: PERF-D reached the `D291` line, not the original 5.09 µs a colony or wasm ≥ 300 (`07 D300`). The owner treated it as done on 2026-11-27 (DESIGN change log).
+
+**PERF-2 and code shortening** (`07 D300`, the owner's call of 2026-11-28) is designed and not built. It will wait until the systems are final, at least after D290b. It has two halves:
+1. **Performance:** a fresh per-span profile on the host (Medium year 150, Huge year 275 with the endgame and D290's navies). The likely levers are trade dispatch driven by change instead of re-planned daily, piracy losses applied by region, the AI's heavy plans spread across the month, and Huge late-game fleet movement and supply. Targets: the original lines (under 5.09 µs a colony, wasm ≥ 300) and a Huge year-275 year well under the guard. Threads through `sim::par` are held in reserve.
+2. **Code shortening:** a whole-workspace pass for duplicated logic, dead paths and one-call-site abstractions, keeping every behaviour, det (goldens unchanged unless a change is called out), moddability and extension points, with LOC reported by crate.
+
+Rows carried to PERF-2 as of 2026-12-02 include empire 5's slowest AI plan (about 270 µs against 300, 2026-11-29) and the Huge route-plan search cost under `07 D305`'s longer routes (2026-11-30) (DESIGN). Where performance stood when the call was made (main 1898ee5, 2026-11-28): the Medium y150 tick 6.79 µs a colony, speed 5 at 366 ticks/s, the AI plan max 218 µs against 300, wasm y150 298 ticks/s against 228, and Huge y275 with the endgame live about 4.7 s a year against the 15 s guard (`07 D300`).
 
 **Huge.** `07 D239` judges the Huge target at the design scale (≈ 450–1,000 colonies at year 300); the AI-only run of about 3,000 colonies is a tracked stress benchmark, not a gate. On 2026-11-22 the owner accepted the design-scale baseline of about 3.0 s a year and a 9.7 ms worst day (731 colonies) after a bisect and a profile found no cut worth 0.2 s a year or 1.5 ms (`05 M14`). The web line is measured at 409 ticks/s against 300 (`05 M14`).
 
@@ -4489,6 +5564,7 @@ Copied files are stamped with the host's clock so cargo cannot reuse a stale art
 |---|---|---|---|
 | Rust, daily tick | The economy resolves every tick at 1/30 of 30-day rates; AI planning is the only staggered periodic job | 2026-11-01 | `00-status` pass 6 |
 | Backend measured | `glow` chosen over `wgpu` by the M0 measurement (later reversed for the presentation pass, see [Presentation and UI](Design-Presentation-and-ui)) | 2026-11-01 | `07 D19`, `03 §3` |
+| `wgpu` | `wgpu` for the presentation pass | 2026-11-16 | `07 D231` |
 | Testing host | Gates and benches run on the test host through `gate-remote.ps1` over WinRM | 2026-11-02 | `07 D32` |
 | Architecture for performance and modding | Performance from architecture; per-colony markets kept; AI planning off the tick (M9); three concurrent tracks after M8c, each in its own worktree and host folder | 2026-11-13 | `07 D49` |
 | Saves by name | Tables and columns restore by name, `serialize::DEFAULTS` as the migration list, save v13; only the previous version loads until 1.0 | 2026-11-13 | `07 D50` |
@@ -4498,10 +5574,16 @@ Copied files are stamped with the host's clock so cargo cannot reuse a stale art
 | Core offloading | Threads only through `sim::par` (fixed partitions, ordered merges); det must hash the same single- and multi-threaded; the native client is the real target and the web stays single-threaded; a Cores setting (Auto, 1, or 2 up to cores − 1, capped at 8; Auto = min(cores − 1, 6) at 4+ cores) | 2026-11-18 | `07 D240` |
 | Phase 1 reverted | Production and markets in parallel were slower at Huge; the harness stays with no caller; the Cores setting waits for a pass that pays | 2026-11-18 | `07 D261`, `DESIGN.md` change log |
 | Huge baseline accepted | About 3.0 s a year and a 9.7 ms worst day at 731 colonies | 2026-11-22 | `05 M14` |
+| D291's CPU lines | Merge the piracy fix with new year-150 lines (6.77 µs a colony, 143,600 ticks × colonies, wasm 228 ticks/s) as a deliberate debt; win it back in PERF-D | 2026-11-26 | `07 D291`, `08 §1` |
+| Track U and R1 | The UI/UX pass moved ahead of the MVP on track U, starting with A1 and R1 (`wgpu` replaces `glow`) | 2026-11-28 | `07 D296` |
+| R1's costs accepted | The shell line raised to ≤ 128 MB working set; the GTX 1060's frame line stays at 1440p; `wgpu`'s automatic backend pick | 2026-11-28 | DESIGN, `07 D231` |
+| PERF-2 | A second performance pass plus a code-shortening pass, after the systems are final (at least after D290b), aimed at the original lines | 2026-11-28 | `07 D300` |
+| AI-plan row | The max read as the median of three passes | 2026-11-29 | DESIGN (track M) |
 
 ## Not yet built or still open
 
-- **The Cores setting** (`07 D240`) is not built; it waits for a parallel pass that pays (`07 D261`). No parallel caller of `sim::par` exists.
+- **PERF-2 and the code-shortening pass** (`07 D300`) are not started as of 2026-12-02; they wait until the systems are final. The original year-150 line (5.09 µs a colony) and the web build at 300 ticks/s are not met.
+- **The Cores setting** (`07 D240`) is not built; it waits for a parallel pass that pays (`07 D261`). No simulation system calls `sim::par`.
 - **Further parallel phases** (jobs, growth and happiness; the migration refreshes; per-empire dispatch) are scoped in `07 D169` and not built.
 - **Threaded web build:** out of scope; it would need COOP/COEP, `SharedArrayBuffer` and a nightly `-Zbuild-std` build (`07 D169`).
 - **The stress profile assertion** at ≤ 15 s per year is M23's (`08 §6`).
@@ -4513,7 +5595,8 @@ Copied files are stamped with the host's clock so cargo cannot reuse a stale art
 
 - **Crate count.** `CLAUDE.md` says "Rust workspace, eight crates (`docs/02 §2`)", and `02 §2` says "Eight crates keep incremental compile times short", while the table in `02 §2` lists nine crates including `tactics`. The workspace `Cargo.toml` (`members = ["crates/*"]`, excluding `crates/lint-fixture`) has nine members: `ai`, `app`, `data`, `render`, `sim`, `tactics`, `tools`, `ui`, `view`. `03 §12`'s workspace layout lists eight crate folders and omits `tactics`. The tracker keeps this as an open question for the owner.
 - **Which saves load.** `07 D49` and `D50` say "Old saves: A. Pruned until 1.0 (the previous version only)". Later records describe a range: T1's merge has "save v38 (a v28–v37 save loads)" (`05 T`, `07 D278`), and `docs/release/0.2.0-notes.md` says "this build loads saves back to 0.1.0's". No decision found that widened the rule.
-- **The current year-150 line.** `08 §1`'s last recorded re-baseline is 1,505 µs and 628 ticks/s (`07 D151`). Later merge records in `00-status` judge the row against other lines, for example "M9 1,767 µs (1,803 line), 560 ticks/s" (M17b, 2026-11-22) and "Medium y150 is 1,786 µs against its 1,931 line" (`07 D168`). The `DESIGN.md` change log mentions a re-baseline "M-BASE" for a 461-colony world. Which line is current is not recorded in `08 §1`.
+- **The shell memory line.** `08 §1`'s table still gives the empty shell "≤ 100 MB", while DESIGN (2026-11-28) records R1's line raised to ≤ 128 MB working set and `03 §3` describes the owner accepting the shell cost. This page gives both.
+- **The renderer in `02 §1`.** Principle 7 of `02 §1` still names `glow` among the crates that "remove real work", while `02 §11.1`, `03 §3` and `crates/render/Cargo.toml` record `glow` removed by R1 (2026-11-28).
 - **Determinism tests and `parallel`.** `02 §6.3` and `§14` still say determinism tests run "with and without the `parallel` feature", and `03 §6` says `tools det` runs "with and without `parallel`", while `02 §6.4` (P1 note) and `07 D51` say the feature is removed and `07 D240` describes det across thread counts through `sim::par`.
 
 ## Sources
@@ -4525,10 +5608,12 @@ Copied files are stamped with the host's clock so cargo cannot reuse a stale art
 - 04 Blockers and risks
 - 05 Milestones (P1, P2, M14)
 - 08 CPU budget: budgets, banned patterns, measurement, scaling targets
-- 07 Decisions: `D32`, `D49`, `D50`, `D51`, `D55`, `D110`, `D169`, `D239`, `D240`, `D263`
+- 07 Decisions: `D19`, `D32`, `D49`, `D50`, `D51`, `D55`, `D57`, `D110`, `D169`, `D231`, `D239`, `D240`, `D261`, `D263`, `D291`, `D296`, `D300`
+- 03 Tech stack §3 (the backend, re-measured for R1)
+- 18 Presentation and UI and 23 The UI/UX pass (R1)
 - 00 Status
 - DESIGN tracker
-- `Cargo.toml`, `crates/sim/src/par.rs`, `scripts/gate-remote.ps1`
+- `Cargo.toml`, `crates/sim/src/par.rs`, `crates/render/Cargo.toml`, `scripts/gate-remote.ps1`
 
 ## Related pages
 
@@ -4550,7 +5635,7 @@ Copied files are stamped with the host's clock so cargo cannot reuse a stale art
 
 # Modding and data
 
-**Status:** built, as of 2026-11-23. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; WebAssembly code mods are designed for 1.0.
+**Status:** built, as of 2026-12-02. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; the great works' registry cap raised to 128 in D277 O1 (2026-11-27); species skins as data in U1 (2026-11-28); WebAssembly code mods are designed for 1.0.
 
 All game content (commodities, jobs, buildings, techs, hulls, events, AI weights and the rest) is JSON validated against schemas and interned to dense indices at load, so the engine names almost no content in code. A mod is a folder of JSON that adds, replaces, patches or removes records by id; the merged set is validated as one, and saves record which mods were loaded. The goal, set by the owner, is a game as moddable as its reference games, with less code and no lost function (`07 D49`).
 
@@ -4558,7 +5643,8 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 
 ### Content as JSON
 
-- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-11-23: `ai.json`, `bodies.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `government.json`, `hulls.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, `traditions.json`, plus the `events/` and `strings/` folders.
+- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-12-02: `ai.json`, `bodies.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `government.json`, `hulls.json`, `institutions.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, plus the `events/` and `strings/` folders. `institutions.json` replaced `traditions.json` on 2026-12-01, when D282 I1 turned the traditions into twelve institution trees (`07 D282`).
+- Presentation data outside `data/content/`: `assets/ui/skins.json`, the species skins (U1, merged 2026-11-28, with a contrast check in `datacheck`; `00-status`), and `assets/models/models.json`, the glTF model manifest that `tools models` checks in the gate (A1, merged 2026-11-28). Whether a mod can patch these two files is not stated in the sources read.
 - Ids are `snake_case` strings unique within their kind. Cross-references use ids and resolve to indices at load (`06`).
 - **All rates in content are per 30 days** (outputs, inputs, upkeep, baskets, decay). The registry divides them by 30 when it builds the daily tables (`06`).
 - Every numeric modifier goes through the modifier system with a key from the key registry (`06 §10`). Text lives in `strings/en.json` keyed `kind.id.field`, with placeholders `{planet}`, `{empire}`, `{leader}`, `{n}` (`06 §13`).
@@ -4600,6 +5686,10 @@ The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, s
 | Policies | 16 |
 | Buildings | 126 (the hexes' building bit) |
 | Hulls and stances | 255 |
+| Great works (`megastructures.json`) | 128, doubled from 64 by the owner's call in `07 D277` and built in D277 O1 on 2026-11-27 (`data::structures::STRUCTURES`; the new-game switch per work became a `u128`, which old save headers still decode) |
+| Institution trees | 16, room for mods' trees without a save bump (`Ledgers::inst_held` is `[u16; 16]`; the spec session's call, 2026-12-01) |
+| Persona backgrounds | 250 (M15d, 2026-12-01) |
+| Techs | 512 (`07 D278`) |
 
 Table rows are as wide as the content's counts, not the caps: the first build sized rows to the caps and the economy row rose 13–15% on the host, so a registry-backed column became a `Row<T, W>` whose width is fixed per world (`07 D50`).
 
@@ -4672,11 +5762,16 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). From 1.0, every release keeps its migrations for good (`12 §1`).
+- The save version moves with each merge that adds saved state. It went from 53 to 55 on 2026-11-30 and from 55 to 59 on 2026-12-01 (`docs/daily/2026-11-30.md`, `2026-12-01.md`). Most new columns restore by name with no bump. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### WebAssembly code mods (designed, 1.0)
 
 - **MVP:** everything moddable is data plus the event and effect grammar: events, conditions, effects, modifiers, AI weights (`12 §1`).
 - **1.0:** sandboxed, deterministic WebAssembly code mods with fuel metering, hooked at fixed points (the planning day, events, UI panels), the same on native and web (`12 §1`, `07 D49`).
+
+### Ground content and its editor (designed, not built)
+
+The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D294`, the owner's calls of 2026-11-28). G3D-9 A: Blender for meshes and set pieces and an in-game `egui` developer editor for rules, placement and previews, both writing `datacheck`-validated, mod-patchable JSON. G3D-10 A: ground presentation files stay outside the content hash, so changing them does not change a save's mod hash. See [Ground exploration in 3D](Design-Ground-exploration).
 
 ## Key decisions
 
@@ -4693,6 +5788,8 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 | Schema validation | A small in-tree validator run on every load; twenty single-field rules moved onto the types | 2026-11-14 | `07 D53` |
 | Hot reload and coverage | Cut | 2026-11-14 | `07 D54` |
 | Web zip import | Moved from P2 to M13; built with IndexedDB storage and install at next start | 2026-11-14 | `07 D54`, `D95` |
+| Great works cap | "Double the registry cap and start with 64": the works registry holds up to 128 | 2026-11-22 (the owner); built 2026-11-27 | `07 D277` |
+| Ground editor and hash | Hybrid Blender plus in-game editor writing mod-patchable JSON; ground presentation files outside the content hash | 2026-11-28 | `07 D294` G3D-9, G3D-10 |
 
 ## Not yet built or still open
 
@@ -4703,7 +5800,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - **Mod removal screen** on the web: none until M14's settings (`DESIGN.md`, M13 call). No later record of it was found.
 - **Gear slots** as a registry waited for C1's fitting (`12 §3` built note); no later record of the registry was found.
 - **Content still named in code:** the dev staging helpers for the bench and screenshots, and tests (`07 D54`).
-- **Species and empire skins** (panel frames as moddable data) are part of the presentation pass, designed only (see [Presentation and UI](Design-Presentation-and-ui)).
+- **Species and empire skins.** Species skins exist as data in `assets/ui/skins.json` since U1 (2026-11-28). Panel frames as moddable data, from the presentation pass, are not recorded as built in the sources read (see [Presentation and UI](Design-Presentation-and-ui)).
 
 ## Discrepancies noted
 
@@ -4720,13 +5817,14 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - 05 Milestones (P2, M13, the 1.0 table)
 - 06 Data schemas: modifier keys, event, pack manifest
 - 12 Modding: the owner's calls, the mod system, registries, simplicity
-- 07 Decisions: `D49`, `D50`, `D52`, `D53`, `D54`, `D76`, `D83`, `D95`
-- DESIGN tracker
-- `data/content/`, `data/schema/`, `mods/example/mod.json`
+- 07 Decisions: `D49`, `D50`, `D52`, `D53`, `D54`, `D76`, `D83`, `D95`, `D277`, `D278`, `D282`, `D294`
+- DESIGN tracker; 00 Status (U1, A1, M15d, D282 I1); daily summaries
+- `data/content/`, `data/schema/`, `mods/example/mod.json`, `assets/ui/skins.json`, `assets/models/models.json`, `crates/data/src/structures.rs`
 
 ## Related pages
 
 - [Overview](Overview)
+- [Ground exploration in 3D](Design-Ground-exploration)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Presentation and UI](Design-Presentation-and-ui)
 - [Roadmap and status](Design-Roadmap-and-status)
@@ -4740,26 +5838,26 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 
 # Presentation and UI
 
-**Status:** built for the current look (G1–G4 and M14's UI pass); designed for the immersive presentation pass (`07 D231`, milestones R1–R4, U1–U2, A1, not placed), as of 2026-11-23.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
-The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The built look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom; that pass is scoped and comes after the MVP.
+The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
 ## How it works
 
 ### Renderer and backend
 
 - **Shell.** `eframe` provides the window, input, graphics context and frame loop on native and web (`02 §11.1`).
-- **Backend.** `glow` (OpenGL 3.3 / WebGL2), chosen by the M0 measurement: 76 MB resident and a 0.30 s cold start, against 165–215 MB and 0.78–1.26 s for `wgpu`, which also failed the idle test (`03 §3`). The `wgpu` implementation was removed on 2026-11-02 at the owner's call (`02 §11.1`).
+- **Backend.** `wgpu` through `egui-wgpu`, with a WebGL2 fallback, since R1 (track U, merged 2026-11-28): HDR targets, bloom and tone mapping, PBR glTF meshes, instancing and a 3D camera. R1 matched the `glow` look within 1.3/255 mean pixel difference apart from bloom; GPU frames at 1440p on the GTX 1060 measured 0.72–2.04 ms; the shell uses a 117 MB working set and starts in 0.77–0.80 s (the line raised to ≤ 128 MB); +1,533 Rust lines, and 675 lines of WGSL against 451 of GLSL (`00-status`, 2026-11-28). Before R1 the backend was `glow` (OpenGL 3.3 / WebGL2), chosen by the M0 measurement: 76 MB resident and a 0.30 s cold start, against 165–215 MB and 0.78–1.26 s for `wgpu`, which also failed the idle test then (`03 §3`); the owner reversed that choice for the presentation pass (`07 D231` #4).
 - **The `Backend` trait** in `render` began with six calls (`upload_instances`, `draw_layer`, `upload_texture`, `set_viewport`, `begin`, `end`). G1 added `bake_background` (`07 D42`) and G3 added `bake_planet` (`07 D83`), so a backend is still one file.
 - **WebGL2 limits.** All pipelines use only vertex and instance buffers, uniforms of 16 KiB or less and textures, the intersection of OpenGL 3.3 and WebGL2 (`02 §11.2`, `10 §5`).
 - **Repaint on demand.** The UI requests a frame when a new snapshot arrives, on input, and during animations; otherwise no frames are produced. A paused game with no pointer movement renders nothing (`02 §11.1`), proved by `app::frames` (`00-status`, G1).
-- **Shaders.** The GLSL sources live in `crates/render/src/shaders`; `tools shaders` validates them for `#version 330 core` and `300 es` in the gate, printing a notice and passing where the validator is missing (the host) (`07 D42`).
+- **Shaders.** Under G1 the GLSL sources lived in `crates/render/src/shaders` and `tools shaders` validated them for `#version 330 core` and `300 es` (`07 D42`). Since R1 the shaders are WGSL (for example `map.wgsl`, `docs/23 §8`); the sources read do not say how the gate validates them.
 
 ### Graphics by element
 
 | Element | As built | Source |
 |---|---|---|
-| Galaxy background | fBm nebula and star field baked once per galaxy on the GPU into a tileable texture; parallax 0.3 px per world unit of camera travel; every look parameter a field of `Bake` | `07 D42` |
+| Galaxy background | G1: fBm nebula and star field baked once per galaxy on the GPU into a tileable texture; parallax 0.3 px per world unit of camera travel. Since UF2b (2026-12-01) the galaxy layer also draws a painted galaxy baked once per world from the systems' own density (see "The galaxy's look" below) | `07 D42`, `D306` |
 | Stars | Star shader: limb-darkened disc, glow and corona by spectral colour, additive. Glow size `30 + 26 × (blue − ½ red)` pixels, clamped 24–56, ×1.3 for home systems; a colour under 0.5 luminance draws a black disc with a bright ring (the black hole); the corona turns only on High | `07 D42` |
 | Territory | The centroid dual of a Delaunay triangulation over the systems plus unowned fill points; borders drawn from an edge distance in the fragment shader; re-meshed only when a claim the player sees changes | `07 D42` |
 | Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines | `02 §11.2` |
@@ -4772,7 +5870,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Motion | Hyperspace storms blend toward next month by the month's fraction; corridors shimmer; fleets trail six days of route in hyperspace and the last quarter of an in-system leg; a jump in or out gets a 1.6 s glint | `07 D87` |
 | Battles | Instanced ships, shots, beams, impacts and particles on a second backend path (C1) | `00-status` (C1) |
 
-**No post-processing** in the built look: glow is drawn into the sprites and the star shader with additive blending, so there is no bloom pass and no off-screen framebuffer (`07 D37`, `10 §2`).
+**Post-processing.** The G1–G4 look had none: glow was drawn into the sprites and the star shader with additive blending, with no bloom pass and no off-screen framebuffer (`07 D37`, `10 §2`). R1 added HDR targets, bloom and tone mapping (`00-status`, 2026-11-28), as `07 D231` #5 decided.
 
 **Presets.** Low, Standard and High (`10 §2`, `00-status` G1). The animation clock advances at 30 frames a second only while the map shows and the game runs. High animates throughout (corona, corridor shimmer); Standard animates only while something moves; Low never animates (`07 D87`).
 
@@ -4805,7 +5903,7 @@ Web GPU rows are not measured (`08 §1`).
 ### The egui UI
 
 - **Architecture.** One `UiStore` holds the latest `SimView`, selection, open screens, pending turn-based commands and per-panel caches keyed by snapshot version, so a frame with an unchanged snapshot touches no sim data. Large tables use `egui_extras::TableBuilder` with uniform-height rows, which skips rows off screen. Tooltips are one overlay fed by the query channel. Screens are tabs in a left rail with the map underneath (`02 §11.5`).
-- **Theme.** egui theme through tokens, with Chakra Petch (OFL) as the display face (G1, `00-status`). The tokens gained a spacing scale (2, 4, 8, 16), icon sizes (14, 18, 24) and two commodity tints (`07 D182`).
+- **Theme.** egui theme through tokens, with Chakra Petch (OFL) as the display face (G1, `00-status`). The tokens gained a spacing scale (2, 4, 8, 16), icon sizes (14, 18, 24) and two commodity tints (`07 D182`). U1 added the Astrolabe tokens and Cinzel for Latin marks; UF1 made IBM Plex Sans the interface face, with tabular digits (`docs/23 §2`, `§8`).
 - **Icons.** One atlas rasterised by `resvg` at start: 15 game-icons.net glyphs (CC BY 3.0, credited) and 26 generated CC0 glyphs (9 for panels and the HUD, 17 for the commodities), 41 in all (`07 D180`). Each commodity names its glyph in `commodities.json` (`icon`), so mods name one too (`07 D181`).
 - **Interaction rules.** Every number has a tooltip with its modifier-stack breakdown; every list is sortable and filterable; keyboard: space pauses or ends the turn, 1–5 set speed, F-keys open screens, Esc closes (`01 §16`). Keys are rebindable on the settings screen and saved with the settings (`07 D154`).
 - **Notices** (load, save, import) show as 6-second toasts wrapped to the window (`07 D106`). The top bar's buttons wrap to a row of their own at narrow widths (`07 D109`). Empty states were added in M14's UI pass (`07 D153`). An action that cannot be taken is greyed out with the reason (`docs/release/0.1.0-notes.md`).
@@ -4839,7 +5937,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
 | Game end | scoreboard and victories | M14 |
 
-### The immersive presentation pass (designed)
+### The immersive presentation pass (`07 D231`, partly superseded)
 
 The owner's request (2026-11-16): something more immersive, similar to the reference games, spending performance gains on higher-quality, more release-like UX/UI with a strong sci-fi feel (`18`). Her calls (`07 D231`, `18 §0`):
 
@@ -4863,19 +5961,125 @@ The owner's request (2026-11-16): something more immersive, similar to the refer
 
 The "command deck" language (`18 §3.5`): dark, slightly translucent glass panels over a blurred backdrop, thin luminous edges and cut corners, two accent colours per empire, panels sliding in under 150 ms, numbers that tick when they change. Readability stays first: UI scale, text size and colour-blind palettes stay, and the 1.0 accessibility pass keeps its place. The proposal drops the 3 MB web budget for a first download of ≤ 25 MB plus streamed HD packs; native ships everything (`18 §3.4`).
 
-**Proposed milestones** (`18 §4`; placement is the spec session's):
+`docs/18 §4` proposed seven milestones (R1–R4, U1, U2, A1) for after the MVP. On 2026-11-28 `07 D296` replaced that order and timing with track U's (below): call 13 ("finish the MVP, then the presentation pass") is reversed, and call 7 (portraits rendered offline from busts) and `docs/18`'s R4 are superseded by the live 3D character creator (CC). The other calls stand (`docs/23 §1`). Nothing in the pass changes the simulation's determinism or CPU budgets, apart from two small sim pieces named in `docs/23` (the persona's in-system position and the AI's reason codes) (`docs/23` intro).
+
+### Track U: the UI/UX pass (`07 D296`)
+
+On 2026-11-28 the owner moved the UI/UX pass ahead of the MVP, building on the engine findings of `docs/22`. She gave six goals: a sleek, thematic look with an elegant flourish; "easy to learn, hard to master"; Starsector's hyperspace-to-real-space flow with fleets to interact with; seamless switching between the individual, faction, fleet, colony and empire layers; 3D that shows the player's choices; and a strong character creator (`docs/23` intro). Her four calls, each as recommended (`07 D296`, `docs/23 §0`):
+
+| # | Call | The owner's answer |
+|---|---|---|
+| U-1 | Timing | A new track U starts at once in its own worktree beside tracks P, M and C (reverses `D231` #13) |
+| U-2 | Real space | The flight view continues inside a system: the persona's fleet flies among 3D bodies and stations; other fleets are drawn at deterministic positions and are hailed, docked with, followed, attacked, scanned and salvaged through commands; only the persona's fleet gets an in-system position |
+| U-3 | Character creator | One live, rigged 3D persona per body plan, serving the creator, live portraits, generated characters and GR3's ground heroes (supersedes `D231` #7 and `docs/18` R4) |
+| U-4 | Flourish | Astrolabe over the command deck: engraved graduated rules, ring dials, one gilt accent that never carries status, Latin section marks over plain titles, Cinzel for marks only, orrery transitions with *Reduced motion* |
+
+The spec session's designs for learnability (`docs/23 §3`), the layers (`§5`) and visible choices (`§6`) are built as written unless the owner overturns them (`07 D296`).
+
+**The Astrolabe look** (`docs/23 §2`). The command deck gives the base: dark translucent glass, luminous edges, cut corners. The Astrolabe adds engraved rules with graduation ticks, ring dials for progress and stockpiles (linear bars stay in dense tables), and one warm gilt accent spent on titles, the selected item's frame, milestones, great works and the layer ring. Status stays on the Okabe–Ito palette with sign and icon redundancy. Each room has a small Latin mark above its plain title (*Imperium* over Empire, *Classis* over Fleet); the plain title is the larger one. Layer switches turn concentric rings into alignment in ≤ 300 ms, then stop; *Reduced motion* replaces them with a 100 ms fade. Species skins vary the engraving, the gilt's hue and the corner cut, never positions, sizes, type, status colours or icon shapes, and `datacheck` checks each skin's contrast.
+
+**Three depths on every surface** (`docs/23 §3.1`):
+
+| Depth | What it shows |
+|---|---|
+| Glance | one number, a status colour and icon, a ring dial (the default) |
+| Detail | the modifier-stack breakdown, nested tooltips that can be pinned, codex links (on hover or with Alt) |
+| Mastery | the dense table, the planner, overrides and automation rules (one click) |
+
+The game remembers the depth each panel was left at. Every AI decision and event will answer "why?" through reason codes in the monthly AI plan, readable through a *Why?* link (`docs/23 §3.2`). Learning in play will come from an advisor (`advisor.json`), a codex, a command palette (Ctrl+K), automation the player can take over, previews before commit, and a guided first hour (U3) (`docs/23 §3.3`).
+
+**Hyperspace to real space** (designed, milestone RS, not built as of 2026-12-02; `docs/23 §4`). The flight view will continue from hyperspace into the system: a skippable emergence of ≤ 1.5 s with no loading screen, then the system in 3D at a compressed scale, flown with F1's controls, and a departure back into hyperspace. Other fleets will be placed by a pure function `realspace::pos(seed, fleet id, day, anchor)`, evaluated only for fleets in the persona's system; the sim never moves them in space. Ambient freighters will be drawn from real shipments in the market's inbound ring. The persona's fleet will get a saved in-system position set by a `PilotTo` command (save version up). Interactions (hail, dock, follow, attack, scan, salvage, visit) will all be commands, the same in RTS, TB and replays.
+
+**Layers as lenses on one world** (`docs/23 §5`). Five layers (Individual, Fleet, Colony, Faction, Empire) each choose a HUD room and a camera target on one continuous camera; the world never swaps out. A five-segment astrolabe ring sits at the top left, with keys F1–F5 natively and 6–0 on the web (rebindable); `Esc` goes up a layer. The selection carries between layers, and each layer keeps its last screen, filters and depth. R2 built the ring and the carried selection over the existing screens on 2026-11-29; the Faction layer uses Leaders and Diplomacy until U2 builds a politics room (`docs/23 §5`).
+
+**The character creator** (designed, milestone CC, not built as of 2026-12-02; `docs/23 §7`). One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
+
+**Track U's milestone order** (`docs/23 §8`, ≈ 16.5k lines plus assets): A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3. UF was placed after R2 by `07 D304`. `docs/22`'s ground milestones GR0–GR3 follow R2 in the queue, with GR3 after CC so the ground heroes reuse the creator's rig (see [Ground exploration in 3D](Design-Ground-exploration)).
 
 | # | Milestone | Contents | Est. LOC |
 |---|---|---|---|
-| R1 | Renderer foundation | `wgpu` backend behind the trait, WebGL2 fallback, 3D camera, glTF, PBR, instancing, HDR, bloom, tone mapping, new GPU rows | ≈ 2.5k |
-| R2 | 2.5D galaxy and system | tilt and orbit camera, seamless zoom galaxy to system to planet, nebula and hyperspace layers, 3D planets with clouds, scattering and lights | ≈ 2.0k |
-| R3 | Ship models | Blender → glTF pipeline per lineage and species set, LODs, engine and weapon effects, battles in 3D with the tactical camera | ≈ 1.5k + assets |
-| R4 | Portraits and the creator | animated portrait loops from 3D busts, the persona composed from parts, gear shown | ≈ 1.0k + assets |
-| U1 | UI design system | skin layer, tokens, type, motion, sounds, species skins as data | ≈ 1.5k |
-| U2 | Screen-by-screen pass | every screen in the new language, captain's and state consoles, notification rail, dense tables | ≈ 2.0k |
-| A1 | Asset pipeline and environment | the 3D modelling environment of `18 §5` | ≈ 0.5k (scripts) |
+| A1 | Asset pipeline | Blender scripts on the host, glTF export, model checks | ≈ 0.5k (scripts) |
+| R1 | Renderer foundation | `wgpu` behind the `Backend` trait, WebGL2 fallback, 3D camera, glTF, PBR, instancing, HDR, bloom, tone mapping | ≈ 2.5k |
+| U1 | Design system and the Astrolabe | skin layer, tokens, Cinzel marks, ring dials, engraved rules, orrery transitions, species skins | ≈ 1.7k |
+| R2 | 2.5D galaxy, system and the layers | tilt and orbit camera, seamless zoom, nebula and hyperspace layers, 3D planets, the layer ring | ≈ 2.4k |
+| UF | Game feel | UF1–UF5 (below) | UF1 ≈ 0.5k, UF2 ≈ 0.9k, UF3 ≈ 0.8k |
+| UL | Learnability | the depths, pinnable tooltips, codex links, command palette, advisor, *Why?* links | ≈ 1.0k |
+| RS | Real space | emergence and departure, in-system flight, `realspace::pos`, `PilotTo`, sightings, interactions, ambient freighters | ≈ 1.8k + 0.4k sim |
+| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states | ≈ 1.8k (+ assets) |
+| CC | The character creator | `docs/23 §7`, the heraldry creator, generated characters | ≈ 2.2k (+ assets) |
+| U2 | Screen-by-screen pass | every screen in the new language, the consoles, the signal rail, dense tables | ≈ 2.0k |
+| U3 | The guided first hour | a scenario and goal ladder | ≈ 0.6k (+ content) |
 
-Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`18 §4`). Nothing in the pass changes the simulation, its determinism or its CPU budgets (`18`).
+### Game feel: "imagery and material over ornament" (`07 D304`)
+
+On 2026-11-29 the owner told track U that the UI "still looks more like an executable/program than a game", and set the direction "imagery and material over ornament". Track U's diagnosis and plan are in `docs/research/2026-11-29-game-feel-ui.md`. It proposed milestone UF, which builds the kit that U2 later applies to every screen (`07 D304`):
+
+| Part | Contents | Status as of 2026-12-02 |
+|---|---|---|
+| UF1 | developer readouts behind an F12 overlay; file commands behind an Esc pause menu; IBM Plex bundled; large numerals in the top bar; the rail with full names; a main menu staged over the galaxy | built, merged 2026-11-30 |
+| UF2 | the project's own widgets and panel material; consoles as windows of the material | built, merged 2026-11-30 |
+| UF2b | the galaxy as an artist's impression (`07 D306`) | built, merged 2026-12-01 |
+| UF2c | dimmer stars and luminous dust (`07 D310`) | built, merged 2026-12-01 |
+| UF3 | a live 3D hero on every console, the outliner as cards (`07 D309`) | built, merged 2026-12-01 |
+| UF4 | Blender-rendered backdrops and illustrated event windows | not built |
+| UF5 | a UI sound kit | not built |
+
+The owner's answers relayed by track U: "Yes, download Plex" (IBM Plex Sans Regular, Medium and Condensed Regular, OFL); "Yep" to more game-icons.net glyphs (CC BY 3.0, credited) fetched as UF needs them; UF4's pictures are Blender renders on the host, with commissioned art later (2026-11-30, `07 D304`).
+
+### The galaxy's look (`07 D306`, `D310`)
+
+**An artist's impression** (`07 D306`, 2026-11-30). The owner asked for "an artistic impression of the Milky Way (and other galaxies) in the UI", with a reference image used as a mood reference only (its source and licence are unknown, so nothing from it ships). The galaxy layer's background becomes a painted galaxy that must match where the systems actually are, so it is rendered, not a fixed picture: a warm cream-to-gold bulge and bar, blue-white arms, darker dust lanes on each arm's inner edge, pink star-forming knots and bright field stars, with each galaxy shape getting its own impression. Track U amended the method: `ui` and `render` cannot reach `sim::galaxy`, so the bake reads density from the system positions the view already has, at two scales (`07 D306`).
+
+**As built in UF2b** (merged 2026-12-01; `docs/23 §8`). `render::galaxy::painting` bakes a 512² picture once per world from the systems' positions, never again during play. The fine scale is 1.3 × the median nearest-neighbour distance and the broad scale 3 × that. The painting lies flat on the galactic plane under the systems and lanes, tilts with the camera, dims under the trade layer, and stays out of the system view. Boxed down to 128², it also sits behind each console under a veil. Cost on the host's GTX 1060: Huge map frame 0.913 ms p50 at 1080p against 0.753 without it, 1.3 MB more texture memory. The follow-ups (merged 2026-12-01) shrank and dimmed stars where they crowd at galaxy zoom, and veil the painting toward a generic disc outside the systems the player knows, re-veiled on the CPU only when the known count changes.
+
+**Dimmer stars, luminous dust** (`07 D310`, 2026-12-01). The owner: "the stars in the galaxy view need to be less bright and the shape of the galaxy needs to be more defined by the luminous space dust." Of three options she chose A (20:55 ET): zoomed out, the stars shrink to faint points and the painting brightens, so the bulge, arms and dust lanes carry the shape; zoomed in, the stars return to their old brightness. UF2c built it (merged 2026-12-01): once a star's neighbours sit under 40 px apart on screen, it fades toward a third of its size and 0.4 of its light, fully reached at 6 px; the painting bakes at a flat 1.6× gain with its colour cap raised from 0.65 to 1.0. Huge map frame on the GTX 1060: 0.865 / 1.302 / 2.854 ms at 1080p / 1440p / 4K, against 0.906 / 1.321 / 3.035 before (`docs/23 §8`, `00-status`).
+
+### UF3's layout (`07 D309`)
+
+The owner took the recommended option on each of three layout calls on 2026-12-01 (`07 D309`):
+
+1. A console's hero sits **top right**, the text flowing beside it.
+2. The outliner's cards are **compact (56 px)**: a planet thumbnail, the name, a subtitle in the owner's colour, a pops badge and three icon-and-number stats.
+3. The **round time control replaces** the top bar's speed buttons, which go in U2c. TB shows End Turn with the turn number; RTS shows pause and speed pips.
+
+UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turning (Empire), the same world ringed in gilt (Markets), the home star (Research), the flagship's G2 sprite (Fleets), and an emblem plate for Diplomacy, Leaders and Captain where CC's faces will go. A hero re-uploads only when its subject changes, turns only on High while the game runs, and costs 0.046 ms at 1080p on the GTX 1060. The outliner cards show stability, housing and amenities (each with a modifier key) in place of the plan's net energy and open jobs. The top bar's speed buttons stay until U2c.
+
+### Track U as built, with dates
+
+| Merge | What it built | Date |
+|---|---|---|
+| R1 and A1 | `wgpu` with the WebGL2 fallback, HDR, bloom, PBR glTF, instancing, 3D camera; the Blender → glTF scripts and `tools models` | 2026-11-28 |
+| U1 | the Astrolabe theme layer: gilt and Cinzel marks, ring dials, engraved rules, orrery transitions with *Reduced motion*, species skins in `skins.json` with the contrast check | 2026-11-28 |
+| R2 part A | the five layers as lenses: the layer ring, F1–F5, carried selection, per-layer state | 2026-11-29 |
+| R2 part B, slice 1 | the 2.5D camera (tilt to 55° and yaw) and the seamless zoom from galaxy into a system | 2026-11-29 |
+| R2 part B, slice 2 | the cross-fade at the seam, the parallax nebula and hyperspace layers, bodies turned in 3D | 2026-11-29 |
+| UF1 | F12 developer overlay, pause menu, IBM Plex, the staged front end | 2026-11-30 |
+| UF2 | the panel material, plate buttons, consoles as material windows | 2026-11-30 |
+| UF2b | the painted galaxy (`07 D306`) | 2026-12-01 |
+| D307 controls | job-priority pickers, the "Offices unstaffed" and "Research idle" chips, the Origin picker | 2026-12-01 |
+| UF2b follow-ups | stars fade where they crowd; the painting veiled outside known space | 2026-12-01 |
+| UF3 | heroes, outliner cards, the titled sheet, the round time control (`07 D309`) | 2026-12-01 |
+| UF2c | dimmer stars, luminous dust (`07 D310`) | 2026-12-01 |
+
+Sources: `git log main` merge commits and `00-status`. Every merge passed a plain gate on the test hosts and left det unchanged, being presentation only.
+
+![The Empire console in U1's Astrolabe look](img/screens-u1-after-astrolabe-empire.png)
+*U1 (2026-11-28): the Empire console with its Latin mark, engraved rules and gilt selection.*
+
+![The front menu staged over the tilted galaxy](img/screens-uf1-front-menu.png)
+*UF1 (2026-11-30): the front menu on a glass plate over the paused, tilted galaxy.*
+
+![The Sol-start Milky Way painting, tilted](img/screens-uf2b-milky-way-medium-tilt.png)
+*UF2b (2026-12-01): the Sol-start Milky Way at Medium as an artist's impression, tilted.*
+
+![The Huge spiral galaxy after UF2c](img/screens-d310-spiral-4-huge.png)
+*UF2c (2026-12-01): the Huge four-arm spiral at galaxy zoom, its shape carried by the dust (`07 D310`).*
+
+![The Empire console with its hero](img/screens-uf3-console-empire.png)
+*UF3 (2026-12-01): the Empire console with the capital's world as its hero, top right.*
+
+![The outliner cards and the round time control](img/screens-uf3-map-outliner-dial.png)
+*UF3 (2026-12-01): the outliner's 56 px cards and the round time control at the map's lower right.*
 
 ## Key decisions
 
@@ -4884,7 +6088,7 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 | UI framework | egui, to be polished into a high-quality, easy-to-navigate interface | 2026-11-01; restated 2026-11-13 | `07 D2` |
 | Art direction | Pre-rendered 3D sprites from scripted Blender, flat vector UI, procedural nebula and planet shaders, aiming at Starsector's look diversity | 2026-11-01; restated 2026-11-13 | `07 D8` |
 | Map presentation | Top-down in strategic mode, plus a Starsector-style flight view for travel | 2026-11-13 | `07 D3` |
-| Backend | `glow`, by the M0 measurement; `wgpu` removed 2026-11-02 | 2026-11-01 | `07 D19`, `03 §3` |
+| Backend | `glow`, by the M0 measurement; `wgpu` removed 2026-11-02. Reversed by `D231` #4; `wgpu` since R1 (2026-11-28) | 2026-11-01 | `07 D19`, `03 §3` |
 | Ship lighting | Rendered once from above into atlases, lit by the shader from the system's star | 2026-11-05 | `07 D37` |
 | Planets | Procedural GPU textures on first view, lit rotating spheres; Sol's bodies use fixed public-domain textures | 2026-11-11 | `07 D37`, `D41` |
 | Post-processing | None for the built look | 2026-11-11 | `07 D37` |
@@ -4896,10 +6100,18 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 | Asset budget room | Only the 2× atlases ship; the normal atlas at 1×; the albedo atlas as lossy WebP | 2026-11-14 | `07 D84`, `D88` |
 | Immersive presentation | The fifteen calls of `18 §0`, reversing the `glow` choice and `D37`'s "none" for the coming presentation pass | 2026-11-16 | `07 D231` |
 | Music by mood | Leaning orchestral; replaces the soft piano bed; procedural synthesis stays as fallback. Replaces `D37`'s per-era CC0 beds | 2026-11-17 | `07 D238` |
+| Track U | The UI/UX pass moves ahead of the MVP on its own track; real-space flight; a live 3D character creator; the Astrolabe look over the command deck. Reverses `D231` #13 and supersedes #7 | 2026-11-28 | `07 D296` |
+| Game feel | "Imagery and material over ornament"; milestone UF (UF1–UF5) after R2; IBM Plex; Blender pictures for UF4; MakeHuman (CC0) for the creator | 2026-11-29; answers 2026-11-30 | `07 D304` |
+| The galaxy's look | An artist's impression rendered once per world from the galaxy's own density, for every shape | 2026-11-30 | `07 D306` |
+| UF3 and U2's layout | Hero top right; compact 56 px outliner cards; the round time control replaces the speed buttons (in U2c) | 2026-12-01 | `07 D309` |
+| Galaxy view brightness | Option A: faint stars at galaxy zoom, the painting brightened so the dust carries the shape; stars as before zoomed in | 2026-12-01 | `07 D310` |
 
 ## Not yet built or still open
 
-- **The presentation pass** (R1–R4, U1, U2, A1): designed, not placed in the milestone order (`18 §4`). Timing: after the MVP (`18 §0` call 13).
+- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
+- **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
+- **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).
+- **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **New music beds:** track C sources 6–8 CC0 candidates for the owner to hear before anything is downloaded or changed (`07 D238`).
 - **Web GPU rows** are not measured (`08 §1`).
 - **Species art:** the portrait ids are a hook left by M14 (`05 M14`).
@@ -4910,9 +6122,10 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 ## Discrepancies noted
 
 - **Has the owner heard the audio?** The `DESIGN.md` pillar row says "G1–G4 built (audio not yet heard by the owner)", while `07 D238` (2026-11-17) says "The owner heard the G4 music for the first time" and chose new music direction.
-- **The tracker's graphics pillar against `D231`.** `DESIGN.md`'s pillar row describes the design as "Lit Blender sprites ..., GPU-generated planets ..., no post-processing", while `07 D231` (2026-11-16) chose bloom on by default, `wgpu`, 3D on the map and full 3D planets. The row may describe the built state rather than the decided design; it is not marked either way.
-- **What "0.2" means.** `18 §3.6`'s call 13 describes "finish the MVP as built (an internal 0.1); then a presentation pass (0.2, the milestones below)", and the owner chose "Finish the MVP, then the presentation pass". Release 0.2.0 was deployed on 2026-11-23 with gameplay features (rebellion, employee modes, intrigue, trade fleets) and none of R1–U2 (`docs/release/0.2.0-notes.md`, `00-status`).
-- **Galaxy map layers.** `01 §16` lists the galaxy map's layers as "political, trade (with goods in transit), piracy, resources, diplomacy, surveyed", while `02 §11.2` lists draw layers (background, territory, hyper, trade, systems, fleets, transit, overlays, labels). Which of `01 §16`'s toggle layers are built is not recorded.
+- **The tracker's graphics pillar.** `DESIGN.md`'s pillar row still reads "Lit Blender sprites ..., GPU-generated planets ..., no post-processing" with the status "G1–G4 built". R1 (merged 2026-11-28) replaced `glow` with `wgpu` and added bloom (`00-status`), and track U's merges through UF2c (2026-12-01) are not in the row.
+- **What "0.2" means.** `18 §3.6`'s call 13 described "finish the MVP as built (an internal 0.1); then a presentation pass (0.2, the milestones below)". Release 0.2.0 was deployed on 2026-11-23 with gameplay features and none of R1–U2 (`docs/release/0.2.0-notes.md`, `00-status`). `07 D296` reversed call 13 on 2026-11-28, so the pass no longer waits for the MVP.
+- **Track U's order after UF3.** `docs/23 §8` gives the order UF → UL → RS → R3 → CC → U2 → U3, with U2 near the end. `07 D309` places U2a, U2b and U2c as separate merges after UF3, and the daily summary of 2026-12-01 lists "U2a–U2c" as track U's next step. UF4 and UF5 are not placed in either.
+- **Shot folders.** The UF2b follow-ups' shots are in `docs/screens/uf2c/`, while UF2c's own shots are in `docs/screens/d310/` (`docs/23 §8`).- **Galaxy map layers.** `01 §16` lists the galaxy map's layers as "political, trade (with goods in transit), piracy, resources, diplomacy, surveyed", while `02 §11.2` lists draw layers (background, territory, hyper, trade, systems, fleets, transit, overlays, labels). Which of `01 §16`'s toggle layers are built is not recorded.
 
 ## Sources
 
@@ -4923,7 +6136,11 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 - 08 CPU budget: budgets
 - 10 Graphics scoping: approach, budgets, milestone track
 - 18 Presentation and UI: the owner's calls, milestones
-- 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`
+- 23 The UI/UX pass: §0 the owner's calls, §2 the look, §5 layers, §8 milestones and as-built notes
+- Research: game feel
+- 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`, `D296`, `D304`, `D306`, `D309`, `D310`
+- Daily summary 2026-12-01
+- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`
 - 00 Status
 - DESIGN tracker
 - Release notes 0.1.0, 0.2.0
@@ -4935,6 +6152,8 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 - [Modding and data](Design-Modding-and-data)
 - [Roadmap and status](Design-Roadmap-and-status)
 - [Flight view](Design-Flight-view)
+- [Ground exploration in 3D](Design-Ground-exploration)
+- [Factions and characters](Design-Factions-and-characters)
 - [Combat](Design-Combat)
 - [Colonies and surfaces](Design-Colonies-and-surfaces)
 - [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)
@@ -4943,9 +6162,172 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 
 ---
 
+# Ground exploration in 3D
+
+**Status:** designed, as of 2026-12-02. Scoped in `docs/22` (merged 2026-11-28) and decided by the owner's calls in `07 D294` (2026-11-28); none of the ground milestones GR0–GR6 is built. Their foundation, R1's `wgpu` renderer, was merged on 2026-11-28 on track U.
+
+Ground exploration and interaction in 3D is the owner's next big expansion (DESIGN change log, 2026-11-28). It will add a 3D view of a colony's surface on top of the existing hex sim: the terrain shaped by the hexes, settlements and features, the daily ground front animated, the persona and companions as hero units, and later surface exploration and in-person battles. The view reads the sim through `SimView` and the query channel and changes it only through commands, so it adds no sim systems and no per-tick work (`docs/22 §5`). The persona's hero brigade (GR3) is the one sim rule it brings (`07 D294` G3D-7). [Ground combat](Design-Ground-combat) describes the built hex front that the view will present.
+
+## How it works
+
+### The renderer: the project's own `wgpu` (G3D-1)
+
+The owner chose option A: extend R1's own `wgpu` renderer with a ground view, with no game engine (`07 D294` G3D-1). The scope compared three options (`docs/22 §1`):
+
+| Option | What it is | Why it was or was not taken |
+|---|---|---|
+| A, taken | R1's backend extended with a ground scene, drawn as a paint callback inside an `egui` panel into its own HDR target | no engine, no version lockstep, no second app loop; every pass knows the idle rule and the budget rows; about 1.5k lines more than Bevy for the same look |
+| B | Bevy as the app shell, the UI under `bevy_egui` | the most ready-made passes; ≈ 4–6k lines of migration and a breaking Bevy release about every four months |
+| C | Bevy offscreen on a device shared with eframe | the smallest glue and the most fragile (version lockstep, two loops on one web thread) |
+
+Staying on `glow` was listed only for completeness: it would reach roughly a 2012-era look and contradicts `07 D231` #4 (`docs/22 §1`). The ground pieces will be modules, not crates: rendering in `render` behind a `ground` feature, the editor in `ui` behind the dev build, the schemas in `data` (`docs/22 §6`).
+
+### What "interaction in 3D" means (G3D-2)
+
+The owner answered "1 and 2 (for ground combat), eventually 3" (`07 D294` G3D-2):
+
+- **A, a 3D diorama over the hex sim** (GR1–GR4): a strategic camera, today's orders given in 3D, the daily front, exploration and the persona animated.
+- **B, in-person real-time battles** for ground combat (GR5), Mount & Blade style, on the `tactics` pattern: one deterministic run, play, watch or simulate, the outcome entering the sim as one command (`docs/22 §7`).
+- **C, third-person free roam** on the surface, as a later goal. The scope called it "a second game" and did not recommend it; no milestone is sketched for it (`docs/22 §9`).
+
+### The graphics target (G3D-3)
+
+The owner chose her mid-2010s bar as the Standard preset and the 2017–2020 ceiling as a native High preset later (`07 D294` G3D-3). Neither tier needs ray tracing; the GTX 1060 3 GB has no RT support and WebGPU has none either (`docs/22 §2.1`).
+
+| | Standard: the 2014–2016 floor | High: the 2017–2020 ceiling (adds) |
+|---|---|---|
+| Lighting | PBR; one sun with 3 cascades at 1536²; PCF; IBL from the sky; baked probe GI per colony | 4 cascades at 2048²; contact shadows; parallax-corrected probes; auto-exposure |
+| Ambient occlusion | SSAO at half resolution | GTAO with a bent-normal term |
+| Anti-aliasing | SMAA (FXAA at Low) | TAA, with a spatial upscale at Low |
+| Atmosphere and fog | analytic sky and height fog | froxel volumetric fog with light shafts |
+| Reflections | probes only | SSR on water and glossy surfaces |
+| GPU frame at 1440p on the GTX 1060 (planned) | ≈ 9 ms | ≈ 12 ms |
+| Web | the whole floor runs on WebGPU at 1080p | froxel fog and contact shadows stay native |
+
+Source: `docs/22 §2.4`. The High items come in GR6 (≈ 0.9k lines) once the floor is verified.
+
+**The art direction** (`docs/22 §2.2`): stylised PBR over procedural terrain, with light, fog and atmosphere doing the work. Each world's sky, fog, haze and sun colour come from its planet class and its star. The hex grid shows as a faint holographic projection on the terrain. Vegetation is sparse instanced alien flora. Brigades are kits in their lineage's armour animated by vertex-animation textures (VAT); only heroes are full skinned characters.
+
+**Terrain** (`docs/22 §2.3`): the G3 planet noise evaluated at a higher frequency for a patch around the colony, shaped by the hex terrain (mountains lift, ocean sinks, craters stamp a bowl). At about 600 m per hex, a 91-hex surface is about 6.5 km across, in one 2048² heightfield at about 4 m per texel. The terrain is cosmetic: heights live on the GPU, never in the sim, and outcomes read only the hex's `terrain` and `feature` fields. A later real-time battle that needs line of sight will get a CPU, `libm`-deterministic height function in `tactics`.
+
+### The web tier (G3D-4, G3D-5, G3D-6)
+
+- **Fallback (G3D-4 A):** the 3D ground view will need WebGPU. On WebGL2 browsers the game runs on R1's WebGL2 fallback and the planet screen keeps the existing 2D Ground and surface tabs, so no gameplay is lost; a notice in the Ground tab explains why (`07 D294`, `docs/22 §3.6`).
+- **Frame policy (G3D-5 A, taken by the spec session on the recommendation):** on the web the sim keeps its 8 ms slice; the renderer drops resolution to 0.75, then caps at 30 fps while the ground view is open at speed 4 and above (`07 D294`, `docs/22 §5.2`).
+- **Assets (G3D-6 A, taken by the spec session on the recommendation):** ≤ 5 MB of ground assets in the 25 MB first download (terrain materials at 512², an impostor atlas, one brigade kit per lineage, the persona's base body; terrain itself is procedural, 0 bytes) and ≤ 40 MB in a streamed Ground HD pack (`07 D294`, `docs/22 §3.5`). Natively everything ships in the install.
+- **Constraints:** the web build stays single-threaded, so the renderer, the UI and the sim stepper share one thread; it stays wasm32 (Memory64 is not in Safari), with a budget of ≤ 1 GB of wasm heap with the view open; textures ship as KTX2 in BC7 for desktop and ASTC for mobile; the ground view keeps to ≤ 40 pipelines, all created behind its loading screen (`docs/22 §3.2`–`§3.4`).
+
+### The gameplay hooks the view serves
+
+| Hook | What the view will show | Source |
+|---|---|---|
+| The hex surface | terrain shaped by hex; hidden hexes under low fog that lifts when surveyed; districts as instanced building clusters by count and level; buildings as landmarks; hazards as set pieces. Hover and click a hex for today's tooltips and commands | `docs/22 §4.1`, `01 §5` |
+| Ground combat as a daily front | the front as a glowing line; brigades standing on their hexes; each day's exchange animated across the day; orbital support and bombardment. In RTS a day's animation plays over its wall time and collapses to the result at high speed; in TB the turn plays back as a skippable replay | `docs/22 §4.2`, `docs/15` |
+| The persona as a ground unit | the persona and companions as skinned hero characters with species and visible gear, on the hex where they fight | `docs/22 §4.3` |
+| Surface exploration (with PX1) | teams or the persona moving hex to hex on timers, reveal sweeps, dig-stage dioramas, danger markers into the front | `docs/22 §4.4`, `docs/17 §3.7` |
+
+**The persona's hero brigade (G3D-7 A).** It will be built with GR3: strength from skills, gear and boons; present on its hex; a death roll saved by a story point (M12b's deferral). Companions lead brigades as heroes (`07 D294`). This is the ground side of the owner's direction that, at equal tech, the persona is a stronger unit in ground combat than anyone else's (DESIGN change log, 2026-11-28; see [Factions and characters](Design-Factions-and-characters)).
+
+**Characters.** `docs/22 §4.3` expected R4's offline portraits to widen to live characters. `07 D296` (U-3) then replaced R4 with a live, rigged 3D persona per body plan that also serves GR3's heroes, so GR3 comes after the character creator (CC) and reuses its rig (`docs/23 §7`, `§8`; see [Presentation and UI](Design-Presentation-and-ui)).
+
+### The editor (G3D-9) and the save hash (G3D-10)
+
+- **Editor (G3D-9 A, the hybrid):** Blender authors meshes, kit pieces, set pieces, impostors and VAT bakes, with export scripts writing glTF and a JSON sidecar of anchors; an in-game `egui` dev editor authors biome and terrain rules, scatter, kit growth, set-piece placement and sky, and previews a sandbox colony, a front by day and a site by stage. Both write `datacheck`-validated JSON that mods can patch. About 1.0k Rust plus about 0.3k Python, phased with GR1–GR4 (`07 D294`, `docs/22 §6.2`). Editor undo is the file on disk.
+- **Save hash (G3D-10 A):** the ground presentation files (`ground_biomes.json`, `ground_kits.json`, `ground_sites.json` and the shared `fx.json`) stay outside the content hash that saves and multiplayer compare, so a cosmetic mod never desyncs a game (`07 D294`, `docs/22 §6.2`).
+
+### Budgets
+
+The governing rule: the ground view adds no sim systems and no per-tick work (`docs/22 §5`). The rows proposed for `08 §1` (`docs/22 §5.1`):
+
+| Row | Native | Web |
+|---|---|---|
+| GPU frame, Standard, 1440p (91 hexes, 40 districts, 20 brigades, a front, orbital fire) | ≤ 9 ms (High ≤ 12 ms, a line only from GR6) | — |
+| Same scene, Web Standard, 1080p, Chrome on WebGPU | — | ≤ 16 ms |
+| Same scene at Low, 1080p, integrated graphics | ≤ 33 ms | ≤ 33 ms |
+| CPU per frame (culling, instances, draw encoding) | ≤ 1.5 ms | ≤ 3 ms |
+| Scene rebuild after a snapshot changes the colony's rows | ≤ 0.5 ms | ≤ 1.5 ms |
+| Terrain generation on first view (GPU) | ≤ 30 ms | ≤ 80 ms |
+| Probe GI bake on first view | ≤ 50 ms total | ≤ 120 ms total |
+| Opening the ground view | ≤ 1 s | ≤ 3 s |
+| GPU memory with the view open | ≤ 1.5 GB | ≤ 768 MB |
+| Resident memory added | ≤ +250 MB | wasm heap ≤ 1 GB total |
+| Sim tick cost | 0 | 0 |
+| Paused, no input, view open | 0 frames | 0 frames |
+
+Scene limits that keep the Standard frame near 9 ms: ≤ 1.5 M visible triangles, ≤ 1,500 draws after instancing, ≤ 32 shadowed or clustered lights, ≤ 10 skinned characters, crowds on VAT (`docs/22 §5.1`). These rows are a plan to measure, not measurements.
+
+### Milestones
+
+All come after R1 (`docs/22 §7`). The timing call (G3D-8 A) places them after R1, as the expansion following the presentation pass (`07 D294`).
+
+| # | Milestone | Contents | Est. LOC |
+|---|---|---|---|
+| GR0 | Probe | the floor's passes on R1's backend at 1440p (DX12, Vulkan and Chrome on WebGPU), pipeline-creation time in Chrome, GPU memory; a go/no-go per pass | ≈ 0.3k |
+| GR1 | Terrain and sky | GPU heightfield shaped by hex, quadtree LOD, triplanar materials, water, atmosphere, fog, cascaded shadows, SMAA, the holographic hex overlay, an orbit camera with hex picking, the planet screen's "3D" toggle, the editor's biome panel and sandbox | ≈ 2.2k |
+| GR2 | Settlements and features | district and building kits, scatter and foliage, decals, set pieces, LODs and impostors, night lights, SSAO, the probe bake, HD-pack streaming | ≈ 1.6k (+ assets) |
+| GR3 | Ground war and heroes | VAT brigades, the front animated, orbital effects, skinned heroes, GPU particles, the Ground tab's controls as a HUD; G3D-7's sim rule (≈ +0.3k sim) | ≈ 1.35k (+ assets) |
+| GR4 | Exploration | with PX1 (≈ 2.0k sim): teams moving hex to hex, reveal sweeps, dig dioramas, danger markers | ≈ 0.95k |
+| GR5 | In-person battles | a real-time ground battle on the `tactics` pattern, with a CPU height function for line of sight | ≈ 4k engine + 0.8k view |
+| GR6 | The High ceiling | TAA with a spatial upscale, GTAO, froxel fog, SSR, contact shadows, auto-exposure | ≈ 0.9k |
+
+GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender export scripts. Each milestone's acceptance is its budget rows on the host, the idle frame test, the asset sizes and screenshots for the owner (`docs/22 §7`). On track U's queue, GR0–GR3 follow R2, with GR3 after CC (`docs/23 §8`). Each piece lands with the first milestone that needs it: tile streaming, a material-graph editor, a generic scene graph, ragdolls and physics are refused until a call needs them (`docs/22 §6.3`).
+
+## Key decisions
+
+| Decision | What was decided | Date | Source |
+|---|---|---|---|
+| G3D-1 Renderer | A: extend R1's own `wgpu` renderer; no engine | 2026-11-28 | `07 D294` |
+| G3D-2 Interaction | A and B, eventually C: the 3D diorama (GR1–GR4), then in-person real-time ground battles (GR5), with free roam as a later goal | 2026-11-28 | `07 D294` |
+| G3D-3 Graphics | A: the mid-2010s floor as Standard (≈ 9 ms at 1440p on the GTX 1060), the 2017–2020 ceiling as native High later (GR6) | 2026-11-28 | `07 D294` |
+| G3D-4 Web fallback | A: the 3D view needs WebGPU; WebGL2 browsers keep the 2D Ground and surface tabs | 2026-11-28 | `07 D294` |
+| G3D-5 Web frame policy | A: the sim keeps its 8 ms slice; the renderer drops resolution, then caps at 30 fps at speed 4+ (the spec session, on the recommendation) | 2026-11-28 | `07 D294` |
+| G3D-6 Ground assets | A: ≤ 5 MB in the 25 MB first download, ≤ 40 MB in a streamed Ground HD pack (the spec session, on the recommendation) | 2026-11-28 | `07 D294` |
+| G3D-7 Persona brigade | A: the hero brigade built with GR3; companions lead brigades as heroes | 2026-11-28 | `07 D294` |
+| G3D-8 When | A: after R1, as the expansion following the presentation pass | 2026-11-28 | `07 D294` |
+| G3D-9 Editor | A: the hybrid, Blender plus an in-game `egui` dev editor, both writing validated, mod-patchable JSON | 2026-11-28 | `07 D294` |
+| G3D-10 Save hash | A: ground presentation files outside the content hash | 2026-11-28 | `07 D294` |
+| Ground heroes' rig | GR3's heroes reuse the character creator's rig; GR3 after CC | 2026-11-28 | `07 D296`, `docs/23 §8` |
+
+## Not yet built or still open
+
+- **Every ground milestone** (GR0–GR6) is unbuilt as of 2026-12-02; no merge in `git log main` names one.
+- **GR4** waits for PX1, the surface exploration sim (`docs/17 §3.7`), itself post-MVP (`docs/22 §7`).
+- **Free roam** (G3D-2 C) is a later goal with no milestone or scope.
+- **The budget rows** are planned, not measured; GR0 will fill them in, including whether `wgpu` exposes WebGPU's compatibility mode (`docs/22 §3.1`, `§7`).
+- **A runtime animation crate** (for example `ozz-animation-rs`) is to be evaluated in GR3 (`docs/22 §6.1`).
+- **Integrated-GPU hardware** for the Low row is the owner's call (`docs/22 §5.1`).
+- **The asset volume** (eight species' hero bodies, three lineages of brigade kits, district kits per species set, set pieces) is the long pole (`docs/22 §8`).
+
+## Discrepancies noted
+
+- **When the ground work starts.** `07 D294` G3D-8 and `docs/22 §7` put GR0 right after R1 (order R1 → GR0 → GR1 → GR2 → GR3). `docs/23 §8` (2026-11-28, later the same day) queues GR0–GR3 after R2, with GR3 after CC. R2 merged on 2026-11-29, so both readings allow GR0 to start; the sources read do not say whether GR1–GR3 wait for track U's later milestones.
+- **R1's state in `docs/22`.** `docs/22 §0` says "R1 has not been built: `render` is still `glow`". R1 merged into `main` on 2026-11-28 (`00-status`).
+- **Free roam.** `docs/22 §9` calls G3D-2's option C "a second game; not recommended", and `§6.1` ties tile streaming to it; the owner chose it as an eventual goal (`07 D294`). No later source sizes it.
+
+## Sources
+
+- 22 Ground exploration and interaction in 3D: §1 renderer options, §2 graphics target, §3 web tier, §4 hooks, §5 budgets, §7 milestones, §9 the owner's calls
+- 23 The UI/UX pass (§7 the character creator, §8 track U's order)
+- 07 Decisions: `D89`–`D92`, `D231`, `D294`, `D296`
+- 15 Ground combat
+- 00 Status (R1's merge, 2026-11-28)
+- DESIGN tracker (change log, 2026-11-28; G3D-5 and G3D-6 as autonomous rows)
+
+## Related pages
+
+- [Ground combat](Design-Ground-combat)
+- [Presentation and UI](Design-Presentation-and-ui)
+- [Factions and characters](Design-Factions-and-characters)
+- [Colonies and surfaces](Design-Colonies-and-surfaces)
+- [Architecture and performance](Design-Architecture-and-performance)
+- [Modding and data](Design-Modding-and-data)
+
+
+---
+
 # Roadmap and status
 
-**Status:** in progress, as of 2026-11-23. The MVP milestones are built and M14 (MVP release 0.1) has two open boxes; several 1.0 milestones are built or under way; releases 0.1.0 and 0.2.0 are published privately.
+**Status:** in progress, as of 2026-12-02. The MVP milestones are built and M14 (MVP release 0.1) still has two open boxes. Between 2026-11-23 and 2026-12-01 the tech tree rework (T1–T5c), the great works expansion (O1–O6b), crises (M20a–e), ethics and civics (M15a–d), robots and synthetics (SY1a–b), starbase stations (ST1) and the first phases of the UI pass (R1, A1, U1, R2, UF1–UF3) were merged into `main`. Releases 0.1.0 and 0.2.0 are published privately; no later release exists.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 
@@ -4968,7 +6350,8 @@ Later decisions moved items between tiers or past the `SPEC.md` numbers:
 - **Megastructures:** kilo, mega and giga tiers in MVP (`07 D70`), built in S1 and S2.
 - **Combat:** one deterministic tactical engine (play, watch, simulate) with a calibrated resolver, in place of abstract combat alone (`07 D48`, C1, C2).
 - **Code mods:** sandboxed WebAssembly in 1.0, not post-1.0 (`07 D49`).
-- **Built ahead of their 1.0 slot:** factions as FC1–FC4 (replacing M15's factions), employee modes (M16), trade fleets, subsidies, the Galactic Exchange and smuggling (M17), pacts (M18a) and gateway trade (M19a).
+- **Built ahead of their 1.0 slot:** factions as FC1–FC4 (replacing M15's factions), employee modes (M16), trade fleets, subsidies, the Galactic Exchange and smuggling (M17), pacts, vassals and federations (M18a–c), gateway trade and the AI's great-work advisor (M19a, M19c), ethics drift, civics and persona origins (M15a–d, `07 D301`), crises (M20a–e) and robots and synthetics (SY1).
+- **Presentation before the MVP:** on 2026-11-28 the owner moved the UI/UX pass ahead of the MVP on a new track U, which reverses `07 D231` call 13 (`07 D296`).
 
 ### Milestones
 
@@ -5011,28 +6394,74 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | M12a | Persona: framework, character, personal fleet | built 2026-11-15 |
 | M12b | Persona: service, people and legacy | built 2026-11-16 |
 | HP1 | Huge-scale economy performance (staggers, dispatch by per-hub source order) | built 2026-11-17 |
-| M14 | MVP release 0.1: front end, UI pass, audio, packaging, balance and performance passes, smoke | in progress: balance, budget and smoke boxes ticked; external testers and the production web deploy open |
-| T | The tech tree rework: T1 schema and content | built 2026-11-23 |
-| T | T2 mechanics | built 2026-11-24 (rating, latch, age gates, diffusion, `research.speed`, idle bank cap, AI great works; insight, reverse engineering, the tech keys' consumers) |
-| T | T3 AI | built 2026-11-24 (research by goals) |
-| T | T4 UI | built 2026-11-24 (the tree view) |
-| T | T5a hooks and bench rows | built 2026-11-25 (six trade and intrigue keys, two bench rows, the pace line; awaiting merge) |
-| T | T5b the Dyson line and the pace | designed (`07 D278 §16`; five points open with the owner) |
+| M12c | Persona phase 2: the persona as force multiplier (own-fleet combat keys in both engines, twelve talents with four picks, economy and opinion edge; `07 D295`) | built 2026-11-28 (phase 2; the sources read do not describe a phase 1) |
+| M14 | MVP release 0.1: front end, UI pass, audio, packaging, balance and performance passes, smoke | in progress: balance, budget and smoke boxes ticked; external testers and the production web deploy open (unchanged as of 2026-12-02) |
+
+**Reworks and additions placed after the MVP list** (merge dates from `git log main` and `00-status`):
+
+| Milestone | One line | State |
+|---|---|---|
+| T1 | Tech tree rework: schema and content, an open tree of 399 techs (`07 D278`) | built 2026-11-23 |
+| T2 | Tech mechanics: rating, latch, age gates, diffusion, insight, reverse engineering, the keys' consumers | merged in slices 2026-11-23 and 2026-11-24; `05`'s T2 box stays open for three items left out (`07 D278 §15`) |
+| T3 | The AI researches by goals from need and personality | built 2026-11-24 |
+| T4 | The tech tree view, Reverse engineer, the Kardashev type events | built 2026-11-24, merged 2026-11-25 |
+| T5a | Six trade and intrigue keys, two bench rows, the pace line | built 2026-11-25 |
+| T5b | The Dyson rework: a basic Swarm at start, six sections, Sphere, Aperture (`07 D278 §16`) | merged 2026-11-26 |
+| T5c | Type I and II gates at 178 and 222 techs, the AI's Collider floor, the knowledge lines (`07 D293`) | merged 2026-11-27 |
+| P-CMD | The ship index stays valid across fleet changes; the AI's idle-merge chain fix (`07 D276`) | built 2026-11-23 |
+| ST1 | Starbase stations of sections (`07 D284`; save v43) | built 2026-11-24 |
+| P-DELIV | Piracy at scale: trade defence by starbase size, beacons, cargo loss 0.02, the AI's answer (`07 D291`) | built 2026-11-26 |
+| PERF-D | Dispatch rework: flow-row index, spawn and hub-field search, freight pooled by hub | steps 1–3 built 2026-11-27 |
+| O1–O6b | Great works (Opera Astralia, `07 D277`): O1 the model 2026-11-27; O2 22 Prima and Maiora works 2026-11-27; O3 2026-11-28; O4a the works and Dark Matter 2026-11-28; O4b Lux Separatio and Degenerative Collapse 2026-11-28; O5 restoration, capture, Waygates, the Foundry 2026-11-29; O6a the AI side and O6b the UI side 2026-11-30 | built |
+| D290 | AI navy scale-up (yard slots, era navy shares, halved capital upkeep, endgame waves; save v52) | built 2026-11-28 |
+| D290b | Gas limits navies (refiner sizing, operational burn; `07 D299`; save v53) | built 2026-11-29 |
+| D290c | Fuel for fuel-less empires: a minimum defence and fuel through trade | built 2026-11-30 |
+| CW0 | Combat rework probes (`tools cw0`, the `tools tiers` skeleton; `docs/24`) | built 2026-11-28 |
+| CW1 | The combat damage model: three damage types, armour by hit size, the resolver retuned (`07 D297`, `D298`) | built 2026-11-30 |
+| CW2 | Statuses and synergy | in progress on track C (a commit on `track-c` dated 2026-12-01) |
+| CW3–CW6 | Weapon roster, tier curve, calibration to ±5 / ±10 (`07 D298`) | designed |
+| H2a | Escort groundwork: clamps, `escortCap`, represented-ship counts (`07 D288`; save v55) | built 2026-11-30 |
+| H2b | Escorts in combat: the resolver's escort layer, the tactical expand and fold-back | built 2026-12-01 |
+| H2c | AI carriers, the Integrated Escorts research, `Ships::refit` (save v59) | built 2026-12-01 |
+| H2d, H2e | The AI's capital lean and consolidation; the designer and fleet-manager UI | designed (`05 H2`) |
+| D305 | The galaxy's shape: a measured Milky Way for Sol starts, sharper spiral arms | built 2026-11-30; Elliptical central density 2026-12-01 |
+| D307 | Job priorities set by the player (four levels, empire-wide with colony overrides; save v56), then the UI controls on track U | built 2026-12-01 (both) |
+| D282 I1+I3 | Institutions replace traditions: twelve trees, capacity breakpoints, the office rule (save v58) | built 2026-12-01; I2a built on `track-m`, not merged; I2b–I5 designed |
+| AS0 | The AI strength programme's arena, reason codes and baseline audit (`docs/25`, `07 D302`, `D303`) | built 2026-12-01 |
+| B' | `det`'s scripted player with staffed offices; its tier-3 deadline back to 60 years | built 2026-12-01 |
+| K-pace | Type II restored for AI empires (the first step of `07 D308`) | in progress on track P; blocked on the AI-planning row (532.6 µs against a 283 µs limit; daily 2026-12-01) |
+| Gate speed-ups | Gate profile, warm ns2 targets, `-Quick`, one build per host | built 2026-11-29 |
+
+**Presentation pass** (track U, `07 D296`, order in `docs/23 §8`):
+
+| Milestone | One line | State |
+|---|---|---|
+| R1, A1 | `wgpu` renderer with the WebGL2 fallback, HDR, bloom, PBR glTF; the Blender asset pipeline | built 2026-11-28 |
+| U1 | The Astrolabe theme layer | built 2026-11-28 |
+| R2 | The five layers as lenses on one camera (part A); the 2.5D camera and seamless zoom (part B slice 1); layer cross-fade and parallax (slice 2) | built 2026-11-29 (all three) |
+| UF1 | Game feel: F12 developer overlay, pause menu, IBM Plex type, the staged front end (`07 D304`) | built 2026-11-30 |
+| UF2 | The Astrolabe's own widgets and panel material | built 2026-11-30 |
+| UF2b | The galaxy as an artist's impression (`07 D306`), with follow-ups the same day | built 2026-12-01 |
+| UF3 | A hero on every console, outliner cards, the round time control (`07 D309`) | built 2026-12-01 |
+| UF2c | Stars faint at galaxy zoom, the shape carried by luminous dust (`07 D310`) | built 2026-12-01 |
+| R3a | Ships as lit 3D models in the Fleets hero and the ship designer | in progress: commits on `track-u` dated 2026-12-01, not merged |
+| U2a–U2c, UL, RS, R3, CC, U3, UF4 | The rest of track U's order (`07 D296`): U2a–U2c as the layout work after UF3 (`07 D309`), RS as real space, CC as the live 3D character creator, UF4's pictures as Blender renders (`07 D304`) | designed (`docs/23 §8`) |
 
 **1.0 milestones** (`05`, 1.0 table):
 
 | Milestone | One line | State |
 |---|---|---|
-| M15 | Factions and ethics drift; factions replaced by FC1–FC4 (`docs/19 §9`, `07 D214`), ethics drift stays here | ethics drift designed |
+| M15 | Factions replaced by FC1–FC4 (`docs/19 §9`, `07 D214`); the rest rebuilt as ethics, drift, civics and persona origins (`07 D301`) | built: M15a (the Authoritarian–Egalitarian rename) 2026-11-29, M15b (ethics drift, reform cost by lean; save v54) 2026-11-30, M15c (30 civics) 2026-11-30, M15d (twelve placeholder persona origins; save v57) 2026-12-01 |
 | FC1 | Parties, blocs and wealth classes | built 2026-11-19 |
 | FC2 | Notables | built 2026-11-20 |
 | FC3 | Patron notable, coalition consent, civil-war sides | built 2026-11-20 |
 | FC4 | Intrigue and lords | built 2026-11-22 |
 | M16 | Persona: employee modes (commander and leader kits, ranks by favour) | built 2026-11-21 |
 | M17 | Trade fleets, subsidies and embargo, Galactic Exchange, smuggling (M17a–d, `07 D275`) | built: M17a and M17b 2026-11-22, M17c and M17d 2026-11-23 |
-| M18 | Pacts, vassals, federations, laws, intel in five phases (`07 D279`) | in progress: M18a (pacts) built 2026-11-23, M18b (vassals) 2026-11-24, M18c (federations) built 2026-11-24 on track C, awaiting merge; M18d–e designed |
-| M19 | Gateway trade links and the AI's megastructure advisor (`07 D283`) | in progress: M19a (gateway trade) built 2026-11-23; the rest designed |
-| M20 | Crises: marauders, awakened empire, endgame crisis (3 variants) | designed |
+| M18 | Pacts, vassals, federations, laws, intel in five phases (`07 D279`) | in progress: M18a (pacts) built 2026-11-23, M18b (vassals) and M18c (federations; save v44) built 2026-11-24; M18d (laws) and M18e (intel) designed |
+| M19 | Gateway trade links and the AI's megastructure advisor (`07 D283`) | in progress: M19a (gateway trade) and M19c (the AI builds the great work its personality needs) built 2026-11-23; M19b (ascension paths) designed and moved to a later milestone (`05`, 1.0 table) |
+| M20 | Crises: marauders, the awakened remnant, endgame crisis in 3 variants with escalation (`07 D287`) | built: M20a (framework) and M20b (marauders) 2026-11-25, M20c (the remnant) 2026-11-26, M20d-1 (the Incursion, the Star Eaters, escalation) and M20d-2 (the Machine Uprising) 2026-11-28, M20e (crisis UI and AI response) 2026-11-29 |
+| SY1 | Robots, synthetics and machine rights (`07 D289`) | built: SY1a (robots) 2026-11-26, SY1b (synthetics) 2026-11-27 |
 | M21 | Modding data packs: pack manager, validation UI (see [Modding and data](Design-Modding-and-data)) | designed |
 | M22 | Full content: techs, traditions, 300 events, situations, species packs, portraits, music | designed |
 | M23 | 1.0 release: balance, performance (stress year ≤ 15 s), accessibility, itch.io and Steam-ready build | designed |
@@ -5041,9 +6470,17 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 
 | Work | One line | Source |
 |---|---|---|
-| Presentation pass (R1–R4, U1, U2, A1) | `wgpu`, a 3D camera with seamless zoom, 3D models and planets, bloom, portraits, the command-deck UI; after the MVP | `07 D231`, `18 §4` |
-| Starbase stations | Starsector-style stations of sections replacing the batteries; capture makes the loser's fleets retreat | `07 D284`; milestone not yet placed (`DESIGN.md`) |
-| Great works (O1) | A wider roster of structures under the four scales Prima, Maiora, Magna and Grandia Opera Astralia, scoped in a separate session | `07 D278`, `DESIGN.md` |
+| The economy AI | Balance energy construction, materials, goods production and trade; job priorities set ahead of projected shortages by a forecast once per plan. Track P, after K-pace | `07 D308` |
+| Institutions I2–I5 | The trees' remaining effects, then a re-tune of the tier thresholds and the tree-share row (I5) | `07 D282`, `DESIGN.md` |
+| AI strength programme AS1–AS5 | Loss audit, upgrades, exploit bots, the difficulty rework with presets and sliders; after CW6, with AS5's economy part moved ahead | `docs/25`, `07 D302`, `D303`, `D308` |
+| PERF-2 | A performance and code-shortening pass once the systems are final | `07 D300` |
+| Research rework | Disciplines in place of physics, society and engineering; six free slots plus slots from administrative capacity; knowledge and implementation. Scoped 2026-12-02 for track T | `07 D314`, `docs/26` |
+| Scale of money, resources and people | Faction amounts displayed × 100,000, personal money on its own scale, a developed world about 100 billion people. Scope first (`docs/27`), no build yet (2026-12-02, on `main` only) | `07 D313` |
+| 3D ground exploration (GR0–GR3) | A 3D diorama over the hex sim, then real-time ground battles; after R2, GR3 after CC | `docs/22`, `07 D294`, `D296` |
+| Precursor powers (PR1–PR9) | The Concord remnant, the Automata, the Elder work and the Ascendancy victory | `07 D280`, `docs/21` |
+| The Expanse (X1–X5) | Psionic energy, the utilization meter, the Manifestation | `07 D281` |
+| Genemodding (GM1–GM4) | The gene pool and the Biological path; GM4 with M19b | `07 D286` |
+| Peoples (SP1a–SP1d) | Five core peoples and humanity, a species creator, Lore and Sandbox galaxies | `07 D285` |
 | Terraforming (TF1) | Handed from M19 to `docs/17`'s TF1 | `07 D283` |
 | Core offloading phases | Parallel passes through `sim::par` beyond the harness, and the Cores setting | `07 D169`, `D240`, `D261` |
 | Windows installer | Inno Setup, per-user, unsigned at first | `07 D270` |
@@ -5052,14 +6489,16 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 
 From 2026-11-13 the work runs as concurrent tracks, each an implementer session in its own git worktree and its own host folder (`scripts/gate-remote.ps1 -Track <name>`), with benches locked (`07 D49`). The spec session verifies each milestone with its own host run and merges it into `main` itself, never pushing (`07 D49`).
 
-| Track | Branch | Work recorded in the sources |
-|---|---|---|
-| **P** | `track-p` | P2's foundation first (merged early so the others rebase onto it), P1, the rest of P2; then S1, S2, M11, M13, the economy balance pass, M14's front end, rebindable keys, stuck-build work, performance passes (`sim::par`, the war-storm bench, release prep P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging (`00-status`, `DESIGN.md`) |
-| **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the §18 balance boxes and the pre-tester soak; the AI economic model; M17a–d; M19a (`00-status`, `DESIGN.md`) |
-| **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M13's web zip box; M14's release checks and icon atlas; the pirate fix and HP1; FC1–FC4; M16; M18a (`00-status`, `DESIGN.md`) |
-| **T** | `track-t` | the tech tree rework T1–T5, from 2026-11-21 (`07 D278`) |
+| Track | Branch | Work merged (from `00-status`, `DESIGN.md`, `git log main`) | As of 2026-12-02 (daily 2026-12-01, branch tips) |
+|---|---|---|---|
+| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires) is green except the AI-planning row and is being profiled; next is `07 D308`, the economy forecast, plan first |
+| **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a built on the branch (finisher grants, `empire.buildSpeed` wired); next is I2a's merge, then I2b |
+| **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01) | CW2 (statuses and synergy) started on the fixed calibration; next is CW3's weapon roster with track T |
+| **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
+| **U** | `track-u` | From 2026-11-28 (`07 D296`): R1 and A1, U1, R2 (three parts), UF1, UF2, UF2b, the D307 controls, UF3, UF2c (2026-12-01) | R3a (ships as 3D models) committed on the branch, not merged; `07 D309` names U2a–U2c as the work after UF3 |
+| **Gates and benches** | `track-t-gates` | The faster host gates (gate profile, warm ns2 targets, `-Quick`, the `07 D107` restamp fix, one build per host), merged 2026-11-29 | The sources read do not record later work on this track |
 
-Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); at most two track gates run at once, and a bench takes a host-wide mutex (the owner, 2026-11-22, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`).
+Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); at most two track gates run at once, and a bench takes a host-wide mutex (the owner, 2026-11-22, `scripts/gate-remote.ps1`), held for the whole run since 2026-11-28; `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). Since 2026-11-25 gates also run on a second host, the second test host ("ns2"), and `-ComputerName auto` picks a free one (`00-status`, daily 2026-11-30). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
 
 ### Releases
 
@@ -5069,6 +6508,7 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 | **0.1.0 published privately** | 2026-11-19, on the owner's go: tag `v0.1.0` at `3c9094a`; a GitHub release in the private repository with the Windows zip (8.1 MB) and the web zip (5.9 MB), MIT `LICENSE` in both; the web build deployed to the tester room (sereneblossom.gay/tester, invite code only) | `00-status`, `07 D264` |
 | **0.1.0 rebuilt in place** | 2026-11-20: no testers yet, so 0.1.0 was rebuilt from `main` with the same version rather than cut as 0.1.1; the tag moved, the zips were replaced and the tester room redeployed. Saves from the 19 November build load in it | `DESIGN.md`, `docs/release/0.1.0-notes.md` |
 | **0.2.0 deployed** | 2026-11-23, on the owner's yes: annotated tag `v0.2.0` on `3230cac` (main `275247d` plus the version bump, so without M17b, M17c, M18a, T1 or M17d); the private GitHub release with Windows, web and Linux zips; the tester room updated. Notes approved 2026-11-22. Saves from 0.1.0 load in it | `00-status`, `docs/release/0.2.0-notes.md` |
+| **No later release** | As of 2026-12-02 the repository's tags are `v0.1.0` and `v0.2.0`, and `docs/release/` holds notes for those two only. `main` reached save version 59 with H2c on 2026-12-01 | `git tag`, `00-status`, daily 2026-12-01 |
 
 **0.1.0's content** (`docs/release/0.1.0-notes.md`): galaxies Tiny to Huge with up to 24 AI empires and a Sol start; hex colonies; pops by species and stratum; physical markets, hubs, freight and piracy; ship design, fleets, a resolver with an optional tactical view, armies and invasions; wars, treaties and commercial pacts; politics and notables (from the 2026-11-20 rebuild); domination and end-year score victories; saves, autosaves, export and import; mods over the JSON content.
 
@@ -5106,6 +6546,12 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 | 0.1.0 in place | Rebuilt as 0.1.0 rather than 0.1.1 while no testers exist | 2026-11-19 | `DESIGN.md` |
 | Release workflow | Windows only from the host's `package.ps1`; macOS out for 0.1.x; Linux fixed and shipped untested; a real Windows installer "at some point" | 2026-11-20 | `07 D270` |
 | Tech tree rework | Open tree of about 400 techs, built by track T in T1–T5 | 2026-11-21 | `07 D278` |
+| UI pass moved up | A new track U builds the UI/UX pass ahead of the MVP, reversing `D231` call 13 | 2026-11-28 | `07 D296` |
+| Combat rework order | CW0 → CW1 → H2 → CW2–CW6 on track C after D290 | 2026-11-28 | `07 D298` |
+| PERF-2 timing | A performance and code-shortening pass waits until the systems are final | 2026-11-28 | `07 D300` |
+| AI strength | Competence-first difficulty; the AI strength programme scoped in `docs/25`, built after CW6 with AS0 on the first free track | 2026-11-29 | `07 D302`, `D303` |
+| Economy AI | Track P after AS0 and D307, with K-pace first; AS5's economy part moved ahead of CW6 | 2026-12-01 | `07 D308` |
+| Research rework | Disciplines, six slots, knowledge and implementation, to track T; scoped in `docs/26` with the owner's four calls (merge `52a98f8c`) | 2026-12-02 | `07 D314` |
 
 ## Not yet built or still open
 
@@ -5115,17 +6561,22 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 - **Windows installer:** designed (`07 D270`), not recorded as built.
 - **Code signing:** a separate owner call, because it costs money (`07 D270`).
 - **macOS build:** out for 0.1.x (`07 D270`).
-- **T5b; M18's later phases; M19's later phases; M20–M23; ethics drift (M15):** designed.
-- **Presentation pass, starbase stations, great works, terraforming (TF1):** designed, not placed.
-- **Open owner questions in the tracker** (`DESIGN.md`): the `07` call sets D34–D36, D38, D40, D42, D46 for review; the Nicoll-Dyson Lance's rules; lineage names; whether `CLAUDE.md` should say nine crates; the resolver's structural term; the storefront's mechanics; `docs/17`'s civic count and the lore bible; F1's other calls; Starsector-style extra commodities; how the eras sit beside the three Kardashev ages, and the great works' roster.
+- **In progress as of 2026-12-02:** K-pace (track P), I2a (track M, built and not merged), CW2 (track C), R3a (track U).
+- **Designed:** M18d–e, M19b, M21–M23; CW3–CW6; H2d–e; D282 I2b–I5; D308's economy AI; AS1–AS5; PERF-2; the rest of track U's order (U2a–U2c, UL, RS, R3, CC, U3, UF4); the research rework (`07 D314`) and the scale scope (`07 D313`).
+- **Designed, not placed on a track:** 3D ground exploration (GR0–GR3), the precursor powers (PR1–PR9), the Expanse (X1–X5), genemodding (GM1–GM4), peoples (SP1a–SP1d), terraforming (TF1).
+- **Carried rows** (daily 2026-12-01): D282's tree share (48.8% against 55%), tiers opening early, institutions finishing too fast, all for I5; one mixed-fleet matchup row for CW2; the M9 daily tick, the planning-day row and the hull balance for PERF-2 and CW3/CW4 (daily 2026-11-30).
+- **Open owner questions in the tracker** (`DESIGN.md`): the `07` call sets D34–D36, D38, D40, D42, D46 for review; the Nicoll-Dyson Lance's rules (the Lance was removed by D277 O1 on 2026-11-27); lineage names; whether `CLAUDE.md` should say nine crates; the resolver's structural term (carried by CW6); the storefront's mechanics; `docs/17`'s civic count and the lore bible; the species design; F1's other calls; Starsector-style extra commodities; the great works' and precursors' names and starting values; the robots and synthetics readings; genemodding's readings; the twelve persona origins' names and stories; how the eras sit beside the three Kardashev ages.
 
 ## Discrepancies noted
 
 - **Where the MVP ends.** `05`'s preamble says "Order: M0 → M13 is the MVP (release 0.1). M14 → M21 is 1.0", while `05`'s own headings name M14 "MVP release 0.1" and its 1.0 table lists M15–M23.
 - **0.1.0's platforms.** `00-status` records the 2026-11-19 publication with the Windows and web zips only ("No Linux build yet (the host's WSL has no Rust toolchain)"), while `docs/release/0.1.0-notes.md` lists a Linux zip "built by GitHub Actions and not tested". The notes also describe a 2026-11-20 in-place rebuild, and `07 D270` (2026-11-20) fixed the Linux workflow, so the Linux zip may date from the rebuild; the sources do not say.
 - **Distribution channel.** `07 D9` (owner, 2026-11-13) chose the sereneblossom.gay storefront, while `03 §9` still describes "the web build ... → Cloudflare Pages" and `03 §8` has `main` deploying to production on Cloudflare Pages. Both releases so far are a private GitHub release plus the invite-only tester room.
-- **What "0.2" means.** `18 §3.6` describes the presentation pass as "0.2, the milestones below", and the owner chose "Finish the MVP, then the presentation pass" (`07 D231`). Release 0.2.0 shipped gameplay work and none of the presentation milestones.
-- **The status doc's header.** `00-status.md`'s first line says "Updated 2026-11-09 (pass 22: M0–M8b delivered ...)", while its body records merges through 2026-11-23.
+- **What "0.2" means.** `18 §3.6` still describes the presentation pass as "0.2, the milestones below" under the owner's 2026-11-16 timing call (`07 D231` call 13). Release 0.2.0 shipped gameplay work and none of the presentation milestones, and `07 D296` (2026-11-28) reversed call 13, moving the pass ahead of the MVP on track U.
+- **The status doc's header.** `00-status.md`'s first line says "Updated 2026-11-09 (pass 22: M0–M8b delivered ...)", while its body records merges through 2026-12-01.
+- **T5b and T5c in `05`.** `05`'s T section leaves the T5b and T5c boxes unticked, while `00-status` and `git log main` record T5b merged on 2026-11-26 and T5c on 2026-11-27.
+- **Stale cells in `DESIGN.md`'s Pillars table.** Several rows lag the merges recorded below them in `00-status`: Resource model "designed (E1)" (E1 merged 2026-11-14); Character "designed (M12a, M12b)" (merged 2026-11-15 and 2026-11-16); Diplomacy and war "designed (M10)" (merged 2026-11-14); Starbases "stations designed, milestone not yet placed" (ST1 merged 2026-11-24); Robots and synthetics "designed" (SY1 merged 2026-11-26 and 2026-11-27); Ship progression "designed" (H2a–c merged 2026-11-30 and 2026-12-01); Great works "O4 next on track P" (O4–O6b merged by 2026-11-30); Distribution names the repository `magnum-dominium-astrale` (renamed 2026-11-24).
+- **M12c's phases.** The merge of 2026-11-28 is named "M12c phase 2", and `05` has no M12c section; the sources read do not say what phase 1 was or whether it was merged.
 
 ## Sources
 
@@ -5136,12 +6587,16 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 - DESIGN tracker
 - 03 Tech stack: CI, distribution
 - 18 Presentation and UI: milestones
-- 07 Decisions: `D1`, `D9`, `D10`, `D18`, `D49`, `D70`, `D73`, `D231`, `D233`, `D239`, `D240`, `D263`, `D264`, `D270`, `D275`, `D278`, `D279`, `D283`, `D284`
+- 07 Decisions: `D1`, `D9`, `D10`, `D18`, `D49`, `D70`, `D73`, `D231`, `D233`, `D239`, `D240`, `D263`, `D264`, `D270`, `D275`, `D277`, `D278`, `D279`, `D280`–`D310`, `D313`, `D314`
+- 22 Ground 3D scope, 23 UX pass, 24 Combat rework, 25 AI strength
+- Daily summary 2026-11-30, 2026-12-01
+- `git log --oneline main` (merge commits since 2026-11-23), `git tag`, the tips of `track-p`, `track-m`, `track-c`, `track-u` and `track-t-gate-strings`
 - Release notes 0.1.0, 0.2.0; `docs/release/README.txt`
 - `scripts/gate-remote.ps1`
 
 ## Related pages
 
+- [Status at a glance](Status)
 - [Overview](Overview)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Modding and data](Design-Modding-and-data)

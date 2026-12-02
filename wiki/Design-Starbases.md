@@ -1,8 +1,8 @@
 # Starbases
 
-**Status:** built, as of 2026-11-23, with stations of sections designed. Starbases as colonies, sizes and physical logistics in M8b (`07 D39`, `D40`); capture in M10 (`07 D113`, fixed by `D149`); the Starsector-style station (`07 D284`) has no milestone placed yet.
+**Status:** built, as of 2026-12-02. Starbases as colonies, sizes and physical logistics in M8b (`07 D39`, `D40`); capture in M10 (`07 D113`, fixed by `D149`); the Starsector-style station of sections in ST1 (`07 D284`, `05 ST1`), merged into main on 2026-11-24 with save v43 (`00-status.md`).
 
-Every claimed system holds one starbase, and every starbase is a small colony with its own market, housing and crew. The starbase is the claim: a system belongs to whoever owns its starbase. Its size, from 1 to 8, scales everything it does (hull, yard, docking, storage, sensors, supply, repair, freight, security, upkeep), and the larger sizes are unlocked by general construction techs. Nothing reaches a starbase except by shipment, and a base fed from its own system earns a self-sufficiency bonus.
+Every claimed system holds one starbase, and every starbase is a small colony with its own market, housing and crew. The starbase is the claim: a system belongs to whoever owns its starbase. Its size, from 1 to 8, scales everything it does (hull, yard, docking, storage, sensors, supply, repair, freight, security, upkeep), and the larger sizes are unlocked by general construction techs. Its guns come from a separately built station of sections. Nothing reaches a starbase except by shipment, and a base fed from its own system earns a self-sufficiency bonus.
 
 ## How it works
 
@@ -26,22 +26,21 @@ A system without a starbase is unclaimed. Outposts and the construction ship's c
 
 ### Sizes
 
-| Size | Name | Unlocked by | Upgrade cost | Days | Hull | Batteries | Yard (largest hull, slots) | Docking | Storage | Sensor | Supply range | Repair /day | Freight | Housing, crew jobs | Security | Upkeep /30 d |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Outpost | founding | (founding) | 90 | 1,000 | 0 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
-| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | 0 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
-| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | 1 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
-| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | 2 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
-| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | 3 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
-| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | 4 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
-| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | 6 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
-| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | 8 | battleship, 5 | 56 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
+| Size | Name | Unlocked by | Upgrade cost | Days | Hull | Yard (largest hull, slots) | Docking | Storage | Sensor | Supply range | Repair /day | Freight | Housing, crew jobs | Security | Upkeep /30 d |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Outpost | founding | (founding) | 90 | 1,000 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
+| 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
+| 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
+| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
+| 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
+| 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
+| 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |
+| 8 | Bulwark | Arcology Design (tier 3) | 2,500 alloys, 300 parts | 480 | 30,000 | battleship, 5 | 56 | 4,000 | 5 | 6 | 5% | 400 | 16, 8 | 0.70 | 20 cr, 8 alloys, 4 fuel, 2.5 parts |
 
-Each size is one row of `starbases.json`. Reading the columns:
+Each size is one row of `starbases.json`. Until ST1 the table also had a Batteries column (0, 0, 1, 2, 3, 4, 6 and 8 mounts of the mass accelerator from size 1 to 8; `07 D40`); ST1 removed it, and a starbase's guns are now its station's sections (below, `07 D284`). Reading the columns:
 
 | Column | Meaning |
 |---|---|
-| Batteries | mounts of the gun battery weapon (mass accelerator); the starbase fights as a stationary ship with the size's hull and those weapons, with no armour or shields (`07 D40`) |
 | Yard | builds civilian hulls (colony ships included) at every size and military hulls up to the named class, with that many constructions in parallel; ships past the slots are accepted and wait; pirate hulls never; one upgrade at a time (`07 D40`) |
 | Docking | the starbase's fleet capacity (×3.5 since `07 D290 §12`), the capital's also 16 + tech: past it, its supported fleets pay +2% ship upkeep a ship over, repair slower and fight at lower readiness (no hard stop) |
 | Storage | the stock capacity of the starbase's own market |
@@ -79,39 +78,52 @@ A fleet is in supply within its supply range of a friendly starbase: readiness +
 
 ### Combat and capture
 
-- A starbase fights as a stationary ship: hull from its size, its batteries, no armour or shields. The self-sufficiency bonus raises its maximum hull and its battery damage (as readiness `100 × (1 + bonus)`) (`07 D40`).
+- A starbase fights as its core (hull from its size, no armour or shields) plus its station's standing sections (below). The self-sufficiency bonus raises the core's maximum hull and the damage it deals (as readiness `100 × (1 + bonus)`) (`07 D40`), and since ST1 the sections' hull and weapon damage too (`07 D284`).
 - **Capture** (`07 D113`, as fixed by `D149`): a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire, with its system and its starbase colony, recorded as an occupation, with hull reset to 10%. It passes only once no armed ship hostile to the captor still fights in the battle; until then it stays in the fight at one hull point. Other colonies in the system still need an invasion. Pirates destroy a base at 0 instead.
+- **Retreat at capture** (ST1, `07 D284` call 3): every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`). The station's sections are kept with their lineage and damage, and its commander leaves the post and stays with the old owner (DESIGN, ST1's autonomous call 3).
 - A starbase colony cannot be invaded; it changes hands only by capture (`07 D40`, `D113`).
 
 ### Holdings (persona-owned)
 
 A **holding** (`07 D30`) is a starbase row with `kind: Holding`, owned by the persona, not an empire starbase. As designed in `01 §10.4`: built at a free orbit by the persona's construction ship (150 alloys + 20 parts, 90 days) or leased at an empire's starbase (50 credits per 30 days, reputation ≥ 30); tiers 1–3 with 2 / 4 / 6 modules (upgrades 200 / 500 alloys); modules Hangar (stores ships, fleet cap +2), Warehouse (cargo 500 units), Workshop (repair 10% per day while docked, refit), Barracks (hire crew and armies), Trade Post (sell cargo with no tariff), Comms (+1 sensor range), Battery (defence). Pirates raid an undefended holding by the piracy rule. As built in M12a (`07 D133`): holdings in systems that are unowned, the persona's or where it is favoured, with the Warehouse and Trade Post modules only; a raider at the holding's system with no armed persona fleet there takes the piracy share a day.
 
-### Stations of sections (designed, `07 D284`)
+### Stations of sections (built, ST1)
 
-The owner's calls of 2026-11-23 move starbases toward Starsector's stations. The size ladder keeps docking, storage, yard, supply range, sensor, repair, freight, crew, security and upkeep; the batteries column will leave the table and become a separately built **station** that fights in the tactical engine as a body of sections. The implementer session's first numbers, to be corrected by the milestone's headless matchups:
+The owner's calls of 2026-11-23 moved starbases toward Starsector's stations (`07 D284`). The size ladder keeps docking, storage, yard, supply range, sensor, repair, freight, crew, security and upkeep (call 1 A). The guns left the table and became a separately built **station** that fights as a body of sections. Track M built it as ST1, merged on 2026-11-24 with save v43 and +892 lines of Rust (`00-status.md`, `07 D284`'s as-built notes).
+
+**Tiers** are a `stations` block in `starbases.json`, not a separate file (a deviation the spec session accepted, `07 D284`):
 
 | Tier | Available from | Cost | Days | Section mounts |
 |---|---|---|---|---|
-| 1 | size 2 | 150 alloys + 20 parts | 120 | 2 |
-| 2 | size 4 | 400 alloys + 60 parts | 240 | 4 |
-| 3 | size 6 | 900 alloys + 140 parts | 360 | 6 |
+| 1 | size 2 | 150 alloys + 20 components | 120 | 2 |
+| 2 | size 4 | 400 alloys + 60 components | 240 | 4 |
+| 3 | size 6 | 900 alloys + 140 components | 360 | 6 |
 
-- **The core.** The size table's hull will stay as the starbase's own hull, so capture and the self-sufficiency bonus keep their meaning. A size-1 starbase, or one with no station, will fight as the bare core.
-- **Sections.** Each mount will take a lineage, Forge, Line or Lumen (the core lineages of `13 §3`), chosen per section so one station can mix them, and a role: **weapon** (the lineage's family: kinetic and missile, mixed, energy) or **defence** (Forge heavy armour, Line armour and shield, Lumen a capacitor shield). Each section: 40 alloys + 10 parts, 60 days, upkeep 0.5 credits + 0.25 alloys per 30 days, its own hull. A destroyed section stops working and is rebuilt at the starbase's repair rate, paid in alloys. While any defence section stands, hits on the core will take 50% less.
-- **Combat.** In the tactical engine the station will be the `starbase` class core with its sections as fixed, separately targetable bodies around it, weapon sections firing all round; the fast resolver will sum the sections as weapons and effective hull. Self-sufficiency's 25% will apply to section hull and weapon damage.
-- **Capture and retreat.** Capture on defeat stays. At capture, every fleet of the losing empire in the system will take the emergency jump to its nearest own system on the same tick, and that side's part of a tactical battle ends; fleets of personas in that empire's service retreat with it, allies' fleets fight on. Captured sections keep their lineage and damage; the core resets to 10% hull. This also closes `07 D157`'s capture ping-pong.
-- **Commander.** One character slot per station: an officer applies combat skills to every section; a governor gives half their administration bonus to section rebuild speed and no combat skills. One character cannot command a station and a ship at once.
-- **AI.** The AI will build the tier its size allows on its planning day, within its budget, and fill sections in its fleet's leading lineage, half weapons and half defence.
-- **RTS and TB.** Tiers, sections and the commander change by Command at tick boundaries; capture and retreat happen in the combat tick.
-- **Save.** A version bump: existing starbases get the tier their size allows, with Line weapon sections in place of their batteries.
-- **UI.** A station panel on the starbase view: tier, mounts with lineage and role, the commander slot, every number with its modifier breakdown.
-- **AI cores** are not station items: they go to the tech tree (a researchable tech improving characters' efficiency) and to the synthetic ascension, not to the station milestone.
-- Size about 1.4k lines plus content.
+- **The core.** The size table's hull stays as the starbase's own hull, so capture and the self-sufficiency bonus keep their meaning. A size-1 starbase, or one with no station, fights as the bare core (`07 D284`).
+- **Sections.** Six kinds: Forge, Line and Lumen (the core lineages of `13 §3`), each as a weapon section or a defence section, chosen per mount so one station can mix them (call 2 A). Each costs 40 alloys + 10 components, takes 60 days and has an upkeep of 0.5 credits + 0.25 alloys per 30 days. Defence sections carry heavy hull and armour (Forge), armour and shields (Line) or shields (Lumen). While any defence section stands, the core takes `coreShare` (0.5) of a hit (`07 D284`).
+- **Weapons.** At ST1's tuning round the weapon sections carried two mass accelerators (Forge), two mass accelerators (Line), and a particle lance and a heavy laser (Lumen) (`07 D284`). The content file on 2026-12-02 gives the Line weapon section a mass accelerator and a particle lance, and its `stations.dealt` factors are all 1: the combat rework's CW1 made the factor neutral (DESIGN, 2026-11-29; `docs/24 §6.2`).
+- **Orders.** Tiers and sections are constructions (`Work::Tier`, `Work::Section`) drawn from the starbase market under local sourcing. `starbase::station_ok` checks the order: the tier its size allows, a section on a mount the tier has, and one tier and one section per mount under way at a time (`07 D284`).
+- **The fight.** In the fast resolver the core and each standing section are units; a section's armour and shields wear in a battle as a ship's do. In the tactical engine the sections are fixed, separately targetable bodies around the core. The core's half damage is one flag pair (`guard`, `guarded`) in `crates/tactics` (`07 D284`).
+- **Repair.** The starbase repair pass rebuilds sections, a destroyed one included, at the core's rate and paid in alloys; shields regenerate at the ships' 10% a day (`07 D284`).
+- **Commander.** `Command::StationCommander` takes an own hired officer, admiral or governor serving nothing else (call 4 A). The effect is skill × `officerDamage`: an officer or admiral adds it to the sections' damage, a governor adds half of it to their rebuild rate. One character cannot command a station and a ship at once (`07 D284`).
+- **The Belt Redoubt.** The great work keeps adding its battery weapons to the core, since its batteries are a structure, not the size table's (DESIGN, ST1's autonomous call 2). See [Megastructures](Design-Megastructures).
+- **AI.** `ai::stations` makes one order a plan, with nothing of its own in flight, at its largest starbases: the tier their size allows, else a section on the first empty mount, in the lineage most of its warships are, weapon and defence by turns, within the month's margin (`07 D284`).
+- **Save.** v43. `starbase::migrate` gives an older save's starbases the tier their size allows and Line weapon sections for the batteries their size had, up to its mounts. New games' starbases get the tier of their founding size, so the home Station opens at tier 1 with no sections and `01 §3`'s opening keeps its numbers (`07 D284`).
+- **UI.** The starbase panel has a station line (mounts with lineage, role and hull; the core's share), a commander dropdown, and buttons for the next tier and for each section on the first empty mount. Upkeep includes the sections (`07 D284`).
+- **Tuning.** The target was that each tier's calibration fleet wins 40–70% and loses at least 30% of its hulls when it wins (DESIGN, 2026-11-24). Over 500 seeds (win rate tactical / resolver; the fleet's losses in its wins):
+
+| Station | Matchup fleet | Win | Losses in wins |
+|---|---|---|---|
+| size 2 | 6 corvettes | 46% / 51% | 41% |
+| size 4 | 4 destroyers + 1 cruiser | 40% / 34% | 35% |
+| size 6 | 3 cruisers + 1 battleship | 55% / 51% | 14.5% |
+
+The spec session accepted size 6's measured loss: the four-ship fleet withdraws at 20% losses, so one lost ship usually turns a win into a withdrawal (`07 D284`, DESIGN 2026-11-24). These figures predate the combat rework's recalibration (CW1, `docs/24`).
+- **AI cores** are not station items: they go to the tech tree (a researchable tech improving characters' efficiency) and to the synthetic ascension (`07 D284` call 5).
 
 ### RTS and TB
 
-Founding, upgrades, ship orders and colony-ship claims are Commands applied at tick boundaries. Commodity upkeep is drawn inside the existing per-colony market pass, and the only per-starbase work outside constructions is the heap timer of its 30-day turn (`07 D40`), so both modes behave alike.
+Founding, upgrades, ship orders and colony-ship claims are Commands applied at tick boundaries. Commodity upkeep is drawn inside the existing per-colony market pass, and the only per-starbase work outside constructions is the heap timer of its 30-day turn (`07 D40`), so both modes behave alike. Station tiers, sections and the commander change by Command at tick boundaries; capture and the retreat happen inside the combat tick (`07 D284`, `05 ST1`).
 
 ## Key decisions
 
@@ -124,10 +136,15 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 | Capture waits for defenders | Capture only once no armed hostile ship still fights in the battle (fixes the ping-pong of `D157`) | 2026-11-16 | `07 D149` |
 | Holdings as built | Warehouse and Trade Post only; leasing, the other modules and the tier-3 upgrade not built | 2026-11-15 | `07 D133` |
 | Stations on Starsector's model | The size ladder keeps the services; batteries become a station of sections in Forge, Line or Lumen, mixed per section; capture stays and the loser's fleets in the system retreat; an officer or governor commands; AI cores to the tech tree and synthetic ascension | 2026-11-23 | `07 D284` |
+| ST1 placed | On track M after M19c, then M20 | 2026-11-23 | DESIGN change log, `07 D284` |
+| ST1's build calls | Starbases get the tier their size allows, with Line weapon sections up to their old battery count; the Belt Redoubt keeps adding batteries to the core; a captured station's commander stays with the old owner | 2026-11-23 | DESIGN change log, `07 D284` |
+| ST1's tuning | Each tier's matchup fleet wins about 40–70% and loses at least 30% of its hulls in wins; the resolver gains a per-target-class factor on a station's shots (`stations.dealt`); size 6 accepted at 14.5% losses | 2026-11-24 | DESIGN change log, `07 D284` |
+| ST1 merged | Stations of sections, save v43 | 2026-11-24 | `00-status.md` |
+| Station factor neutral | CW1 sets `stations.dealt` to 1 for every class (it now scales expected hits, not their size) | 2026-11-29 | DESIGN change log, `docs/24 §6.2` |
 
 ## Not yet built or still open
 
-- **The station milestone** (`07 D284`): designed, about 1.4k lines; the spec session is to name and place it. Until it lands, the size table with its batteries column stays as built. The implementer session's numbers (tiers, section costs, the 50% core protection, commander effects) are proposals the owner may overturn.
+- **The station numbers** (tiers, section costs, the 50% core protection, commander effects) were the implementer session's proposals; the owner may overturn any (`07 D284`). DESIGN's list of ST1's autonomous calls stands for her review.
 - **Holdings**: leasing, the Hangar, Workshop, Barracks, Comms and Battery modules, and the tier-3 upgrade into a starbase colony are not built (`07 D133`).
 - **AI cores** as a researchable tech and as synthetic-ascension persona cores belong to the tech tree (`07 D278`) and the synthetic-ascension scope, not yet built.
 - `07 D40` is among the M-calls DESIGN lists as open for the owner's review.
@@ -136,6 +153,7 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 
 - **Repair at a starbase.** `01 §10.3` says "hull/armour repair at shipyards (5%/d) or 2%/d at a friendly starbase"; `01 §10.4`'s size table gives repair per day of 1.5% (size 1) rising to 5% (size 8), paid in alloys, and `07 D40` built that table's rate.
 - **Victory cross-reference.** `01 §10.4` says starbase colonies do not count toward "the colony counts of the era gates (§9.6) or victory (§15)"; in `01` victory is `§14` and `§15` is "Turn-based vs real-time specifics".
+- **Stations built or designed.** `00-status.md` and `07 D284`'s as-built notes record ST1 merged on 2026-11-24. `01 §10.4` still introduces the station as "Designed, not built (`07 D284`)" and still lists the Batteries column in its size table, and DESIGN's pillar row for Starbases still reads "stations designed (`D284`), milestone not yet placed". `05 ST1` lists `01 §10.4` among the docs to be brought in line when built.
 - **Modules.** `01 §10.4` says "There are no modules and no buildings" for starbases, and the same section gives persona Holdings (also starbase rows) "2 / 4 / 6 modules". Read here as the empire starbase against the persona's holding, but the two statements sit in one section without that distinction.
 
 ## Sources
@@ -144,7 +162,9 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 - 07 D39, 07 D40, 07 D284; also `D30`, `D113`, `D133`, `D149`, `D157`, `D273` in the same file
 - 09 §5 Starsector-style basebuilding
 - 13 §3 Design lineages, species and civics
-- 05 milestones (M8b, M10), 00 status, DESIGN tracker
+- 05 milestones (M8b, M10, ST1), 00 status (ST1's merge), DESIGN tracker (ST1's calls and tuning, CW1's calibration)
+- 24 The combat rework (§6.2, CW1's calibration)
+- `data/content/starbases.json` (sizes and the `stations` block)
 
 ## Related pages
 

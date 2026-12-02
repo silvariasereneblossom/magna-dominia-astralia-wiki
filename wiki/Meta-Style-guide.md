@@ -181,7 +181,7 @@ These complement the formatting rules in CLAUDE.md:
 
 - Internal links are relative Markdown links to the `.md` file, e.g. `[Style guide](Meta-Style-guide)`; links into the project docs go up to the repo root with a heading anchor.
 - Tables for structured data (IPs, ports, specs, inventories).
-- ASCII art diagrams in fenced code blocks.
+- Diagrams as Mermaid blocks (flows) or as generated SVG charts under `img/`; see [Conventions](README#diagrams-and-images). Each has a caption.
 - Related Pages section at the end of every page.
 - Shell commands with context explaining *why*, not just *what*.
 

@@ -1,8 +1,14 @@
 # Progression
 
-**Status:** in progress, as of 2026-11-25. Traditions, government, policies, edicts, eras I–III and the modifier system are built (M7); the tech tree rework is on track T, with T1 to T4 and T5a (hooks and bench rows) built; T5b (the Dyson line and the pace) waits for the owner's answers on five design points.
+**Status:** in progress, as of 2026-12-02. Government, policies, edicts, eras I–III and the modifier system are built (M7). The tech tree rework of `07 D278` is built and merged in phases T1 to T5c (2026-11-23 to 2026-11-27). Institutions replaced traditions in `07 D282`'s phases I1 and I3 (merged 2026-12-01); I2, I4 and I5 are not built. The research rework of `07 D314` (2026-12-02) is scoped and not built.
 
-Progression is how an empire changes what it is and what it can do over a 300-year game. Technology is an open tree of 403 techs climbing toward Kardashev Type III; traditions buy perks with unity and lead to ascension perks; authority, civics, policies and edicts set the rules of government; eras unlock systems as an empire grows. Every effect of all of these reaches the simulation through one path, the modifier system, so every number on screen can show the stack that made it.
+Progression is how an empire changes what it is and what it can do over a 300-year game. Technology is an open tree of 404 techs climbing toward Kardashev Type III; institutions (which replaced traditions on 2026-12-01) are policy trees bought with unity and gated by administrative capacity, and finished trees lead to ascension perks; authority, civics, policies and edicts set the rules of government; eras unlock systems as an empire grows. Every effect of all of these reaches the simulation through one path, the modifier system, so every number on screen can show the stack that made it.
+
+![The Kardashev climb from Type 0 to Ascendant](img/kardashev.svg)
+
+![The tech tree: one mark per tech, by category and tier](img/tech-tree-overview.svg)
+
+The chart shows the tree as content holds it on 2026-12-02. The same chart with every tech named: [the full tech tree](img/tech-tree.svg). Both are drawn from `data/content/techs.json` by `.github/scripts/wiki_charts.py`.
 
 ## How it works
 
@@ -25,6 +31,20 @@ Designed and not built: under the tech rework, tech modifiers will stop being ro
 
 The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 §9.1` as rewritten for it.
 
+**What is built.** Track T built the rework in phases, each merged into `main` after its gate (`00-status`; `07 D278`'s "Built" blocks; `07 D293`):
+
+| Phase | What it holds | Merged into `main` |
+|---|---|---|
+| T1 | the open tree: 399 techs in the first content pass, goals, deeds, no draw | 2026-11-23 |
+| T2, first slice | the Kardashev rating and type gates, tier 3's doubled cost, the idle bank cap | 2026-11-23 |
+| T2, second slice | insight, tech skipping, reverse engineering of a fleet (save v41) | 2026-11-24 |
+| T2, keys slice | five keys the tree raises (`survey.speed`, `dig.speed`, `anomaly.chance`, `structure.cost`, `structure.speed`) | 2026-11-24 |
+| T3 | the AI researches by goals from need and personality | 2026-11-24 |
+| T4 | the tree view | 2026-11-25 (built 2026-11-24) |
+| T5a | six keys on trade and intrigue, two bench rows, a pace line in `tools balance` | 2026-11-25 |
+| T5b | the Dyson line (`07 D278 §16`): a basic Swarm known at the start, six sections, the Sphere and the Aperture; tier 3 at 4,600; new energy anchors | 2026-11-26 |
+| T5c | the pace after the delivery fix (`07 D293`): the count gates at 178 and 222 techs, the AI's Coronal Collider floor, the knowledge lines at about 70% | 2026-11-27 |
+
 **Fields and categories.** Three fields, physics, society and engineering, with four categories each (twelve in all). Physics gained astrogation, society gained security, engineering gained voidcraft (`07 D278 §1`). Each field has one active project, and its daily research points go to it.
 
 **Researchable.** There is no draw. An empire may research any tech that is researchable:
@@ -35,7 +55,7 @@ The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 �
 | Tier | tier t + 1 of a field opens once 6 of its tier-t techs are known (was 4 before the rework) |
 | Deed | its `when` condition holds, when it has one: a dig, a first contact, a battle, a great work, a finished tradition tree; the tree shows the deed in words |
 | Age | its age's Kardashev type is reached: Type I for tiers 4–5, Type II for tiers 6–7 |
-| Insight (not built, T2) | or its insight has reached half, which waives all of the above (tech skipping) |
+| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping) |
 
 No prerequisite sits in a higher tier, and there are no forks: nothing an empire researches closes anything else (`07 D278 §3`).
 
@@ -49,7 +69,16 @@ No prerequisite sits in a higher tier, and there are no forks: nothing an empire
 
 All tier-0 techs are known at game start.
 
-**Counts.** 403 techs (134 in physics, 133 in society, 136 in engineering since T5b's Dyson Swarms at tier 0 and Dyson Aperture at tier 6, SY1a's Robotic Workforce at tier 2 and SY1b's Synthetic Minds at tier 4), distributed 7 / 54 / 67 / 72 / 61 / 54 / 49 / 39 over tiers 0–7. 51 are gated (49 by deeds; two by the number of techs known, `07 D278 §16`), and 4 are found rather than researched (reached by insight from salvage once T2 is built). No empire is meant to finish the tree in a 300-year game: a strong one reaches Type III around years 280–320 knowing about 70% of it (the owner, 2026-11-26; `01 §9.1`, `07 D293`). Techs grant buildings, districts' extra caps, ship hulls and components, modifiers, policies and the great works.
+**Counts** (counted in `data/content/techs.json` on `main`, 2026-12-02). 404 techs: 134 in physics, 133 in society and 137 in engineering.
+
+| Field | Tier 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| Physics | 2 | 18 | 22 | 24 | 21 | 18 | 16 | 13 | 134 |
+| Society | 2 | 18 | 22 | 24 | 20 | 18 | 16 | 13 | 133 |
+| Engineering | 3 | 18 | 23 | 25 | 20 | 18 | 17 | 13 | 137 |
+| All | 7 | 54 | 67 | 73 | 61 | 54 | 49 | 39 | 404 |
+
+By category: computing 35, particles 36, astrogation 32 and field manipulation 31 (physics); biology 34, statecraft 37, economics 31 and security 31 (society); industry 36, materials 35, propulsion 33 and voidcraft 33 (engineering). The techs added after T1's 399 are T5b's Dyson Swarms (tier 0) and Dyson Aperture (tier 6), SY1a's Robotic Workforce (tier 2), SY1b's Synthetic Minds (tier 4) and H2c's Integrated Escorts (engineering, tier 3, materials; it unlocks the escort clamps; `07 D288 §2`, merged 2026-12-01). 51 techs carry a `when` gate: 49 deeds and two counts of techs known (`swarm_fabrication` at 178 and `sphere_closure` at 222, `07 D293`). 4 are `found` rather than researched, reached only by insight (`phase_shielding`, `cosmic_string_harvest`, `guardian_intelligences`, `living_metal`). No empire is meant to finish the tree in a 300-year game: a strong one reaches Type III around years 280–320 knowing about 70% of it (the owner, 2026-11-26; `01 §9.1`, `07 D293`). Techs grant buildings, districts' extra caps, ship hulls and components, modifiers, policies and the great works.
 
 **Goals are the queue.** An empire keeps up to six goals in order. A field with no project takes the cheapest researchable tech of its own field on the way to the first goal that has one (a prerequisite or the goal itself; from an `any` group with none known, any of them). When the way holds a tech in a tier still shut, the field takes the cheapest researchable tech of the tier under the lowest shut one, so a goal opens its own tiers. With no such step, a field on Auto takes its cheapest researchable tech; with Auto off it waits and prompts. Every empire starts with the Hyperspace Drive as its first goal. `PickResearch` takes any researchable tech of the field at any time, and the field's banked points stay. Goals and picks are commands (`SetResearchGoals`, `PickResearch`) in both RTS and TB.
 
@@ -65,22 +94,22 @@ The Hyperspace Drive carries an explicit cost of 150. `research.speed.<category>
 
 **Diffusion.** A tech costs 4% less for each empire in contact that knows it, 8% for a commercial-pact partner, and 12% for a pact partner while the empire's trade policy has no tariff (Free), times `research.diffusion`, capped at 50%. Free trade with empires ahead is the fastest way to catch up (the owner's call 4, `07 D278 §15`). As built, diffusion is summed over the contact mask at the cost check (track T's call).
 
-**The Kardashev rating and types** (built in T2's first slice).
+**The Kardashev rating and types** (built in T2's first slice; anchors re-set in T5b, `07 D278 §16`).
 
 | Rating | Energy made by the empire's markets a month |
 |---|---|
 | K 0.73 | 45 |
-| K 1.0 | 2,000 |
-| K 2.0 | 50,000 |
+| K 1.0 | 1,200 (a full Dyson Swarm on a G star) |
+| K 2.0 | 15,000 (a K star's closed Sphere, 18,000, clears it alone) |
 | K 3.0 | 1,000,000 |
 
-The rating is read once a year, interpolated on the logarithm between the anchors (`research.kardashev.energy`). A type is a latch: an empire takes the next type when its rating reaches it and it holds that type's finished structure (the Dyson Swarm for Type I, the Dyson Sphere for Type II, none for Type III), checked yearly and when a work is finished. It keeps the type whatever happens to its energy afterwards. The same rule holds for AI empires, which order the great works themselves (below).
+The anchors were 45 / 2,000 / 50,000 / 1,000,000 after T2's first slice; T5b set them from the Dyson line's yields (`01 §9.1`, `07 D278 §16`). The rating is read once a year, interpolated on the logarithm between the anchors (`research.kardashev.energy`). A type is a latch: an empire takes the next type when its rating reaches it and it holds that type's finished structure, checked yearly and when a work is finished. The structures are the Dyson Swarm for Type I, the Dyson Sphere for Type II and the Star Lattice for Type III (`research.kardashev.types`, `07 D277`). An empire keeps the type whatever happens to its energy afterwards. The same rule holds for AI empires, which order the great works themselves (below). Two techs wait for breadth as well as prerequisites: the Swarm's last section's tech (`swarm_fabrication`) for 178 known techs and Sphere Closure for 222 (160 and 210 until T5c), so a type cannot be had by a beeline (`07 D293`).
 
 **An idle field's bank** holds at most the cost of one tech of the next age's first tier at that day's price: tier 4 before Type I, tier 6 before Type II, tier 7 after.
 
 **Pacing.** The starting empire makes 7 points a field per 30 days (2 researchers × 6 / 3 plus Capital I's 3 per field). The Hyperspace Drive costs `150 × (1 + 0.012 × 6) = 161`, so it lands at about 2 years. Opening tier 2 takes six tier-1 techs at about 123 each, about 740 points a field. On the T2 host runs, by year 100 between 1 and 4 of the 8 AI empires had reached Type I, depending on the seed (`07 D278`, "Built: T2, the first slice").
 
-**The three ways to learn a tech** (designed, T2; the owner's call 2, `07 D278 §5`):
+**The three ways to learn a tech** (the owner's call 2, `07 D278 §5`; built in T2's second slice, 2026-11-24, except taking a captured building apart):
 
 | Way | Rule |
 |---|---|
@@ -96,16 +125,42 @@ The rating is read once a year, interpolated on the logarithm between the anchor
 
 **Bigger without power creep.** Over tiers 0–3, the stacked bonus on every modifier key the old tree had equals the old tree's; `07 D273`'s two size levers (`empire.colonyPops`, `empire.popUpkeep`) stay on their own techs (track T's call, `07 D278 §15`).
 
-### Traditions and ascension
+### The research rework (planned)
 
-Built in M7 (`01 §9.2`).
+The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. The scope was merged into `main` as documents on 2026-12-02, and nothing of it is built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
 
-- **Trees.** The MVP has three: Expansion, Prosperity and Discovery. 1.0 adds Harmony, Supremacy, Diplomacy, Mercantile and Adaptability (`05`'s M22 lists 8 trees).
-- **Structure.** Each tree has an adoption effect, 5 perks (taken in an order within simple prerequisites) and a finisher.
-- **Cost** in unity: `cost = 150 × (1 + 0.4 × perksTaken) × (1 + 0.01 × pops) × sprawlPenalty`.
-- The Prosperity tree's perks include Guilds (`pop.skill_output` +0.05) and Fair Levies (`tax.tolerance` +0.05) (`07 D27`, `D28`).
-- A second tree concurrently needs Era II.
-- **Ascension perks.** Completing a tree grants an ascension perk slot. Built: three perks (Technological Ascendancy, Interstellar Dominion, One Vision). Master Builders and the ascension path openers are 1.0.
+What the scope proposes (`docs/26`):
+
+- **Disciplines.** The tree's twelve categories become the disciplines that research is divided among. The three fields stay as groupings: a colour, a band on the tree, and the breadth the tier gate counts (six techs of a field's tier still open the next). No tech moves (`docs/26 §3`).
+- **One pool, six slots.** Researchers make one research pool; the `research_split` policy goes. The pool is divided between six slots, each with a project, a share in steps of 5% (the shares sum to 100%) and optionally a lead. Progress is kept on the tech, so moving a slot loses nothing. Goals stay the queue, walked per slot (`docs/26 §3`).
+- **Knowledge and implementation.** Knowledge is a share from 0 to 100% held on every tech; insight folds into it, and the tree's gates read it. Once any faction knows a tech, every other faction gains knowledge of it each year through a link term (contact, commercial pact, research pact, free trade) and a new Openness policy (Open, Guarded, Sealed); this replaces the diffusion discount. Implementation makes a known tech usable: a project billed in credits and commodities by tier and by what the tech opens, with a queue and a budget, 10% cheaper for each faction that has implemented it, to half. A persona can implement a tech for her own company or buy a licence (`docs/26 §4`).
+- **Specialisation.** Leads on slots (3% a level, 10% more in the lead's trait discipline), civics, authorities, origins, institutions, factions and great works act on the per-discipline keys (`research.speed.<discipline>` exists for all twelve) (`docs/26 §5`).
+- **Synergy.** Pairs: each discipline has two to four partners taken from the tree's cross-category prerequisite lines (398 of 917 lines cross categories); two slots on partner disciplines, each with at least 10% of the pool, both run 10% faster. Paths: eight named arcs across two or three disciplines, each a tag on about a dozen techs, with bonuses at three, six and nine implemented (`docs/26 §6`).
+- **Phases.** RR1 (one pool, slots, knowledge, the goal walk per slot, 700–900 lines), RR2 (implementation, 600–800), RR3 (spread and the Openness policy, 250–350), RR4 (leads, discipline keys, pairs and paths, 300 lines and content), RR5 (the persona's implementation and licences, 250–350), RR6 (balance on eight seeds) (`docs/26 §8`). The spec session's placement: track T plans RR1 and builds nothing until K-pace and `07 D282` I2a are on `main`; RR1 and RR2 come before I5's re-tune and `07 D308`'s final acceptance (`07 D314`).
+
+**The owner's four calls** (2026-12-02; `docs/26 §9`):
+
+| Call | Her answer |
+|---|---|
+| What each slot holds | "6 free slots, and you gain an extra slot for a given amount of admin capacity" (her own words; the recommended option was a discipline with its own project) |
+| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs (buildings, hulls, parts, policies, great works); research costs stay as they are |
+| The form of synergy | "Pairs and named paths (Recommended)" |
+| How fast knowledge spreads | "Slow, still needs the capital/implementation component" (her own words): about forty years for a tier-3 tech from one commercial-pact partner, and a tech that opens a thing still needs implementing |
+
+Track T's readings, to confirm with the owner: "free" means a slot is not bound to a discipline and takes any tech; one more slot at each institution capacity breakpoint, to ten slots at most (`docs/26 §9`). `07 D293`'s knowledge target (about 70% at year 300) needs restating once knowing and using are two things (`docs/26 §10`).
+
+### Institutions (formerly traditions) and ascension
+
+The owner replaced the Stellaris-style traditions with Civilization 5-style policy trees named **institutions**, gated by administrative capacity (`07 D282`, 2026-11-23). Phases I1 (rules and content) and I3 (the AI) were built by track M and merged into `main` on 2026-12-01 (save v58, `00-status`). The traditions of `01 §9.2` (three trees of an adoption effect, five perks and a finisher, built in M7) are gone from the game; saves convert them on load.
+
+- **Trees.** Twelve: the owner's seven (Exploration, Expansion, Commerce, Internal Development, Research, Industrialism, Militarism) and the five she added (Diplomacy, Statecraft, Intrigue, Great Works, Commonwealth) (`07 D282 §6–§7`, call 1).
+- **Shape.** Each tree has an opener, 15 institutions in five tiers of three, and a finisher: 17 choices a tree, 204 in all. An institution needs its tree open, its tier unlocked by capacity, and one institution of the tier before. Every institution can be taken in time; there are no exclusive picks (call 2). A finished tree grants an ascension perk slot (`07 D282 §2`).
+- **Capacity tiers.** Tier I is open from the start. `07 D282 §3` set tiers II to V at administrative capacity 60 / 110 / 180 / 270; as built they are provisionally 45 / 57 / 120 / 220, read off the AI's median capacity curve, for I5 to re-tune. After 30 days under a breakpoint the tiers above go dormant: their effects stop, they stay held, and they wake at no cost when capacity returns (call 3). No institution grants capacity.
+- **Cost** in unity: `150 × (1 + 0.15 × held) × (1 + 0.20 × breakpointsReached) × sprawlPenalty`. Taking an institution spends no capacity (`07 D282 §4`).
+- **Opening.** Every tree is open from the start except Diplomacy and Intrigue (a first contact) and Great Works (one finished great work) (`07 D282 §5`).
+- **What I1 left pending.** 137 of the 204 choices need a rule or key the game does not have (the "daggered" ones). In I1 they are shown as "(coming)" and cannot be taken until I2. A tree finishes in I1 only with at least 8 live institutions, so only Expansion, Internal Development, Research and Industrialism can finish. Two interim opener effects stand until I2: Expansion's opener gives pop growth +10% and Internal Development's gives job output +5% on every job (`07 D282`, "I1 and I3 as built").
+- **Other built rules.** The command is `AdoptInstitution`; the third civic slot opens at 8 institutions held; the AI takes the available option with the best personality weight and builds an administrative office when capacity is within 10 of a breakpoint (I3). The Institutions tab on the research screen is plain; I4 will draw the grid and the capacity bar.
+- **Ascension perks.** Built: three perks (Technological Ascendancy, Interstellar Dominion, One Vision), unchanged by I1. Master Builders and the ascension path openers are 1.0.
 
 **Ascension paths** are designed and not built. `01 §9.8` describes Biological, Synthetic and Psionic paths, each a 3-perk chain with special projects and events. The owner revised this on 2026-11-23 (`07 D283`, call 2): the Psionic path is the path to the Singularity (the Expanse scope); a Synthetic path opens after contact with the Automata; Biological ties to genemodding, which a new scoping session will plan for both the persona and the empire's species. The capstones will be new structures designed with the paths (call 3, option B). M19b, the ascension phase, left M19 and will be built once those three scopes land. Full AI persona cores belong to the synthetic ascension; AI cores as a researchable tech that improves characters' efficiency are the owner's call of 2026-11-23 (`07 D284`).
 
@@ -123,7 +178,7 @@ Built in M7 (`01 §9.5`).
 
 Reform costs 200 influence and has a 10-year cooldown. 1.0 adds Hive, Machine and Corporate authorities (`01 §3`); machine and hive species are NPC only (`07 D230`). The authority also sets whose weight counts in politics, the agitation rate and suppression price ([Factions and characters](Design-Factions-and-characters)).
 
-**Civics.** Two per empire, a third from a perk. Each is a set of data-driven modifiers. Built (8):
+**Civics.** Two per empire, a third once 8 institutions are held (`07 D282` I1; it was a finished tradition tree). Each is a set of data-driven modifiers. M15c (`07 D301` call 3, merged 2026-11-30) grew the civics from 8 to 30, each gated by ethics and authority, set with `Command::SetCivic` (see [Civilisations and species](Design-Civilisations-and-species)). The eight built in M7:
 
 | Civic | Effect |
 |---|---|
@@ -136,7 +191,7 @@ Reform costs 200 influence and has a 10-year cooldown. 1.0 adds Hive, Machine an
 | Corporate Charter | `tax.tolerance` +0.05, +5% trade value |
 | Feudal (FC4) | no modifier rows; NPC fiefs. Open to autocracy and oligarchy only; a seeded 25% share of AI empires hold it (`07 D219`) |
 
-About 30 civics are proposed for 1.0 in CV1 ([Civilisations and species](Design-Civilisations-and-species)).
+Ethics drift (`01 §9.3`) was built in M15b (merged 2026-11-30): each cohort moves 1% a month toward its colony's lived-conditions target (`00-status`).
 
 **Policies.** Free to set, with a 10-year lock unless stated:
 
@@ -165,7 +220,7 @@ Built for eras I–III in M7 (`01 §9.6`); Era IV is 1.0.
 | Era | Gate | Unlocks |
 |---|---|---|
 | I Dawn | start (pre-FTL) | in-system colonies, domes, habitats, stations |
-| II Expansion | Hyperspace Drive known, First Jump completed, and ≥ 1 colony outside the home system | hub designation beyond the capital, starbase size 4, a second tradition tree concurrent, edicts |
+| II Expansion | Hyperspace Drive known, First Jump completed, and ≥ 1 colony outside the home system | hub designation beyond the capital, starbase size 4, a second tradition tree concurrent (dropped by `07 D282 §2`: capacity is the gate for institutions), edicts |
 | III Consolidation | 8 colonies across ≥ 4 systems or a federation, and any tier-3 tech | factions active (1.0), trade fleets (1.0), mid-game crisis timer (1.0), Galactic Exchange (1.0), starbase size 6 |
 | IV Apex (1.0) | any tier-5 tech and 20 colonies or a megastructure | megastructures, ascension paths, endgame crisis eligible, Apex buildings, Citadel tier |
 
@@ -188,6 +243,10 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 | The Dyson line | A basic Swarm known from the start; techs raise its enclosure; a full Sphere takes the star's whole output; a Dyson Aperture later; Type I is a full Swarm, Type II a closed Sphere; anchors and costs re-set to the pace | 2026-11-25 | `07 D278 §16` |
 | The AI and the great works | The AI builds the great works as part of development, triggered by having the resources; a type needs its structure for every empire | 2026-11-23 | `07 D278 §15` call 8 |
 | Track T's cost calls | Tier 3 at twice its first cost (base 2,400, tier 4 4,800, tier 5 10,000), replacing `07 D278 §6`'s starting base of 1,200 / 3,400 / 9,000; energy anchors 45 / 2,000 / 50,000 / 1,000,000 (**T5b, `07 D278 §16`:** tier 3 at 4,600, carrying Type I's timing, and the anchors 45 / 1,200 / 15,000 / 1,000,000, set from the Dyson line's yields); idle bank capped | 2026-11-23 | `07 D278 §15` |
+| Institutions | Traditions replaced by twelve institution trees of 17 choices, every choice takeable in time, tiers unlocked by administrative capacity, dormant after a month under a breakpoint, named "Institutions" (replaces `01 §9.2`'s traditions) | 2026-11-23 | `07 D282 §13` calls 1–4 |
+| The Dyson line's open points | Each ladder tech opens the Swarm's next section and "fully built" means every section; six sections; a tier-6 Aperture | 2026-11-25 | `07 D278 §16` calls 7–10, DESIGN change log |
+| Knowledge target and the count gates | Strongest empire about 70% of the tree at year 300 (was 80%); the Swarm's and the Sphere's gate techs at 178 and 222 techs known, section costs unchanged; the AI's Collider floor at 5% | 2026-11-26; 2026-11-27 | `07 D293` |
+| Research rework | Disciplines from the twelve categories; one pool divided between six free slots, more from administrative capacity; knowledge that spreads slowly and implementation for "Only techs that open a thing"; pairs and named paths | 2026-12-02 | `07 D314`, `docs/26 §9` |
 | Ethics model | Stellaris's eight ethics (replaces `01 §9.3`'s Collectivist–Individualist axis with Authoritarian–Egalitarian in CV1) | 2026-11-16 | `07 D230` call 1 |
 | Ascension paths | Psionic is the Singularity path; Synthetic after Automata contact; Biological with genemodding; new capstones; M19b leaves M19 (replaces `01 §9.8`'s three generic paths) | 2026-11-23 | `07 D283` calls 2–3 |
 | Election intervals | 5 years for democracies, 10 for oligarchic councils (replaces `01 §9.5`'s 10 and 20) | 2026-11-18 | `07 D241` call 5 |
@@ -195,22 +254,22 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 
 ## Not yet built or still open
 
-- **Left from T2 to T4** (all three are built, 2026-11-24; `07 D278`'s "Built" blocks): taking a captured building apart and the colony screen's unknown-tech mark, which wait for a recorded capture (`07 D284`); `unlocks.deposits`, left out of T5 for T4's field readout or the exotic chain.
-- **T5a** (built 2026-11-25, awaiting merge): six modifier keys on trade and intrigue (`exchange.fee`, `subsidy.cost`, `smuggle.detect`, `insurance.premium`, `intel.ops`, `intel.defence`) on thirteen techs, the two bench rows of `07 D278 §13`, and a pace line in `tools balance`. One tracked `07 D147` line still misses: no empire knows every MVP tier-3 tech by year 200 on seeds 1–2.
-- **T5b, the Dyson line and the pace** (the owner, 2026-11-25; `07 D278 §16`): measured over 300 years, Type I came in years 56–86 against the 100–140 wanted and nobody reached Type II, because a Swarm and a Sphere were percentages, not energy. Every empire will know a basic Dyson Swarm from the start; a ladder of techs raises how much of the star it captures; a full Sphere takes the star's whole output; a Dyson Aperture later removes the Sphere's cost to its system. Open with the owner: how the ladder works, the section count, the Aperture's place, what the dimming is, and Type III's anchor before the great works land. Also found: no AI can order a Sphere, because none holds machine tools.
-- **T5c, the pace after the delivery fix** (`07 D293`): with goods reaching the great works (`07 D291`) the first Type I of a seed came at a median of year 86 and the first Type II at 184.5 (96.5 and 196.5 once track C's debt stack was in), against windows of 100–140 and 200–240. A leading AI takes Type I five to ten years after it knows the techs the Swarm's last section waits for, so the two tech-count gates moved from 160 and 210 to 178 and 222; the section costs stayed. The owner lowered the knowledge target from about 80% to about 70% (`01 §18`'s year-300 line).
+- **Left from T2 to T4:** taking a captured building apart and the colony screen's unknown-tech mark, which wait for a recorded capture (`07 D284`); `unlocks.deposits`, left out of T5 for T4's field readout or the exotic chain; tech modifiers read from an index instead of rows (`07 D278 §13`).
+- **The Type II pace (K-pace).** As of 2026-12-01 AS0's audit found Kardashev Type II reached by 2 of 64 AI empires, against T5c's 27–29 (`07 D308`). Track P's K-pace, which finds the merge that broke the pace, restores 8–10 Type II empires and is blocked on the AI-plan bench row (worst case 532.6 µs against a 283 µs limit) as of 2026-12-01 (`docs/daily/2026-12-01.md`). It is not on `main`.
+- **Institutions, phases I2, I4 and I5** (`07 D282 §12`): I2 makes the 137 daggered institutions live, tree by tree as their systems exist (track M built I2a off `main` by 2026-12-01: finisher grants and `empire.buildSpeed` wired, `docs/daily/2026-12-01.md`); I4 draws the grid, the capacity bar and the turn report's dormant lines; I5 re-tunes the breakpoints and the cost. Carried to I5 from the I1 merge: the typical tree share at 48.8% against the 55% line, fewer AI empires at Type I (25 against 33), tiers opening at years 13 / 22 / 69 / 100 against §3's 15 / 40 / 90 / 160, and institutions held far ahead of pace (all 74 by year 200 against 35–50 by year 300) (`00-status`, 2026-12-01).
+- **The research rework** (`07 D314`): nothing built; RR1 waits for K-pace and I2a on `main`. Open with the owner: track T's two readings of her slot answer ("free" slots, one more slot at each capacity breakpoint to ten).
+- **Type III.** T5b timed Types I and II and the knowledge shares only; Type III's 1,000,000 anchor and the Star Lattice gate were left to the great works' O4 (DESIGN, 2026-11-25). The sources read do not say whether any empire reaches Type III on the host runs.
 - **Ascension paths, their capstones and the ascension victory**, after the Expanse (`D281`), the precursors and Automata worldbuilding (`D280`) and a genemodding scope. `D280` and `D281` are named in `07 D283` but have no entry in `07` yet.
 - **Era IV** (Apex) and its unlocks are 1.0.
 - **Open with the owner:** how the eras of `01 §9.6` sit beside the tech tree's three Kardashev ages. Era IV's gate names a tier-5 tech and a megastructure, which under the rework reads as Type I (`07 D278 §15`; DESIGN's open questions).
 - **The great works' roster** and their four scales are scoped in a separate session.
-- **The civic count** for 1.0: about 30 stands as the proposal; the owner has not answered (`07 D230`).
-- **Ethics drift** (`01 §9.3`) is M15's remainder and not built; cohort ethics vectors are static.
-- **Stale text to fold:** `01 §4.1` still says the Hyperspace Drive is "always among the first three physics options offered"; `01 §3`'s research row prices it at 168 points (the old `1 + 0.02 × techsKnown` multiplier), where `01 §9.1` gives 161; `01 §9.5` still gives election intervals of 10 and 20 years; `05`'s M22 row still plans 250 techs.
+- **Stale text to fold:** `01 §4.1` still says the Hyperspace Drive is "always among the first three physics options offered"; `01 §3`'s research row prices it at 168 points (the old `1 + 0.02 × techsKnown` multiplier), where `01 §9.1` gives 161; `01 §9.5` still gives election intervals of 10 and 20 years; `05`'s M22 row still plans 250 techs; `01 §9.2` still describes the traditions that `07 D282` replaced; `01 §9.1`'s header note says "Still to build (T5)", though T5a to T5c are merged.
 
 ## Discrepancies noted
 
 - **Era III's unlocks against systems built without an era gate.** `01 §9.6` lists "Factions active (1.0), trade fleets (1.0), ... Galactic Exchange (1.0)" as Era III unlocks. FC1's parties form on every empire's politics day with no era condition in its plan or build record (`07 D214`); M17c founds the Galactic Exchange "on the third pact or monthly when absent" (`00-status`, 2026-11-23); M17a's trade fleets name no era. The sources do not say whether these systems are gated by Era III as built.
-- **Tech counts gated by deeds.** `01 §9.1`: "49 are gated by deeds". `07 D278 §4`: "About 60 techs are gated." The T1 build record gives 399 techs but no deed count.
+- **Tech counts gated by deeds.** `01 §9.1`: "49 are gated by deeds". `07 D278 §4`: "About 60 techs are gated." The content on `main` (2026-12-02) has 51 `when` gates, 49 of them deeds and 2 counts of techs known, which matches `01 §9.1`; `07 D278 §4`'s figure was the scope's estimate.
+- **The tech count.** `01 §9.1` gives "403 techs (134 in physics, 133 in society, 136 in engineering)" and 72 at tier 3. `data/content/techs.json` on `main` has 404, 137 in engineering and 73 at tier 3, since H2c added Integrated Escorts (`07 D288 §2`, merged 2026-12-01). `docs/26 §2` also counts 404. This page uses the content's numbers.
 
 ## Sources
 
@@ -218,11 +277,14 @@ Era is per empire; the **galactic era** is the highest over all empires and driv
 - 01 §3 Empires and species (opening research row)
 - 02 §5 Modifiers
 - 05 M7, 05 T and the 1.0 milestones
-- 07 decisions: `D27`, `D28`, `D36`, `D219`, `D230`, `D241`, `D278`, `D283`, `D284`
+- 07 decisions: `D27`, `D28`, `D36`, `D219`, `D230`, `D241`, `D277`, `D278`, `D282`, `D283`, `D284`, `D288`, `D293`, `D301`, `D308`, `D314`
+- 26 Research rework
+- `data/content/techs.json`, `data/content/megastructures.json` (counts and the Type III structure)
+- Daily summary, 2026-12-01 (K-pace, I2a)
 - 20 Tech hooks
 - 17 Civilisations, discovery and terraforming (§0, §1)
 - DESIGN.md (open questions, change log)
-- 00-status.md (merge records for T1 and T2's first slice)
+- 00-status.md (merge records for T1 to T5c, D282 I1+I3, M15b, M15c, H2c)
 
 ## Related pages
 

@@ -1,8 +1,8 @@
 # Testing and benchmarking
 
-**Status:** current as of 2026-11-24 (main at `f765ea4`), read from the scripts, the workflow files and `crates/tools/src/main.rs`. Whether the GitHub workflows currently pass on GitHub was not checked for this page.
+**Status:** current as of 2026-12-02 (main at `a7c6b758`), read from the scripts, the workflow files and `crates/tools/src/main.rs`. Whether the GitHub workflows pass on GitHub was not checked for this page.
 
-Every claim that a milestone works, and every performance figure, comes from one automated run on one machine: the **remote gate** on the test host. The gate proves the code is correct and deterministic; the bench, smoke and balance runs that follow it prove it is fast enough, starts and plays, and still produces a healthy game. A track's work merges to `main` only on a passing run, and the run's result is written into `00-status`. What the figures mean is on [Performance: goals, decisions and caveats](Engineering-Performance).
+Every claim that a milestone works, and every performance figure, comes from an automated run on a test host: the **remote gate**. Since 2026-11-25 there are two hosts, the test host (ns1) and the second test host (ns2); timed rows come only from ns1. The gate proves the code is correct and deterministic; the bench, smoke and balance runs that follow it prove it is fast enough, starts and plays, and still produces a healthy game. A track's work merges to `main` only on a passing run, and the run's result is written into `00-status`. What the figures mean is on [Performance: goals, decisions and caveats](Engineering-Performance).
 
 ## The rules
 
@@ -17,8 +17,8 @@ Every claim that a milestone works, and every performance figure, comes from one
 |---|---|---|---|
 | Format and lints | `cargo fmt --all --check`; `cargo clippy --workspace --all-targets -- -D warnings` | style; the determinism bans (`std::time`, I/O, `rand`, `HashMap` iteration, unstable sorts, `std` float functions) hold in `sim` and `ai` | gate, CI |
 | Lint fixture | clippy on `crates/lint-fixture`, which must **fail** | the bans are live, not silently disabled | CI |
-| Content | `tools datacheck`; `tools mod check mods/example`; `tools shaders` | the content JSON, the example mod and the shaders are valid | gate (`datacheck` also in CI) |
-| Tests | `cargo nextest run --workspace` | per-system behaviour on small worlds; 323 tests at the latest merge | gate, CI |
+| Content | `tools datacheck`; `tools mod check mods/example`; `tools shaders`; `tools models` | the content JSON, the example mod, the shaders and the 3D models are valid | gate (`datacheck` also in CI) |
+| Tests | `cargo nextest run --workspace` | per-system behaviour on small worlds; 444 tests with 2 skipped at the merges of 2026-12-01 | gate, CI |
 | Determinism | `tools det` | the same seed gives the same world, through a save and through a replay | gate, CI, and in a browser in CI |
 | Builds | `cargo build --release`; `trunk build --release` | the native and web builds compile | gate, CI |
 | Bench | `tools bench` | every budget row is inside 2× its line | `-Bench`, CI |
@@ -36,38 +36,81 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 ### The gate (`tools gate`)
 
-`tools gate` runs nine steps in order and stops at the first failure: format, clippy, `datacheck`, the example mod's check, shaders, nextest, `det`, the release build and the web build. `cargo gate` is its alias.
+`tools gate` runs ten steps in order and stops at the first failure: format, clippy, `datacheck`, the example mod's check, shaders, `tools models`, nextest, the workspace build, `det` and the web build. `cargo gate` is its alias. It prints each step's wall time as a table at the end, pass or fail (`crates/tools/src/main.rs`).
+
+- **Build profiles** (the owner's call, 2026-11-28). A plain gate builds the workspace, `det` and the web build with the `gate` profile: `release` with thin LTO and 16 codegen units (`Cargo.toml`), for which `det` hashes the same as under `release`. With `--release`, which `gate-remote.ps1 -Bench` passes, they keep `release`, so the timed rows and the smoke run reuse that build.
+- **One build.** The workspace is built once and `det` runs from that build's own `tools` binary. `cargo run -p tools` had resolved other features and built `tools` a second time (6m17 plus 4m10 on ns2; commit `830972cf`).
+- **`--quick`** runs the seven checks (format to nextest) and then `det`, with no app or web build. It prints "NEVER a merge gate" at the start and the end.
 
 ## The remote gate
 
-`scripts/gate-remote.ps1` is the only route to a claimed result.
+`scripts/gate-remote.ps1` is the only route to a claimed result. The rules below are read from its comment header and code as of 2026-12-02.
 
-1. **Mirror.** `robocopy /MIR` copies the working tree to the host, leaving out `target`, `dist`, `.git`, `node_modules` and logs.
-2. **Stamp.** Every file it copied is given the host's clock time, so cargo cannot reuse an artifact built from the previous mirror (`07 D107`).
-3. **Run.** Over WinRM, the host runs `tools gate`. With `-Bench` it then runs `tools bench`, `tools smoke` and `tools balance`, all release builds.
-4. **Log.** Output streams to `target/gate-remote.log`, and the script exits with the remote status. A passing run ends `GATE EXIT 0`.
+### The two hosts
+
+| Host | Short name | Role | Thin pool it writes to |
+|---|---|---|---|
+| the test host | ns1 | the quiet box: every `-Bench` run and every `scripts/host-run.ps1` run | the first host's storage pool |
+| the second test host | ns2 | added by the owner on 2026-11-25 (`07 D32`); 6 cores and 16 GB; plain gates only | its own storage pool |
+
+`-ComputerName auto` is the default. A plain gate takes the first free host, ns2 first. A host is free when it answers, its build lock is free and its pool is under the start line (below). While both are busy the script waits, checking every 30 seconds. `-Bench` always runs on ns1, so timed rows stay on one machine. The log's first line names the host.
+
+### Steps
+
+1. **Mirror.** `robocopy /MIR` copies the working tree into `<dir>.src`, leaving out `target`, `dist`, `.git`, `node_modules` and logs. The `.src` folder keeps the sources' modification times, so only changed files are copied (track T, 2026-11-28).
+2. **Stamp.** On the host, each file robocopy copied is copied into the build tree and given the host's clock time, so cargo cannot reuse an artifact built from the previous mirror (`07 D107`, amended). Files the mirror no longer has are purged from the build tree. Unchanged files keep their times, so a warm target is not rebuilt.
+3. **Lock.** The run waits up to 6 hours for the host-wide mutex `Global\space-sim-bench`, then writes a running marker in a folder on the host.
+4. **Run.** Over WinRM, the host runs `tools gate` (plain), `tools gate --release` (`-Bench`) or `tools gate --quick` (`-Quick`). With `-Bench` it then runs `tools bench`, `tools smoke` and `tools balance`, all release builds.
+5. **Log.** Output streams to `target/gate-remote.log`, and the script exits with the remote status. A passing run ends `GATE EXIT 0`.
 
 | Switch | Effect |
 |---|---|
-| `-Bench` | adds the bench, smoke and balance runs |
-| `-Track <name>` | mirrors into a folder on the host, so concurrent tracks do not overwrite each other |
+| `-ComputerName auto` (default), or a host name | picks the host as above; a named host pins the run there |
+| `-Bench` | runs on ns1 with the `release` profile and adds the bench, smoke and balance runs |
+| `-Quick` | format, clippy, `datacheck`, the other content checks, nextest and `det` only; the log carries a "QUICK gate ... NEVER a merge gate" banner; not allowed with `-Bench` |
+| `-Track <name>` | mirrors into a folder on the host, so concurrent tracks do not overwrite each other (2026-11-13) |
 
-**Keeping timings clean.** At most two gates run at once (the owner, 2026-11-22). A bench, smoke or balance step takes a host-wide mutex (`Global\space-sim-bench`) and waits until no other track's gate is running; a gate does not start while a bench holds it. Waits are capped at three hours.
+### One build per host
 
-**Ad hoc runs.** `scripts/host-run.ps1` runs any one tool or build on the host under the same mutex, in the track's own scratch folder, with the run's memory and time capped in a job object. It writes a running marker so gates count it (2026-11-24).
+Every gate, bench and `host-run.ps1` run holds the host-wide mutex for its whole run, so runs on one host queue (the spec session, 2026-11-29). This replaced the owner's cap of two gates at once (2026-11-22), because two cold builds do not fit in ns2's 16 GB. A `-Bench` run also waits, after taking the lock, until no other track's running marker younger than 3 hours is live (the spec session, 2026-11-28: track M's gate half had once built beside another track's timed rows).
+
+### The pool guard
+
+The test hosts' disks sit in overcommitted storage pools (the spec session's rule, `DESIGN.md` change log, 2026-11-22). Per host:
+
+| Pool use | Effect |
+|---|---|
+| under 83% | a run may start |
+| under 81% | a run may start while another run is live on that host |
+| at or over the start line | the run waits, checking every minute, for at most 6 hours, then exits 1 |
+| over 88% during a run | the run's process tree is killed (checked about once a minute) |
+
+### Targets
+
+- **ns2 keeps each track's target warm** between runs (the owner's call, 2026-11-28; ns2's disk is outside the first host's storage pool). Before a run there, while `C:` has under 25 GB free, the script clears the least recently gated track's target (by its `.gate-last` stamp), never one whose track has a live marker.
+- **On ns1 the track's target is cleared after the run.** The log ends with a reminder line.
+
+### Ad hoc runs
+
+`scripts/host-run.ps1` runs any one tool or build on ns1 under the same mutex, in the track's own scratch folder a folder on the host, with the run's memory (8,192 MB by default) and time (5,400 s by default) capped in a job object. It writes a running marker so gates count it (2026-11-24). With `-Timing` (on by default for `tools huge` and `tools bench`) it waits up to 15 minutes for a quiet host and reports `timing: CLEAN` or `timing: DIRTY` with the other processes' CPU seconds. Since 2026-12-01 it exits 1 when the host never answered or a step never reported its exit (commit `fd447ab1`).
 
 ## The bench
 
 `tools bench` prints the `08 §1` rows as a table and exits non-zero if any row is over its limit.
 
 - **Calibration.** Before measuring, the bench hashes 64 MiB with FNV-1a and times it. The reference is 60 ms. The scale is that time over 60 ms, never below 1.0; every line is multiplied by the scale, so a busy or slower machine is given proportionally more room. Recent host runs read 1.19 to 1.27.
-- **Rows.** Empty tick (p50 and p99 over 200 samples of 1,000 ticks); 20 science ships exploring; galaxy generation at Medium and Huge (median of five); the economy systems and the full tick of a 320-colony world; the trade dispatcher, steady and worst case; Medium year 150 (tick, throughput, the heaviest AI plan); the ground battle day, tactical and large-action steps, route search, flight view data, and modifier refold.
-- **Lines.** Each row has a 1× line and fails at 2×. Budget rows use the `08 §1` budget. The economy, full tick, dispatcher and year-150 rows use measured lines: the single-thread median of three host runs plus 10% (`07 D51`). The lines are constants in `crates/tools/src/main.rs` (for example `ECON_LINE_US` 392, `FULL_LINE_US` 780, `DISPATCH_LINE_US` 195).
+- **Rows.** Empty tick (p50 and p99 over 200 samples of 1,000 ticks); 20 science ships exploring; galaxy generation at Medium and Huge (median of five); the economy systems and the full tick of a 320-colony world; the trade dispatcher, steady and worst case; Medium year 150 (tick, throughput, the heaviest AI plan, the navy planner's share of a plan); the ground battle day, tactical and large-action steps, route search, flight view data, and modifier refold. Rows added since 2026-11-24 include the endgame crisis director's month (M20d), the great works at 400 works and the weather raster with 8 storms (O6b, timed 2026-11-30: 513.1 µs against 584.6 and 0.532 ms against 2.55), and the resolver's calibration matchups (`DESIGN.md` change log, 2026-11-28 to 2026-11-30).
+- **The AI-plan row** judges each empire by the median of three passes' medians and prints the slowest single plan beside it (track M, merged 2026-11-29). One pass's maximum had moved by ±20% from run to run. `tools aiplan` times each step of each empire's plan on the same world for diagnosis.
+- **Lines.** Each row has a 1× line and fails at 2×. Budget rows use the `08 §1` budget. The economy, full tick, dispatcher and year-150 rows use measured lines: the single-thread median of host runs plus a margin (`07 D51`). The lines are constants in `crates/tools/src/main.rs` (for example `ECON_LINE_US` 392, `FULL_LINE_US` 780, `DISPATCH_LINE_US` 195). Since `07 D291` (2026-11-26) the year-150 pair is set per colony: `Y150_US_PER_COLONY` 6.77 µs and `Y150_TICKS_COLONIES` 143,600 ticks × colonies a second. Since 2026-11-30 the Huge route-plan row's line scales with the route's length (200 µs × cells / 53), because `07 D305`'s Milky Way map lengthened the bench's route from 53 to 65 cells.
 - **Re-baselining.** A line is raised only by a recorded decision, when the world the row measures has grown and the cost per colony is flat (`DESIGN.md` change log, 2026-11-20). A merge whose total rose is judged per colony.
 
 **Smoke.** `tools smoke` drives the release app through its own actions: new game, year 1 at speed 5, save, relaunch, load, switch to turn-based, end a turn, and check the turn report shows. It runs natively and in headless Chrome against the gate's `dist`, and prints two throughput rows, the year at speed 5 natively and in WebAssembly (`07 D170`).
 
 **Balance.** `tools balance` runs AI-only games on the reference seeds, writes per-year CSVs and judges boxes drawn from `01 §18`, such as the First Jump by year 3 and colonies outside home by years 20 and 50; the other targets print as probes (`07 D147`). Some boxes are judged on an eight-seed mean (`DESIGN.md` change log, 2026-11-24).
+
+**Merging on a failed bench row.** Several merges since 2026-11-27 went in on a `-Bench` that exited 1 only on rows main already misses (the M9 daily tick, the planning-day row, the hull balance), each recorded by the spec session as an exception in the `DESIGN.md` change log (for example PERF-D steps 1–2 on 2026-11-27, D290c on 2026-11-30, D282 on 2026-12-01). The `07 D86` rule on smoke and balance boxes is unchanged.
+
+**Arena (`tools arena`).** Added with AS0, the first milestone of the AI strength programme, merged 2026-12-01 (`docs/25 §1`, `07 D302`, `D303`). It plays AI variants seat against seat in mirrored pairs (seeds from 1001; a held-out set from 5001) and gives a verdict by a sequential probability ratio test (SPRT). `--audit` runs the loss audit with outcome codes, in chunks joined by `--merge` so a long audit releases the host between chunks. `--noise` and `--fpr` run a noisy A/A comparison; the measured false "better" rate was 4.81% against α 5% (`00-status`, 2026-12-01). The arena is not part of the gate or of `-Bench`.
 
 **Scale runs.** `tools huge` runs Huge to year 300 (`--colonies N` holds the world at the design scale, `07 D263`). `tools bench --stress` runs the war storm on a Huge year-300 world cached on the host (`07 D262`). Both report against lines but are not part of the gate.
 
@@ -83,7 +126,7 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 ## How a result is recorded
 
-A track gates its own branch with `-Bench -Track <name>`. The spec session verifies the log, merges, and adds a line to `00-status` naming the commit, the test count, `GATE EXIT 0`, any re-blessed golden hashes, the save version, the headline bench rows and the lines of code added. Design consequences go to the `DESIGN.md` change log.
+A track gates its own branch with `-Track <name>`: a plain gate on the first free host for correctness, and a `-Bench` on ns1 when the change can move timed rows. When two tracks land close together, the merge records cite the second lander's plain gate on the combined tree with an earlier `-Bench` of the same code (the "second-lander rule" in `00-status`). The spec session verifies the log, merges, and adds a line to `00-status` naming the commit, the test count, `GATE EXIT 0`, any re-blessed golden hashes, the save version, the headline bench rows and the lines of code added. Design consequences go to the `DESIGN.md` change log.
 
 ## Not yet built or still open
 
@@ -92,11 +135,15 @@ A track gates its own branch with `-Bench -Track <name>`. The spec session verif
 - **GPU rows.** Frame times and memory by backend come from `space-sim --gpu-bench` on the host's GTX 1060 and are not enforced anywhere (`08 §1`).
 - **The stress assertion.** The 15 s stress profile is M23's; the war storm "returns false over its lines but is not in the gate" (`DESIGN.md` change log, 2026-11-19).
 - **Profilers.** `08 §5` names Tracy and puffin behind features and criterion micro-benchmarks with a 10% threshold. `crates/sim/benches/step.rs` exists; whether the profilers are wired and the threshold enforced was not checked for this page.
-- **Other tools.** `tools` also has `run`, `replay`, `soak`, `loadcheck`, `stuck`, `supply`, `fieldcost`, `pacts`, `ai` and `calibrate` subcommands. They are diagnostics outside the gate and are not described here.
+- **Other tools.** `tools` also has `run`, `replay`, `soak`, `loadcheck`, `stuck`, `supply`, `fieldcost`, `pacts`, `ai`, `calibrate`, `icons` and `sprites` subcommands, and, added since 2026-11-24, `persona` (M12c's force-multiplier probe), `cw0` and `tiers` (the combat rework's engine and tier-ladder measurements, `docs/24 §7.1`), `aiplan` (per-step AI-plan timings), `galaxy` (the generated systems as a PNG, `07 D305`) and `empire` (one empire's year). They are diagnostics outside the gate and are not described here.
+- **Gates pinned to a busy host** dropped their remote connection after about 30 minutes; the daily summary of 2026-11-30 advises `-ComputerName auto` and names a possible script fix. Whether a fix landed was not found in the sources read.
 
 ## Discrepancies noted
 
-- **Gate steps.** `CLAUDE.md` and `03 §6` list seven steps; `tools gate` runs nine (the example mod's check and shaders were added).
+- **Gate steps.** `CLAUDE.md` and `03 §6` list seven steps; `tools gate` runs ten (the example mod's check, shaders and `tools models` were added).
+- **Hosts in `CLAUDE.md`.** `CLAUDE.md` says tests and benches run on the test host; `gate-remote.ps1` sends plain gates to ns2 first since 2026-11-25.
+- **What `-Quick` runs.** The header of `gate-remote.ps1` says fmt, clippy, datacheck, nextest and det; `tools gate --quick` also runs the example mod's check, `tools shaders` and `tools models`.
+- **The two-gate cap in `host-run.ps1`.** Its header still says its marker counts toward "a gate's start and its two-gate cap"; `gate-remote.ps1` replaced that cap with one build per host on 2026-11-29.
 - **CI matrix.** `03 §8` says jobs run on "every push/PR, matrix over Linux x86-64, Windows x86-64, macOS AArch64"; `ci.yml` runs Linux alone unless started by hand.
 - **Playwright.** `03 §8` lists a Playwright smoke on the built page; in `ci.yml` it is a TODO.
 - **Web throughput in CI.** `08 §5` and `03 §8` say the wasm test measures throughput; in `ci.yml` it checks the determinism hash only. Web throughput comes from the host's smoke run.
@@ -110,9 +157,10 @@ A track gates its own branch with `-Bench -Track <name>`. The spec session verif
 - 03 Tech stack: tools crate, CI
 - 08 CPU budget: measurement
 - 02 Architecture: determinism, replay and testing
-- 07 Decisions: `D32`, `D51`, `D86`, `D107`, `D147`, `D170`, `D261`, `D262`, `D263`
-- 00 Status
-- `scripts/gate-remote.ps1`, `scripts/host-run.ps1`, `crates/tools/src/main.rs`, `crates/tools/src/smoke.rs`, `.github/workflows/ci.yml`, `nightly.yml`, `release.yml`
+- 07 Decisions: `D32`, `D51`, `D86`, `D107`, `D147`, `D170`, `D261`, `D262`, `D263`, `D291`, `D302`, `D303`, `D305`
+- 25 The AI strength programme: the arena
+- 00 Status; DESIGN tracker (change log); daily summary 2026-11-30
+- `scripts/gate-remote.ps1`, `scripts/host-run.ps1`, `Cargo.toml` (`[profile.gate]`), `crates/tools/src/main.rs`, `crates/tools/src/arena.rs`, `crates/tools/src/smoke.rs`, `.github/workflows/ci.yml`, `nightly.yml`, `release.yml`
 
 ## Related pages
 

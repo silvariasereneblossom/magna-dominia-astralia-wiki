@@ -1,8 +1,12 @@
 # Galaxy and hyperspace
 
-**Status:** built, as of 2026-11-23. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a.
+**Status:** built, as of 2026-12-02. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01).
 
 The galaxy is generated as a pure function of the seed and the settings. There are no hyperlanes: star systems sit in hyperspace, an open and dangerous medium that fleets cross from any system to any other along routes planned at departure. Its weather (storms and currents) is fixed by the seed and the month, so travel is forecast exactly but never stable. Empires build beacon corridors that the shifting currents keep bending, and later techs add warp and buildable wormholes (Hyperspace Locks). Beyond charted space, deep space grows more dangerous and more rewarding with distance.
+
+![A schematic of hyperspace: routes, storms, currents, corridors, Locks, anchors and deep space](img/hyperspace.svg)
+
+The schematic is not to scale. The rules behind each numbered item are in the sections below.
 
 ## How it works
 
@@ -15,7 +19,7 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 | Setting | Options (default bold) |
 |---|---|
 | Size | Tiny 150, Small 250, **Medium 400**, Large 700, Huge 1000 systems |
-| Shape | **Spiral-2**, Spiral-4, Elliptical, Ring, Clustered |
+| Shape | **Spiral-2**, Spiral-4, Elliptical, Ring, Clustered; a Sol start is always the Milky Way, which is not in the creator's list (`07 D305`) |
 | AI empires | 0–24, **8** on Medium |
 | Habitable density | Sparse 0.6×, **Normal 1×**, Dense 1.5× |
 | Hyperspace weather | Calm 0.5×, **Normal 1×**, Turbulent 1.5× (scales storm count and current strength) |
@@ -25,8 +29,8 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 
 ### Generation algorithm
 
-1. **Density mask** from the shape: spiral arms by a logarithmic spiral with noise; elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs.
-2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)` (45 units at Medium), until N systems. Neighbouring systems end up 45–90 units (2–4 cells) apart.
+1. **Density mask** from the shape: spiral arms by a logarithmic spiral, 0.08 + 0.06 r of an arm period wide with a 0.03 floor between arms (`07 D305`); elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs; the Milky Way for a Sol start (below).
+2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up 45–90 units (2–4 cells) apart.
 3. **Hyperspace clouds:** 6–12 cloud discs of radius 2–6 cells and 0.6–1.8 extra drag at the centre, rolled after empire placement (step 9) and moved off any home system, so no empire starts blind (`07 D46`).
 4. **Stars** by weight:
 
@@ -51,6 +55,23 @@ Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10
 9. **Empire placement:** greedy farthest-point by map distance, ties broken by the habitable count within 4 cells. The player picks "random" or a specific start quality.
 
 **Output:** systems, bodies, sectors, points of interest and the hyperspace grid with its clouds. At Medium: 400 systems, about 1,300 bodies, of which about 150 are habitable.
+
+### The galaxy's shape and Sol's place
+
+The owner asked (2026-11-30, to track U) that "the galaxy map should actually reflect the galaxy shape, and Sol starts should actually be fixed in the actual position that our solar system is in the galaxy" (`07 D305`). Track U had found that the 2- and 4-arm spirals read as a blob: their arms were wide (0.11–0.21 of a turn), the floor between arms was 0.08, and the packing filled the gaps to reach the system count. Her two calls: **"Milky Way shape"** for every Sol start, and **"Published numbers"** for that shape. Track M built it, merged 2026-11-30 (`00-status`).
+
+| Change | As built (`07 D305`) |
+|---|---|
+| Every spiral | Arm width 0.08 + 0.06 r of an arm period (was 0.11 + 0.1 r), with a 0.03 floor between arms (was 0.08): the spec session's middle setting, after a sharper one cost the year-50 expansion box. 59–64% of systems sit near an arm, against 27% before |
+| Every shape | The Poisson disc's first spacing comes from the mask's own area, `0.9 × √(area × fill / N)`, so a narrow mask packs its arms instead of spilling into the gaps. Elliptical, Ring and Clustered pack their masks tighter too |
+| The Milky Way (`Shape::MilkyWay`) | A central bar; Scutum–Centaurus and Perseus as the major arms; Sagittarius and Norma–Outer as the minor arms; the Local arm (the Orion Spur) between Sagittarius and Perseus. The arms are Reid et al. 2019's log-spiral fits, the bar is Wegg, Gerhard and Portail 2015's (half-length 5.0 kpc at 28° to the Sun–centre line), and R0 = 8.15 kpc is 0.55 of the disc. The bar and bulge pack at 0.5 of the Poisson spacing, the minor arms up to 1.5 |
+| Sol | Fixed 0.55 of the radius out, below the centre, in the Local arm (`galaxy::sol_point`). The home-eligible system nearest that point is moved onto it and taken as the first pick of empire placement; the AI homes follow farthest-first |
+
+The parameter table, its citations and the map's departures from the measurements (the major arms 1.5× wide, each arm carried 120° past its measured span except the Local arm, the 3-kpc arm left to the bar) are in `01 §2`. The shape was compared by eye with a published top-down illustration; nothing from it ships. `tools galaxy [--sol]` draws the map as a PNG. On the Sol start the player had 20 colonies outside home by year 50 against an AI median of 15, with the nearest rival 280 units away (`00-status`, 2026-11-30). Generation only: RTS and TB are the same.
+
+**Elliptical's central density** (track M, merged 2026-12-01): `galaxy::spacing` returns `1 / sqrt(max(density, 0.08))` for an Elliptical, so it is dense at the core and thins toward the rim. The spec session had noted that D305's area-based spacing still left an Elliptical filling its ellipse evenly (DESIGN open questions, 2026-11-30). No default seed uses Elliptical, so the goldens did not move (`00-status`).
+
+**The look.** How the galaxy is painted from this shape (`07 D306`, the artist's impression built in UF2b) and the dimmer stars with the shape carried by luminous dust (`07 D310`, UF2c, merged 2026-12-01) are on [Presentation and UI](Design-Presentation-and-ui).
 
 ### The hyperspace grid
 
@@ -214,13 +235,17 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 | Allied Hyperspace Locks | Read as open borders, since alliances were 1.0 at the time | 2026-11-14 | `07 D114` |
 | Hyperspace Anchor | Holds every corridor in its radius, not only its owner's | 2026-11-14 | `07 D78`, `DESIGN.md` |
 | Hyperspace Lock trade | A route shortcut for an empire's own hub pairs, as the Mass Driver's | 2026-11-23 | `07 D283` |
+| Galaxy shape for Sol starts | "Milky Way shape": a bar, two major and three minor arms with the Orion Spur, Sol fixed about 0.55 of the radius out; sharper arms for every spiral (option B, the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
+| How the Milky Way is drawn | "Published numbers": the arm and bar fits from the measurements, not traced from a picture | 2026-11-30 | `07 D305` |
+| Elliptical's falloff | Mask-scaled spacing, dense at the core | 2026-11-30 (open item); built 2026-12-01 | DESIGN open questions, `00-status` |
 
 ## Not yet built or still open
 
 - The `07 D46` call set (M8c's calls beyond the spec) is listed in `DESIGN.md` as still open for the owner's review.
 - The `01` passages that M8c converted from hops by ratio (5 route days per old hop, 2 cells per jump; listed at the end of `07 D46`) await the owner's eye.
 - `05 M8c`'s bench box (a route plan across Huge ≤ 200 µs × calibration, the monthly raster ≤ 2 ms, the full tick within 5% of M8b's) is unchecked: the full tick was 15–17% over M8b's, carried to P1.
-- No AI builds Hyperspace Locks yet; the AI's megastructure advisor is M19c (`07 D283`).
+- AI Hyperspace Locks: the AI orders great works through T2's `ai::works` advisor, which M19c took as its own (2026-11-23, `07 D283`); the sources read do not say whether that advisor ever picks a Hyperspace Lock.
+- **Elliptical homes on the rim.** With the falloff merged, home placement is unchanged: on Small seed 1 the player's home landed at r 0.88 among the sparse rim stragglers. Left as an open tweak for track M after `07 D282`: raise the 0.08 floor to about 0.15, or prefer homes inside r 0.7 on an Elliptical (DESIGN autonomous row of 2026-12-01; `docs/daily/2026-12-01.md`).
 - Storm suppression in the third age and storm-forecast techs are listed in the tech tree rework as future hooks (`07 D278`).
 
 ## Discrepancies noted
@@ -233,9 +258,11 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - 01 §2 Galaxy generation
 - 01 §2.1 Hyperspace
 - 01 §10.2 Movement and logistics
-- 07 Decisions: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D283
+- 07 Decisions: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D283, D305, D306, D310
 - 05 Milestones: M8c, S1, M19
-- 00 Status (M8c verification; M19a merge, 2026-11-23)
+- 00 Status (M8c verification; M19a merge, 2026-11-23; D305 merge, 2026-11-30; Elliptical falloff merge, 2026-12-01)
+- Research: game feel and UI (2026-11-29) §7 (track U's findings on the spiral shapes)
+- Daily summaries, 2026-11-30 and 2026-12-01
 - 13 Ships, fleets, megastructures (Hyperspace Anchor, Beacon Spire)
 - DESIGN.md (pillars "Galaxy and hyperspace" and "Deep space"; open questions)
 
@@ -253,3 +280,4 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - [progression.md](Design-Progression)
 - [events-and-crises.md](Design-Events-and-crises)
 - [architecture-and-performance.md](Design-Architecture-and-performance)
+- [presentation-and-ui.md](Design-Presentation-and-ui)

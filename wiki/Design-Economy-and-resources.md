@@ -1,8 +1,74 @@
 # Economy and resources
 
-**Status:** built, as of 2026-11-23. The resource model shipped in E1 (merged 2026-11-14, save v20); the governor and AI economic governance in M9, the economy balance pass and the later balance rulings (`07 D100`–`D109`, `D162`, `D237`, `D264`, `D273`, `D274`).
+**Status:** built, as of 2026-12-02. The resource model shipped in E1 (merged 2026-11-14, save v20); the governor and AI economic governance in M9, the economy balance pass and the later balance rulings (`07 D100`–`D109`, `D162`, `D237`, `D264`, `D273`, `D274`); piracy at scale (`07 D291`, merged 2026-11-26), gas as a limit on navies (`07 D299`, merged 2026-11-29 and 2026-11-30) and job priorities (`07 D307`, merged 2026-12-01). The economy AI of `07 D308` (2026-12-01) is designed and not built.
 
 The economy is the game's spine (`SPEC.md` pillar 1). Every colony and starbase is a market holding physical commodities with stock, production, demand and a price; goods are always somewhere, never "in the empire". On top of the markets sits an empire ledger of non-physical numbers (credits, influence, unity, research, administrative capacity). Seventeen commodities form a production chain from raw ore, gas, food and energy up to components, machine tools, charged cells and four fuel tiers, and energy is itself a physical commodity that backs the currency. The player sees alloys on one world at a given price, a shipment arriving in three days, and a shortage stalling a shipyard elsewhere; the governor and the AI read the same markets to decide what to build.
+
+```mermaid
+flowchart LR
+    subgraph RAW["Raw: mined, grown or generated"]
+        FOOD["Food"]
+        ORE["Minerals"]
+        RORE["Rare ore"]
+        GAS["Volatiles"]
+        EXO["Exotic matter"]
+        EN["Energy"]
+    end
+    subgraph MADE["Manufactured"]
+        RM["Rare metals"]
+        AL["Alloys"]
+        CO["Components"]
+        MT["Machine tools"]
+        CG["Consumer goods"]
+        LX["Luxuries"]
+        BA["Batteries"]
+        CE["Charged cells"]
+        CF["Crude fuel"]
+        RF["Refined fuel"]
+        XF["Exotic fuel"]
+    end
+    subgraph USE["Where it goes"]
+        POPS["Pops: baskets and services"]
+        BUILD["Construction, ships, great works"]
+        FLEET["Fleets: fuel and upkeep"]
+        CR["Credits: energy backs the currency"]
+    end
+    ORE --> RM
+    RORE --> RM
+    ORE --> AL
+    RM --> AL
+    EN --> AL
+    AL --> CO
+    RM --> CO
+    AL --> MT
+    EN --> MT
+    ORE --> CG
+    EN --> CG
+    CG --> LX
+    RM --> LX
+    AL --> BA
+    RM --> BA
+    BA --> CE
+    EN --> CE
+    GAS --> CF
+    GAS --> RF
+    EN --> RF
+    EXO --> XF
+    EN --> XF
+    FOOD --> POPS
+    CG --> POPS
+    LX --> POPS
+    AL --> BUILD
+    CO --> BUILD
+    MT --> BUILD
+    CF --> FLEET
+    RF --> FLEET
+    XF --> FLEET
+    CE --> FLEET
+    EN --> CR
+```
+
+The diagram shows which goods feed which, from the job recipes in `data/content/jobs.json`; the quantities are in the tables below. Every arrow is a physical flow: the goods sit in a market's stock and move between markets only as shipments. Energy moves between systems only as charged cells.
 
 ## How it works
 
@@ -120,6 +186,17 @@ Four tiers in MVP (`07 D73` option A; numbers `docs/14 §4`, `01 §10.2`). Each 
 
 The tank holds units by tier and burns the preferred tier first, then down, then up; the effects follow the tier burning. Docked, a fleet refuels with its preferred tier from the market, falling back down. Fuel is a bottleneck by design: a large mid- or late-game navy needs either a strong refinery chain (volatiles plus energy) or a large energy surplus charged into cells (the owner's design note, `07 D73`). Fleet movement and supply are on [Ships and fleets](Design-Ships-and-fleets).
 
+### Gas as a limit on navies
+
+D290 merged with fuel never binding: the median Era IV empire fielded 89 capitals (12–304), held back by credits and components. The owner had said "gas should be a limiter on fleet size as well", and on 2026-11-28 she chose both of the ways offered (`07 D299`):
+
+- **A moderate upkeep tightening:** refinery and synthesizer output and capital fuel upkeep retuned so that about the top third of empires' navies meet their gas supply by Era IV. Gas giants become worth fighting over.
+- **Operational burn**, as in Starsector: moving through hyperspace, jumping and fighting burn fuel on top of upkeep, so gas also limits how far and how long a large navy can project. The AI plans fuel for its war targets and patrols. The persona's fleet burns fuel the same way.
+
+**As built (D290b, track C, merged 2026-11-29, save v53):** capital fuel upkeep 2.5 and super-capital 5.5; departures, emergency jumps and battle days burn fuel; one-way reach is capped at one tank; refiner output ×1.5. The AI sizes refiners to fleet need, chains gas, ships fuel to docking markets and refuses warships "short of fuel". The census on the merged tree: the top third of empires bind at year 125 and the middle third at year 200, refusals start from year 175, and Era IV capitals sit at a median of 141 at year 200 and 156 at year 275 (`00-status`).
+
+**D290c (track C, merged 2026-11-30):** an empire whose markets make no fuel is not refused a warship for its fuel while its navy's power is under `navy.defence` 0.5 of its threat floor (0.6× the strongest foreign fleet near home). Such an empire, with the Fuel Synthesizer unknown, buys the fuel where its yard draws it (`07 D299`, "D290c as built"). Both modes behave the same; it is AI planning only.
+
 ### Daily market resolution
 
 Every market resolves every tick in this order (`01 §7.5`, `02 §3.4`): **production → trade dispatch → arrivals and allocation → prices**. Construction draws its materials in the separate daily `construction` system. Daily quantities are the per-30-day rates divided by 30.
@@ -189,7 +266,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 - **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, fleet readiness falls 5 per 30 days, and after 180 consecutive days the Recession situation starts. The owner kept the −25% rule (DESIGN change log, 2026-11-17).
 - **Taxation, private wealth and vitality** (`07 D28`): tax rates Low 0.10, Standard 0.25, High 0.40, Punitive 0.60 with a one-year lock; vitality drifts toward `clamp(1 + (fairTax − taxRate), 0.5, 1.2)` with a half-life of about 3 years and multiplies every job output. Gross commerce `G = 4 × trade value` is collected at the hub (see [Trade and logistics](Design-Trade-and-logistics)). The full rules are on [Pops and society](Design-Pops-and-society).
 - **Influence:** +3 base, +0.5 per administrator, +0.5 per rivalry (max 2); spent on claims, edicts, reforms, diplomacy and hub designation; hard cap 1,000.
-- **Unity:** from bureaucrats, administrators, entertainers and monuments; spent on traditions and ascension perks.
+- **Unity:** from bureaucrats, administrators, entertainers and monuments; spent on institutions (traditions until `07 D282`'s I1, merged 2026-12-01) and ascension perks.
 - **Research:** per field, from researchers, the capital bonus, research stations and events.
 - **Administrative capacity:** base 30 plus bureaucrats, offices and tech. `sprawl = colonies × 2 + systems × 0.5 + pops × 0.1 + districts × 0.2`. Each 1% of sprawl over the cap adds 1% to tech and tradition costs and 0.5% to all upkeep.
 - **Civil upkeep** (`07 D273`, the owner's call of 2026-11-21, built): each day an empire pays `pops × u(n) ÷ 30` credits, where `u(n) = popUpkeep × max(0, n − colonyFree) × empire.popUpkeep`, with `popUpkeep` 0.01 credits a pop a month, `colonyFree` 10, and `n` the planetary colony count (starbases aside). It is booked on the sprawl row and not surcharged by sprawl. Wide costs more than tall. The founding gate that goes with it is on [Colonies and surfaces](Design-Colonies-and-surfaces); the statecraft techs, the Ringworld, the Matrioshka Brain, the `centralizer` ruler trait and the persona's administration skills reduce both.
@@ -206,6 +283,26 @@ Any market trades credits for goods with an off-map spot market at the local pri
 - **Draw order.** Manufacturing holds back each market's next daily construction draw, so builds rank ahead of job inputs; builds draw in a daily rotation, and a build stalled on a missing commodity yields its slot (`07 D57`).
 - **Bills carry credits** where content says so (`07 D102`): the mining district costs 10 alloys and 100 credits, since a mine billed in the ore it makes deadlocked ore-short markets.
 - **Stuck builds are cancelled** (`07 D264`): a district, building, ship or upgrade that has started drawing and made no progress for over 360 days (`budget.cancelAfter`) is cancelled by the AI for its own builds, and by the governor for the builds it ordered. The slot and hex are freed and nothing drawn is refunded (no cancel refund exists). The player's own orders are never cancelled.
+
+### Deliveries to great works and piracy at scale (P-DELIV)
+
+On 300-year runs, 30–51% of ordered builds waited over a year for stock. Every waiting great work's starbase market held none of what it waited for, while a maker elsewhere in the empire sat full on a direct route of 13–60 days. The cause was piracy saturating as the economy grew: a region's exposure grew without limit while security was capped near 1.6, so every cross-system route to a waiting market landed under half its cargo (`landFloor` 0.5) and the dispatcher refused it (`07 D291`).
+
+The owner's calls (2026-11-26, `07 D291`): option C plus the AI's response; a flatter starbase security curve (the spec session set `0.252 × size^1.2`); the best beacon in a region counts (Beacon Spire 0.5, Hyperspace Anchor 1.0). Built by track P and merged 2026-11-26:
+
+- starbase security 0.25 / 0.58 / 0.94 / 1.32 / 1.72 / 2.15 / 2.59 / 3.06 for sizes 1–8 (`starbases.json`); a size-8 hub alone holds about 510 units a month;
+- `economy.json` `lossMul` from 0.05 to 0.02 (cargo lost a day per level of piracy);
+- the AI, on its planning day, upgrades a hub starbase in a region at piracy 0.6 or more toward the top size first, and ranks a beacon first among the great works after the Kardashev gate while any of its starbases sits in such a region.
+
+Measured over eight seeds × 300 years: builds waiting over a year fell from a median of 45.8% to about 5.5–6.5%; unmet demand went from a miss on all eight seeds (median 17.4%) to holding on all eight (median 8.8%); colonies outside home at year 100 rose from 16 to 23.5 (`07 D291`, `00-status`). The cost was CPU: the owner set new lines (the Medium year-150 tick about 6.5 µs a colony, wasm 228 ticks/s), and PERF-D won part of it back. The piracy rules are on [Trade and logistics](Design-Trade-and-logistics).
+
+### Job priorities
+
+Players set which jobs fill first, at four levels (off, low, normal, high), empire-wide with per-colony overrides, through `SetJobPriority` (`07 D307`, the owner's call of 2026-11-30; sim side merged 2026-12-01, save v56; controls merged 2026-12-01); every AI job keeps the content default. The rules are on [Pops and society](Design-Pops-and-society).
+
+### The economy AI (planned)
+
+The economy AI is designed and not built (`07 D308`, the owner's direction of 2026-12-01). She asked for an AI that balances energy construction, materials and goods production and trade, and tunes job priorities ahead of projected shortages with a cheap predictive calculation. The spec session's reading: a forecast of every commodity's net flow over 6–12 months, once per AI plan, from totals the economy already keeps; three levers driven by it (job priorities through `07 D307`'s command, construction weighted by projected deficits, and trade with a cash reserve sized from the forecast); hysteresis, a cap on priority commands per plan, and reason codes. Its acceptance is an arena win against the current AI, the 8-seed balance with Type II back inside its window, and the AI-plan row inside its tripwire. Track P builds it after K-pace (the Type II regression), as AS5's economy part. Details are on [AI and victory](Design-Ai-and-victory).
 
 ### Governance: the colony governor
 
@@ -266,6 +363,10 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 | Producers fill first | Rare-metal producers and the battery maker ahead of their consumers in the job order; `datacheck` enforces it | 2026-11-20 | `07 D266` |
 | Empire size | A founding gate that steepens with colonies, and civil upkeep per pop rising with colony count; `colonyStep` shipped at 16. The owner declined a harsher sprawl cost (`D242`) | 2026-11-21 | `07 D273` |
 | Supply resilience | Food resilience weighs AI site choice and vetoes farmless unreachable sites; a food buffer as the backstop for every empire | 2026-11-21 | `07 D274` |
+| Piracy at scale | Option C (a starbase curve, beacons, `lossMul` 0.02) plus the AI's response; the flatter curve; the best beacon in a region counts | 2026-11-26 | `07 D291` |
+| Gas limits navies | A moderate upkeep tightening and operational burn, both | 2026-11-28 | `07 D299` |
+| Job priorities | Player-set priorities per job, four levels; the AI keeps the defaults until `D308` | 2026-11-30; amended 2026-12-01 | `07 D307` |
+| The economy AI | A forecast once per AI plan driving job priorities, construction and trade | 2026-12-01 | `07 D308` |
 
 ## Not yet built or still open
 
@@ -278,6 +379,9 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **A per-colony tax override** is listed for 1.0 (`01 §7.9`).
 - **Difficulty extras:** Grand Admiral's free hub and full map are not built (`07 D55`).
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
+- **The economy AI** (`07 D308`) is not built; it waits for track P's K-pace, which as of 2026-12-01 was blocked on the AI-plan bench row (`docs/daily/2026-12-01.md`).
+- **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
+- **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
 ## Discrepancies noted
 
@@ -303,7 +407,9 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - 01 §17 Automation defaults
 - 01 §18 Default numbers and targets
 - 05 Milestones (E1, M9, the 1.0 table)
-- 07 Decisions: `D4`, `D28`, `D33`, `D39`, `D55`, `D57`, `D58`, `D73`, `D100`–`D108`, `D162`, `D194`, `D195`, `D237`, `D242`, `D264`, `D266`, `D273`, `D274`, `D284`
+- 07 Decisions: `D4`, `D28`, `D33`, `D39`, `D55`, `D57`, `D58`, `D73`, `D100`–`D108`, `D162`, `D194`, `D195`, `D237`, `D242`, `D264`, `D266`, `D273`, `D274`, `D284`, `D290`, `D291`, `D299`, `D300`, `D307`, `D308`, `D313`
+- 00-status.md (merge records for D291, D290b, D290c, D307)
+- Daily summary, 2026-12-01
 - 14 The resource model
 - DESIGN.md (pillars, open questions, change log)
 - Research: supply diagnosis (2026-11-16)

@@ -1,25 +1,25 @@
 # Presentation and UI
 
-**Status:** built for the current look (G1–G4 and M14's UI pass); designed for the immersive presentation pass (`07 D231`, milestones R1–R4, U1–U2, A1, not placed), as of 2026-11-23.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
-The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The built look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom; that pass is scoped and comes after the MVP.
+The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
 ## How it works
 
 ### Renderer and backend
 
 - **Shell.** `eframe` provides the window, input, graphics context and frame loop on native and web (`02 §11.1`).
-- **Backend.** `glow` (OpenGL 3.3 / WebGL2), chosen by the M0 measurement: 76 MB resident and a 0.30 s cold start, against 165–215 MB and 0.78–1.26 s for `wgpu`, which also failed the idle test (`03 §3`). The `wgpu` implementation was removed on 2026-11-02 at the owner's call (`02 §11.1`).
+- **Backend.** `wgpu` through `egui-wgpu`, with a WebGL2 fallback, since R1 (track U, merged 2026-11-28): HDR targets, bloom and tone mapping, PBR glTF meshes, instancing and a 3D camera. R1 matched the `glow` look within 1.3/255 mean pixel difference apart from bloom; GPU frames at 1440p on the GTX 1060 measured 0.72–2.04 ms; the shell uses a 117 MB working set and starts in 0.77–0.80 s (the line raised to ≤ 128 MB); +1,533 Rust lines, and 675 lines of WGSL against 451 of GLSL (`00-status`, 2026-11-28). Before R1 the backend was `glow` (OpenGL 3.3 / WebGL2), chosen by the M0 measurement: 76 MB resident and a 0.30 s cold start, against 165–215 MB and 0.78–1.26 s for `wgpu`, which also failed the idle test then (`03 §3`); the owner reversed that choice for the presentation pass (`07 D231` #4).
 - **The `Backend` trait** in `render` began with six calls (`upload_instances`, `draw_layer`, `upload_texture`, `set_viewport`, `begin`, `end`). G1 added `bake_background` (`07 D42`) and G3 added `bake_planet` (`07 D83`), so a backend is still one file.
 - **WebGL2 limits.** All pipelines use only vertex and instance buffers, uniforms of 16 KiB or less and textures, the intersection of OpenGL 3.3 and WebGL2 (`02 §11.2`, `10 §5`).
 - **Repaint on demand.** The UI requests a frame when a new snapshot arrives, on input, and during animations; otherwise no frames are produced. A paused game with no pointer movement renders nothing (`02 §11.1`), proved by `app::frames` (`00-status`, G1).
-- **Shaders.** The GLSL sources live in `crates/render/src/shaders`; `tools shaders` validates them for `#version 330 core` and `300 es` in the gate, printing a notice and passing where the validator is missing (the host) (`07 D42`).
+- **Shaders.** Under G1 the GLSL sources lived in `crates/render/src/shaders` and `tools shaders` validated them for `#version 330 core` and `300 es` (`07 D42`). Since R1 the shaders are WGSL (for example `map.wgsl`, `docs/23 §8`); the sources read do not say how the gate validates them.
 
 ### Graphics by element
 
 | Element | As built | Source |
 |---|---|---|
-| Galaxy background | fBm nebula and star field baked once per galaxy on the GPU into a tileable texture; parallax 0.3 px per world unit of camera travel; every look parameter a field of `Bake` | `07 D42` |
+| Galaxy background | G1: fBm nebula and star field baked once per galaxy on the GPU into a tileable texture; parallax 0.3 px per world unit of camera travel. Since UF2b (2026-12-01) the galaxy layer also draws a painted galaxy baked once per world from the systems' own density (see "The galaxy's look" below) | `07 D42`, `D306` |
 | Stars | Star shader: limb-darkened disc, glow and corona by spectral colour, additive. Glow size `30 + 26 × (blue − ½ red)` pixels, clamped 24–56, ×1.3 for home systems; a colour under 0.5 luminance draws a black disc with a bright ring (the black hole); the corona turns only on High | `07 D42` |
 | Territory | The centroid dual of a Delaunay triangulation over the systems plus unowned fill points; borders drawn from an edge distance in the fragment shader; re-meshed only when a claim the player sees changes | `07 D42` |
 | Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines | `02 §11.2` |
@@ -32,7 +32,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Motion | Hyperspace storms blend toward next month by the month's fraction; corridors shimmer; fleets trail six days of route in hyperspace and the last quarter of an in-system leg; a jump in or out gets a 1.6 s glint | `07 D87` |
 | Battles | Instanced ships, shots, beams, impacts and particles on a second backend path (C1) | `00-status` (C1) |
 
-**No post-processing** in the built look: glow is drawn into the sprites and the star shader with additive blending, so there is no bloom pass and no off-screen framebuffer (`07 D37`, `10 §2`).
+**Post-processing.** The G1–G4 look had none: glow was drawn into the sprites and the star shader with additive blending, with no bloom pass and no off-screen framebuffer (`07 D37`, `10 §2`). R1 added HDR targets, bloom and tone mapping (`00-status`, 2026-11-28), as `07 D231` #5 decided.
 
 **Presets.** Low, Standard and High (`10 §2`, `00-status` G1). The animation clock advances at 30 frames a second only while the map shows and the game runs. High animates throughout (corona, corridor shimmer); Standard animates only while something moves; Low never animates (`07 D87`).
 
@@ -65,7 +65,7 @@ Web GPU rows are not measured (`08 §1`).
 ### The egui UI
 
 - **Architecture.** One `UiStore` holds the latest `SimView`, selection, open screens, pending turn-based commands and per-panel caches keyed by snapshot version, so a frame with an unchanged snapshot touches no sim data. Large tables use `egui_extras::TableBuilder` with uniform-height rows, which skips rows off screen. Tooltips are one overlay fed by the query channel. Screens are tabs in a left rail with the map underneath (`02 §11.5`).
-- **Theme.** egui theme through tokens, with Chakra Petch (OFL) as the display face (G1, `00-status`). The tokens gained a spacing scale (2, 4, 8, 16), icon sizes (14, 18, 24) and two commodity tints (`07 D182`).
+- **Theme.** egui theme through tokens, with Chakra Petch (OFL) as the display face (G1, `00-status`). The tokens gained a spacing scale (2, 4, 8, 16), icon sizes (14, 18, 24) and two commodity tints (`07 D182`). U1 added the Astrolabe tokens and Cinzel for Latin marks; UF1 made IBM Plex Sans the interface face, with tabular digits (`docs/23 §2`, `§8`).
 - **Icons.** One atlas rasterised by `resvg` at start: 15 game-icons.net glyphs (CC BY 3.0, credited) and 26 generated CC0 glyphs (9 for panels and the HUD, 17 for the commodities), 41 in all (`07 D180`). Each commodity names its glyph in `commodities.json` (`icon`), so mods name one too (`07 D181`).
 - **Interaction rules.** Every number has a tooltip with its modifier-stack breakdown; every list is sortable and filterable; keyboard: space pauses or ends the turn, 1–5 set speed, F-keys open screens, Esc closes (`01 §16`). Keys are rebindable on the settings screen and saved with the settings (`07 D154`).
 - **Notices** (load, save, import) show as 6-second toasts wrapped to the window (`07 D106`). The top bar's buttons wrap to a row of their own at narrow widths (`07 D109`). Empty states were added in M14's UI pass (`07 D153`). An action that cannot be taken is greyed out with the reason (`docs/release/0.1.0-notes.md`).
@@ -99,7 +99,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
 | Game end | scoreboard and victories | M14 |
 
-### The immersive presentation pass (designed)
+### The immersive presentation pass (`07 D231`, partly superseded)
 
 The owner's request (2026-11-16): something more immersive, similar to the reference games, spending performance gains on higher-quality, more release-like UX/UI with a strong sci-fi feel (`18`). Her calls (`07 D231`, `18 §0`):
 
@@ -123,19 +123,125 @@ The owner's request (2026-11-16): something more immersive, similar to the refer
 
 The "command deck" language (`18 §3.5`): dark, slightly translucent glass panels over a blurred backdrop, thin luminous edges and cut corners, two accent colours per empire, panels sliding in under 150 ms, numbers that tick when they change. Readability stays first: UI scale, text size and colour-blind palettes stay, and the 1.0 accessibility pass keeps its place. The proposal drops the 3 MB web budget for a first download of ≤ 25 MB plus streamed HD packs; native ships everything (`18 §3.4`).
 
-**Proposed milestones** (`18 §4`; placement is the spec session's):
+`docs/18 §4` proposed seven milestones (R1–R4, U1, U2, A1) for after the MVP. On 2026-11-28 `07 D296` replaced that order and timing with track U's (below): call 13 ("finish the MVP, then the presentation pass") is reversed, and call 7 (portraits rendered offline from busts) and `docs/18`'s R4 are superseded by the live 3D character creator (CC). The other calls stand (`docs/23 §1`). Nothing in the pass changes the simulation's determinism or CPU budgets, apart from two small sim pieces named in `docs/23` (the persona's in-system position and the AI's reason codes) (`docs/23` intro).
+
+### Track U: the UI/UX pass (`07 D296`)
+
+On 2026-11-28 the owner moved the UI/UX pass ahead of the MVP, building on the engine findings of `docs/22`. She gave six goals: a sleek, thematic look with an elegant flourish; "easy to learn, hard to master"; Starsector's hyperspace-to-real-space flow with fleets to interact with; seamless switching between the individual, faction, fleet, colony and empire layers; 3D that shows the player's choices; and a strong character creator (`docs/23` intro). Her four calls, each as recommended (`07 D296`, `docs/23 §0`):
+
+| # | Call | The owner's answer |
+|---|---|---|
+| U-1 | Timing | A new track U starts at once in its own worktree beside tracks P, M and C (reverses `D231` #13) |
+| U-2 | Real space | The flight view continues inside a system: the persona's fleet flies among 3D bodies and stations; other fleets are drawn at deterministic positions and are hailed, docked with, followed, attacked, scanned and salvaged through commands; only the persona's fleet gets an in-system position |
+| U-3 | Character creator | One live, rigged 3D persona per body plan, serving the creator, live portraits, generated characters and GR3's ground heroes (supersedes `D231` #7 and `docs/18` R4) |
+| U-4 | Flourish | Astrolabe over the command deck: engraved graduated rules, ring dials, one gilt accent that never carries status, Latin section marks over plain titles, Cinzel for marks only, orrery transitions with *Reduced motion* |
+
+The spec session's designs for learnability (`docs/23 §3`), the layers (`§5`) and visible choices (`§6`) are built as written unless the owner overturns them (`07 D296`).
+
+**The Astrolabe look** (`docs/23 §2`). The command deck gives the base: dark translucent glass, luminous edges, cut corners. The Astrolabe adds engraved rules with graduation ticks, ring dials for progress and stockpiles (linear bars stay in dense tables), and one warm gilt accent spent on titles, the selected item's frame, milestones, great works and the layer ring. Status stays on the Okabe–Ito palette with sign and icon redundancy. Each room has a small Latin mark above its plain title (*Imperium* over Empire, *Classis* over Fleet); the plain title is the larger one. Layer switches turn concentric rings into alignment in ≤ 300 ms, then stop; *Reduced motion* replaces them with a 100 ms fade. Species skins vary the engraving, the gilt's hue and the corner cut, never positions, sizes, type, status colours or icon shapes, and `datacheck` checks each skin's contrast.
+
+**Three depths on every surface** (`docs/23 §3.1`):
+
+| Depth | What it shows |
+|---|---|
+| Glance | one number, a status colour and icon, a ring dial (the default) |
+| Detail | the modifier-stack breakdown, nested tooltips that can be pinned, codex links (on hover or with Alt) |
+| Mastery | the dense table, the planner, overrides and automation rules (one click) |
+
+The game remembers the depth each panel was left at. Every AI decision and event will answer "why?" through reason codes in the monthly AI plan, readable through a *Why?* link (`docs/23 §3.2`). Learning in play will come from an advisor (`advisor.json`), a codex, a command palette (Ctrl+K), automation the player can take over, previews before commit, and a guided first hour (U3) (`docs/23 §3.3`).
+
+**Hyperspace to real space** (designed, milestone RS, not built as of 2026-12-02; `docs/23 §4`). The flight view will continue from hyperspace into the system: a skippable emergence of ≤ 1.5 s with no loading screen, then the system in 3D at a compressed scale, flown with F1's controls, and a departure back into hyperspace. Other fleets will be placed by a pure function `realspace::pos(seed, fleet id, day, anchor)`, evaluated only for fleets in the persona's system; the sim never moves them in space. Ambient freighters will be drawn from real shipments in the market's inbound ring. The persona's fleet will get a saved in-system position set by a `PilotTo` command (save version up). Interactions (hail, dock, follow, attack, scan, salvage, visit) will all be commands, the same in RTS, TB and replays.
+
+**Layers as lenses on one world** (`docs/23 §5`). Five layers (Individual, Fleet, Colony, Faction, Empire) each choose a HUD room and a camera target on one continuous camera; the world never swaps out. A five-segment astrolabe ring sits at the top left, with keys F1–F5 natively and 6–0 on the web (rebindable); `Esc` goes up a layer. The selection carries between layers, and each layer keeps its last screen, filters and depth. R2 built the ring and the carried selection over the existing screens on 2026-11-29; the Faction layer uses Leaders and Diplomacy until U2 builds a politics room (`docs/23 §5`).
+
+**The character creator** (designed, milestone CC, not built as of 2026-12-02; `docs/23 §7`). One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
+
+**Track U's milestone order** (`docs/23 §8`, ≈ 16.5k lines plus assets): A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3. UF was placed after R2 by `07 D304`. `docs/22`'s ground milestones GR0–GR3 follow R2 in the queue, with GR3 after CC so the ground heroes reuse the creator's rig (see [Ground exploration in 3D](Design-Ground-exploration)).
 
 | # | Milestone | Contents | Est. LOC |
 |---|---|---|---|
-| R1 | Renderer foundation | `wgpu` backend behind the trait, WebGL2 fallback, 3D camera, glTF, PBR, instancing, HDR, bloom, tone mapping, new GPU rows | ≈ 2.5k |
-| R2 | 2.5D galaxy and system | tilt and orbit camera, seamless zoom galaxy to system to planet, nebula and hyperspace layers, 3D planets with clouds, scattering and lights | ≈ 2.0k |
-| R3 | Ship models | Blender → glTF pipeline per lineage and species set, LODs, engine and weapon effects, battles in 3D with the tactical camera | ≈ 1.5k + assets |
-| R4 | Portraits and the creator | animated portrait loops from 3D busts, the persona composed from parts, gear shown | ≈ 1.0k + assets |
-| U1 | UI design system | skin layer, tokens, type, motion, sounds, species skins as data | ≈ 1.5k |
-| U2 | Screen-by-screen pass | every screen in the new language, captain's and state consoles, notification rail, dense tables | ≈ 2.0k |
-| A1 | Asset pipeline and environment | the 3D modelling environment of `18 §5` | ≈ 0.5k (scripts) |
+| A1 | Asset pipeline | Blender scripts on the host, glTF export, model checks | ≈ 0.5k (scripts) |
+| R1 | Renderer foundation | `wgpu` behind the `Backend` trait, WebGL2 fallback, 3D camera, glTF, PBR, instancing, HDR, bloom, tone mapping | ≈ 2.5k |
+| U1 | Design system and the Astrolabe | skin layer, tokens, Cinzel marks, ring dials, engraved rules, orrery transitions, species skins | ≈ 1.7k |
+| R2 | 2.5D galaxy, system and the layers | tilt and orbit camera, seamless zoom, nebula and hyperspace layers, 3D planets, the layer ring | ≈ 2.4k |
+| UF | Game feel | UF1–UF5 (below) | UF1 ≈ 0.5k, UF2 ≈ 0.9k, UF3 ≈ 0.8k |
+| UL | Learnability | the depths, pinnable tooltips, codex links, command palette, advisor, *Why?* links | ≈ 1.0k |
+| RS | Real space | emergence and departure, in-system flight, `realspace::pos`, `PilotTo`, sightings, interactions, ambient freighters | ≈ 1.8k + 0.4k sim |
+| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states | ≈ 1.8k (+ assets) |
+| CC | The character creator | `docs/23 §7`, the heraldry creator, generated characters | ≈ 2.2k (+ assets) |
+| U2 | Screen-by-screen pass | every screen in the new language, the consoles, the signal rail, dense tables | ≈ 2.0k |
+| U3 | The guided first hour | a scenario and goal ladder | ≈ 0.6k (+ content) |
 
-Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`18 §4`). Nothing in the pass changes the simulation, its determinism or its CPU budgets (`18`).
+### Game feel: "imagery and material over ornament" (`07 D304`)
+
+On 2026-11-29 the owner told track U that the UI "still looks more like an executable/program than a game", and set the direction "imagery and material over ornament". Track U's diagnosis and plan are in `docs/research/2026-11-29-game-feel-ui.md`. It proposed milestone UF, which builds the kit that U2 later applies to every screen (`07 D304`):
+
+| Part | Contents | Status as of 2026-12-02 |
+|---|---|---|
+| UF1 | developer readouts behind an F12 overlay; file commands behind an Esc pause menu; IBM Plex bundled; large numerals in the top bar; the rail with full names; a main menu staged over the galaxy | built, merged 2026-11-30 |
+| UF2 | the project's own widgets and panel material; consoles as windows of the material | built, merged 2026-11-30 |
+| UF2b | the galaxy as an artist's impression (`07 D306`) | built, merged 2026-12-01 |
+| UF2c | dimmer stars and luminous dust (`07 D310`) | built, merged 2026-12-01 |
+| UF3 | a live 3D hero on every console, the outliner as cards (`07 D309`) | built, merged 2026-12-01 |
+| UF4 | Blender-rendered backdrops and illustrated event windows | not built |
+| UF5 | a UI sound kit | not built |
+
+The owner's answers relayed by track U: "Yes, download Plex" (IBM Plex Sans Regular, Medium and Condensed Regular, OFL); "Yep" to more game-icons.net glyphs (CC BY 3.0, credited) fetched as UF needs them; UF4's pictures are Blender renders on the host, with commissioned art later (2026-11-30, `07 D304`).
+
+### The galaxy's look (`07 D306`, `D310`)
+
+**An artist's impression** (`07 D306`, 2026-11-30). The owner asked for "an artistic impression of the Milky Way (and other galaxies) in the UI", with a reference image used as a mood reference only (its source and licence are unknown, so nothing from it ships). The galaxy layer's background becomes a painted galaxy that must match where the systems actually are, so it is rendered, not a fixed picture: a warm cream-to-gold bulge and bar, blue-white arms, darker dust lanes on each arm's inner edge, pink star-forming knots and bright field stars, with each galaxy shape getting its own impression. Track U amended the method: `ui` and `render` cannot reach `sim::galaxy`, so the bake reads density from the system positions the view already has, at two scales (`07 D306`).
+
+**As built in UF2b** (merged 2026-12-01; `docs/23 §8`). `render::galaxy::painting` bakes a 512² picture once per world from the systems' positions, never again during play. The fine scale is 1.3 × the median nearest-neighbour distance and the broad scale 3 × that. The painting lies flat on the galactic plane under the systems and lanes, tilts with the camera, dims under the trade layer, and stays out of the system view. Boxed down to 128², it also sits behind each console under a veil. Cost on the host's GTX 1060: Huge map frame 0.913 ms p50 at 1080p against 0.753 without it, 1.3 MB more texture memory. The follow-ups (merged 2026-12-01) shrank and dimmed stars where they crowd at galaxy zoom, and veil the painting toward a generic disc outside the systems the player knows, re-veiled on the CPU only when the known count changes.
+
+**Dimmer stars, luminous dust** (`07 D310`, 2026-12-01). The owner: "the stars in the galaxy view need to be less bright and the shape of the galaxy needs to be more defined by the luminous space dust." Of three options she chose A (20:55 ET): zoomed out, the stars shrink to faint points and the painting brightens, so the bulge, arms and dust lanes carry the shape; zoomed in, the stars return to their old brightness. UF2c built it (merged 2026-12-01): once a star's neighbours sit under 40 px apart on screen, it fades toward a third of its size and 0.4 of its light, fully reached at 6 px; the painting bakes at a flat 1.6× gain with its colour cap raised from 0.65 to 1.0. Huge map frame on the GTX 1060: 0.865 / 1.302 / 2.854 ms at 1080p / 1440p / 4K, against 0.906 / 1.321 / 3.035 before (`docs/23 §8`, `00-status`).
+
+### UF3's layout (`07 D309`)
+
+The owner took the recommended option on each of three layout calls on 2026-12-01 (`07 D309`):
+
+1. A console's hero sits **top right**, the text flowing beside it.
+2. The outliner's cards are **compact (56 px)**: a planet thumbnail, the name, a subtitle in the owner's colour, a pops badge and three icon-and-number stats.
+3. The **round time control replaces** the top bar's speed buttons, which go in U2c. TB shows End Turn with the turn number; RTS shows pause and speed pips.
+
+UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turning (Empire), the same world ringed in gilt (Markets), the home star (Research), the flagship's G2 sprite (Fleets), and an emblem plate for Diplomacy, Leaders and Captain where CC's faces will go. A hero re-uploads only when its subject changes, turns only on High while the game runs, and costs 0.046 ms at 1080p on the GTX 1060. The outliner cards show stability, housing and amenities (each with a modifier key) in place of the plan's net energy and open jobs. The top bar's speed buttons stay until U2c.
+
+### Track U as built, with dates
+
+| Merge | What it built | Date |
+|---|---|---|
+| R1 and A1 | `wgpu` with the WebGL2 fallback, HDR, bloom, PBR glTF, instancing, 3D camera; the Blender → glTF scripts and `tools models` | 2026-11-28 |
+| U1 | the Astrolabe theme layer: gilt and Cinzel marks, ring dials, engraved rules, orrery transitions with *Reduced motion*, species skins in `skins.json` with the contrast check | 2026-11-28 |
+| R2 part A | the five layers as lenses: the layer ring, F1–F5, carried selection, per-layer state | 2026-11-29 |
+| R2 part B, slice 1 | the 2.5D camera (tilt to 55° and yaw) and the seamless zoom from galaxy into a system | 2026-11-29 |
+| R2 part B, slice 2 | the cross-fade at the seam, the parallax nebula and hyperspace layers, bodies turned in 3D | 2026-11-29 |
+| UF1 | F12 developer overlay, pause menu, IBM Plex, the staged front end | 2026-11-30 |
+| UF2 | the panel material, plate buttons, consoles as material windows | 2026-11-30 |
+| UF2b | the painted galaxy (`07 D306`) | 2026-12-01 |
+| D307 controls | job-priority pickers, the "Offices unstaffed" and "Research idle" chips, the Origin picker | 2026-12-01 |
+| UF2b follow-ups | stars fade where they crowd; the painting veiled outside known space | 2026-12-01 |
+| UF3 | heroes, outliner cards, the titled sheet, the round time control (`07 D309`) | 2026-12-01 |
+| UF2c | dimmer stars, luminous dust (`07 D310`) | 2026-12-01 |
+
+Sources: `git log main` merge commits and `00-status`. Every merge passed a plain gate on the test hosts and left det unchanged, being presentation only.
+
+![The Empire console in U1's Astrolabe look](img/screens-u1-after-astrolabe-empire.png)
+*U1 (2026-11-28): the Empire console with its Latin mark, engraved rules and gilt selection.*
+
+![The front menu staged over the tilted galaxy](img/screens-uf1-front-menu.png)
+*UF1 (2026-11-30): the front menu on a glass plate over the paused, tilted galaxy.*
+
+![The Sol-start Milky Way painting, tilted](img/screens-uf2b-milky-way-medium-tilt.png)
+*UF2b (2026-12-01): the Sol-start Milky Way at Medium as an artist's impression, tilted.*
+
+![The Huge spiral galaxy after UF2c](img/screens-d310-spiral-4-huge.png)
+*UF2c (2026-12-01): the Huge four-arm spiral at galaxy zoom, its shape carried by the dust (`07 D310`).*
+
+![The Empire console with its hero](img/screens-uf3-console-empire.png)
+*UF3 (2026-12-01): the Empire console with the capital's world as its hero, top right.*
+
+![The outliner cards and the round time control](img/screens-uf3-map-outliner-dial.png)
+*UF3 (2026-12-01): the outliner's 56 px cards and the round time control at the map's lower right.*
 
 ## Key decisions
 
@@ -144,7 +250,7 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 | UI framework | egui, to be polished into a high-quality, easy-to-navigate interface | 2026-11-01; restated 2026-11-13 | `07 D2` |
 | Art direction | Pre-rendered 3D sprites from scripted Blender, flat vector UI, procedural nebula and planet shaders, aiming at Starsector's look diversity | 2026-11-01; restated 2026-11-13 | `07 D8` |
 | Map presentation | Top-down in strategic mode, plus a Starsector-style flight view for travel | 2026-11-13 | `07 D3` |
-| Backend | `glow`, by the M0 measurement; `wgpu` removed 2026-11-02 | 2026-11-01 | `07 D19`, `03 §3` |
+| Backend | `glow`, by the M0 measurement; `wgpu` removed 2026-11-02. Reversed by `D231` #4; `wgpu` since R1 (2026-11-28) | 2026-11-01 | `07 D19`, `03 §3` |
 | Ship lighting | Rendered once from above into atlases, lit by the shader from the system's star | 2026-11-05 | `07 D37` |
 | Planets | Procedural GPU textures on first view, lit rotating spheres; Sol's bodies use fixed public-domain textures | 2026-11-11 | `07 D37`, `D41` |
 | Post-processing | None for the built look | 2026-11-11 | `07 D37` |
@@ -156,10 +262,18 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 | Asset budget room | Only the 2× atlases ship; the normal atlas at 1×; the albedo atlas as lossy WebP | 2026-11-14 | `07 D84`, `D88` |
 | Immersive presentation | The fifteen calls of `18 §0`, reversing the `glow` choice and `D37`'s "none" for the coming presentation pass | 2026-11-16 | `07 D231` |
 | Music by mood | Leaning orchestral; replaces the soft piano bed; procedural synthesis stays as fallback. Replaces `D37`'s per-era CC0 beds | 2026-11-17 | `07 D238` |
+| Track U | The UI/UX pass moves ahead of the MVP on its own track; real-space flight; a live 3D character creator; the Astrolabe look over the command deck. Reverses `D231` #13 and supersedes #7 | 2026-11-28 | `07 D296` |
+| Game feel | "Imagery and material over ornament"; milestone UF (UF1–UF5) after R2; IBM Plex; Blender pictures for UF4; MakeHuman (CC0) for the creator | 2026-11-29; answers 2026-11-30 | `07 D304` |
+| The galaxy's look | An artist's impression rendered once per world from the galaxy's own density, for every shape | 2026-11-30 | `07 D306` |
+| UF3 and U2's layout | Hero top right; compact 56 px outliner cards; the round time control replaces the speed buttons (in U2c) | 2026-12-01 | `07 D309` |
+| Galaxy view brightness | Option A: faint stars at galaxy zoom, the painting brightened so the dust carries the shape; stars as before zoomed in | 2026-12-01 | `07 D310` |
 
 ## Not yet built or still open
 
-- **The presentation pass** (R1–R4, U1, U2, A1): designed, not placed in the milestone order (`18 §4`). Timing: after the MVP (`18 §0` call 13).
+- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
+- **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
+- **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).
+- **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **New music beds:** track C sources 6–8 CC0 candidates for the owner to hear before anything is downloaded or changed (`07 D238`).
 - **Web GPU rows** are not measured (`08 §1`).
 - **Species art:** the portrait ids are a hook left by M14 (`05 M14`).
@@ -170,9 +284,10 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 ## Discrepancies noted
 
 - **Has the owner heard the audio?** The `DESIGN.md` pillar row says "G1–G4 built (audio not yet heard by the owner)", while `07 D238` (2026-11-17) says "The owner heard the G4 music for the first time" and chose new music direction.
-- **The tracker's graphics pillar against `D231`.** `DESIGN.md`'s pillar row describes the design as "Lit Blender sprites ..., GPU-generated planets ..., no post-processing", while `07 D231` (2026-11-16) chose bloom on by default, `wgpu`, 3D on the map and full 3D planets. The row may describe the built state rather than the decided design; it is not marked either way.
-- **What "0.2" means.** `18 §3.6`'s call 13 describes "finish the MVP as built (an internal 0.1); then a presentation pass (0.2, the milestones below)", and the owner chose "Finish the MVP, then the presentation pass". Release 0.2.0 was deployed on 2026-11-23 with gameplay features (rebellion, employee modes, intrigue, trade fleets) and none of R1–U2 (`docs/release/0.2.0-notes.md`, `00-status`).
-- **Galaxy map layers.** `01 §16` lists the galaxy map's layers as "political, trade (with goods in transit), piracy, resources, diplomacy, surveyed", while `02 §11.2` lists draw layers (background, territory, hyper, trade, systems, fleets, transit, overlays, labels). Which of `01 §16`'s toggle layers are built is not recorded.
+- **The tracker's graphics pillar.** `DESIGN.md`'s pillar row still reads "Lit Blender sprites ..., GPU-generated planets ..., no post-processing" with the status "G1–G4 built". R1 (merged 2026-11-28) replaced `glow` with `wgpu` and added bloom (`00-status`), and track U's merges through UF2c (2026-12-01) are not in the row.
+- **What "0.2" means.** `18 §3.6`'s call 13 described "finish the MVP as built (an internal 0.1); then a presentation pass (0.2, the milestones below)". Release 0.2.0 was deployed on 2026-11-23 with gameplay features and none of R1–U2 (`docs/release/0.2.0-notes.md`, `00-status`). `07 D296` reversed call 13 on 2026-11-28, so the pass no longer waits for the MVP.
+- **Track U's order after UF3.** `docs/23 §8` gives the order UF → UL → RS → R3 → CC → U2 → U3, with U2 near the end. `07 D309` places U2a, U2b and U2c as separate merges after UF3, and the daily summary of 2026-12-01 lists "U2a–U2c" as track U's next step. UF4 and UF5 are not placed in either.
+- **Shot folders.** The UF2b follow-ups' shots are in `docs/screens/uf2c/`, while UF2c's own shots are in `docs/screens/d310/` (`docs/23 §8`).- **Galaxy map layers.** `01 §16` lists the galaxy map's layers as "political, trade (with goods in transit), piracy, resources, diplomacy, surveyed", while `02 §11.2` lists draw layers (background, territory, hyper, trade, systems, fleets, transit, overlays, labels). Which of `01 §16`'s toggle layers are built is not recorded.
 
 ## Sources
 
@@ -183,7 +298,11 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 - 08 CPU budget: budgets
 - 10 Graphics scoping: approach, budgets, milestone track
 - 18 Presentation and UI: the owner's calls, milestones
-- 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`
+- 23 The UI/UX pass: §0 the owner's calls, §2 the look, §5 layers, §8 milestones and as-built notes
+- Research: game feel
+- 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`, `D296`, `D304`, `D306`, `D309`, `D310`
+- Daily summary 2026-12-01
+- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`
 - 00 Status
 - DESIGN tracker
 - Release notes 0.1.0, 0.2.0
@@ -195,6 +314,8 @@ Order: A1 and R1 first, together; U1 beside R1; then R2 → R3 → R4 → U2 (`1
 - [Modding and data](Design-Modding-and-data)
 - [Roadmap and status](Design-Roadmap-and-status)
 - [Flight view](Design-Flight-view)
+- [Ground exploration in 3D](Design-Ground-exploration)
+- [Factions and characters](Design-Factions-and-characters)
 - [Combat](Design-Combat)
 - [Colonies and surfaces](Design-Colonies-and-surfaces)
 - [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)
