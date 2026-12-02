@@ -103,7 +103,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | AS0 | The AI strength programme's arena, reason codes and baseline audit (`docs/25`, `07 D302`, `D303`) | built 2026-12-01 |
 | B' | `det`'s scripted player with staffed offices; its tier-3 deadline back to 60 years | built 2026-12-01 |
 | K-pace | Type II restored for AI empires (the first step of `07 D308`) | in progress on track P; blocked on the AI-planning row (532.6 µs against a 283 µs limit; daily 2026-12-01) |
-| Gate speed-ups | Gate profile, warm ns2 targets, `-Quick`, one build per host | built 2026-11-29 |
+| Gate speed-ups | Gate profile, warm the second test host targets, `-Quick`, one build per host | built 2026-11-29 |
 
 **Presentation pass** (track U, `07 D296`, order in `docs/23 §8`):
 
@@ -169,9 +169,9 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 | **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01) | CW2 (statuses and synergy) started on the fixed calibration; next is CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
 | **U** | `track-u` | From 2026-11-28 (`07 D296`): R1 and A1, U1, R2 (three parts), UF1, UF2, UF2b, the D307 controls, UF3, UF2c (2026-12-01) | R3a (ships as 3D models) committed on the branch, not merged; `07 D309` names U2a–U2c as the work after UF3 |
-| **Gates and benches** | `track-t-gates` | The faster host gates (gate profile, warm ns2 targets, `-Quick`, the `07 D107` restamp fix, one build per host), merged 2026-11-29 | The sources read do not record later work on this track |
+| **Gates and benches** | `track-t-gates` | The faster host gates (gate profile, warm the second test host targets, `-Quick`, the `07 D107` restamp fix, one build per host), merged 2026-11-29 | The sources read do not record later work on this track |
 
-Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); at most two track gates run at once, and a bench takes a host-wide mutex (the owner, 2026-11-22, `scripts/gate-remote.ps1`), held for the whole run since 2026-11-28; `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). Since 2026-11-25 gates also run on a second host, the second test host ("ns2"), and `-ComputerName auto` picks a free one (`00-status`, daily 2026-11-30). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
+Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); at most two track gates run at once, and a bench takes a host-wide mutex (the owner, 2026-11-22, `scripts/gate-remote.ps1`), held for the whole run since 2026-11-28; `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). Since 2026-11-25 gates also run on a second host, the second test host ("the second test host"), and `-ComputerName auto` picks a free one (`00-status`, daily 2026-11-30). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
 
 ### Releases
 
