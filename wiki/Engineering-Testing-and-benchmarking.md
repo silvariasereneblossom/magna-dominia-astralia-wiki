@@ -59,7 +59,7 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 1. **Mirror.** `robocopy /MIR` copies the working tree into `<dir>.src`, leaving out `target`, `dist`, `.git`, `node_modules` and logs. The `.src` folder keeps the sources' modification times, so only changed files are copied (track T, 2026-11-28).
 2. **Stamp.** On the host, each file robocopy copied is copied into the build tree and given the host's clock time, so cargo cannot reuse an artifact built from the previous mirror (`07 D107`, amended). Files the mirror no longer has are purged from the build tree. Unchanged files keep their times, so a warm target is not rebuilt.
-3. **Lock.** The run waits up to 6 hours for the host-wide mutex `Global\space-sim-bench`, then writes a running marker in a folder on the host.
+3. **Lock.** The run waits up to 6 hours for the host-wide mutex `Global\space-sim-bench`, then writes a running marker in a folder on the host. While the run is queued, a tag file in a folder on the host names its track and the process ids at both ends; if the local side goes away, the remote half gives up within about a minute (`07 D32`, 2026-12-02). `host-run.ps1` queues the same way, for up to 4 hours; `measure-remote.ps1` does not yet (known gap). An empty `wsmprovhost` with no tag file is a dead client's shell, not a waiter; WinRM closes it after its idle timeout.
 4. **Run.** Over WinRM, the host runs `tools gate` (plain), `tools gate --release` (`-Bench`) or `tools gate --quick` (`-Quick`). With `-Bench` it then runs `tools bench`, `tools smoke` and `tools balance`, all release builds.
 5. **Log.** Output streams to `target/gate-remote.log`, and the script exits with the remote status. A passing run ends `GATE EXIT 0`.
 
