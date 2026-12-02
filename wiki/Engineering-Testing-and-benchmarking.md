@@ -50,10 +50,16 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 | Host | Short name | Role | Thin pool it writes to |
 |---|---|---|---|
-| the test host | the test host | the quiet box: every `-Bench` run and every `scripts/host-run.ps1` run | the first host's storage pool |
-| the second test host | the second test host | added by the owner on 2026-11-25 (`07 D32`); 6 cores and 16 GB; plain gates only | its own storage pool |
+| the test host | the test host | the quiet box and the default for every run; `-Bench` and all timed rows run only here | the first host's storage pool |
+| the second test host | the second test host | added by the owner on 2026-11-25 (`07 D32`); 6 cores and 16 GB; overflow only since 2026-12-02 (below) | its own storage pool |
 
-`-ComputerName auto` is the default. A plain gate takes the first free host, the second test host first. A host is free when it answers, its build lock is free and its pool is under the start line (below). While both are busy the script waits, checking every 30 seconds. `-Bench` always runs on the test host, so timed rows stay on one machine. The log's first line names the host.
+Runs go to the test host by default. With `-ComputerName auto`, a plain gate takes the first free host, the second test host first, so `auto` is not for use while the lighter load below holds. A host is free when it answers, its build lock is free and its pool is under the start line (below). While both are busy the script waits, checking every 30 seconds. `-Bench` always runs on the test host, so timed rows stay on one machine. The log's first line names the host.
+
+**The lighter load on the second test host** (the owner, by 2026-12-02; `07 D32`). This spares the second test host, because its disk was saturated. Until it has a faster disk:
+
+- Every run goes to the test host by default: gates, host-runs, balance, calibrations and all timed rows.
+- Only overflow goes to the second test host, one job at a time, in a track's existing warm target: no cold builds, no target clears. `host-run.ps1` may run there within that. No script checks that the target is warm. `fmt-remote.ps1` still runs there by default (rustfmt only, no build).
+- A run on the second test host is capped at 8,192 MB, because the machine has 15.9 GB of RAM. `host-run.ps1` refuses a larger `-MB` there before it copies anything. More is the owner's to agree: the track tells the spec session how much it needs and why, and the spec session asks the owner. Once that is agreed, the run passes `-AllowMB` along with the larger `-MB`. The other host has no such guard.
 
 ### Steps
 
@@ -65,7 +71,7 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 | Switch | Effect |
 |---|---|
-| `-ComputerName auto` (default), or a host name | picks the host as above; a named host pins the run there |
+| `-ComputerName <host>`, or `auto` | the test host by default; a named host pins the run there; `auto` picks the host as above |
 | `-Bench` | runs on the test host with the `release` profile and adds the bench, smoke and balance runs |
 | `-Quick` | format, clippy, `datacheck`, the other content checks, nextest and `det` only; the log carries a "QUICK gate ... NEVER a merge gate" banner; not allowed with `-Bench` |
 | `-Track <name>` | mirrors into a folder on the host, so concurrent tracks do not overwrite each other (2026-11-13) |
@@ -87,12 +93,12 @@ The test hosts' disks sit in overcommitted storage pools (the spec session's rul
 
 ### Targets
 
-- **the second test host keeps each track's target warm** between runs (the owner's call, 2026-11-28; the second test host's disk is outside the first host's storage pool). Before a run there, while `C:` has under 25 GB free, the script clears the least recently gated track's target (by its `.gate-last` stamp), never one whose track has a live marker.
+- **the second test host keeps each track's target warm** between runs (the owner's call, 2026-11-28; the second test host's disk is outside the first host's storage pool). Before a run there, while `C:` has under 25 GB free, the script clears the least recently gated track's target (by its `.gate-last` stamp), never one whose track has a live marker. The script still does this, although the lighter-load rule says no target clears: it keeps the disk from filling.
 - **On the test host the track's target is cleared after the run.** The log ends with a reminder line.
 
 ### Ad hoc runs
 
-`scripts/host-run.ps1` runs any one tool or build on the test host under the same mutex, in the track's own scratch folder a folder on the host, with the run's memory (8,192 MB by default) and time (5,400 s by default) capped in a job object. It writes a running marker so gates count it (2026-11-24). With `-Timing` (on by default for `tools huge` and `tools bench`) it waits up to 15 minutes for a quiet host and reports `timing: CLEAN` or `timing: DIRTY` with the other processes' CPU seconds. Since 2026-12-01 it exits 1 when the host never answered or a step never reported its exit (commit `fd447ab1`).
+`scripts/host-run.ps1` runs any one tool or build under the same mutex, on the test host by default or on the second test host as overflow (see the lighter load above), in the track's own scratch folder a folder on the host, with the run's memory (8,192 MB by default) and time (5,400 s by default) capped in a job object. It writes a running marker so gates count it (2026-11-24). With `-Timing` (on by default for `tools huge` and `tools bench`) it waits up to 15 minutes for a quiet host and reports `timing: CLEAN` or `timing: DIRTY` with the other processes' CPU seconds. Since 2026-12-01 it exits 1 when the host never answered or a step never reported its exit (commit `fd447ab1`).
 
 ## The bench
 
@@ -126,7 +132,7 @@ The test hosts' disks sit in overcommitted storage pools (the spec session's rul
 
 ## How a result is recorded
 
-A track gates its own branch with `-Track <name>`: a plain gate on the first free host for correctness, and a `-Bench` on the test host when the change can move timed rows. When two tracks land close together, the merge records cite the second lander's plain gate on the combined tree with an earlier `-Bench` of the same code (the "second-lander rule" in `00-status`). The spec session verifies the log, merges, and adds a line to `00-status` naming the commit, the test count, `GATE EXIT 0`, any re-blessed golden hashes, the save version, the headline bench rows and the lines of code added. Design consequences go to the `DESIGN.md` change log.
+A track gates its own branch with `-Track <name>`: a plain gate for correctness (on the test host while the lighter-load rule holds, with the second test host as overflow), and a `-Bench` on the test host when the change can move timed rows. When two tracks land close together, the merge records cite the second lander's plain gate on the combined tree with an earlier `-Bench` of the same code (the "second-lander rule" in `00-status`). The spec session verifies the log, merges, and adds a line to `00-status` naming the commit, the test count, `GATE EXIT 0`, any re-blessed golden hashes, the save version, the headline bench rows and the lines of code added. Design consequences go to the `DESIGN.md` change log.
 
 ## Not yet built or still open
 
@@ -136,12 +142,11 @@ A track gates its own branch with `-Track <name>`: a plain gate on the first fre
 - **The stress assertion.** The 15 s stress profile is M23's; the war storm "returns false over its lines but is not in the gate" (`DESIGN.md` change log, 2026-11-19).
 - **Profilers.** `08 §5` names Tracy and puffin behind features and criterion micro-benchmarks with a 10% threshold. `crates/sim/benches/step.rs` exists; whether the profilers are wired and the threshold enforced was not checked for this page.
 - **Other tools.** `tools` also has `run`, `replay`, `soak`, `loadcheck`, `stuck`, `supply`, `fieldcost`, `pacts`, `ai`, `calibrate`, `icons` and `sprites` subcommands, and, added since 2026-11-24, `persona` (M12c's force-multiplier probe), `cw0` and `tiers` (the combat rework's engine and tier-ladder measurements, `docs/24 §7.1`), `aiplan` (per-step AI-plan timings), `galaxy` (the generated systems as a PNG, `07 D305`) and `empire` (one empire's year). They are diagnostics outside the gate and are not described here.
-- **Gates pinned to a busy host** dropped their remote connection after about 30 minutes; the daily summary of 2026-11-30 advises `-ComputerName auto` and names a possible script fix. Whether a fix landed was not found in the sources read.
+- **Gates pinned to a busy host** dropped their remote connection after about 30 minutes; the daily summary of 2026-11-30 advises `-ComputerName auto` and names a possible script fix. Since 2026-12-02 gates go to the test host by default, so this can happen again. It is known and has not been re-tested; a track whose gate drops tells the spec session.
 
 ## Discrepancies noted
 
 - **Gate steps.** `CLAUDE.md` and `03 §6` list seven steps; `tools gate` runs ten (the example mod's check, shaders and `tools models` were added).
-- **Hosts in `CLAUDE.md`.** `CLAUDE.md` says tests and benches run on the test host; `gate-remote.ps1` sends plain gates to the second test host first since 2026-11-25.
 - **What `-Quick` runs.** The header of `gate-remote.ps1` says fmt, clippy, datacheck, nextest and det; `tools gate --quick` also runs the example mod's check, `tools shaders` and `tools models`.
 - **The two-gate cap in `host-run.ps1`.** Its header still says its marker counts toward "a gate's start and its two-gate cap"; `gate-remote.ps1` replaced that cap with one build per host on 2026-11-29.
 - **CI matrix.** `03 §8` says jobs run on "every push/PR, matrix over Linux x86-64, Windows x86-64, macOS AArch64"; `ci.yml` runs Linux alone unless started by hand.
