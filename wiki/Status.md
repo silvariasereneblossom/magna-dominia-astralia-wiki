@@ -28,7 +28,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Precursor powers | designed | M20c's remnant crisis, a sealed system that wakes (2026-11-26). | The Concord remnant, the Automata, the Elder work and the Ascendancy victory, PR1–PR9 (`07 D280`, `docs/21`). | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | The Expanse and psionics | designed | Nothing built. | Psionic energy, the five-step meter and the Manifestation, X1–X5 (`07 D281`). | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | Technology | built | An open tree of 404 techs with insight, diffusion and Kardashev gates (T1–T5c, 2026-11-23 to 2026-11-27, `07 D278`). | The research rework: disciplines, six slots, knowledge and implementation (`07 D314`, `docs/26`, 2026-12-02). | [Progression](Design-Progression) |
-| Institutions, ethics and civics | in progress | Institutions replacing traditions, I1+I3 (`07 D282`, 2026-12-01); ethics drift and 30 civics (M15a–c, `07 D301`, 2026-11-29 and 2026-11-30). | I2a is built on `track-m` and not merged; I2b–I5. | [Progression](Design-Progression) |
+| Institutions, ethics and civics | in progress | Institutions replacing traditions, I1+I3 (`07 D282`, 2026-12-01); ethics drift and 30 civics (M15a–c, `07 D301`, 2026-11-29 and 2026-11-30). | I2a is built (2026-12-02); I2b–I5. | [Progression](Design-Progression) |
 | Character | built | The persona (M12a, M12b), employee modes (M16), the force-multiplier phase (M12c phase 2, 2026-11-28) and twelve placeholder origins (M15d, 2026-12-01). | The live 3D character creator (CC, `07 D296`). | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil-war sides, intrigue and lords (FC1–FC4, 2026-11-19 to 2026-11-22). | Nothing recorded in the sources read. | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Diplomacy and war (M10); pacts, vassals and federations (M18a–c, 2026-11-23 and 2026-11-24); a war declared mid-flight reruns hyperspace routes (2026-11-30). | M18d (laws) and M18e (intel). | [Diplomacy and war](Design-Diplomacy-and-war) |
@@ -48,7 +48,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
 | P | `track-p` | AS0, the AI strength arena (2026-12-01) | the AI's price fix (K-pace merged 2026-12-02; `07 D308` paused, its forecast dropped) |
-| M | `track-m` | D282 I1+I3, institutions (2026-12-01) | I2a's merge (built on the branch), then I2b |
+| M | `track-m` | D282 I1+I3, institutions (2026-12-01) | the colony-cargo fix, then SC2 and I2b (I2a merged 2026-12-02) |
 | C | `track-c` | The calibration's duel-world pin, after H2c (2026-12-01) | CW2 (statuses and synergy), then CW3's weapon roster with track T |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |
 | U | `track-u`, `track-u-uf2c` | R3a (2026-12-02) | R3b (hull shapes and paint, `07 D312`); SC1 (`07 D313`); U2a–U2c (`07 D309`) |
