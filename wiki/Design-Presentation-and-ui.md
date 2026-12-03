@@ -200,7 +200,7 @@ The owner's answers relayed by track U: "Yes, download Plex" (IBM Plex Sans Regu
 
 The owner took the recommended option on each of three layout calls on 2026-12-01 (`07 D309`):
 
-1. A console's hero sits **top right**, the text flowing beside it.
+1. A console's hero sits **top right**, the text flowing beside it. On 2026-12-03 the owner changed this for the Empire console: its planet goes inside a banner (not built).
 2. The outliner's cards are **compact (56 px)**: a planet thumbnail, the name, a subtitle in the owner's colour, a pops badge and three icon-and-number stats.
 3. The **round time control replaces** the top bar's speed buttons, which go in U2c. TB shows End Turn with the turn number; RTS shows pause and speed pips.
 
@@ -285,6 +285,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 | Game feel | "Imagery and material over ornament"; milestone UF (UF1–UF5) after R2; IBM Plex; Blender pictures for UF4; MakeHuman (CC0) for the creator | 2026-11-29; answers 2026-11-30 | `07 D304` |
 | The galaxy's look | An artist's impression rendered once per world from the galaxy's own density, for every shape | 2026-11-30 | `07 D306` |
 | UF3 and U2's layout | Hero top right; compact 56 px outliner cards; the round time control replaces the speed buttons (in U2c) | 2026-12-01 | `07 D309` |
+| UI polish | System view first; the Empire console's planet inside a banner; the ledger as in the first mockup | 2026-12-03 | `07 D309`, `docs/23 §8` |
 | Galaxy view brightness | Option A: faint stars at galaxy zoom, the painting brightened so the dust carries the shape; stars as before zoomed in | 2026-12-01 | `07 D310` |
 | Ships as 3D models | Option A: a first R3 slice (R3a), one model per size class in the Fleets hero and the designer; sprites elsewhere until R3 proper | 2026-12-01 | `07 D311` |
 | Hull shapes and paint | Line, Lance and Wedge per class and paint per design, as R3b right after R3a (placed by the spec session) | 2026-12-02 | `07 D312` |
@@ -292,6 +293,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 ## Not yet built or still open
 
 - **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), the rest of R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
+- **The UI polish** (2026-12-03, not built): PL1a the system view, PL1b the Empire console, PL2 the front menu and the research tree (`docs/23 §8`).
 - **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
 - **Open from R3a** (for U2a or U2b): the Fleets console's rows are cut off at the hero column; in the designer at 1024 × 768 a capital's or supercapital's fitting runs past the fold (`docs/23 §8`, "U2's layout list").
 - **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).

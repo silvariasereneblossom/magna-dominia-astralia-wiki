@@ -51,7 +51,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | M | `track-m` | SC2, personal money (2026-12-03) | I2b |
 | C | `track-c` | CW2, statuses and synergy (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |
-| U | `track-u`, `track-u-uf2c` | R3b, SC1 (2026-12-03) | U2a–U2c (`07 D309`) |
+| U | `track-u`, `track-u-uf2c` | R3b, SC1 (2026-12-03) | U2a–U2c (`07 D309`), with the UI polish after U2a (`docs/23 §8`) |
 | Gates and benches | `track-t-gates`, `track-t-det-armies` | `tools det`'s sturdier scripted war (2026-12-02) | nothing queued |
 
 ## Waiting on the owner
