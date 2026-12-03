@@ -138,7 +138,7 @@ A track gates its own branch with `-Track <name>`: a plain gate for correctness 
 
 - **Browser smoke in CI.** The wasm job's Playwright step is a placeholder that prints a TODO; the browser smoke runs only on the host through `tools smoke`.
 - **Cross-platform CI by default.** Windows and macOS run only when the workflow is started by hand.
-- **GPU rows.** Frame times and memory by backend come from `space-sim --gpu-bench` on the host's GTX 1060 and are not enforced anywhere (`08 §1`).
+- **GPU rows.** Frame times and memory by backend come from `space-sim --gpu-bench` on the host's GTX 1060 and are not enforced anywhere (`08 §1`). The small 3D rows depend on their order: the same hull reads about twice as high run last as run first, so don't compare shapes by position (2026-12-03, `08 §1`, `07 D312`).
 - **The stress assertion.** The 15 s stress profile is M23's; the war storm "returns false over its lines but is not in the gate" (`DESIGN.md` change log, 2026-11-19).
 - **Profilers.** `08 §5` names Tracy and puffin behind features and criterion micro-benchmarks with a 10% threshold. `crates/sim/benches/step.rs` exists; whether the profilers are wired and the threshold enforced was not checked for this page.
 - **Other tools.** `tools` also has `run`, `replay`, `soak`, `loadcheck`, `stuck`, `supply`, `fieldcost`, `pacts`, `ai`, `calibrate`, `icons` and `sprites` subcommands, and, added since 2026-11-24, `persona` (M12c's force-multiplier probe), `cw0` and `tiers` (the combat rework's engine and tier-ladder measurements, `docs/24 §7.1`), `aiplan` (per-step AI-plan timings), `galaxy` (the generated systems as a PNG, `07 D305`) and `empire` (one empire's year). They are diagnostics outside the gate and are not described here.
