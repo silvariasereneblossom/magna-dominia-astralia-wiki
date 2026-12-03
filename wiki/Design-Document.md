@@ -5165,7 +5165,7 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 | Contracts | its planning day issues the persona's contracts | `01 §13`, `§19` |
 | Stations | one order a plan at its largest starbases: the station tier their size allows, else a section in its warships' leading lineage, weapon and defence by turns, within the month's margin (ST1, merged 2026-11-24) | `07 D284`, `00-status` |
 | Navy | a navy budget of 6 / 12 / 20 / 26% of income by era, weighted to capitals; fleets spread across starbases by capacity; fuel planned for its targets | `07 D290`, `D299`; [Ships and fleets](Design-Ships-and-fleets) |
-| Job priorities | none: the AI keeps every job at normal priority; `07 D308`'s forecast is to set them | `07 D307` (amended 2026-12-01), DESIGN |
+| Job priorities | none: the AI keeps every job at normal priority; `07 D308` is to set them for what is already short | `07 D307` (amended 2026-12-01), DESIGN |
 
 ### Difficulty (built, `07 D55`)
 
@@ -5255,7 +5255,7 @@ Designed and not built as of 2026-12-02 (`07 D308`, the owner's direction of 202
 - **Guardrails:** hysteresis, a cap on priority commands per plan, and reason codes for each lever.
 - **Acceptance:** an arena win against the current AI, the 8-seed balance (Type II back inside `07 D278 §1`'s window, fewer stalled constructions, less reserve selling), and the AI-plan row inside its tripwire.
 
-It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's step 0 (a missing input ordered after a refused food producer) was tried and dropped the same day, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped. Most shortages it found were lasting, not new. The AI's price fix comes next on track P, and D308 is paused until the owner chooses its next form.
+It runs on track P as AS5's economy part, ahead of AS1 to AS6. Its first step, K-pace, finding which merge broke the Type II pace, merged on 2026-12-02: the AI-planning row is over its limit and carried on the owner's answer (310.6 µs against 300 and 323.7 against 286; no known fix). D308's step 0 (a missing input ordered after a refused food producer) was tried and dropped the same day, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped. Most shortages it found were lasting, not new. The AI's price fix (what new jobs make and draw was read at a thirtieth) merged on 2026-12-03, on the owner's accepting that it missed its AI-planning time rule. The owner then chose D308's next form: job priorities for what is already short, coupled with building a cash reserve. A read-only probe comes first. Her energy call ("Fold into D308") stays open for later.
 
 ### Victory (built, M14)
 
@@ -5310,7 +5310,7 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): designed, not built, and paused as of 2026-12-02; its forecast test failed (above).
+- **The economy AI** (`07 D308`): its forecast test failed (above); job priorities and a cash reserve are next, not built as of 2026-12-03.
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.
@@ -6514,7 +6514,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 
 | Track | Branch | Work merged (from `00-status`, `DESIGN.md`, `git log main`) | As of 2026-12-02 (daily 2026-12-01, branch tips) |
 |---|---|---|---|
-| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; now the AI's price fix (what new jobs make and draw was read at a thirtieth); `07 D308` pauses: step 0 was dropped, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped |
+| **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; the AI's price fix (what new jobs make and draw was read at a thirtieth), 2026-12-03; next is `07 D308` as job priorities for what is already short with a cash reserve, probe first (step 0 and the forecast were dropped on 2026-12-02) |
 | **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a (2026-12-02); next are SC2 and I2b (the colony-cargo fix merged on 2026-12-02) |
 | **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01), CW2 (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
