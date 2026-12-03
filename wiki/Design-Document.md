@@ -608,6 +608,8 @@ Each empire holds a visibility state per system:
 | sensed | within sensor range of an owned starbase or fleet (or a telescope); shows the star and fleet blips |
 | surveyed | all bodies, deposits and anomalies known |
 
+An unsurveyed world shows its type and nothing else; deposits, anomalies and features need the survey (the owner, 2026-12-03; `01 §4`).
+
 Fog never reveals fleets outside sensor range. Intel on foreign empires (fleet strength, economy) is coarse without a comms or espionage treaty (espionage is 1.0). A dirty empire recomputes its whole cover from its sources on the ticks a source moved, arrived or was built, with no per-tick work otherwise (`07 D23`).
 
 **Sensor ranges** are radii in cells from the source's cell, written in content in jumps of 2 cells each; the maximum over sources applies (`07 D46`):
