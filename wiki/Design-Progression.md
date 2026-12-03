@@ -143,7 +143,7 @@ What the scope proposes (`docs/26`):
 | Call | Her answer |
 |---|---|
 | What each slot holds | "6 free slots, and you gain an extra slot for a given amount of admin capacity" (her own words; the recommended option was a discipline with its own project) |
-| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs (buildings, hulls, parts, policies, great works); research costs stay as they are |
+| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs (buildings, hulls, parts, policies, great works); research costs stay as they are. A tech that opens a weapon needs implementing too (2026-12-03) |
 | The form of synergy | "Pairs and named paths (Recommended)" |
 | How fast knowledge spreads | "Slow, still needs the capital/implementation component" (her own words): about forty years for a tier-3 tech from one commercial-pact partner, and a tech that opens a thing still needs implementing |
 
