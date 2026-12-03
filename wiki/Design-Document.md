@@ -5288,7 +5288,7 @@ score = 0.5 × pops
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
 | AI behaviour in M9 | Traditions in personality order; the Trader's immigration Open; difficulty as modifier rows without Grand Admiral's free hub and full map; the reactive layer on the contested set | 2026-11-13 | `07 D55` |
-| AI plan tripwire | Judged on each empire's median of nine timings; build loops capped at 8 tries a plan | 2026-11-14 | `07 D110` |
+| AI plan tripwire | Judged on the dearest empire's mean of 12 real planning days, each the median of nine timings (`07 D308`, 2026-12-03; one tick before that, `07 D110`); build loops capped at 8 tries a plan | 2026-11-14, 2026-12-03 | `07 D110`, `07 D308` |
 | AI war and navy | Diplomacy advisor, war by power ratio, war orders, invasions through ground combat | 2026-11-14 | `07 D116` |
 | AI economic model | One budget per AI empire in the sim with a priority ladder (replaces the separate colony-ship, warship and credits guards) | 2026-11-17 | `07 D237` |
 | AI commercial pacts | From year 25 with 2 hubs and the reserve met on both sides (replaces `07 D116`'s "no commercial pact of its own") | 2026-11-18 | `07 D242` |
@@ -5507,7 +5507,7 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
 Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
 
-The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
+The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
 
 ### PERF-D and PERF-2
 

@@ -157,7 +157,7 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
 Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
 
-The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
+The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
 
 ### PERF-D and PERF-2
 
