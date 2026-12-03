@@ -2046,7 +2046,7 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
 - **The economy AI** (`07 D308`) is not built; K-pace merged on 2026-12-02; step 0 was tried and dropped the same day, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped.
 - **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
-- **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
+- **The scale of money** (`07 D313`, scoped in `docs/27`): SC1 (faction amounts displayed × 100,000 and people in billions, with the sim's units unchanged) and SC2 (personal money in plain credits and tonnes) are built (2026-12-03). SC3 (small craft and ports) and SC4 (trader contracts and balance) are not. Known: the Markets screen's inbound figure is the whole market's, not the commodity's. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
 ## Discrepancies noted
 
@@ -5838,7 +5838,7 @@ The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D
 
 # Presentation and UI
 
-**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models, 2026-12-02) and R3b (hull shapes and paint, 2026-12-03) are built; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models, 2026-12-02) and R3b (hull shapes and paint, 2026-12-03) are built, and so is SC1, the display scale of credits, goods and people (`07 D313`, 2026-12-03); UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -6162,7 +6162,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 - Research: game feel
 - 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`, `D296`, `D304`, `D306`, `D309`, `D310`
 - Daily summary 2026-12-01
-- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`
+- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`, `sc1`
 - 00 Status
 - DESIGN tracker
 - Release notes 0.1.0, 0.2.0
@@ -6498,7 +6498,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | AI strength programme AS1–AS5 | Loss audit, upgrades, exploit bots, the difficulty rework with presets and sliders; after CW6, with AS5's economy part moved ahead | `docs/25`, `07 D302`, `D303`, `D308` |
 | PERF-2 | A performance and code-shortening pass once the systems are final | `07 D300` |
 | Research rework | Disciplines in place of physics, society and engineering; six free slots plus slots from administrative capacity; knowledge and implementation. Scoped 2026-12-02 for track T | `07 D314`, `docs/26` |
-| Scale of money, resources and people | Faction amounts displayed × 100,000, personal money on its own scale, a developed world about 100 billion people. Scope first (`docs/27`), no build yet (2026-12-02, on `main` only) | `07 D313` |
+| Scale of money, resources and people | Faction amounts displayed × 100,000, personal money on its own scale, a developed world about 100 billion people. Scoped in `docs/27`; SC1 (display) and SC2 (personal money) built 2026-12-03, SC3 and SC4 not | `07 D313` |
 | 3D ground exploration (GR0–GR3) | A 3D diorama over the hex sim, then real-time ground battles; after R2, GR3 after CC | `docs/22`, `07 D294`, `D296` |
 | Precursor powers (PR1–PR9) | The Concord remnant, the Automata, the Elder work and the Ascendancy victory | `07 D280`, `docs/21` |
 | The Expanse (X1–X5) | Psionic energy, the utilization meter, the Manifestation | `07 D281` |
@@ -6515,10 +6515,10 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 | Track | Branch | Work merged (from `00-status`, `DESIGN.md`, `git log main`) | As of 2026-12-02 (daily 2026-12-01, branch tips) |
 |---|---|---|---|
 | **P** | `track-p` | P2's foundation, P1, the rest of P2; S1, S2, M11, M13, the economy balance pass, M14's front end, performance passes (`sim::par`, the war-storm bench, P-REL, P-DISP) and the 0.1.0 and 0.2.0 packaging. From 2026-11-23: P-CMD, P-DELIV, PERF-D, the great works O1–O6b, AS0 (2026-12-01) | K-pace (Type II for AI empires), 2026-12-02; the AI's price fix (what new jobs make and draw was read at a thirtieth), 2026-12-03; next is `07 D308` as job priorities for what is already short with a cash reserve, probe first (step 0 and the forecast were dropped on 2026-12-02) |
-| **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a (2026-12-02); next are SC2 and I2b (the colony-cargo fix merged on 2026-12-02) |
+| **M** | `track-m` | M9 → E1 → M10 → M12a → M12b; economic victory, the balance boxes, the soak; the AI economic model; M17a–d; M19a. From 2026-11-23: M19c, ST1, M20a–e, SY1a–b, M12c phase 2, M15a–d, D305 and the Elliptical change, B', D307, D282 I1+I3 (2026-12-01) | I2a (2026-12-02); the colony-cargo fix (2026-12-02) and SC2 (2026-12-03) merged; next is I2b |
 | **C** | `track-c` | C1 → C2 → H1 → G2 → G3 → G4 → GC1 → F1; M14's release checks; HP1; FC1–FC4; M16; M18a. From 2026-11-23: M18b, M18c, the AI debt stack, the D290 navy scale-up, D290b, D290c, CW0, CW1, the war-time route refresh, H2a–c, the calibration's duel-world pin (2026-12-01), CW2 (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | **T** | `track-t` and phase branches | The tech tree rework T1–T5c (2026-11-23 to 2026-11-27), the MTTH hash fix, D292's great-work names | Scoped the research rework on 2026-12-02 (`07 D314`, `docs/26`, merged to `main` as docs); `track-t-gate-strings` (count-gate hint strings and a datacheck rule, dated 2026-12-02) is not merged |
-| **U** | `track-u` | From 2026-11-28 (`07 D296`): R1 and A1, U1, R2 (three parts), UF1, UF2, UF2b, the D307 controls, UF3, UF2c (2026-12-01), R3a (2026-12-02), R3b (2026-12-03) | SC1 (`07 D313`); `07 D309` names U2a–U2c as the work after UF3 |
+| **U** | `track-u` | From 2026-11-28 (`07 D296`): R1 and A1, U1, R2 (three parts), UF1, UF2, UF2b, the D307 controls, UF3, UF2c (2026-12-01), R3a (2026-12-02), R3b and SC1 (2026-12-03) | `07 D309` names U2a–U2c as the work after UF3 |
 | **Gates and benches** | `track-t-gates` | The faster host gates (gate profile, warm the second test host targets, `-Quick`, the `07 D107` restamp fix, one build per host), merged 2026-11-29 | The sources read do not record later work on this track |
 
 Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); one build runs per host at a time, under a host-wide mutex that every gate, bench and host-run holds for its whole run (the spec session, 2026-11-29, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). A second host has been in use since 2026-11-25; since 2026-12-02 it takes overflow only, and gates go to the first host by default (`07 D32`). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).

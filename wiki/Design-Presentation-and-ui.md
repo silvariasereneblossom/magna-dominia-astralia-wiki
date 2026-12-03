@@ -1,6 +1,6 @@
 # Presentation and UI
 
-**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models, 2026-12-02) and R3b (hull shapes and paint, 2026-12-03) are built; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models, 2026-12-02) and R3b (hull shapes and paint, 2026-12-03) are built, and so is SC1, the display scale of credits, goods and people (`07 D313`, 2026-12-03); UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -324,7 +324,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 - Research: game feel
 - 07 Decisions: `D2`, `D3`, `D8`, `D19`, `D37`, `D41`, `D42`, `D76`, `D83`, `D84`, `D87`, `D88`, `D97`, `D106`, `D153`, `D154`, `D180`–`D182`, `D231`, `D238`, `D296`, `D304`, `D306`, `D309`, `D310`
 - Daily summary 2026-12-01
-- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`
+- Screenshots: `docs/screens/u1`, `uf1`, `uf2`, `uf2b`, `uf2c`, `uf3`, `d307`, `d310`, `sc1`
 - 00 Status
 - DESIGN tracker
 - Release notes 0.1.0, 0.2.0

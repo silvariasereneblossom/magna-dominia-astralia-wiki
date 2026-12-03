@@ -62,7 +62,7 @@ State is as of 2026-12-02; [Status at a glance](Status) has the detail.
 | 24-combat-rework.md | Damage types, armour by hit size, the tech curve, 125 weapons | `07 D297`, `D298` | In progress (CW0, CW1 built) | [Combat](Design-Combat) |
 | 25-ai-strength.md | The AI strength programme and competence-first difficulty | `07 D302`, `D303` | In progress (AS0 built) | [AI and victory](Design-Ai-and-victory) |
 | 26-research-rework.md | Disciplines, six slots, knowledge and implementation | `07 D314` | Designed | [Progression](Design-Progression) |
-| 27-scale.md | The scale of money, resources and people | `07 D313` | Scoped on 2026-12-02; the owner answered its five calls the same day; not built | [Economy and resources](Design-Economy-and-resources) |
+| 27-scale.md | The scale of money, resources and people | `07 D313` | Scoped on 2026-12-02; the owner answered its five calls the same day; SC1 and SC2 built 2026-12-03 | [Economy and resources](Design-Economy-and-resources) |
 
 ## The design tracker
 

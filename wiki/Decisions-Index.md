@@ -313,7 +313,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D310 | The galaxy view: dimmer stars, the shape carried by luminous dust | 2026-12-01 | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D311 | Ships as 3D models in the Fleets hero and the ship designer: a first R3 slice now | 2026-12-01 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D312 | Hull customization: three hull shapes, and paint | 2026-12-02 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Testing and benchmarking](Engineering-Testing-and-benchmarking), [Status at a glance](Status) |
-| D313 | The scale of money, resources and people | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
+| D313 | The scale of money, resources and people | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 
 ## Decisions by wiki page
@@ -335,7 +335,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Modding and data](Design-Modding-and-data)**: D49, D50, D52, D53, D54, D76, D83, D85, D95, D97, D277, D278, D282, D294
 - **[Pops and society](Design-Pops-and-society)**: D14, D24, D26, D27, D28, D33, D86, D175, D214, D230, D241, D242, D264, D266, D273, D281, D283, D285, D286, D289, D301, D307, D308
 - **[Precursors and the Expanse](Design-Precursors-and-the-expanse)**: D85, D277, D280, D281, D285, D287, D308
-- **[Presentation and UI](Design-Presentation-and-ui)**: D2, D3, D8, D19, D37, D41, D42, D76, D83, D84, D87, D88, D97, D106, D109, D153, D154, D180, D181, D182, D231, D238, D296, D304, D306, D307, D309, D310, D311, D312
+- **[Presentation and UI](Design-Presentation-and-ui)**: D2, D3, D8, D19, D37, D41, D42, D76, D83, D84, D87, D88, D97, D106, D109, D153, D154, D180, D181, D182, D231, D238, D296, D304, D306, D307, D309, D310, D311, D312, D313
 - **[Progression](Design-Progression)**: D27, D28, D36, D214, D219, D230, D241, D273, D277, D278, D280, D281, D282, D283, D284, D288, D293, D301, D308, D314
 - **[Roadmap and status](Design-Roadmap-and-status)**: D1, D4, D8, D9, D10, D18, D32, D34, D36, D38, D39, D40, D42, D43, D46, D48, D49, D51, D70, D73, D86, D107, D150, D152, D169, D214, D231, D233, D239, D240, D260, D261, D263, D264, D270, D275, D276, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D290, D291, D292, D293, D294, D295, D296, D297, D298, D299, D300, D301, D302, D303, D304, D305, D306, D307, D308, D309, D310, D311, D312, D313, D314
 - **[Ships and fleets](Design-Ships-and-fleets)**: D38, D44, D45, D46, D57, D65, D66, D67, D69, D70, D71, D72, D73, D79, D116, D134, D135, D140, D191, D288, D290, D297, D298, D299

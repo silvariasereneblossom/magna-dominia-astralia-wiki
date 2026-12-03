@@ -381,7 +381,7 @@ The standard origin's opening ledger nets +8.2 credits on day 1 (+9.45 running, 
 - **The persona's AI cores** go to the tech tree and the synthetic-ascension scope, not to the economy (`07 D284` call 5).
 - **The economy AI** (`07 D308`) is not built; K-pace merged on 2026-12-02; step 0 was tried and dropped the same day, and its forecast failed its own test on 2026-12-02 (right 5.5% of the time against the 50% set beforehand) and was dropped.
 - **Fuel hauling's cost:** with D290b, trade dispatch at year end doubled (fuel hauled), carried to PERF-2 (`07 D300`, `00-status` 2026-11-29).
-- **The scale of money** (`07 D313`, 2026-12-02): faction amounts to be displayed × 100,000 with the sim's units unchanged, and personal money on its own scale; scoped in `docs/27`, not built. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
+- **The scale of money** (`07 D313`, scoped in `docs/27`): SC1 (faction amounts displayed × 100,000 and people in billions, with the sim's units unchanged) and SC2 (personal money in plain credits and tonnes) are built (2026-12-03). SC3 (small craft and ports) and SC4 (trader contracts and balance) are not. Known: the Markets screen's inbound figure is the whole market's, not the commodity's. The owner's calls: a unit of goods is 100,000 t and traded food a concentrate; a pop is a billion people; the credit is interstellar settlement money; a ruler has a personal purse; only the Trader starts at the 500-credit scale.
 
 ## Discrepancies noted
 
