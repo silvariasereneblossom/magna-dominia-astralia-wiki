@@ -6133,7 +6133,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 ## Not yet built or still open
 
 - **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), the rest of R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
-- **The UI polish** (2026-12-03, not built): PL1a the system view, PL1b the Empire console, PL2 the front menu and the research tree (`docs/23 §8`).
+- **The UI polish** (`docs/23 §8`): PL1a, the system view with world cards, a ring on the selected world and a 25° opening tilt, merged 2026-12-03; PL1b the Empire console's banner and PL2 the front menu and the research tree are not built.
 - **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
 - **U2a's group 1** merged on 2026-12-03 (`docs/23 §8`): the Markets table with each price on its own line (all 17 commodities at 1080p, sideways scrolling at 1024 × 768), and the 1024 fixes below; group 2 (the Empire ledger and the planet's Overview as cards, the "Met" column reading 100% when fully met) merged the same day.
 - **Open from R3a** (for U2a or U2b): the Fleets console's rows are cut off at the hero column; in the designer at 1024 × 768 a capital's or supercapital's fitting runs past the fold (`docs/23 §8`, "U2's layout list").
