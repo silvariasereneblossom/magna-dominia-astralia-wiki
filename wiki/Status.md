@@ -47,7 +47,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
-| P | `track-p` | AS0, the AI strength arena (2026-12-01) | the AI's price fix, accepted by the owner although it failed its last rule, waits for its gate (K-pace merged 2026-12-02; `07 D308` paused, its forecast dropped) |
+| P | `track-p` | AS0, the AI strength arena (2026-12-01) | the AI's price fix merged 2026-12-03, on the owner's accepting its missed AI-planning rule (K-pace merged 2026-12-02; `07 D308` paused, its forecast dropped) |
 | M | `track-m` | D282 I1+I3, institutions (2026-12-01) | SC2, then I2b (I2a merged 2026-12-02); the colony-cargo fix merged 2026-12-02 |
 | C | `track-c` | CW2, statuses and synergy (2026-12-02) | the pirate raider loop, then CW3's weapon roster with track T |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |

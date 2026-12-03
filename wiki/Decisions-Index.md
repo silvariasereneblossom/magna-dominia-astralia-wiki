@@ -312,7 +312,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D309 | UF3 and U2's layout: the hero, the outliner cards and the round time control | 2026-12-01 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Time and modes](Design-Time-and-modes), [Status at a glance](Status) |
 | D310 | The galaxy view: dimmer stars, the shape carried by luminous dust | 2026-12-01 | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D311 | Ships as 3D models in the Fleets hero and the ship designer: a first R3 slice now | 2026-12-01 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
-| D312 | Hull customization: three hull shapes, and paint | 2026-12-02 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
+| D312 | Hull customization: three hull shapes, and paint | 2026-12-02 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Testing and benchmarking](Engineering-Testing-and-benchmarking), [Status at a glance](Status) |
 | D313 | The scale of money, resources and people | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 
@@ -344,7 +344,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Time and modes](Design-Time-and-modes)**: D6, D55, D57, D66, D89, D93, D94, D96, D97, D145, D162, D240, D242, D264, D278, D287, D309
 - **[Trade and logistics](Design-Trade-and-logistics)**: D34, D39, D43, D46, D55, D57, D78, D116, D164, D165, D174, D193, D194, D195, D235, D236, D242, D265, D267, D268, D272, D274, D275, D277, D283, D288, D291, D292, D300
 - **[Performance: goals, decisions and caveats](Engineering-Performance)**: D51, D55, D57, D234, D239, D240, D261, D262, D263, D264, D276, D282, D288, D290, D291, D299, D300, D305
-- **[Testing and benchmarking](Engineering-Testing-and-benchmarking)**: D32, D51, D86, D107, D147, D170, D261, D262, D263, D282, D291, D302, D303, D305, D307
+- **[Testing and benchmarking](Engineering-Testing-and-benchmarking)**: D32, D51, D86, D107, D147, D170, D261, D262, D263, D282, D291, D302, D303, D305, D307, D312
 - **Tracks and hosts**: D32, D49, D86, D169, D260
 - **[The game design in one page](Game-design)**: D20, D31, D39, D44, D277, D278, D280
 - **[Home](Home)**: D300
