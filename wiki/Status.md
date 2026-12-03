@@ -47,7 +47,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
-| P | `track-p` | AS0, the AI strength arena (2026-12-01) | the vault fix (a market's charging no longer eats a vault's batteries) and the AI's price fix merged 2026-12-03, the price fix on the owner's accepting its missed AI-planning rule (K-pace merged 2026-12-02; `07 D308` goes on as R2, the cash reserve, with a look at why AIs don't build workplaces) |
+| P | `track-p` | AS0, the AI strength arena (2026-12-01) | the vault fix, the AI's price fix and the governors' 30-day stock-cover rule merged 2026-12-03, the price fix on the owner's accepting its missed AI-planning rule (K-pace merged 2026-12-02; `07 D308` goes on as R2, the cash reserve, with a look at why AIs don't build workplaces) |
 | M | `track-m` | SC2, personal money (2026-12-03) | I2b |
 | C | `track-c` | the pirate raider loop's fix (2026-12-03, `07 D315`) | CW3's weapon roster with track T, CW3a first |
 | T | `track-t` and phase branches | T5c (2026-11-27); the research rework's scope reached `main` as docs on 2026-12-02 (`07 D314`) | The sources read do not set a next build; `track-t-gate-strings` (hint strings and a datacheck rule) is not merged |
