@@ -204,7 +204,7 @@ Banned (`08 §4`, `CLAUDE.md`):
 | `-Bench` | also runs `tools bench`, then `tools smoke` (native and web) and `tools balance`, failing on a smoke failure or an expansion box (`07 D86`, `D170`) |
 | `-Track <name>` | mirrors into a folder on the host, so concurrent tracks gate apart; at most two gates at once; a bench holds a host-wide mutex so its timings stay clean (script header) |
 
-Copied files are stamped with the host's clock so cargo cannot reuse a stale artifact (`07 D107`). `scripts/host-run.ps1` runs ad-hoc host jobs under the same mutex.
+Files whose content changed are written with the host's clock so cargo cannot reuse a stale artifact (`07 D107`). `scripts/host-run.ps1` runs ad-hoc host jobs under the same mutex.
 
 **Measurement** (`08 §5`): `tools bench` runs the reference seeds after a calibration loop and prints every row against its 1× line, failing at 2×; `tools huge` measures Huge year 300 (`--colonies N` caps colonies for the design-scale row, `07 D263`); `tools bench --stress` runs the war storm on a cached Huge year-300 world (`07 D262`); criterion micro-benchmarks; Tracy and puffin profiling behind features; an idle test asserting under 50 ms of CPU over 60 paused seconds. GPU rows come from `space-sim --gpu-bench` and are not part of CI enforcement (`08 §1`).
 
