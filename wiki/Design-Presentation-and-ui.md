@@ -1,6 +1,6 @@
 # Presentation and UI
 
-**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models) is built (2026-12-02); UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
+**Status:** in progress, as of 2026-12-02. G1–G4 and M14's UI pass are built. The UI/UX pass runs on track U (`07 D296`, scoped in `docs/23`): R1 and A1 (2026-11-28), U1 (2026-11-28), R2 in three merges (2026-11-29), UF1 and UF2 (2026-11-30), UF2b, its follow-ups, the D307 controls, UF3 and UF2c (2026-12-01) are merged; R3a (ships as 3D models, 2026-12-02) and R3b (hull shapes and paint, 2026-12-03) are built; UF4, UF5, UL, RS, R3, CC, U2 and U3 remain.
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look pays for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view) so each frame costs a few texture fetches per pixel, and a paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -167,7 +167,7 @@ The game remembers the depth each panel was left at. Every AI decision and event
 | UF | Game feel | UF1–UF5 (below) | UF1 ≈ 0.5k, UF2 ≈ 0.9k, UF3 ≈ 0.8k |
 | UL | Learnability | the depths, pinnable tooltips, codex links, command palette, advisor, *Why?* links | ≈ 1.0k |
 | RS | Real space | emergence and departure, in-system flight, `realspace::pos`, `PilotTo`, sightings, interactions, ambient freighters | ≈ 1.8k + 0.4k sim |
-| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states; R3a (`07 D311`) is built, R3b (`07 D312`) is next | ≈ 1.8k (+ assets) |
+| R3 | Ship models | hardpoints from the fitting, visible mods, liveries, damage states; R3a (`07 D311`) and R3b (`07 D312`) are built | ≈ 1.8k (+ assets) |
 | CC | The character creator | `docs/23 §7`, the heraldry creator, generated characters | ≈ 2.2k (+ assets) |
 | U2 | Screen-by-screen pass | every screen in the new language, the consoles, the signal rail, dense tables | ≈ 2.0k |
 | U3 | The guided first hour | a scenario and goal ladder | ≈ 0.6k (+ content) |
@@ -210,7 +210,12 @@ UF3 merged on 2026-12-01 (`docs/23 §8`). The heroes: the capital's world turnin
 
 On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and the ship designer, and took option A: the first slice of R3 now, with sprites kept on the map and in battles until R3 proper. **R3a** (built 2026-12-02, `docs/23 §8`) has six original models, one per size class, from the `hull` generator in `assets/blender/gltf_export.py`; the generator and `assets/models/models.json` are the source and the `.glb` files are committed. The Fleets hero turns the flagship's class on High while the game runs; the designer leads with the chosen hull at 480 × 280 points, turned by dragging. On the GTX 1060 the supercapital costs 0.049 ms in the hero and 0.066 ms in the designer at 1080p (0.073 and 0.226 ms at 4K). The web bundle grew by 1.64 MB gzip (1.15 MB brotli).
 
-**R3b** (`07 D312`, the owner's request of 2026-12-02, not built): three hull shapes per class (Line, Lance and Wedge) and paint per design (primary, secondary, pattern), edited in the designer. The owner sees a sheet of all 18 models before anything is built on the shapes. On the model sheet the owner asked for work on the Lance (stacked turrets and an armoured bow) before it is built in; the other shapes stand. On the redrawn Lance she asked for the classes to be varied, since all six share one outline; on the varied ones, for the hangar bay lights to be moved where the side hulls don't hide them. On the painted ships she chose a darker shade of the ship's colour for the dark panels, which had stayed bare metal (2026-12-02).
+**R3b** (`07 D312`, the owner's request of 2026-12-02; built 2026-12-03, save v62): three hull shapes per class (Line, Lance and Wedge, 18 models) and paint per design (primary, secondary, pattern), edited in the designer and free, the same in RTS and TB.
+- **What paint covers.** The plating takes the paint, the dark panels take it darker (one factor, `shade` in `hulls.json`), the seams stay bare metal, and the engine glow and the bridge and bay lights keep their own light. The palette is data (`paints` in `hulls.json`), and patterns come from the place on the model, so nothing is baked.
+- **Who gets what.** Old saves load as the Line in the empire's livery. AI designs get a look from their lineage and species. The player's auto designs take the look of her newest own design of the hull, and ships already built keep theirs. Refits and templates copy the look.
+- **The owner's calls on the shapes (2026-12-02).** On the model sheet she asked for work on the Lance (stacked turrets and an armoured bow); the other shapes stood. On the redrawn Lance she asked for the classes to be varied, since all six shared one outline; on the varied ones, for the hangar bay lights to be moved where the side hulls don't hide them. On the painted ships she chose a darker shade of the ship's colour for the dark panels, which had stayed bare metal.
+- **Cost.** On the GTX 1060 at 1080p, over two runs in opposite orders, the painted supercapital takes 0.05 to 0.11 ms in the hero and 0.07 to 0.18 ms in the designer, the low figure for whichever shape ran first (2026-12-03, `07 D312`). A1's 400-model probe is 10.6 to 13.2% slower than before R3b, inside its limit, with no control run.
+- **Size.** The web build grew by 0.94 MB gzip (0.61 MB brotli) over R3a's, main's other growth since then included.
 
 ### Track U as built, with dates
 
@@ -229,8 +234,9 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | UF3 | heroes, outliner cards, the titled sheet, the round time control (`07 D309`) | 2026-12-01 |
 | UF2c | dimmer stars, luminous dust (`07 D310`) | 2026-12-01 |
 | R3a | ships as lit 3D models in the Fleets hero and the designer (`07 D311`) | 2026-12-02 |
+| R3b | three hull shapes per class, and paint per design (`07 D312`) | 2026-12-03 |
 
-Sources: `git log main` merge commits and `00-status`. Every merge passed a plain gate on the test hosts and left det unchanged, being presentation only.
+Sources: `git log main` merge commits and `00-status`. Every merge passed a plain gate on the test hosts. All but R3b left det unchanged, being presentation only; R3b adds the designs' look to the saved and hashed state, and its goldens are re-blessed.
 
 ![The Empire console in U1's Astrolabe look](img/screens-u1-after-astrolabe-empire.png)
 *U1 (2026-11-28): the Empire console with its Latin mark, engraved rules and gilt selection.*
@@ -252,6 +258,9 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 
 ![The ship designer with a capital ship's 3D model](img/screens-r3a-designer.png)
 *R3a (2026-12-02): the ship designer, led by the chosen hull as a lit 3D model.*
+
+![The ship designer with a painted frigate Wedge and the style, pattern and colour pickers](img/screens-r3b-designer-frigate.png)
+*R3b (2026-12-02): a painted frigate Wedge in the designer, with the style, pattern and colour pickers beside it.*
 
 ## Key decisions
 
@@ -282,8 +291,9 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 
 ## Not yet built or still open
 
-- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), R3b (hull shapes and paint, `07 D312`) and the rest of R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
+- **Track U's remaining milestones** as of 2026-12-02: UF4 (Blender backdrops and illustrated event windows), UF5 (a UI sound kit), UL (learnability and the *Why?* links), RS (real space), the rest of R3 (ship models), CC (the character creator), U2 (as U2a, U2b and U2c, `07 D309`) and U3 (the guided first hour) (`docs/23 §8`, `07 D304`).
 - **Open from UF3:** the planet tabs overflow with the outliner open (left to U2a); hovering a card to light its system on the map (U2a); "hover a row, light its part" on ship panels (R3) (`docs/23 §8`).
+- **Open from R3a** (for U2a or U2b): the Fleets console's rows are cut off at the hero column; in the designer at 1024 × 768 a capital's or supercapital's fitting runs past the fold (`docs/23 §8`, "U2's layout list").
 - **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **New music beds:** track C sources 6–8 CC0 candidates for the owner to hear before anything is downloaded or changed (`07 D238`).
