@@ -314,7 +314,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D311 | Ships as 3D models in the Fleets hero and the ship designer: a first R3 slice now | 2026-12-01 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D312 | Hull customization: three hull shapes, and paint | 2026-12-02 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Testing and benchmarking](Engineering-Testing-and-benchmarking), [Status at a glance](Status) |
 | D313 | The scale of money, resources and people | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
-| D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
+| D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Starts and exploration](Design-Starts-and-exploration), [Status at a glance](Status) |
 | D315 | A beaten pirate retreats to where nobody else stands | 2026-12-02 | [Roadmap and status](Design-Roadmap-and-status), [Trade and logistics](Design-Trade-and-logistics), [Status at a glance](Status) |
 
 ## Decisions by wiki page
@@ -341,7 +341,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Roadmap and status](Design-Roadmap-and-status)**: D1, D4, D8, D9, D10, D18, D32, D34, D36, D38, D39, D40, D42, D43, D46, D48, D49, D51, D70, D73, D86, D107, D150, D152, D169, D214, D231, D233, D239, D240, D260, D261, D263, D264, D270, D275, D276, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D290, D291, D292, D293, D294, D295, D296, D297, D298, D299, D300, D301, D302, D303, D304, D305, D306, D307, D308, D309, D310, D311, D312, D313, D314, D315
 - **[Ships and fleets](Design-Ships-and-fleets)**: D38, D44, D45, D46, D57, D65, D66, D67, D69, D70, D71, D72, D73, D79, D116, D134, D135, D140, D191, D288, D290, D297, D298, D299
 - **[Starbases](Design-Starbases)**: D30, D39, D40, D113, D133, D149, D157, D273, D278, D284, D290
-- **[Starts and exploration](Design-Starts-and-exploration)**: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D162, D230, D278, D279, D285, D301, D305, D307
+- **[Starts and exploration](Design-Starts-and-exploration)**: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D162, D230, D278, D279, D285, D301, D305, D307, D314
 - **[Time and modes](Design-Time-and-modes)**: D6, D55, D57, D66, D89, D93, D94, D96, D97, D145, D162, D240, D242, D264, D278, D287, D309
 - **[Trade and logistics](Design-Trade-and-logistics)**: D34, D39, D43, D46, D55, D57, D78, D116, D164, D165, D174, D193, D194, D195, D235, D236, D242, D265, D267, D268, D272, D274, D275, D277, D283, D288, D291, D292, D300, D315
 - **[Performance: goals, decisions and caveats](Engineering-Performance)**: D51, D55, D57, D234, D239, D240, D261, D262, D263, D264, D276, D282, D288, D290, D291, D299, D300, D305

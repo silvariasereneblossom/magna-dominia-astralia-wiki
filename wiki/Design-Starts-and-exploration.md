@@ -61,7 +61,7 @@ Per 30 days, applied daily at 1/30 and asserted by the headless runner over the 
 | Credits | **+8.2** (+9.45 running from the first month) |
 | Freight | capacity 295; in-system shipments spend about 4 |
 | Stability targets | homeworld 74.5, Highport 66, moon 54, rocky 53 |
-| Research | **7 per field**; Focused on physics gives 10.2 physics points per 30 days, so Hyperspace Drive (168 points) lands at about 17 months; Equal about 24 months |
+| Research | **21 a month**, one pool (`07 D314`); the start's shares put half of it on the first slot, so Hyperspace Drive (about 163 points) lands at about 16 months; at an even sixth about 46 months |
 
 **The sanity line** asserted over the first 30 ticks: housing ≥ pops + 4 on every colony; jobs = pops on every colony; empire food balance ≥ +1 on day 1 and ≥ +3 at day 30; goods and ore balance ≥ 0; energy balance ≥ +20; refined fuel ≥ 4 months of demand at day 30; credits ≥ +3, the first issuance included; stability ≥ 45 on every colony at day 30; births − deaths > 0 everywhere; no pop migrates except into the home Station's two crew jobs; vitality stays 1.0 and private wealth is 11.9 ± 0.3 at day 30 (the homeworld's 7.3); luxury stock ≥ 24 months of demand; every off-world market receives a food shipment by day 5 and no market's food satisfaction drops below 1; the homeworld receives ore from both domes by day 3.
 
@@ -126,7 +126,7 @@ The standard sanity line holds on the Sol start unchanged (`economy::sol_opening
   | Orbital habitat | around any body in an owned system, built by a construction ship (`BuildHabitat`) | 300 alloys + 50 parts from the system's markets, 180 days; its own body row (kind `habitat`), size 4 with 7 deck hexes; habitability 70 for every species; free Habitat Core (housing 10, amenities 4, +1 slot); city and industrial districts only (caps 2 and 1); opens with 1 worker pop moved from the nearest own colony in the system |
 
 - **In-system logistics.** Every colony is its own market. Shipments between markets of the same system take 1 day, spend 2.5 days of freight (`amount × 0.125`), cross no piracy region and are never blockaded from outside.
-- **What the era asks:** survey the remaining bodies, put a station on every deposit, found domes and habitats where the deposits are, build the home system's internal economy (food and goods outward; ore, gas and crystal inward), and research Hyperspace Drive. AI empires follow the same path: the Expansion advisor targets in-system bodies first, and the AI research split is Focused on physics until the First Jump, then Equal (`07 D55`).
+- **What the era asks:** survey the remaining bodies, put a station on every deposit, found domes and habitats where the deposits are, build the home system's internal economy (food and goods outward; ore, gas and crystal inward), and research Hyperspace Drive. AI empires follow the same path: the Expansion advisor targets in-system bodies first, and an AI keeps the start's research shares (half the pool on the Hyperspace Drive's slot) until its First Jump, then shares evenly (`07 D55`, `D314`).
 
 ### Visibility and fog
 
@@ -191,7 +191,7 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 | Sol textures | NASA/USGS public-domain imagery, 512 × 256 WebP for the named major bodies | 2026-11-11 | `07 D41` |
 | Sol rebalance | Same colonies, richer stations; Mars `arid` size 9; Neptune at orbit 9; four bodies left unsurveyed; First Jump +11% accepted | 2026-11-13 | `07 D56` |
 | Ranges in cells | Sensor and supply radii in cells at 2 cells per jump; nebula adjacency rule dropped | 2026-11-13 | `07 D46` |
-| AI opening | AI research Focused on physics until the First Jump, Hyperspace Drive weighted | 2026-11-13 | `07 D55` |
+| AI opening | AI research half on the Hyperspace Drive's slot until the First Jump (the start's shares, `07 D314`; a Focused split before it), Hyperspace Drive weighted | 2026-11-13 | `07 D55` |
 | M11 exploration content | Contact in the sensor recovery pass; archaeology at 3 chapters, difficulty 4; precursor clues from sites and deep caches | 2026-11-14 | `07 D85`, `D86` |
 | Hyperspace Drive in research | No draw; Hyperspace Drive is every new empire's first goal, cost 150, First Jump at about two years; replaces the fixed slot among the first three options | 2026-11-21 | `07 D278` |
 | Allied sensors | Allies share sensor cover through an unsaved mask (the owner's fix A) | 2026-11-22 | `07 D279` |
