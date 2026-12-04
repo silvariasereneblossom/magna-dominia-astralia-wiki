@@ -4575,6 +4575,7 @@ On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 
 
 **M18b, vassalage** (`07 D279`; +713 lines of Rust, save v42, `00-status.md`):
 - A vassal contract has four terms: **tax** (0, 5, 10, 15 or 25% of the vassal's monthly income), **levies** (none; defensive; all), **diplomacy rights** (full, or none: treaties only with its liege and the liege's federation) and the **subject type**.
+- **Treaties the terms end carry no blame** (the owner's call, merged 2026-12-03, `07 D279`): when terms without diplomacy end a vassal's treaties with others, no broken-treaty or treaty-breaker opinion is booked against it; a treaty it ends by its own choice still costs it.
 
 | Subject type | Tax | Levies | Diplomacy | Perk |
 |---|---|---|---|---|
