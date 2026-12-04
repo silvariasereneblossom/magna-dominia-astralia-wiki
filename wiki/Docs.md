@@ -63,6 +63,7 @@ State is as of 2026-12-02; [Status at a glance](Status) has the detail.
 | 25-ai-strength.md | The AI strength programme and competence-first difficulty | `07 D302`, `D303` | In progress (AS0 built) | [AI and victory](Design-Ai-and-victory) |
 | 26-research-rework.md | Disciplines, six slots, knowledge and implementation | `07 D314` | Designed | [Progression](Design-Progression) |
 | 27-scale.md | The scale of money, resources and people | `07 D313` | Scoped on 2026-12-02; the owner answered its five calls the same day; SC1 and SC2 built 2026-12-03 | [Economy and resources](Design-Economy-and-resources) |
+| 28-ai-robustness.md | The AI robustness pass: probe suite, consequence preview, solvency, a sparring bot and a playtest protocol (RB0–RB3) | the owner's ask of 2026-12-03 | Scoped; seven calls open | [AI and victory](Design-Ai-and-victory) |
 
 ## The design tracker
 
@@ -97,6 +98,7 @@ State is as of 2026-12-02; [Status at a glance](Status) has the detail.
 | 2026-11-19-shortage-diagnosis.md, options | Market shortages against M14's box | `05 M14` |
 | 2026-11-20-energy-price-and-rare-metals.md | The energy price and rare metals | The economy balance pass |
 | 2026-11-29-game-feel-ui.md, references | Why the interface read as a program, and what makes one read as a game | `07 D304` |
+| 2026-12-04-soundtrack.md, loop candidates | A full soundtrack with peace and war pools: 32 candidate tracks, sizes, web options, playback design | `07 D238` |
 
 ## Outside the repository
 
