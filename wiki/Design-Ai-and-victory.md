@@ -1,6 +1,6 @@
 # AI empires and victory
 
-**Status:** built, with an AI strength programme in progress, as of 2026-12-02. AI empires (M9, with M10's war AI, the `07 D237` budget, M19c's works advisor of 2026-11-23 and `07 D290`'s navy budget) and the score, domination (counting vassals since M18b, 2026-11-24) and economic victories (M14) are built; the ascension victory and the score's crisis term are not. Of the AI strength programme (`07 D302`, `D303`, `docs/25`), AS0 (the arena, reason codes and baseline audit) merged on 2026-12-01; AS1 to AS6, including the difficulty rework, are not built. The economy AI of `07 D308` (2026-12-01) is designed and not built.
+**Status:** built, with an AI strength programme in progress, as of 2026-12-04. AI empires (M9, with M10's war AI, the `07 D237` budget, M19c's works advisor of 2026-11-23 and `07 D290`'s navy budget) and the score, domination (counting vassals since M18b, 2026-11-24) and economic victories (M14) are built; the ascension victory and the score's crisis term are not. Of the AI strength programme (`07 D302`, `D303`, `docs/25`), AS0 (the arena, reason codes and baseline audit) merged on 2026-12-01; AS1 to AS6, including the difficulty rework, are not built. The economy AI of `07 D308` is partly built: the AI budget fixes and R2's cash reserve (switched off) merged on 2026-12-04. The AI robustness pass (`docs/28`, `07 D316`, 2026-12-03) has no merge as of 2026-12-04.
 
 AI empires play the same game as the player: the same rules, the same command API, the same markets, so their economies are real and can be traded with, blockaded or starved. Each has a personality that weights what it builds, researches, signs and attacks, and it plans once a month on its own staggered day. A game ends at the end year with the highest score, or earlier by domination, economic dominance or (when built) ascension; endless mode removes the end year.
 
@@ -200,7 +200,8 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): its forecast test failed (above); job priorities and a cash reserve are next, not built as of 2026-12-03.
+- **The economy AI** (`07 D308`): its forecast test failed (above); R2's cash reserve merged on 2026-12-04 with its switch off; RB2, the solvency step, waits for its gate (question 29, A).
+- **The AI robustness pass** (`docs/28`), as of 2026-12-04: RB0 (the probe suite) is queued for the test host; RB1 (war-joining) is parked for a read-only probe of its growth cost (question 36, A); RB3a's sparring bot keeps its bar of top two in 16 of 32 (question 27, A).
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.

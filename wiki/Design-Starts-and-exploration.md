@@ -1,6 +1,6 @@
 # Starts and exploration
 
-**Status:** built, as of 2026-12-02. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01). Lore and Sandbox galaxies (`07 D285`) are designed and not built.
+**Status:** built, as of 2026-12-04. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01); Lore and Sandbox galaxies with five placeholder core peoples (SP1a, `07 D285`, merged 2026-12-04).
 
 Every empire begins as a fledgling near-space civilisation with no faster-than-light travel: a homeworld, three small off-world colonies and four resource stations in one home system. The home system is the first map, and interstellar flight is earned by exploiting it and researching Hyperspace Drive, which leads to the First Jump. The player can instead start in a realistic Sol system. After the First Jump, science ships explore outward: systems move from unknown to sensed to surveyed, surveys roll anomalies, and sensors set what each empire can see.
 
@@ -203,7 +203,7 @@ Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspa
 
 - Contact events with choices (hostile, cautious, open) are 1.0. Espionage is 1.0.
 - Origins other than Standard are not in MVP (`01 §3`). The owner's post-MVP direction is persona origins rather than planet origins (`07 D230`); those were built in M15d (above), and all twelve backgrounds and their story events are placeholders until the owner writes them (`07 D301`).
-- Lore and Sandbox galaxies, the five core peoples and an AI humanity at Sol are not built (`07 D285`, SP1a–SP1d).
+- Lore and Sandbox galaxies and five placeholder core peoples are built (SP1a, 2026-12-04); SP1b–SP1d are not (`07 D285`).
 - Post-MVP discovery (`docs/17`, `07 D230`): sites placed at generation with reveal, dig and deep dig, a fragment codex, relics as items or planet bonuses, and exploration by teams or the persona. This would change the current rule that anomalies are rolled at survey time.
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.
 - Free-text empire and species names are a hook; names come from each species' list (`07 D97`).

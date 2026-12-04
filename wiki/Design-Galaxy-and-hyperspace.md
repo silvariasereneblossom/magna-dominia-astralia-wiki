@@ -1,6 +1,6 @@
 # Galaxy and hyperspace
 
-**Status:** built, as of 2026-12-02. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01).
+**Status:** built, as of 2026-12-04. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01); a home with no system in range no longer panics generation (seed 1934, merged 2026-12-04).
 
 The galaxy is generated as a pure function of the seed and the settings. There are no hyperlanes: star systems sit in hyperspace, an open and dangerous medium that fleets cross from any system to any other along routes planned at departure. Its weather (storms and currents) is fixed by the seed and the month, so travel is forecast exactly but never stable. Empires build beacon corridors that the shifting currents keep bending, and later techs add warp and buildable wormholes (Hyperspace Locks). Beyond charted space, deep space grows more dangerous and more rewarding with distance.
 
@@ -247,6 +247,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - AI Hyperspace Locks: the AI orders great works through T2's `ai::works` advisor, which M19c took as its own (2026-11-23, `07 D283`); the sources read do not say whether that advisor ever picks a Hyperspace Lock.
 - **Elliptical homes on the rim.** With the falloff merged, home placement is unchanged: on Small seed 1 the player's home landed at r 0.88 among the sparse rim stragglers. Left as an open tweak for track M after `07 D282`: raise the 0.08 floor to about 0.15, or prefer homes inside r 0.7 on an Elliptical (DESIGN autonomous row of 2026-12-01; `docs/daily/2026-12-01.md`).
 - Storm suppression in the third age and storm-forecast techs are listed in the tech tree rework as future hooks (`07 D278`).
+- **3D hyperspace** (track HS, HS1–HS5, `docs/23 §4.1`): the grid stays 2D and the flight view becomes a 3D scene over it; not built as of 2026-12-04.
 
 ## Discrepancies noted
 

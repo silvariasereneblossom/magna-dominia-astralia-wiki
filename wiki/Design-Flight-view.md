@@ -1,6 +1,6 @@
 # Flight view
 
-**Status:** built, as of 2026-12-02. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a. Its continuation into real space inside a system (`07 D296`, `docs/23 §4`, milestone RS on track U) is designed and not built.
+**Status:** built, with real space in progress, as of 2026-12-04. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a. Its continuation into real space inside a system (`07 D296`, `docs/23 §4`) is on its own track, RS: RS1, the persona's position in a system (save v68), and RS2, the real-space view for the player's flagship, merged on 2026-12-04; RS3 and RS4 are not built. 3D hyperspace is track HS (`docs/23 §4.1`), not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -174,7 +174,7 @@ Real space is designed and not built as of 2026-12-02. The owner decided on 2026
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- Real space (milestone RS, `07 D296`, `docs/23 §4`) is not built as of 2026-12-02; on track U's order it follows UL. The 3D hyperspace view of `docs/23 §4.1` is part of that work. `07 D296` moved the presentation pass ahead of the MVP, reversing `07 D231` #13. See [presentation-and-ui.md](Design-Presentation-and-ui).
+- Real space (track RS, RS1–RS4, `07 D296`, `docs/23 §4`): RS1 and RS2 merged on 2026-12-04. RS2's 1440p real-space GPU row missed its ≤ 0.5 ms judge at 0.700 ms p50, on record, below the system view's own 0.820 ms. RS3 (RS3a first: the acts Follow, Attack, Dock and Scan, and the fight rule of the owner's question 19) and RS4 are not built as of 2026-12-04. The 3D hyperspace view of `docs/23 §4.1` is track HS (HS1–HS5), not built. `07 D296` moved the presentation pass ahead of the MVP, reversing `07 D231` #13. See [presentation-and-ui.md](Design-Presentation-and-ui).
 - Sensor and storm-forecast techs feeding `hyper.sensor` and `hyper.incident` are listed as hooks in the tech tree rework (`07 D278`).
 
 ## Discrepancies noted

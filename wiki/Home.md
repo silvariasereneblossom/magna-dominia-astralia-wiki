@@ -62,41 +62,41 @@ What the game is meant to be and how it fits together.
 
 ## Implementation status
 
-As of 2026-12-02. **Built** means merged into `main` and verified on the test host; **in progress** means on a track or partly merged; **designed** means decided and not started. [Status at a glance](Status) has the detail for every row.
+As of 2026-12-04. **Built** means merged into `main` and verified on the test host; **in progress** means on a track or partly merged; **designed** means decided and not started. [Status at a glance](Status) has the detail for every row.
 
 | System | Status | Notes |
 |--------|--------|-------|
 | Time and modes | Built | Daily tick; real time with pause and monthly turns over one simulation |
 | Galaxy and hyperspace | Built | No lanes: a hyperspace grid with weather, corridors, warp, Hyperspace Locks; five galaxy shapes and a Milky Way for Sol starts |
 | Deep space | Built | Depth, attrition, encounters, caches and ruins |
-| Starts | Built | The standard origin, the Sol start, an origin picker |
-| Colonies and surfaces | Built | Hex surfaces, districts, buildings, domes, habitats; terraforming designed |
+| Starts | Built | The standard origin, the Sol start, an origin picker, Lore and Sandbox galaxies |
+| Colonies and surfaces | In progress | Hex surfaces, districts, buildings, domes, habitats; terraforming's world measures are built and its projects are on a track |
 | Pops and society | Built | Cohorts, jobs with player-set priorities, happiness, migration, taxation |
 | Robots and synthetics | Built | Two machine strata and four rights grades |
 | Starbases | Built | Small colonies in eight sizes; stations of sections |
 | Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |
-| Economy AI | In progress | The supply-aware governor is built; the forecasting economy AI is designed |
+| Economy AI | In progress | The supply-aware governor, the AI budget fixes and a cash reserve (switched off) are built; the AI solvency step is next |
 | Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
-| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy |
+| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons |
 | Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
-| Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model built and its 125-weapon roster designed |
+| Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses and CW3's weapons built, and its tier curve on a track |
 | Ground combat | Built | A front across the colony's hex surface |
 | Great works | Built | 63 works in four scales, ruins, capture, the Kardashev gates |
-| Technology | Built | 404 techs in eight tiers; the research rework is designed |
-| Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built |
-| Peoples | Designed | Five core peoples, humanity and a species creator |
-| Genemodding | Designed | A gene pool per species and the Biological path |
-| Character | Built | The persona, the personal fleet, skills, companions, heirs, employee modes |
+| Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots is built and its implementation step is next |
+| Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built (I1, I2a, I2b, I3) |
+| Peoples | In progress | Lore and Sandbox galaxies with five placeholder core peoples are built; humanity and a species creator are on a track |
+| Genemodding | In progress | A gene pool per species and the Biological path, on a track since 2026-12-04 |
+| Character | Built | The persona, the personal fleet, skills, companions, heirs, employee modes; the live 3D character creator is on a track |
 | Politics and factions | Built | Parties, notables, intrigue |
 | Diplomacy and war | In progress | Treaties, wars, pacts, vassals and federations are built; laws and intel are designed |
-| Crises | Built | Marauders, the awakened remnant, the endgame crisis |
-| Precursor powers | Designed | Three powers, the door and the Ascendancy victory |
-| The Expanse and psionics | Designed | Psionic energy, the five-step meter, the Manifestation |
-| AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built |
-| Flight view | Built | The persona's fleet flown through hyperspace |
-| Interface | In progress | The Astrolabe look and the consoles are built; real-space flight, layers and the character creator are designed |
-| Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy |
-| Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped |
+| Crises | Built | Marauders (beaten fleets retreat), the awakened remnant, the endgame crisis |
+| Precursor powers | In progress | Three powers, the door and the Ascendancy victory, on a track since 2026-12-04 |
+| The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
+| AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass is on tracks |
+| Flight view | In progress | The persona's fleet flown through hyperspace, and real space inside a system for the flagship; in-system acts and 3D hyperspace are on tracks |
+| Interface | In progress | The Astrolabe look, the consoles and the look pass's first three merges are built; a control skin and more screens are on the track |
+| Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
+| Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped; it waits for after release |
 | Modding | Built | JSON registries and folder mods; code mods designed |
 | Performance | Built | CPU cost is the first constraint and every merge is benched against its budget lines; a second performance pass is planned (`07 D300`) |
 | Distribution | Open | Releases 0.1.0 and 0.2.0 are private; the storefront's mechanics are an open question |

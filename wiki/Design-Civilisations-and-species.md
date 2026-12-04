@@ -1,6 +1,6 @@
 # Civilisations and species
 
-**Status:** in progress, as of 2026-12-02. The MVP species, traits and the precursor chain are built (M11, M14). `docs/17`'s CV1 is built as M15 (`07 D301`): the eight-ethics rename (M15a, merged 2026-11-29), ethics drift (M15b, merged 2026-11-30), 30 civics (M15c, merged 2026-11-30) and 12 placeholder persona origins (M15d, merged 2026-12-01). The peoples (`07 D285`, phases SP1a–SP1d), lore and precursors (LR1) and discovery sites (DX1) are designed and not placed on a track.
+**Status:** in progress, as of 2026-12-04. The MVP species, traits and the precursor chain are built (M11, M14). `docs/17`'s CV1 is built as M15 (`07 D301`): the eight-ethics rename (M15a, merged 2026-11-29), ethics drift (M15b, merged 2026-11-30), 30 civics (M15c, merged 2026-11-30) and 12 placeholder persona origins (M15d, merged 2026-12-01). The peoples (`07 D285`) are on track SP: SP1a (Lore and Sandbox galaxies, Lore the default, five placeholder core peoples, the Sandbox story switch) merged on 2026-12-04 (save 70); SP1b–SP1d are not built. Lore and precursors (LR1) and discovery sites (DX1) are designed and not placed on a track.
 
 This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. As built, an empire picks a species, traits, ethics, an authority and civics in the creator, the persona picks an origin, and the galaxy holds one precursor chain. The design adds five authored core peoples and humanity beside a Stellaris-style species creator, Lore and Sandbox galaxies, a persona whose people may differ from its empire's, and a Starsector-style backstory told only through what players dig up.
 
@@ -202,12 +202,12 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 
 ## Not yet built or still open
 
-- **The peoples** (`07 D285`, SP1a–SP1d): no track assigned as of 2026-12-02. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **The peoples** (`07 D285`): SP1a merged on 2026-12-04; SP1b and SP1d come next on track SP, and SP1c after track PR's site registry. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a builds on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
 - **Persona origins:** all 12 backgrounds are placeholders for the owner's names, effects and stories (DESIGN open questions).
 - **LR1:** the codex, fragment chains, the dormant remnant; the lore itself, which the owner writes.
 - **DX1:** the site registry, layered digs and condition ratings.
-- **Genemodding** (`07 D286`, GM1–GM4) is designed and not built; see [Pops and society](Design-Pops-and-society#genemodding-designed).
+- **Genemodding** (`07 D286`, GM1–GM4) is on track GM since 2026-12-04 and not built; see [Pops and society](Design-Pops-and-society#genemodding-designed).
 - **The precursors and Automata worldbuilding** (`D280`) is named in `07 D283` as a scope that the Synthetic ascension path waits on; it has no `07` entry.
 - **Stale text to fold:** `docs/17 §0` row 4 and `§3.2` still read "humans plus seven core species", which `07 D285 §13` replaces with five core peoples and humanity. `docs/17 §1` describes the built precursor chain as "6 clues from survey and anomaly outcomes", where `07 D85` built clues from the six precursor sites and opened deep caches; `01 §3`'s trait examples (Industrious +10% ore, Thrifty, Sedentary, Nonadaptive) are not the built traits of `07 D99`.
 
