@@ -4901,7 +4901,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 
 # Precursors and the Expanse
 
-**Status:** designed, as of 2026-12-02. The precursor powers (`07 D280`, 2026-11-22) and the Expanse (`07 D281`, 2026-11-22 and 23) are decided and unbuilt: none of phases PR1 to PR9 or X1 to X5 has been built. Pieces they stand on are built: the precursor chain (M11, 2026-11-14), the four restore-only works and the Ascendant state (`D277` O5, merged 2026-11-29), and M20's crisis version of the sealed remnant (M20c, merged 2026-11-26).
+**Status:** in progress, as of 2026-12-05. The precursor powers (`07 D280`, 2026-11-22) and the Expanse (`07 D281`, 2026-11-22 and 23) are decided; PR1 (the Recusants as an empire behind their seal, at peace until a line is crossed) and PR2 (the Automata as a power, with pressure, raids and the First Foundry) merged on 2026-12-05 (`50697389`); PR3 to PR9 and X1 to X5 are not built. Pieces they stand on are built: the precursor chain (M11, 2026-11-14), the four restore-only works and the Ascendant state (`D277` O5, merged 2026-11-29), and M20's crisis version of the sealed remnant (M20c, merged 2026-11-26).
 
 This page covers the game's endgame story structure. Three precursor powers stand between an Ascendant empire and the Ascendancy victory: the Concord remnant, the Automata and the Elder work. Opening the Elder work's last stage, the door, is the victory. Beside them sit two threats that are not precursor powers: the Otherworlders, an endgame crisis whose defeat decides which ending the victory gets, and the Expanse, a psionic realm whose beings can break into an empire that leans on psionic energy. The story behind all of it is the owner's, kept in the lore bible (`docs/21`).
 
