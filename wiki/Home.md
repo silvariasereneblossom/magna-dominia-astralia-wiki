@@ -90,6 +90,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Politics and factions | Built | Parties, notables, intrigue |
 | Diplomacy and war | In progress | Treaties, wars, pacts, vassals and federations are built; laws and intel are designed |
 | Crises | Built | Marauders (beaten fleets retreat), the awakened remnant, the endgame crisis |
+| Events | In progress | The events engine and the MVP's 40 events are built, with EV0's groundwork (AI answers, flags saved by name); EV1's hyperspace, archaeology and intrigue events are on the track |
 | Precursor powers | In progress | The Recusants and the Automata are built (PR1, PR2); the Concord remnant, the door and the Ascendancy victory are on the track |
 | The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
 | AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass has its probe suite (RB0) built |
