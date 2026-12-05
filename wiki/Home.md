@@ -87,7 +87,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Peoples | In progress | Lore and Sandbox galaxies, five placeholder core peoples and the species creator are built; humanity and more peoples are on a track |
 | Genemodding | In progress | A gene pool per species and the Biological path, on a track since 2026-12-04 |
 | Character | Built | The persona, the personal fleet, skills, companions, heirs, employee modes; the live 3D character creator is on a track |
-| Politics and factions | Built | Parties, notables, intrigue |
+| Politics and factions | Built | Parties, notables, intrigue; new players start as a democracy |
 | Diplomacy and war | In progress | Treaties, wars, pacts, vassals and federations are built; laws and intel are designed |
 | Crises | Built | Marauders (beaten fleets retreat), the awakened remnant, the endgame crisis |
 | Events | In progress | The events engine and the MVP's 40 events are built, with EV0's groundwork (AI answers, flags saved by name); EV1's hyperspace, archaeology and intrigue events are on the track |
