@@ -97,6 +97,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship; in-system acts and later 3D hyperspace phases are on tracks |
 | Interface | In progress | The Astrolabe look, the consoles, the look pass and the control skin on look B (the game's own keys, dropdowns, bars and heading plates) are built; the side flows and the Captain's tabs are on the track |
 | Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
+| Star types | Designed | Twenty-one real star classes, planets placed by starlight, Sol's real neighbours; every call answered |
 | Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped; it waits for after release |
 | Modding | Built | JSON registries and folder mods; code mods designed |
 | Performance | Built | CPU cost is the first constraint and every merge is benched against its budget lines; a second performance pass is planned (`07 D300`) |
