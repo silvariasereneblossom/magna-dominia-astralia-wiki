@@ -316,7 +316,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D313 | The scale of money, resources and people | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Status at a glance](Status) |
 | D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Starts and exploration](Design-Starts-and-exploration), [Status at a glance](Status) |
 | D315 | A beaten pirate retreats to where nobody else stands | 2026-12-02 | [Events and crises](Design-Events-and-crises), [Roadmap and status](Design-Roadmap-and-status), [Trade and logistics](Design-Trade-and-logistics), [Status at a glance](Status) |
-| D316 | The AI robustness pass: all seven calls as recommended | 2026-12-03 | [AI empires and victory](Design-Ai-and-victory), [Status at a glance](Status) |
+| D316 | The AI robustness pass: all seven calls as recommended | 2026-12-03 | [AI empires and victory](Design-Ai-and-victory), [Diplomacy and war](Design-Diplomacy-and-war), [Status at a glance](Status) |
 
 ## Decisions by wiki page
 
@@ -325,7 +325,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Civilisations and species](Design-Civilisations-and-species)**: D45, D85, D86, D97, D99, D139, D214, D216, D219, D230, D278, D280, D282, D283, D285, D286, D301
 - **[Colonies and surfaces](Design-Colonies-and-surfaces)**: D7, D20, D25, D29, D30, D33, D35, D39, D40, D92, D100, D102, D162, D230, D242, D264, D273, D274, D277, D282, D283, D292, D307, D308
 - **[Combat](Design-Combat)**: D5, D39, D46, D48, D57, D65, D66, D67, D68, D69, D72, D93, D94, D112, D113, D134, D140, D149, D219, D231, D262, D284, D288, D290, D295, D297, D298
-- **[Diplomacy and war](Design-Diplomacy-and-war)**: D80, D85, D110, D111, D112, D113, D114, D115, D116, D138, D142, D146, D149, D217, D219, D235, D236, D237, D242, D275, D277, D278, D279, D284, D287, D290, D303
+- **[Diplomacy and war](Design-Diplomacy-and-war)**: D80, D85, D110, D111, D112, D113, D114, D115, D116, D138, D142, D146, D149, D217, D219, D235, D236, D237, D242, D275, D277, D278, D279, D284, D287, D290, D303, D316
 - **[Economy and resources](Design-Economy-and-resources)**: D4, D28, D33, D34, D39, D46, D55, D57, D58, D73, D100, D101, D102, D108, D109, D162, D194, D195, D200, D202, D236, D237, D242, D264, D265, D266, D273, D274, D282, D284, D290, D291, D299, D300, D307, D308, D313
 - **[Events and crises](Design-Events-and-crises)**: D85, D86, D98, D123, D125, D214, D217, D219, D230, D278, D280, D281, D287, D289, D290, D308, D315
 - **[Factions and characters](Design-Factions-and-characters)**: D31, D36, D44, D47, D85, D86, D130, D133, D138, D139, D140, D141, D142, D143, D144, D145, D214, D216, D217, D218, D219, D230, D241, D271, D294, D295, D298, D301

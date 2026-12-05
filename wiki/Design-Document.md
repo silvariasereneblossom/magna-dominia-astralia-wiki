@@ -4625,6 +4625,7 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| War consequence preview | Before declaring, the Diplomacy screen shows read-only who would join each side and the opinion cost (`Query::Consequence`); the opinion of you is listed by line; the AI's own war choice is unchanged | 2026-12-05 | `07 D316`, question 43 |
 | Opinion and treaties as built | Opinion computed when read with named terms; treaties as ledger bits; pact imports need credits; closed borders | 2026-11-14 | `07 D111` |
 | Wars | Wars as rows; score and exhaustion computed per `01 §11.3`; both sides at 100 end in the status quo; 10-year truce | 2026-11-14 | `07 D112` |
 | Starbase capture | A starbase at hull 0 passes to the hostile empire at 10% hull (`D113`), once no armed hostile ship still fights there (`D149`) | 2026-11-14, 2026-11-16 | `07 D113`, `D149` |
