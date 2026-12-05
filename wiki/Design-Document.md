@@ -3726,9 +3726,9 @@ The anchors were 45 / 2,000 / 50,000 / 1,000,000 after T2's first slice; T5b set
 
 **Bigger without power creep.** Over tiers 0–3, the stacked bonus on every modifier key the old tree had equals the old tree's; `07 D273`'s two size levers (`empire.colonyPops`, `empire.popUpkeep`) stay on their own techs (track T's call, `07 D278 §15`).
 
-### The research rework (first phase built)
+### The research rework (first two phases built)
 
-The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. The scope was merged into `main` as documents on 2026-12-02. Its first phase, RR1 (one pool, the slots and their shares, progress kept on the tech, the goal walk per slot), merged on 2026-12-03 (save v65); the rest is not built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
+The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. The scope was merged into `main` as documents on 2026-12-02. Its first phase, RR1 (one pool, the slots and their shares, progress kept on the tech, the goal walk per slot), merged on 2026-12-03 (save v65); RR2, implementation (a tech that opens something needs a ship-class bill before it can be used), merged on 2026-12-05 (save v73); RR3 onward is not built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
 
 What the scope proposes (`docs/26`):
 

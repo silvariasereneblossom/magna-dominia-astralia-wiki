@@ -82,7 +82,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses, CW3's weapons and CW4's tier 1–7 weapons (CW4a, CW4b) built |
 | Ground combat | Built | A front across the colony's hex surface |
 | Great works | Built | 63 works in four scales, ruins, capture, the Kardashev gates |
-| Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots is built and its implementation step is next |
+| Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots and its implementation step are built |
 | Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built (I1, I2a, I2b, I3) |
 | Peoples | In progress | Lore and Sandbox galaxies with five placeholder core peoples are built; humanity and a species creator are on a track |
 | Genemodding | In progress | A gene pool per species and the Biological path, on a track since 2026-12-04 |
