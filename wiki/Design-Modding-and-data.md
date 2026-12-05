@@ -142,6 +142,7 @@ The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| Load order | A save's load sets up the hyperspace grid before structures are indexed, as a new world does, so late saves with cell works load and raid pressure is recounted on the real depth field | 2026-12-05 | `DESIGN.md` 2026-12-05, track M |
 | Mod format | Folders with patches: a manifest with load order; add, replace, merge-patch or remove by id; strings and assets by path; the merged set validated; mod hashes in saves | 2026-11-13 | `07 D49`, `12 §1` |
 | Code mods | Data and the grammar in MVP; sandboxed deterministic WebAssembly in 1.0. Replaced `SPEC.md §4`'s placement of scripted mods (WASM or Lua) in post-1.0 | 2026-11-13 | `07 D49` |
 | Core kinds | Data registries with caps (commodities up to 32, strata up to 8) | 2026-11-13 | `07 D49` |
