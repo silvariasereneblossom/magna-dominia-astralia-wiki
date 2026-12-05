@@ -92,7 +92,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Crises | Built | Marauders (beaten fleets retreat), the awakened remnant, the endgame crisis |
 | Precursor powers | In progress | Three powers, the door and the Ascendancy victory, on a track since 2026-12-04 |
 | The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
-| AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass is on tracks |
+| AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass has its probe suite (RB0) built |
 | Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship; in-system acts and later 3D hyperspace phases are on tracks |
 | Interface | In progress | The Astrolabe look, the consoles and the look pass's first three merges are built; a control skin and more screens are on the track |
 | Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
