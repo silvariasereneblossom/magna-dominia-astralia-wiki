@@ -50,7 +50,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
 | P | `track-p`, `track-p-r2b` | The AI budget fixes and R2's cash reserve, switch off (2026-12-04, `07 D308`) | RB2's churn guard B merged 2026-12-05; then work on drift |
-| M | `track-m`, `track-m-rb1` | The job-key fix: older saves shift modifier keys past appended jobs (2026-12-04); I2b earlier the same day | RB1 stays parked: a read-only probe of why its AIs grow more slowly, then a redesigned step for the owner (question 36, A) |
+| M | `track-m-dem`, `track-m-rb1ui` | The democracy default and RB1-ui, the war consequence preview (both 2026-12-05); the full RB1 and RB1-lite stay parked as local branches (question 43) | The empire creator's drawn-ethics fix: a picked civic that the drawn ethics forbid is dropped at start |
 | C | `track-c` | CW3c, the rest of the roster (2026-12-04); the marauders' retreat the same day (`07 D315`) | CW5 and CW6 (`docs/24`, `07 D298`) |
 | T (with the tech-tree session) | `track-t-rr2` | The galaxy generation fix, seed 1934 (2026-12-04) | RR2 merged 2026-12-05; RB3a and RB3a4 next; then the exploitation ladder; a `terraform.speed` tech ladder with track TF (`track-t-ex-scope.md` §17) |
 | U | `track-u-uj` | ug2i, uh and ui, 28 layers: the control skin on look B, placeholder busts and the fresh-eyes fixes (2026-12-05) | uj: the side flows on the kit, the Captain's tabs as cards, the third read's bug list |
