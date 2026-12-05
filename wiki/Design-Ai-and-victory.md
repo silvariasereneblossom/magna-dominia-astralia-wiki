@@ -200,7 +200,7 @@ score = 0.5 × pops
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The crisis score term**, after M20.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
-- **The economy AI** (`07 D308`): its forecast test failed (above); R2's cash reserve merged on 2026-12-04 with its switch off; RB2, the solvency step, merged on 2026-12-05 (question 29, A), keeping AI budgets in the black with a recovery order.
+- **The economy AI** (`07 D308`): its forecast test failed (above); R2's cash reserve merged on 2026-12-04 with its switch off; RB2, the solvency step, merged on 2026-12-05 (question 29, A), keeping AI budgets in the black with a recovery order. Its churn guard followed the same day: an AI no longer sells within 30 days what its own market buys bought, while its governors' stock purchases stay sellable.
 - **The AI robustness pass** (`docs/28`), as of 2026-12-04: RB0 (the probe suite) is queued for the test host; RB1 (war-joining) is parked for a read-only probe of its growth cost (question 36, A); RB3a's sparring bot keeps its bar of top two in 16 of 32 (question 27, A).
 - **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
