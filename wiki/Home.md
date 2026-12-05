@@ -79,7 +79,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
 | Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons |
 | Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
-| Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses and CW3's weapons built, and its tier curve on a track |
+| Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses, CW3's weapons and CW4a's tier 1–2 weapons built, and CW4b's tiers 3 to 7 on a track |
 | Ground combat | Built | A front across the colony's hex surface |
 | Great works | Built | 63 works in four scales, ruins, capture, the Kardashev gates |
 | Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots is built and its implementation step is next |
