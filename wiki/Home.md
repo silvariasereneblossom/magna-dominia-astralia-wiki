@@ -75,7 +75,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Robots and synthetics | Built | Two machine strata and four rights grades |
 | Starbases | Built | Small colonies in eight sizes; stations of sections |
 | Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |
-| Economy AI | In progress | The supply-aware governor, the AI budget fixes and a cash reserve (switched off) are built; the AI solvency step is next |
+| Economy AI | In progress | The supply-aware governor, the AI budget fixes, a cash reserve (switched off) and the AI solvency step (RB2) are built; a narrower churn guard is on its way |
 | Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
 | Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons |
 | Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
