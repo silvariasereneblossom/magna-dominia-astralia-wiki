@@ -84,7 +84,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Great works | Built | 63 works in four scales, ruins, capture, the Kardashev gates |
 | Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots and its implementation step are built |
 | Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built (I1, I2a, I2b, I3) |
-| Peoples | In progress | Lore and Sandbox galaxies with five placeholder core peoples are built; humanity and a species creator are on a track |
+| Peoples | In progress | Lore and Sandbox galaxies, five placeholder core peoples and the species creator are built; humanity and more peoples are on a track |
 | Genemodding | In progress | A gene pool per species and the Biological path, on a track since 2026-12-04 |
 | Character | Built | The persona, the personal fleet, skills, companions, heirs, employee modes; the live 3D character creator is on a track |
 | Politics and factions | Built | Parties, notables, intrigue |
