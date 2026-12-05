@@ -93,7 +93,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Precursor powers | In progress | Three powers, the door and the Ascendancy victory, on a track since 2026-12-04 |
 | The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
 | AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass is on tracks |
-| Flight view | In progress | The persona's fleet flown through hyperspace, and real space inside a system for the flagship; in-system acts and 3D hyperspace are on tracks |
+| Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship; in-system acts and later 3D hyperspace phases are on tracks |
 | Interface | In progress | The Astrolabe look, the consoles and the look pass's first three merges are built; a control skin and more screens are on the track |
 | Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
 | Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped; it waits for after release |
