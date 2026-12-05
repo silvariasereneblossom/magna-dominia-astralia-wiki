@@ -77,7 +77,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |
 | Economy AI | In progress | The supply-aware governor, the AI budget fixes, a cash reserve (switched off) the AI solvency step (RB2) and its churn guard are built |
 | Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
-| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons |
+| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons; failed orders say why in the feed |
 | Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
 | Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses, CW3's weapons and CW4's tier 1–7 weapons (CW4a, CW4b) built |
 | Ground combat | Built | A front across the colony's hex surface |

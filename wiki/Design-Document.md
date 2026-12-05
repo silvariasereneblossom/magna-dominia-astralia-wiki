@@ -2689,6 +2689,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| Stuck orders | An unarmed fleet intercepted drops its order (unreachable) instead of resuming into the same intercept; a founding fails other fleets' colonise orders on its target; each failure is an event said in the feed in plain words | 2026-12-05 | `DESIGN.md` 2026-12-05, track T |
 | Ship identity | Named hulls carry identity; six general classes carry the rules, after Starsector | 2026-11-13 | `07 D70` |
 | Size classes | Six for now, to be tweaked | 2026-11-13 | `07 D70` |
 | Lineages | Three core (Forge, Line, Lumen) and three exotic (Veil, Precursor, Automata), plus species and civics flavour; the names are spec-session proposals | 2026-11-13 | `07 D70` |
