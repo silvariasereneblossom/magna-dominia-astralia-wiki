@@ -4085,6 +4085,7 @@ Suggested order after the MVP: SP1 and CV1, then DX1 and LR1 together, then TT1,
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| The persona's people | The persona belongs to a stateless people of its own, living as pops on up to three other empires' capitals; lifespan and trait XP from its people; birthrights; a child takes its people | 2026-12-05 | `07 D285 §6`, SP1d |
 | MVP species and traits | Four species with combat traits; ten traits on a 2-point budget; economic traits are the creator's | 2026-11-14 | `07 D99` |
 | Precursor chain as built | Clues from the six precursor sites and every opened deep cache; the home is the lowest-id site's system (the alternative, clues from anomaly outcomes, was not taken) | 2026-11-14 | `07 D85` |
 | Ethics | Stellaris's eight ethics (replaces the four-axis set of `01 §9.3` and the `docs/17` proposal) | 2026-11-16 | `07 D230` call 1 |
