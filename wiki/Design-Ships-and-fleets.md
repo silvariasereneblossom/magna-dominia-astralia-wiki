@@ -21,7 +21,7 @@ Six classes carry the rules (`07 D70`; `13 §2`). Classes are data in `hulls.jso
 
 Size, radius and turn are the `tactics.classes` values in `data/content/hulls.json`; commanders, piloting and the OP scale are stated in `07 D65`, `D69` and `D70` and match that file. A hull short of its commanders fights at 0.75 rate of fire, thrust and turn rate (`07 D65`; see [combat.md](Design-Combat)).
 
-**Yards.** A hull needs a starbase whose size's yard allows its class (`01 §10.1`, `§10.4`). Capitals build at a Bastion (size 5); super-capitals at a Fortress (size 6) and above (`07 D71`), or at a Shipyard Ring, whose `yard` hook builds super-capitals with 2 extra slots and repair × 2 (`07 D79`; see [megastructures.md](Design-Megastructures)). The yard column of `01 §10.4`'s size table predates H1 (it gives the Bastion "cruiser" and the Fortress "battleship"); `07 D71` is later and `data/content/starbases.json` carries it: Outpost civilian, Station frigate, Starport destroyer, Starhold cruiser, Bastion capital, Fortress, Citadel and Bulwark super-capital.
+**Yards.** A hull needs a starbase whose size's yard allows its class (`01 §10.1`, `§10.4`). Capitals build at a Bastion (size 5); super-capitals at a Fortress (size 6) and above (`07 D71`), or at a Shipyard Ring, whose `yard` hook builds super-capitals with 2 extra slots and repair × 2 (`07 D79`; see [megastructures.md](Design-Megastructures)). The yard column of `01 §10.4`'s size table predates H1 (it gives the Bastion "cruiser" and the Fortress "battleship"); `07 D71` is later and `data/content/starbases.json` carries it: Outpost civilian, Station frigate, Starport destroyer, Keep cruiser, Bastion capital, Fortress, Citadel and Bulwark super-capital.
 
 ### Lineages
 
@@ -44,7 +44,7 @@ The class coverage and the dealt/taken multipliers are `lineages[]` in `data/con
 
 | Civic | Effect |
 |---|---|
-| Warrior Culture | Forge builds 10% cheaper |
+| Martial Code | Forge builds 10% cheaper |
 | Merchant Republic | Line builds 5% cheaper |
 | Technocracy | Lumen +5% shields |
 

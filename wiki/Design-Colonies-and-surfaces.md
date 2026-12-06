@@ -120,7 +120,7 @@ Building slots = 1 + floor(pops / 8) + capital slots, max 12; the capital occupi
 | Luxury Works | 100 alloys, 10 parts | 3 cr | 2 Luxury Artisans | — |
 | Refinery | 40 alloys, 120 ore | 2 cr | 2 Refiners | fuel |
 | Administrative Office | 60 alloys | 2 cr | 2 Bureaucrats | + admin cap |
-| Holo-Theatre | 60 alloys | 2 cr | 2 Entertainers | + amenities |
+| Light Theatre | 60 alloys | 2 cr | 2 Entertainers | + amenities |
 | Spaceport | 120 alloys, 20 parts | 4 cr | 2 Merchants | +75 freight capacity |
 | Clinic | 60 alloys | 2 cr | 1 Medic | −5% mortality |
 | School | 60 alloys | 2 cr | 1 Teacher | the Teacher carries the skill modifier |

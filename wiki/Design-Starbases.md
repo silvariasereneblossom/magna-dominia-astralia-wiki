@@ -31,7 +31,7 @@ A system without a starbase is unclaimed. Outposts and the construction ship's c
 | 1 | Outpost | founding | (founding) | 90 | 1,000 | civilian, 1 | 7 | 250 | 1 | 1 | 1.5% | 25 | 2, 1 | 0.15 | 1 cr, 1 alloy, 0.5 fuel |
 | 2 | Station | Industrial Automation (tier 0, known at start) | 200 alloys, 20 parts | 120 | 3,000 | corvette, 1 | 14 | 500 | 2 | 2 | 2% | 100 | 4, 2 | 0.30 | 5 cr, 2 alloys, 1 fuel |
 | 3 | Starport | Assembly Robotics (tier 1) | 350 alloys, 40 parts | 180 | 5,000 | destroyer, 2 | 21 | 750 | 2 | 3 | 2.5% | 150 | 6, 3 | 0.35 | 7 cr, 3 alloys, 1.5 fuel |
-| 4 | Starhold | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
+| 4 | Keep | Orbital Habitation (tier 2) and Era II | 500 alloys, 60 parts | 240 | 8,000 | cruiser, 2 | 28 | 1,000 | 3 | 4 | 3% | 200 | 8, 4 | 0.45 | 9 cr, 4 alloys, 2 fuel, 0.5 parts |
 | 5 | Bastion | Fortified Installations (tier 2) | 800 alloys, 100 parts | 300 | 12,000 | cruiser, 3 | 35 | 1,500 | 3 | 4 | 3.5% | 250 | 10, 5 | 0.50 | 11 cr, 5 alloys, 2.5 fuel, 1 parts |
 | 6 | Fortress | Molecular Fabrication (tier 3) and Era III | 1,200 alloys, 150 parts | 360 | 16,000 | battleship, 3 | 42 | 2,000 | 4 | 5 | 4% | 300 | 12, 6 | 0.55 | 14 cr, 6 alloys, 3 fuel, 1.5 parts |
 | 7 | Citadel | Planetary Defense Grid (tier 3) | 1,800 alloys, 220 parts | 420 | 22,000 | battleship, 4 | 49 | 3,000 | 4 | 5 | 4.5% | 350 | 14, 7 | 0.60 | 17 cr, 7 alloys, 3.5 fuel, 2 parts |

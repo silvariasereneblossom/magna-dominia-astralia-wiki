@@ -613,7 +613,7 @@ Every section of the project's own docs: 1567 sections, ≈882,705 tokens. Gener
   - D287. M20's plan: marauders, the awakened Concord remnant, the endgame crisis in three variants — track M's draft, revised to the owner's calls (2026-11-24) · lines 8756– · ≈3,328 tok
     - M20a Framework (≈ 550) · lines 8904– · ≈1,998 tok
     - M20b Marauders (≈ 300) · lines 9003– · ≈522 tok
-    - M20c The awakened remnant (≈ 400) · lines 9040– · ≈615 tok
+    - M20c The Recusants (≈ 400) · lines 9040– · ≈615 tok
     - M20d The endgame crisis (≈ 950) · lines 9082– · ≈1,796 tok
     - M20e UI and AI response (≈ 250) · lines 9170– · ≈9,661 tok
   - D288. Capital complements: corvettes ride in capitals from mid game, and big wars field fewer ship rows — the owner's calls (2026-11-24); built in `05 H2` · lines 9496– · ≈416 tok
@@ -672,7 +672,7 @@ Every section of the project's own docs: 1567 sections, ≈882,705 tokens. Gener
   - D300. PERF-2 and a code-shortening pass, after the systems are final — the owner's call (2026-11-28) · lines 10935– · ≈482 tok
   - D301. M15 (CV1): ethics, drift, civics and persona origins — the owner's calls (2026-11-29); proposed by track M · lines 10944– · ≈2,634 tok
   - D302. AI strength before AI bonuses: competence-first difficulty and an AI strength programme — the owner's calls (2026-11-29) · lines 11030– · ≈430 tok
-  - D303. The AI strength programme's calls: aggression draws coalitions, six presets, Grand Admiral kept, edge sliders — the owner's calls (2026-11-29); scoped in `docs/25`, built after CW6 (AS0 on the first free track) · lines 11038– · ≈2,676 tok
+  - D303. The AI strength programme's calls: aggression draws coalitions, six presets, Ruthless kept, edge sliders — the owner's calls (2026-11-29); scoped in `docs/25`, built after CW6 (AS0 on the first free track) · lines 11038– · ≈2,676 tok
   - D304. Game feel: "imagery and material over ornament" — the owner's UI direction (2026-11-29, with track U); milestone UF placed after R2 · lines 11101– · ≈422 tok
   - D305. The galaxy's shape and Sol's place: a Milky Way for Sol starts — the owner's call (2026-11-30, with track U); built on track M · lines 11111– · ≈1,050 tok
   - D306. The galaxy's look: an artist's impression, rendered from the galaxy's own shape — the owner's direction (2026-11-30); built on track U · lines 11132– · ≈629 tok

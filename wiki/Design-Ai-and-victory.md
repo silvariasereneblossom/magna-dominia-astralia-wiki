@@ -24,9 +24,9 @@ Personalities are data: they set utility weights and diplomatic weights. Built c
 | Trader | 3.0 | immigration Open |
 | Scholar | 3.0 | |
 
-`01 §13` also lists Isolationist for the MVP and Xenophobe-Purifier for 1.0.
+`01 §13` also lists Isolationist for the MVP and Nativist-Purifier for 1.0.
 
-**Policies by personality** (`01 §13`, `07 D55`): Xenophile immigration Open and refugees Accept, Xenophobe Closed and Refuse, Trader Open, the others at the defaults; no personality changes the commerce policy. Taxation moves one step up on a planning day with a ledger deficit and one step down with a surplus above 12 months of upkeep and vitality < 0.95.
+**Policies by personality** (`01 §13`, `07 D55`): Cosmopolitan immigration Open and refugees Accept, Nativist Closed and Refuse, Trader Open, the others at the defaults; no personality changes the commerce policy. Taxation moves one step up on a planning day with a ledger deficit and one step down with a surplus above 12 months of upkeep and vitality < 0.95.
 
 ### The AI economy (built, `07 D237`)
 
@@ -63,12 +63,12 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 
 | Level | Effect on AI empires |
 |---|---|
-| Cadet | −25% job output |
-| Captain (default) | none |
-| Admiral | +10% output, +10% research |
-| Grand Admiral | +25% output, +10% research |
+| Gentle | −25% job output |
+| Steady (default) | none |
+| Hard | +10% output, +10% research |
+| Ruthless | +25% output, +10% research |
 
-`01 §13` also gives Grand Admiral +1 free hub and full map visibility; neither is built, and the AI reads only its own visibility (`07 D55`). `07 D303` call 8 drops the free hub and keeps the full map for the rework below. An AI-run empire 0 under the Employee kits gets no difficulty rows (`07 D218` call 10).
+`01 §13` also gives Ruthless +1 free hub and full map visibility; neither is built, and the AI reads only its own visibility (`07 D55`). `07 D303` call 8 drops the free hub and keeps the full map for the rework below. An AI-run empire 0 under the Employee kits gets no difficulty rows (`07 D218` call 10).
 
 ### The AI strength programme (`docs/25`)
 
@@ -102,7 +102,7 @@ Designed and not built as of 2026-12-02 (`07 D303`, 2026-11-29; `docs/25 §3`). 
 
 | Upgrade | Milestone |
 |---|---|
-| Honest information: the AI plans from its own visibility, except at Grand Admiral and above or with the full-map toggle (call AS-8) | AS1 |
+| Honest information: the AI plans from its own visibility, except at Ruthless and above or with the full-map toggle (call AS-8) | AS1 |
 | Square-law fleet strength with matchups: six incremental columns, Lanchester prediction, real starbase strength (call AS-4) | AS1 |
 | Concentration and staging; a war objective; retreat, regroup and repair; fuel reach; a defence reserve, in a war planner run on the plan day + 15 at war or in build-up | AS2 |
 | War timing and opportunism; a threat map computed in the plan | AS2 |
@@ -122,20 +122,20 @@ Designed and not built as of 2026-12-02 (`07 D303`; `docs/25 §4`). Eight script
 
 ### The difficulty rework (AS6, designed)
 
-Designed and not built as of 2026-12-02 (`07 D302` calls 1 and 3, `D303` calls 6–9 and 11, 2026-11-29; `docs/25 §5`). Below the default the AI will play worse rather than lose resources: a narrower search, reactions slowed by the world's own timestamps, named habits per empire and hashed noise among its top three choices (call AS-7). Captain and Admiral play at full strength with no edge. Six presets (call AS-6):
+Designed and not built as of 2026-12-02 (`07 D302` calls 1 and 3, `D303` calls 6–9 and 11, 2026-11-29; `docs/25 §5`). Below the default the AI will play worse rather than lose resources: a narrower search, reactions slowed by the world's own timestamps, named habits per empire and hashed noise among its top three choices (call AS-7). Steady and Hard play at full strength with no edge. Six presets (call AS-6):
 
 | Preset | Competence | Aggression | Opportunism | Edge | Full map |
 |---|---|---|---|---|---|
-| Cadet | 35 | −1 | 0 | none (today's −25% output goes) | off |
-| Lieutenant (new) | 70 | 0 | 0.5 | none | off |
-| Captain (default) | 100 | 0 | 1 | none | off |
-| Admiral (Hard) | 100 | +1 | 2 | none (today's +10% / +10% goes) | off |
-| Grand Admiral | 100 | +1 | 2 | +25% resource gain, +10% research (today's, call AS-8) | on |
-| High Admiral (new) | 100 | +2 | 2 | +50% resource gain, +25% research, +25% build speed, −20% upkeep, +15% growth, +25% influence and unity | on |
+| Gentle | 35 | −1 | 0 | none (today's −25% output goes) | off |
+| Fair (new) | 70 | 0 | 0.5 | none | off |
+| Steady (default) | 100 | 0 | 1 | none | off |
+| Hard | 100 | +1 | 2 | none (today's +10% / +10% goes) | off |
+| Ruthless | 100 | +1 | 2 | +25% resource gain, +10% research (today's, call AS-8) | on |
+| Merciless (new) | 100 | +2 | 2 | +50% resource gain, +25% research, +25% build speed, −20% upkeep, +15% growth, +25% influence and unity | on |
 
-The values are `docs/25 §5.3`'s. The owner confirmed High Admiral's name and numbers ("Yes, as proposed", `07 D303` call 6); the arena's ladder sets the final numbers. Admiral's aggression +1 means war ratios × 0.85 (`docs/25 §5.3`).
+The values are `docs/25 §5.3`'s. The owner confirmed Merciless's name and numbers ("Yes, as proposed", `07 D303` call 6); the arena's ladder sets the final numbers. Hard's aggression +1 means war ratios × 0.85 (`docs/25 §5.3`).
 
-**Sliders** (call AS-11): one competence slider with an Advanced fold for its three parts (candidates weighed, reaction delay, mistake rate); aggression and opportunism; six edge sliders on existing modifier keys (resource gain, research speed, build speed, upkeep, growth, influence and unity) plus a full-map toggle; and world pressure (crisis strength and timing, pirate and marauder intensity). They live in the new-game settings and the save header. Each is checked by the arena's ladder to move strength the right way (`docs/25 §5.5`). Old saves migrate to the preset of the same name, with Cadet's and Admiral's old rows removed and a notice shown once (call AS-9).
+**Sliders** (call AS-11): one competence slider with an Advanced fold for its three parts (candidates weighed, reaction delay, mistake rate); aggression and opportunism; six edge sliders on existing modifier keys (resource gain, research speed, build speed, upkeep, growth, influence and unity) plus a full-map toggle; and world pressure (crisis strength and timing, pirate and marauder intensity). They live in the new-game settings and the save header. Each is checked by the arena's ladder to move strength the right way (`docs/25 §5.5`). Old saves migrate to the preset of the same name, with Gentle's and Hard's old rows removed and a notice shown once (call AS-9).
 
 ### The economy AI (D308, designed)
 
@@ -177,7 +177,7 @@ score = 0.5 × pops
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
-| AI behaviour in M9 | Traditions in personality order; the Trader's immigration Open; difficulty as modifier rows without Grand Admiral's free hub and full map; the reactive layer on the contested set | 2026-11-13 | `07 D55` |
+| AI behaviour in M9 | Traditions in personality order; the Trader's immigration Open; difficulty as modifier rows without Ruthless's free hub and full map; the reactive layer on the contested set | 2026-11-13 | `07 D55` |
 | AI plan tripwire | Judged on the dearest empire's mean of 12 real planning days, each the median of nine timings (`07 D308`, 2026-12-03; one tick before that, `07 D110`); build loops capped at 8 tries a plan | 2026-11-14, 2026-12-03 | `07 D110`, `07 D308` |
 | AI war and navy | Diplomacy advisor, war by power ratio, war orders, invasions through ground combat | 2026-11-14 | `07 D116` |
 | AI economic model | One budget per AI empire in the sim with a priority ladder (replaces the separate colony-ship, warship and credits guards) | 2026-11-17 | `07 D237` |
@@ -191,7 +191,7 @@ score = 0.5 × pops
 | Ascension capstones | New capstone structures, designed with the paths later | 2026-11-23 | `07 D283` call 3 |
 | AI navy scale-up | Hundreds of capitals per major AI empire by the late game; navy share of income by era | 2026-11-25 | `07 D290` |
 | Competence-first difficulty | Lower levels play worse; default and Hard at full strength with no bonus; only the top tiers get a resource edge; an AI strength programme; sliders | 2026-11-29 | `07 D302` |
-| The AI strength programme's calls | Composite arena win, SPRT keep rule, pay-as-you-go CPU, square-law strength, coalitions drawn by aggression, six presets with High Admiral, competence by search, lag, habits and noise, Grand Admiral kept with the full map, old saves to the same-named preset, AS0 first and AS1–AS6 after CW6, competence and six edge sliders | 2026-11-29 | `07 D303`, `docs/25 §9` |
+| The AI strength programme's calls | Composite arena win, SPRT keep rule, pay-as-you-go CPU, square-law strength, coalitions drawn by aggression, six presets with Merciless, competence by search, lag, habits and noise, Ruthless kept with the full map, old saves to the same-named preset, AS0 first and AS1–AS6 after CW6, competence and six edge sliders | 2026-11-29 | `07 D303`, `docs/25 §9` |
 | The economy AI | A forecast once per plan drives job priorities, construction and trade, ahead of projected shortages | 2026-12-01 | `07 D308` |
 
 ## Not yet built or still open
@@ -202,15 +202,15 @@ score = 0.5 × pops
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built as of 2026-12-02; scheduled after the combat rework's CW6.
 - **The economy AI** (`07 D308`): its forecast test failed (above); R2's cash reserve merged on 2026-12-04 with its switch off; RB2, the solvency step, merged on 2026-12-05 (question 29, A), keeping AI budgets in the black with a recovery order. Its churn guard followed the same day: an AI no longer sells within 30 days what its own market buys bought, while its governors' stock purchases stay sellable.
 - **The AI robustness pass** (`docs/28`), as of 2026-12-04: RB0 (the probe suite) is queued for the test host; RB1 (war-joining) is parked for a read-only probe of its growth cost (question 36, A); RB3a's sparring bot keeps its bar of top two in 16 of 32 (question 27, A).
-- **Grand Admiral's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
+- **Ruthless's full map.** Kept by `07 D303` call 8 and to be built in AS1 (`docs/25 §5.3`); not built. Its "+1 free hub" from `01 §13` is dropped (`07 D303` call 8).
 - **The open proposals of `docs/25 §9`:** the aggression record's weights, its 20-year half-life and the lead term of −10 await tuning or the owner (`07 D303` call 5).
 - **Stale text to fold:** `07 D146` still says only a player with commercial pacts can win economically, written before `07 D242` let AIs propose pacts.
 
 ## Discrepancies noted
 
-- **Personalities.** `01 §13`: "Personalities (data): Expansionist, Industrialist, Militarist, Isolationist, Trader, Scholar, Xenophobe-Purifier (1.0)." `data/content/ai.json` holds five: expansionist, industrialist, militarist, trader, scholar. No decision found removes Isolationist or defers it.
-- **What the AI may know.** `01 §13`: "AI never gets information it should not have except at Grand Admiral (sees full map)", and `07 D55`: "the AI reads only its own visibility". `07 D279` answer 7 (2026-11-22): "Intel is the player's only (A): the AI keeps reading the truth", and rule 15 ends "The AI reads the truth." The sources do not say whether the AI's exact reading of foreign fleet power, economy and tech counts is meant to override `01 §13`'s rule, or whether `01 §13` covers map visibility only. `07 D303` call 8 (2026-11-29) settles the design going forward: every level plays from its own visibility except Grand Admiral and above or the full-map toggle (`docs/25 §3.1`, built in AS1). Until AS1 is built, the as-built behaviour is `07 D279`'s.
-- **`01 §13`'s difficulty text.** `01 §13` still lists today's difficulty with Grand Admiral's "+1 free hub", which `07 D303` call 8 drops; `07 D303` lists `01 §13` among the docs to bring in line when AS6 is built.
+- **Personalities.** `01 §13`: "Personalities (data): Expansionist, Industrialist, Militarist, Isolationist, Trader, Scholar, Nativist-Purifier (1.0)." `data/content/ai.json` holds five: expansionist, industrialist, militarist, trader, scholar. No decision found removes Isolationist or defers it.
+- **What the AI may know.** `01 §13`: "AI never gets information it should not have except at Ruthless (sees full map)", and `07 D55`: "the AI reads only its own visibility". `07 D279` answer 7 (2026-11-22): "Intel is the player's only (A): the AI keeps reading the truth", and rule 15 ends "The AI reads the truth." The sources do not say whether the AI's exact reading of foreign fleet power, economy and tech counts is meant to override `01 §13`'s rule, or whether `01 §13` covers map visibility only. `07 D303` call 8 (2026-11-29) settles the design going forward: every level plays from its own visibility except Ruthless and above or the full-map toggle (`docs/25 §3.1`, built in AS1). Until AS1 is built, the as-built behaviour is `07 D279`'s.
+- **`01 §13`'s difficulty text.** `01 §13` still lists today's difficulty with Ruthless's "+1 free hub", which `07 D303` call 8 drops; `07 D303` lists `01 §13` among the docs to bring in line when AS6 is built.
 
 ## Sources
 

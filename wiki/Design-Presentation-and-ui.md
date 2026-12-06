@@ -84,7 +84,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Empire | ledger (30-day rolling income and expense), policies, government, civics, factions (1.0), edicts, eras | M4b, M7 |
 | Markets | commodities × markets matrix: stock, inbound, price, 30-day trend; flows; shortages; freight utilisation | M5 |
 | Research | the tree view: the Kardashev header, the three fields' projects, the goals, search and filters, a card per tech | T4 (built 2026-11-24) |
-| Traditions | trees and ascension perks | M7 |
+| Traditions | trees and laurels | M7 |
 | Ship designer | hull, slots, stats preview, auto-design | M8 |
 | Fleet manager | fleets, composition, stance, orders, upgrade, fuel, readiness, supply | M8 |
 | Diplomacy | empires, opinion breakdown, treaties, claims, war status | M10 |

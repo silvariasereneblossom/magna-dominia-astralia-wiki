@@ -23,7 +23,7 @@ Built in M14 (`07 D99`): four species, each with combat traits as its own, and t
 |---|---|---|
 | Industrious | +2 | +4% job output |
 | Intelligent | +2 | +5% to each research field |
-| Rapid Breeders | +1 | +10% growth |
+| Prolific | +1 | +10% growth |
 | Charismatic | +1 | +10% influence |
 | Hardy | +1 | +5% hull |
 | Stalwart | +1 | +5% armour |
@@ -32,7 +32,7 @@ Built in M14 (`07 D99`): four species, each with combat traits as its own, and t
 | Slow Learners | −1 | −15% skill gain |
 | Quarrelsome | −1 | −3 stability |
 
-The species' own traits are combat traits because economic defaults (Industrious, Rapid Breeders, Charismatic, Intelligent) grew seed 1's year-150 world from 127 to 144 colonies and pushed one AI plan over its CPU tripwire (`07 D99`). Leader and empire names come from each species' list; there are no free-text names yet (`07 D97`). FC2 added given and family names per species in `notables.json`, moddable (`07 D216`).
+The species' own traits are combat traits because economic defaults (Industrious, Prolific, Charismatic, Intelligent) grew seed 1's year-150 world from 127 to 144 colonies and pushed one AI plan over its CPU tripwire (`07 D99`). Leader and empire names come from each species' list; there are no free-text names yet (`07 D97`). FC2 added given and family names per species in `notables.json`, moddable (`07 D216`).
 
 The Sol start offers a Human preset: continental preference, no traits (`01 §3.1`, [Starts and exploration](Design-Starts-and-exploration)).
 
@@ -44,7 +44,7 @@ An empire has a name, an adjective, a flag (shape and 2 colours), a species, **e
 
 ### Ethics (built)
 
-**The axes** (`01 §9.3`; M15a, merged 2026-11-29, `07 D301` call 6): Stellaris's eight ethics (`07 D230` call 1) on four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Materialist–Spiritualist, Xenophile–Xenophobe. M15a renamed Collectivist–Individualist to Authoritarian–Egalitarian; the pole indices did not change, so no save column moved. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier ([Pops and society](Design-Pops-and-society)).
+**The axes** (`01 §9.3`; M15a, merged 2026-11-29, `07 D301` call 6): Stellaris's eight ethics (`07 D230` call 1, two pairs renamed by `07 D318`) on four axes with two poles each: Authoritarian–Egalitarian, Militarist–Pacifist, Rationalist–Devout, Cosmopolitan–Nativist. M15a renamed Collectivist–Individualist to Authoritarian–Egalitarian; the pole indices did not change, so no save column moved. Each pop cohort holds an 8-vector of pole weights, each axis summing to 1. Cohort ethics feed `ethicsMatch` in happiness, so pops that disagree with the state are unhappier ([Pops and society](Design-Pops-and-society)).
 
 **The old poles were mapped by meaning, rule by rule** (`07 D301` call 6): Authoritarian takes order (the stability demand), a new demand for an Autocratic or Oligarchic authority, state ownership of robots, and the patrol and stabilise missions. Egalitarian takes democracy, provision (Standard or Comfortable living), social ownership of robots and labour protection. Low tax and private ownership of robots left the ethic poles: they are material interests, carried by FC1's owners class ([Factions and characters](Design-Factions-and-characters)).
 
@@ -54,10 +54,10 @@ An empire has a name, an adjective, a flag (shape and 2 colours), a species, **e
 |---|---|---|
 | war | Militarist +0.4 | at war within 1 year |
 | peace | Pacifist +0.4 | no war for 10 years |
-| aliens | Xenophile +0.4 | other species ≥ 25% of the colony's pops, at a mean happiness ≥ 50 |
-| raided | Xenophobe +0.4 | raided within the year, or invasion losses standing |
-| research | Materialist +0.3 | the colony's share of researchers' jobs over the empire's mean share |
-| unstable | Spiritualist +0.3, Authoritarian +0.2 | stability under 30 |
+| aliens | Cosmopolitan +0.4 | other species ≥ 25% of the colony's pops, at a mean happiness ≥ 50 |
+| raided | Nativist +0.4 | raided within the year, or invasion losses standing |
+| research | Rationalist +0.3 | the colony's share of researchers' jobs over the empire's mean share |
+| unstable | Devout +0.3, Authoritarian +0.2 | stability under 30 |
 | exhaustion | Authoritarian +0.2 | a war's exhaustion ≥ 50 |
 | gap | Authoritarian +0.2 | the rulers' mean happiness 25 over the workers' |
 | democracy | Egalitarian +0.2 | a universal vote |
@@ -71,11 +71,11 @@ An empire has a name, an adjective, a flag (shape and 2 colours), a species, **e
 M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
 
 - **30 civics** (8 before), each a modifier set on existing keys in `government.json` `civics`. None has a unique rule yet; the "at most one unique rule" stays open for content.
-- **Gates:** `ethics` (the empire holds a point on one of the listed poles) and `forbid` (on none of them), beside the authority gate. Examples: Police State and Imperial Cult need Authoritarian; Beacon of Liberty needs Egalitarian; Exalted Priesthood needs Spiritualist; Parliamentary System needs Democratic; Technocracy needs Materialist; Corporate Charter forbids Egalitarian. Efficient Bureaucracy, Functional Architecture and Masterful Crafters are ungated.
+- **Gates:** `ethics` (the empire holds a point on one of the listed poles) and `forbid` (on none of them), beside the authority gate. Examples: Police State and Imperial Cult need Authoritarian; Open Society needs Egalitarian; Priestly Estate needs Devout; Parliamentary System needs Democratic; Technocracy needs Rationalist; Corporate Charter forbids Egalitarian. Lean Ministries, Compact Building and Artisan Halls are ungated.
 - **Slots:** two, plus a third. M15c opened the third with the first finished tradition tree; since D282's institutions replaced traditions (I1, merged 2026-12-01) it opens at 8 institutions held, openers and finishers counted (`07 D282` I1; [Progression](Design-Progression)). FC4's seeded Feudal still takes the third slot from the start.
 - **`Command::SetCivic { slot, civic }`:** an empty slot fills free; a held civic is replaced at a reform's `reformInfluence` and cooldown; the civic must fit the authority and the ethic points, and an empire never holds one twice. A civic that stops fitting after an embrace or a reform is kept.
 - **The AI** takes its pair at world generation from its personality's list in `ai.json`, else the first fitting civics in content order, and fills an open third slot on its plan.
-- There is no xenophobe civic in the content; closed immigration plays its part in refusing foreigners (`07 D139`).
+- There is no nativist civic in the content; closed immigration plays its part in refusing foreigners (`07 D139`).
 
 ### Persona origins (built, placeholders)
 

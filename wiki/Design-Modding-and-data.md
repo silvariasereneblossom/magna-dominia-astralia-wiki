@@ -129,6 +129,51 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). From 1.0, every release keeps its migrations for good (`12 §1`).
 - The save version moves with each merge that adds saved state. It went from 53 to 55 on 2026-11-30 and from 55 to 59 on 2026-12-01 (`docs/daily/2026-11-30.md`, `2026-12-01.md`). Most new columns restore by name with no bump. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
+### Renamed ids (`07 D318`)
+
+On 2026-12-05 the owner replaced about 40 names taken from reference games, and their ids, before any save or outside mod existed. Content order is unchanged, so no save bump; there is no alias table. The convention behind the new names is in `07 D318`.
+
+| Kind | Old id | New id | Old name | New name |
+|---|---|---|---|---|
+| civic | `agrarian_idyll` | `yeoman_worlds` | Agrarian Idyll | Yeoman Worlds |
+| civic | `aristocratic_elite` | `old_families` | Aristocratic Elite | Old Families |
+| civic | `beacon_of_liberty` | `open_society` | Beacon of Liberty | Open Society |
+| civic | `citizen_service` | `service_franchise` | Citizen Service | Service Franchise |
+| civic | `distinguished_admiralty` | `admiralty_board` | Distinguished Admiralty | Admiralty Board |
+| civic | `efficient_bureaucracy` | `lean_ministries` | Efficient Bureaucracy | Lean Ministries |
+| civic | `exalted_priesthood` | `priestly_estate` | Exalted Priesthood | Priestly Estate |
+| civic | `functional_architecture` | `compact_building` | Functional Architecture | Compact Building |
+| civic | `idealistic_foundation` | `founders_ideals` | Idealistic Foundation | Founders' Ideals |
+| civic | `inward_perfection` | `hermit_state` | Inward Perfection | Hermit State |
+| civic | `masterful_crafters` | `artisan_halls` | Masterful Crafters | Artisan Halls |
+| civic | `nationalistic_zeal` | `flag_and_drum` | Nationalistic Zeal | Flag and Drum |
+| civic | `free_haven` | `open_harbour` | Free Haven | Open Harbour |
+| civic | `pleasure_seekers` | `festival_culture` | Pleasure Seekers | Festival Culture |
+| civic | `byzantine_bureaucracy` | `rites_and_offices` | Byzantine Bureaucracy | Rites and Offices |
+| civic | `shadow_council` | `inner_circle` | Shadow Council | Inner Circle |
+| civic | `warrior_culture` | `martial_code` | Warrior Culture | Martial Code |
+| laurel (`institutions.json` `ascension`) | `technological_ascendancy` | `age_of_inquiry` | Technological Ascendancy | Age of Inquiry |
+| laurel | `interstellar_dominion` | `long_reach` | Interstellar Dominion | Long Reach |
+| laurel | `one_vision` | `common_purpose` | One Vision | Common Purpose |
+| ethic | `xenophile` | `cosmopolitan` | Xenophile | Cosmopolitan |
+| ethic | `xenophobe` | `nativist` | Xenophobe | Nativist |
+| ethic | `materialist` | `rationalist` | Materialist | Rationalist |
+| ethic | `spiritualist` | `devout` | Spiritualist | Devout |
+| starbase size | `starhold` | `keep` | Starhold | Keep |
+| building | `holo_theatre` | `light_theatre` | Holo-Theatre | Light Theatre |
+| designation | `forge` | `foundry` | Forge World | Foundry World |
+| designation | `agri` | `farm` | Agri World | Farm World |
+| species trait | `rapid_breeders` | `prolific` | Rapid Breeders | Prolific |
+| component | `particle_lance` | `particle_beam` | Particle Lance | Particle Beam |
+| tech | `battlenet_command` | `battlespace_command` | Battlenet Command | Battlespace Command |
+| tech | `living_metal` | `programmable_matter` | Living Metal | Programmable Matter |
+| tech category | `voidcraft` | `spacecraft` | Voidcraft | Spacecraft |
+| tech category | `field_manipulation` | `field_physics` | Field Manipulation | Field Physics |
+| leader background | `void_born` (and the events `origin_void_born`, `origin_void_born_2`) | `ship_born` (`origin_ship_born`, `origin_ship_born_2`) | Void-Born | Ship-Born |
+| difficulty | `cadet`, `captain`, `admiral`, `grand_admiral` | `gentle`, `steady`, `hard`, `ruthless` | Cadet, Captain, Admiral, Grand Admiral | Gentle, Steady, Hard, Ruthless |
+
+Modifier keys built from these ids follow them: `research.speed.voidcraft` is now `research.speed.spacecraft`, and `research.speed.field_manipulation` is now `research.speed.field_physics`. The war goal End Threat (`diplo::END_THREAT`, index 5) is Disarm (`diplo::DISARM`). Its content key is still `goal.5.name`.
+
 ### WebAssembly code mods (designed, 1.0)
 
 - **MVP:** everything moddable is data plus the event and effect grammar: events, conditions, effects, modifiers, AI weights (`12 §1`).
