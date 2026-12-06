@@ -296,6 +296,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| In-place refits | A design names its successor; ships on a replaced design refit when their fleet stops at an own yard, holding a yard slot only; the AI-plan cost line re-based for the larger world refits make, and AI-cost judges compare on one shared saved world | 2026-12-05 | `docs/24 §5.4`, the owner (19:27 ET) |
 | Stuck orders | An unarmed fleet intercepted drops its order (unreachable) instead of resuming into the same intercept; a founding fails other fleets' colonise orders on its target; each failure is an event said in the feed in plain words | 2026-12-05 | `DESIGN.md` 2026-12-05, track T |
 | Ship identity | Named hulls carry identity; six general classes carry the rules, after Starsector | 2026-11-13 | `07 D70` |
 | Size classes | Six for now, to be tweaked | 2026-11-13 | `07 D70` |
