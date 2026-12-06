@@ -71,7 +71,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Deep space | Built | Depth, attrition, encounters, caches and ruins |
 | Starts | Built | The standard origin, the Sol start, an origin picker, Lore and Sandbox galaxies |
 | Colonies and surfaces | In progress | Hex surfaces, districts, buildings, domes, habitats; terraforming's world measures are built and its projects are on a track |
-| Pops and society | Built | Cohorts, jobs with player-set priorities, happiness, migration, taxation |
+| Pops and society | Built | Cohorts, jobs with player-set priorities, happiness, migration, taxation; Quality of Life tiers in place of amenities |
 | Robots and synthetics | Built | Two machine strata and four rights grades |
 | Starbases | Built | Small colonies in eight sizes; stations of sections |
 | Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |

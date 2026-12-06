@@ -266,6 +266,7 @@ Every rule above runs inside the daily tick (or its 5-day stagger) and every pla
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
+| Quality of Life | Amenities become Quality of Life: a floor of 0.5 a pop, then Comfortable, Good and Excellent tiers needing 0.5·pops + c·pops^1.2 (c 0.10/0.25/0.50), giving happiness +3/+6/+10, output +2/+5/+8% and migration pull ×1.10/1.20/1.35; governors and the AI build for the next tier | 2026-12-05 | `07 D317`, the owner |
 | Pop model | Fractional cohorts | 2026-11-01 (confirmed 2026-11-13) | `07 D14` |
 | Beyond Stellaris | Births and deaths as two flows, housing as a soft ceiling, price-elastic baskets, skill, gravity migration; wages and age bins deferred to 1.0 | 2026-11-02 | `07 D24` |
 | Cross-empire migration | Border factor from immigration, emigration and refugee policies; living-standard pull; displaced cohorts; Resettle | 2026-11-02 | `07 D26` |
