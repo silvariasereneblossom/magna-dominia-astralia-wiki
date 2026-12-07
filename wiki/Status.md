@@ -51,7 +51,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
-| P | `track-p`, `track-p-r2b` | The AI budget fixes and R2's cash reserve, switch off (2026-12-04, `07 D308`) | RB2's churn guard B merged 2026-12-05; then work on drift |
+| P | `track-p-replace`, `track-p-r2b` | D319 R1, replacing and upgrading a built building (2026-12-07, save 79); the AI budget fixes (2026-12-04) | R2b's pair overnight; R4's screens with track M |
 | M | `track-m-loadfix` | The late-save load fix with the starting civics fit, the democracy default and RB1-ui (all 2026-12-05); the full RB1 and RB1-lite stay parked as local branches (question 43) | Quality of Life Q1, the rule (every call answered A by the owner) |
 | C | `track-c-cw5a` | CW5a, in-place refits (2026-12-05, save 75) | The rest of CW5 and CW6 (`docs/24`, `07 D298`); a balance read for the ship-detail plan's rough finish |
 | T (with the tech-tree session) | `track-t-rr2` | Gate speed-ups and borderless windowed by default (2026-12-07); the galaxy generation fix (2026-12-04) | The front-screen launcher and the Inno Setup installer; RB3a4; then the exploitation ladder; a `terraform.speed` tech ladder with track TF (`track-t-ex-scope.md` §17) |
