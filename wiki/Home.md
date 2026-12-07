@@ -94,7 +94,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Precursor powers | In progress | The Recusants and the Automata are built (PR1, PR2); the Concord remnant, the door and the Ascendancy victory are on the track |
 | The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
 | AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass has its probe suite (RB0) built |
-| Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship; in-system acts and later 3D hyperspace phases are on tracks |
+| Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship with its acts (RS3, 2026-12-07); later 3D hyperspace phases are on tracks |
 | Interface | In progress | The Astrolabe look, the consoles, the look pass and the control skin on look B (the game's own keys, dropdowns, bars and heading plates) are built; the side flows and the Captain's tabs are on the track |
 | Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
 | Star types | Designed | Twenty-one real star classes, planets placed by starlight, Sol's real neighbours; every call answered |
