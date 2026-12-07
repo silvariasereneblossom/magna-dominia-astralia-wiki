@@ -61,7 +61,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | RS | `track-rs-3b` | RS3a+RS3b, the acts in real space with 3D hulls (2026-12-07) | O1–O3 and RS4, after ST0 reaches `main` |
 | HS | `claude/track-hs-a50486` | Nothing of its own; HS1's work-in-progress seam commit came into `main` inside RS2's merge | HS1 on the test host's queue |
 | CC | `claude/track-cc-462129` | Nothing merged | CC1 on the test host's queue; CC2 split as CC2a and CC2b (plan accepted) |
-| PR | `claude/track-pr-43e538` | PR1a, PR1b and PR2: the Recusants and the Automata (2026-12-05) | PR3, the Crossing (plan accepted) |
+| PR | `claude/track-pr-43e538` | PR6a, the site registry and a minimal codex (2026-12-07); PR1a, PR1b and PR2 (2026-12-05) | PR3+PR4a (the Crossing) on the test host's queue |
 | X | `claude/track-x-6c2519` | Nothing merged | X1; X's twelve techs after RR2 merges |
 | GM | `claude/track-gm-3781c5` | Nothing merged | GM1, its Genetics Lab staffing an existing researcher job, after RR2 merges |
 | AN (new 2026-12-04) | `track-an`, `track-an-1` | Nothing merged | AN1 on the dev PC from 17:03: living stars, rotation by rule, then the opening (question 32) |
