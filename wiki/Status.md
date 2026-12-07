@@ -57,7 +57,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | T (with the tech-tree session) | `track-t-rr2` | The galaxy generation fix, seed 1934 (2026-12-04) | RR2 merged 2026-12-05; RB3a and RB3a4 next; then the exploitation ladder; a `terraform.speed` tech ladder with track TF (`track-t-ex-scope.md` §17) |
 | U | `track-u-uj` | ug2i, uh and ui, 28 layers: the control skin on look B, placeholder busts and the fresh-eyes fixes (2026-12-05) | uj: the side flows on the kit, the Captain's tabs as cards, the third read's bug list |
 | TF | `claude/track-tf1b` | TF1a, the world measures (2026-12-04, save 69) | TF1b, drafted and not compiled: a dev PC smoke from 17:03, its test-host turn last; its pace waits for question 35 |
-| SP | `claude/track-sp-ad746c` | SP1b, the species creator (2026-12-05) | SP1d; SP1c after track PR's site registry |
+| SP | `claude/track-sp-ad746c` | SP1d's hosts fix (2026-12-07); SP1b, the species creator (2026-12-05) | SP1c after track PR's site registry (PR6a) |
 | RS | `track-rs-3b` | RS3a+RS3b, the acts in real space with 3D hulls (2026-12-07) | O1–O3 and RS4, after ST0 reaches `main` |
 | HS | `claude/track-hs-a50486` | Nothing of its own; HS1's work-in-progress seam commit came into `main` inside RS2's merge | HS1 on the test host's queue |
 | CC | `claude/track-cc-462129` | Nothing merged | CC1 on the test host's queue; CC2 split as CC2a and CC2b (plan accepted) |
