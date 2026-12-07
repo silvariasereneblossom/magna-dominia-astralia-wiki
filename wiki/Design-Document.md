@@ -5758,7 +5758,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 
 **Layering, not a second loader.** `data::mods::layer` merges a mod's JSON into the base files' JSON in load order before parsing, so the sim, the schemas and `check` see one content set (`07 D52`).
 
-**One installed set per process.** `data::base()` returns the embedded files with the installed mods, installed before anything reads the content. The native app takes `--mod <dir>` (repeatable). There is no enable list or mod menu in MVP. `ai.json` is among the layered files, so a mod can retune the AI (`07 D52`).
+**One installed set per process.** `data::base()` returns the embedded files with the installed mods, installed before anything reads the content. The native app takes `--mod <dir>` (repeatable) and the `mods` folder beside the saves. The front screen's Mods screen switches each folder entry on or off for the next start (`mods_off=` in `settings.txt`; the launcher, 2026-12-07). `ai.json` is among the layered files, so a mod can retune the AI (`07 D52`).
 
 **Web.** The web build imports a mod as a zip through a file picker. `Mod::from_zip` reads a zipped mod folder as the folder, with the same hash. Zips are stored in IndexedDB as `mod:<id>` and installed at the next start, because the content is fixed per process (`07 D95`, `05 M13`). A failed load names the mod difference (`05 M13`).
 
