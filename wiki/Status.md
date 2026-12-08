@@ -59,7 +59,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | TF | `claude/track-tf1b` | TF1b, terraforming projects and Sol's real measures (2026-12-08, save 80); TF1a, the world measures (2026-12-04, save 69) | TF1c |
 | SP | `claude/track-sp-ad746c` | SP1d's hosts fix (2026-12-07); SP1b, the species creator (2026-12-05) | SP1c after track PR's site registry (PR6a) |
 | RS | `track-rs-3b` | RS3a+RS3b, the acts in real space with 3D hulls (2026-12-07) | O1–O3 and RS4, after ST0 reaches `main` |
-| HS | `claude/track-hs-a50486` | Nothing of its own; HS1's work-in-progress seam commit came into `main` inside RS2's merge | HS1 on the test host's queue |
+| HS | `claude/track-hs-bs0` | HS2, HS3 and BS0, the battle scene's looks and its flight rows, Low under its line (2026-12-08); HS1's seam commit came in with RS2 | SD2b (textured, shaped hulls and the faction mark, for the owner's look); BS1 to BS5 |
 | CC | `claude/track-cc-462129` | Nothing merged | CC1 on the test host's queue; CC2 split as CC2a and CC2b (plan accepted) |
 | PR | `claude/track-pr-43e538` | PR6a, the site registry and a minimal codex (2026-12-07); PR1a, PR1b and PR2 (2026-12-05) | PR3+PR4a (the Crossing) on the test host's queue |
 | X | `claude/track-x-6c2519` | Nothing merged | X1; X's twelve techs after RR2 merges |
