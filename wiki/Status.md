@@ -65,7 +65,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | X | `claude/track-x-6c2519` | Nothing merged | X1; X's twelve techs after RR2 merges |
 | GM | `claude/track-gm-3781c5` | Nothing merged | GM1, its Genetics Lab staffing an existing researcher job, after RR2 merges |
 | AN (new 2026-12-04) | `track-an`, `track-an-1` | Nothing merged | AN1 on the dev PC from 17:03: living stars, rotation by rule, then the opening (question 32) |
-| EV (new 2026-12-04) | `track-ev-1` | EV1: hyperspace, archaeology, discovery and intrigue events (2026-12-08); EV0 (2026-12-05, save 72) | TU1, the tutorial: a briefing and guided first-hour goals per start |
+| EV (new 2026-12-04) | `track-ev-tu1` | TU1, the tutorial: a briefing and guided first goals per start (2026-12-08); EV1: hyperspace, archaeology, discovery and intrigue events (2026-12-08); EV0 (2026-12-05, save 72) | The owner's rewrite of the briefing prose; EV's next batch |
 | Gates and benches | `track-t-gates` | RB0, the AI probe suite (2026-12-04 evening) | RR2's gate; then RB3a and RB3a4, unblocked by RB2 |
 
 ## Waiting on the owner
