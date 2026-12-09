@@ -97,7 +97,7 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship with its acts (RS3, 2026-12-07); later 3D hyperspace phases are on tracks |
 | Interface | In progress | The Astrolabe look, the consoles, the look pass and the control skin on look B (the game's own keys, dropdowns, bars and heading plates) are built, and so are the side flows on the kit, the Captain's tabs as cards, picture slots on the planet's Overview, New Game's Your Empire card and the Captain's Service tab (merged 2026-12-07); picture slots across the game, the battle field's plates and a kit and voice pass are on the track |
 | Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
-| Star types | Designed | Twenty-one real star classes, planets placed by starlight, Sol's real neighbours; every call answered |
+| Star types | In progress | Twenty-one real star classes, planets placed by starlight, the stars' hazards and riches, Sol's real neighbours and Sagittarius A* are built (2026-12-09); the stars' looks are next, with track AN |
 | Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped; it waits for after release |
 | Modding | Built | JSON registries and folder mods; code mods designed |
 | Performance | Built | CPU cost is the first constraint and every merge is benched against its budget lines; a second performance pass is planned (`07 D300`) |

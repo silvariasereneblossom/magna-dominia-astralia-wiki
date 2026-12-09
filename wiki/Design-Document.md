@@ -183,7 +183,7 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 
 # Galaxy and hyperspace
 
-**Status:** built, as of 2026-12-04. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01); a home with no system in range no longer panics generation (seed 1934, merged 2026-12-04).
+**Status:** built, as of 2026-12-04. Galaxy generation in M1, hyperspace and deep space in M8c (verified 2026-11-13); lock trade links in M19a (2026-11-23); the galaxy's shape and the Milky Way for Sol starts (`07 D305`, merged 2026-11-30) and Elliptical's central falloff (merged 2026-12-01); a home with no system in range no longer panics generation (seed 1934, merged 2026-12-04); the star types ST0 to ST3 and the galactic centre, gated 2026-12-09 (`docs/29 §5`, `docs/30`).
 
 The galaxy is generated as a pure function of the seed and the settings. There are no hyperlanes: star systems sit in hyperspace, an open and dangerous medium that fleets cross from any system to any other along routes planned at departure. Its weather (storms and currents) is fixed by the seed and the month, so travel is forecast exactly but never stable. Empires build beacon corridors that the shifting currents keep bending, and later techs add warp and buildable wormholes (Hyperspace Locks). Beyond charted space, deep space grows more dangerous and more rewarding with distance.
 
@@ -402,7 +402,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 
 | Decision | What was decided | Date | Source |
 |---|---|---|---|
-| Star types | Twenty-one real classes from sourced figures, a curated mix with a Realistic setting, planets placed by flux in five bands, companions in place of the binary class, moderate star hazards, Sol's real neighbours on a Sol start; designed in `docs/29`, ST0 next | 2026-12-05 | `docs/29 §8a`, the owner |
+| Star types | Twenty-one real classes from sourced figures, a curated mix with a Realistic setting, planets placed by flux in five bands, companions in place of the binary class, moderate star hazards, Sol's real neighbours on a Sol start; designed in `docs/29`; ST0 to ST3 built and gated with the galactic centre on 2026-12-09, first-survey insight at 10 hundredths (the trade test's components bound) | 2026-12-05 | `docs/29 §8a`, the owner |
 | No hyperlanes | A dangerous hyperspace crossed from any system to any other, as in Starsector; replaces the hyperlanes | 2026-11-12 | `07 D43` |
 | Simulation model | A coarse grid with monthly weather; routes planned at departure with arrival and hazards computed then (live storms with free flight rejected) | 2026-11-12 | `07 D43` |
 | Strategic structure | Built beacon corridors bent by shifting currents; higher techs counter with stable corridors, warp or wormholes | 2026-11-12 | `07 D43` |
