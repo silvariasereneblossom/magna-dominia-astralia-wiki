@@ -65,7 +65,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | X | `claude/track-x-6c2519` | Nothing merged | X1; X's twelve techs after RR2 merges |
 | GM | `claude/track-gm-3781c5` | GM1, the gene pool and its upkeep (2026-12-09, save 82) | GM2 |
 | ST | `track-st-0` to `track-st-gc` | ST0 to ST3 and GC, the star types and Sagittarius A*, merged (2026-12-09, `dcb41449`, save 83) | ST5 (the Lifter Ring gate, a rival's charged Collapse in the war score, the core ring's lean); ST4 and GC3, the looks, after AN2b lands |
-| AN (new 2026-12-04) | `track-an`, `track-an-1` | Nothing merged | AN1 on the dev PC from 17:03: living stars, rotation by rule, then the opening (question 32) |
+| AN (new 2026-12-04) | `track-an-gate` | AN1-AN5, the living sky, rotating bodies, the opening, --load and auto-resolve (2026-12-09) | The sky's cost split and trimmed; the F-star granule fallback; with ST4, colours for the new classes and the pairs and eclipses on companions |
 | EV (new 2026-12-04) | `track-ev-2` | EV2, archaeology digs with their own chapters per site (2026-12-09); TU1, the tutorial: a briefing and guided first goals per start (2026-12-08); EV1: hyperspace, archaeology, discovery and intrigue events (2026-12-08); EV0 (2026-12-05, save 72) | The owner's rewrite of the briefing prose; EV's next batch |
 | Gates and benches | `track-t-gates` | RB0, the AI probe suite (2026-12-04 evening) | RR2's gate; then RB3a and RB3a4, unblocked by RB2 |
 
