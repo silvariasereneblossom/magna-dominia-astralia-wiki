@@ -61,7 +61,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 | RS | `track-rs-3b` | RS3a+RS3b, the acts in real space with 3D hulls (2026-12-07) | O1–O3 and RS4, after ST0 reaches `main` |
 | HS | `claude/track-hs-bs0` | HS2, HS3 and BS0, the battle scene's looks and its flight rows, Low under its line (2026-12-08); HS1's seam commit came in with RS2 | SD2b (textured, shaped hulls and the faction mark, for the owner's look); BS1 to BS5 |
 | CC | `claude/track-cc-462129` | CC2a, the look and its commands; CC1, the posed character, its views and hero render (both 2026-12-08) | CC0 (the real body, a Blender run) and CC2b |
-| PR | `claude/track-pr4` | PR3 and PR4a, the Crossing and the Threshold victory (2026-12-08, save 81); PR6a, the site registry and a minimal codex (2026-12-07); PR1a, PR1b and PR2 (2026-12-05) | PR4b onward |
+| PR | `claude/track-pr6b` | PR6b, the precursor threads and the Severance (2026-12-09); PR3 and PR4a, the Crossing and the Threshold victory (2026-12-08, save 81); PR6a, the site registry and a minimal codex (2026-12-07); PR1a, PR1b and PR2 (2026-12-05) | PR4b, PR7a, PR8 (waits on SC6), PR7b |
 | X | `claude/track-x-6c2519` | Nothing merged | X1; X's twelve techs after RR2 merges |
 | GM | `claude/track-gm-3781c5` | GM1, the gene pool and its upkeep (2026-12-09, save 82) | GM2 |
 | AN (new 2026-12-04) | `track-an`, `track-an-1` | Nothing merged | AN1 on the dev PC from 17:03: living stars, rotation by rule, then the opening (question 32) |
