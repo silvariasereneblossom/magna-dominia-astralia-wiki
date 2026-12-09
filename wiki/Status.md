@@ -51,7 +51,7 @@ As of 2026-12-04 17:10 ET. The test host's queue recorded at 13:45 ran RS2, SP1a
 
 | Track | Branch | Last merged into `main` | Next |
 |---|---|---|---|
-| P | `track-p-replace`, `track-p-r2b` | D319 R1, replacing and upgrading a built building (2026-12-07, save 79); the AI budget fixes (2026-12-04) | R2c (the upgrade discount with R2's planner) and R3's second pair |
+| P | `track-p-d319r3e` | D319 R3, the upgrade discount (2026-12-09, merged despite the y300 Type I miss); R1, replacing and upgrading a built building (2026-12-07, save 79); the AI budget fixes (2026-12-04) | R2c and R2d held; next from track P's plan |
 | M | `track-m-r4` | D319 R4, the replace and upgrade menu, and QoL Q3 (2026-12-07); QoL Q1+Q2 (2026-12-05); the late-save load fix, the democracy default and RB1-ui (2026-12-05) | R4's upgrade-discount line once track P's R2c lands |
 | C | `track-c-cw5c` | CW5c, the persona's weapon skills (2026-12-08); CW5a, in-place refits (2026-12-05, save 75) | CW5b and CW6 (`docs/24`, `07 D298`); a balance read for the ship-detail plan's rough finish |
 | T (with the tech-tree session) | `track-t-rr2` | The front-screen launcher, the Inno Setup installer, RR2's know-how count and Not Implemented notice, RB3a4, gate speed-ups and borderless windowed by default (all 2026-12-07); the galaxy generation fix (2026-12-04) | The first installer package (the package run on merged `main`); then the exploitation ladder; a `terraform.speed` tech ladder with track TF (`track-t-ex-scope.md` §17) |
