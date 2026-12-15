@@ -322,7 +322,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D319 | Replace and upgrade buildings | 2026-12-05 | [Status at a glance](Status) |
 | D320 | Crew: ships need people, trained by an empire's buildings or hired at starbases | 2026-12-09 | [Megastructures](Design-Megastructures), [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
 | D321 | Type II's window and research's pace: research slowed back to D293's tree share | 2026-12-09 |  |
-| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 | [Ships and fleets](Design-Ships-and-fleets) |
+| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 | [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
 
 ## Decisions by wiki page
 
@@ -357,7 +357,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[The game design in one page](Game-design)**: D20, D31, D39, D44, D277, D278, D280
 - **[Home](Home)**: D300
 - **[Project overview](Overview)**: D32, D233
-- **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D45, D46, D237, D238, D270, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D291, D294, D296, D298, D300, D301, D302, D303, D305, D307, D308, D313, D314, D315, D316, D317, D319, D320
+- **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D45, D46, D237, D238, D270, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D291, D294, D296, D298, D300, D301, D302, D303, D305, D307, D308, D313, D314, D315, D316, D317, D319, D320, D322
 - **[Vision and pillars](Vision)**: D1, D3, D31, D39, D43, D44, D45, D47, D48, D49, D73, D233, D240, D277, D278, D280, D281, D284, D294, D295, D296, D302, D303, D304
 
 ## Related pages
