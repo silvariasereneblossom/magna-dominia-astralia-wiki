@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 593" width="1072" height="593" role="img" aria-label="The 63 great works by scale">
-<title>The 63 great works by scale</title>
-<rect x="0" y="0" width="1072" height="593" rx="8" fill="#070a12" stroke="none" />
-<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The great works (Opera Astralia): 63 works in four scales</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 631" width="1072" height="631" role="img" aria-label="The 70 great works by scale">
+<title>The 70 great works by scale</title>
+<rect x="0" y="0" width="1072" height="631" rx="8" fill="#070a12" stroke="none" />
+<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The great works (Opera Astralia): 70 works in four scales</text>
 <text x="20" y="54" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Each work is a staged construction that draws its bill from its own system&#x27;s market. The number is its count of stages.</text>
-<rect x="12" y="68" width="254" height="481" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="68" width="254" height="519" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="12" y="68" width="254" height="4" rx="0" fill="#8fd4e8" stroke="none" />
 <text x="26" y="94" font-size="14" fill="#8fd4e8" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Prima Opera Astralia</text>
-<text x="252" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">21</text>
+<text x="252" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">23</text>
 <text x="26" y="120" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Belt Foundry</text>
 <text x="252" y="120" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">2</text>
 <text x="26" y="139" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Belt Redoubt</text>
@@ -49,10 +49,14 @@
 <text x="252" y="481" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
 <text x="26" y="500" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Praetorium</text>
 <text x="252" y="500" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">2</text>
-<rect x="274" y="68" width="254" height="481" rx="3" fill="#101521" stroke="#2a354b" />
+<text x="26" y="519" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Magnetic Shield</text>
+<text x="252" y="519" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
+<text x="26" y="538" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Drill Yards</text>
+<text x="252" y="538" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
+<rect x="274" y="68" width="254" height="519" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="274" y="68" width="254" height="4" rx="0" fill="#56b4e9" stroke="none" />
 <text x="288" y="94" font-size="14" fill="#56b4e9" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Maiora Opera Astralia</text>
-<text x="514" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">19</text>
+<text x="514" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">21</text>
 <text x="288" y="120" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperspace Lock</text>
 <text x="514" y="120" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
 <text x="288" y="139" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperspace Anchor</text>
@@ -94,10 +98,14 @@
 <text x="288" y="462" font-size="12.5" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automata Foundry</text>
 <text x="514" y="462" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
 <text x="496" y="462" font-size="10" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found as a ruin only</text>
-<rect x="536" y="68" width="254" height="481" rx="3" fill="#101521" stroke="#2a354b" />
+<text x="288" y="481" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Drydock</text>
+<text x="514" y="481" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
+<text x="288" y="500" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Admiralty</text>
+<text x="514" y="500" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">2</text>
+<rect x="536" y="68" width="254" height="519" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="536" y="68" width="254" height="4" rx="0" fill="#e0a85c" stroke="none" />
 <text x="550" y="94" font-size="14" fill="#e0a85c" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Magna Opera Astralia</text>
-<text x="776" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">11</text>
+<text x="776" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">13</text>
 <text x="550" y="120" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matrioshka Brain</text>
 <text x="776" y="120" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">3</text>
 <text x="550" y="139" font-size="12.5" fill="#59e6ff" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Sphere</text>
@@ -123,10 +131,15 @@
 <text x="550" y="310" font-size="12.5" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Concord Lighthouse</text>
 <text x="776" y="310" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
 <text x="758" y="310" font-size="10" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found as a ruin only</text>
-<rect x="798" y="68" width="254" height="481" rx="3" fill="#101521" stroke="#2a354b" />
+<text x="550" y="329" font-size="12.5" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The First Foundry</text>
+<text x="776" y="329" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
+<text x="758" y="329" font-size="10" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found as a ruin only</text>
+<text x="550" y="348" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automaton Cradle</text>
+<text x="776" y="348" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">1</text>
+<rect x="798" y="68" width="254" height="519" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="798" y="68" width="254" height="4" rx="0" fill="#c9a55c" stroke="none" />
 <text x="812" y="94" font-size="14" fill="#c9a55c" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Grandia Opera Astralia</text>
-<text x="1038" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">12</text>
+<text x="1038" y="94" font-size="13" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">13</text>
 <text x="812" y="120" font-size="12.5" fill="#59e6ff" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Lattice</text>
 <text x="1038" y="120" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">4</text>
 <text x="1020" y="120" font-size="10" fill="#59e6ff" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">gate to Type III</text>
@@ -155,5 +168,7 @@
 <text x="812" y="329" font-size="12.5" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The Elder Work</text>
 <text x="1038" y="329" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">4</text>
 <text x="1020" y="329" font-size="10" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found as a ruin only</text>
-<text x="20" y="577" font-size="11" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Blue: a Kardashev gate. Orange: a strategic weapon. Grey: exists only as a ruin to restore.</text>
+<text x="812" y="348" font-size="12.5" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Lifter Ring</text>
+<text x="1038" y="348" font-size="11" fill="#7e8aa0" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">4</text>
+<text x="20" y="615" font-size="11" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Blue: a Kardashev gate. Orange: a strategic weapon. Grey: exists only as a ruin to restore.</text>
 </svg>

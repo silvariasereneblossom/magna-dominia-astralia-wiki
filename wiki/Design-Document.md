@@ -2661,6 +2661,22 @@ Readiness sets battle performance: in the tactical engine, rate of fire × `0.25
 
 Fleet capacity is per starbase (`07 D290 §12`, the owner's call; `01 §10.4`): each starbase supports its size's docking (×3.5: 7 … 56), and the capital's starbase also `fleetCap` 16 with the empire's fleet-capacity rows. A military fleet is supported by the own starbase it is docked at, else by its home (set with `FleetHome` in the fleet manager; a new ship's fleet takes its yard). Past a starbase's capacity its fleets pay ship upkeep +2% a ship over (`overCap`, weighted by ships across the empire), repair at capacity / load and fight at readiness × max(`overFloor` 0.5, capacity / load); there is no hard stop. The fleet manager's support line shows the base's load against its capacity with the penalties on hover. An H2 escort counts as half a ship in a starbase's load (`07 D290 §12`, `D288 §10`). The Coordination skill adds +2 / 4 / 6 empire fleet capacity, and its elite rank exempts the personal fleet from the over-capacity upkeep (`01 §19.2`). Upkeep per hull is credits and fuel per 30 days (`01 §10.1`). D290 cut military upkeep for the player and the AI alike: capital / super-capital / cruiser 4 / 9 / 3 credits (from 8 / 18 / 4), with fuel halved for those classes (`07 D290 §12` call 2, `§14`); D299 later raised capital and super-capital fuel again (above).
 
+### Crew (CR1–CR6, `07 D320`, `docs/32`)
+
+Built and merged 2026-12-13 (CR1–CR5, save 84) and 2026-12-15 (CR6 with the AI's side, save 87). Crew sits beside docking and does not replace it (the owner, 2026-12-09): docking counts hulls and says where ships can be based, fuel says how far and how long, crew counts people and says how big the ships can be and how fast a navy recovers its losses.
+
+- **Baselines (the owner's, 2026-12-09):** corvette 40, frigate 200, destroyer 1,550, cruiser 5,450, capital 25,000, supercapital 125,000. A design's fit, techs, officers and the persona's skills cut them; the fleet manager shows the stack.
+- **Where crew comes from:** an empire-wide trained stock. Each colony's capital building trains a base, the Naval Academy 1,000 a month and the War College 6,000 ("Colleges train more", the owner, 2026-12-09). The stock fills to an **establishment** of training a month × `term` (60 months), and a reserve at half pay holds `reserveMonths` (4) of training at most.
+- **Hiring at starbases:** contract crew stand outside the establishment, for a fee (`hireFee`) and 1.5 times the wage, limited by the starbase's pops. It is a free company's only route.
+- **Wages:** crew are paid in credits each day; the wage takes over part of a warship's credit upkeep, so credits are not a fourth separate limit.
+- **Short of crew:** the hull is still built. An undermanned fleet fights at its manning, and under the skeleton share (half) it cannot fight. There is no hard stop, as with docking. Crews lost in battle are refilled from the reserve, faster when docked.
+- **The game's length (GP1, `07 D322`):** training a month is divided by the pace, and `term` and `reserveMonths` are multiplied by it, so the establishment is the same at any length.
+- **The AI** budgets crew with its navy, and builds schools when its plan is short of crew. On Medium the median AI empire fields about a third fewer capitals at year 100 than before crew (17.56 against 25.88 on seeds 17 to 32); the owner accepted that on 2026-12-09 ("Accept, go to gate").
+- **CR6's four military great works** are on the [Megastructures](Design-Megastructures#cr6s-military-works-07-d320) page.
+- **RTS and TB:** the same in both. Training, wages and refills resolve every tick at 1/30 of the monthly figures; nothing is per ship per tick.
+
+Not built: veterancy, AI mercenary companies. Known gaps: crew in service does not fall when the establishment does; the AI never replaces a building for a school; auto-design gives Automated Systems no weight; crew alerts name no fleet.
+
 ### Fleet power
 
 Fleet power, shown in the UI and used by the AI and pirates, is `Σ (dps × ehp)^0.5` over ships, where dps = Σ damage / cooldown and ehp = hull + armour + shields, kept per fleet incrementally (`01 §10.3`, `05 M8`).
@@ -3253,6 +3269,19 @@ The Matrioshka Brain gains the Chorus as its upgrade. O4a left `SetCurrent` and 
 | Degenerative Collapse | a size-6 starbase with the builder's Dyson or Penrose Sphere; one an empire | `Collapse { system }` within 6 cells plus 1 for every 4 Dark Matter (36 at most); 20,000 charged cells; 1,080 days to charge | every empire is told; 180 days on the star becomes a black hole and everything in the system dies; −200 opinion and every treaty with the firer ends. Never a capital's system or a dead star |
 
 Neither leaves a ruin. Since O6a a militarist AI at war fires the Lux Separatio, and an AI holding a Degenerative Collapse may fire it at its own empty star to site a Penrose Sphere (below, `07 D277 §28`).
+
+### CR6's military works (`07 D320`)
+
+Four works on starbases, merged 2026-12-15 (save 87). None has a ruin. Costs are per stage.
+
+| Work | Scale | Tech | Where | Cost and time | Effect |
+|---|---|---|---|---|---|
+| Drill Yards | Prima | `fleet_logistics` | a starbase of size 3 | 600 alloy, 80 components; 300 days; 4 credits upkeep | Fleets supported there refill crew at ×2; the starbase's hiring pool ×1.5 |
+| Fleet Drydock | Maiora | `drydock_engineering` | a starbase of size 4 | 2,500 alloy, 350 components, 80 machine tools; 600 days; 15 credits and 1 components upkeep | One capital-class yard slot, repair ×1.5, +12 docking |
+| Admiralty | Maiora | `fleet_staff_colleges` | a starbase of size 4, one an empire | two stages, each 2,000 alloy, 300 components, 60 machine tools; 540 days; 12 credits upkeep | Stage 1: crew training +25%. Stage 2, the Fleet Reserve Depot: +8 months on the reserve's cap |
+| Automaton Cradle | Magna | `fleet_autonomy_doctrine` | a starbase of size 5, one an empire | 4,000 alloy, 600 components, 150 machine tools; 720 days; 30 credits and 2 components upkeep | Capital and supercapital crews −15%; AI risk 2 |
+
+The AI orders each only for what its navy lacked at that plan, in one navy year in `navalYears` (CR6b): Drill Yards at war or past `drillShips` hulls, the Drydock when its docks are full, the Admiralty when crew is the limit, the Cradle for its capitals' share of crew. In the judged Huge runs (seeds 4 to 6, year 200) 22 to 24 of the 24 or 25 AI empires had finished Drill Yards, 5 to 8 a Drydock, 8 to 11 the Admiralty and 8 to 11 the Cradle; on Medium by year 100 only Drill Yards were built and no AI empire knew the Admiralty's or the Cradle's tech. One judged line failed (Medium capitals at year 100, 77% of main's on 16 seeds against a 95% line); 208 further seeds read 96%, inside the noise of a pair, and the owner's call on 2026-12-14 was "Merge it as is". RTS and TB behave the same.
 
 ### The game's own names (2026-11-26)
 
