@@ -77,11 +77,11 @@ As of 2026-12-04. **Built** means merged into `main` and verified on the test ho
 | Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |
 | Economy AI | In progress | The supply-aware governor, the AI budget fixes, a cash reserve (switched off) the AI solvency step (RB2) and its churn guard are built |
 | Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
-| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons; failed orders say why in the feed |
+| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons; failed orders say why in the feed; crew, trained or hired, beside docking |
 | Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
 | Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses, CW3's weapons and CW4's tier 1–7 weapons (CW4a, CW4b) built |
 | Ground combat | Built | A front across the colony's hex surface |
-| Great works | Built | 63 works in four scales, ruins, capture, the Kardashev gates |
+| Great works | Built | 70 works in four scales, ruins, capture, the Kardashev gates; four military works for crews and capitals |
 | Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots and its implementation step are built |
 | Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built (I1, I2a, I2b, I3) |
 | Peoples | In progress | Lore and Sandbox galaxies, five placeholder core peoples, the species creator and the persona's own people with birthrights are built; humanity and more peoples are on a track |

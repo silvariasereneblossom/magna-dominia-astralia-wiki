@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2058 1513" width="2058" height="1513" role="img" aria-label="The tech tree, 404 techs by category and tier">
-<title>The tech tree, 404 techs by category and tier</title>
-<rect x="0" y="0" width="2058" height="1513" rx="8" fill="#070a12" stroke="none" />
-<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The tech tree: 404 techs, 12 categories, tiers 0 to 7</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2058 1528" width="2058" height="1528" role="img" aria-label="The tech tree, 405 techs by category and tier">
+<title>The tech tree, 405 techs by category and tier</title>
+<rect x="0" y="0" width="2058" height="1528" rx="8" fill="#070a12" stroke="none" />
+<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The tech tree: 405 techs, 12 categories, tiers 0 to 7</text>
 <text x="20" y="54" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">One mark per tech, by category (rows) and tier (columns). Prerequisite lines are left out; the Research screen draws them.</text>
 <rect x="153" y="66" width="938" height="18" rx="3" fill="#1a2233" stroke="none" />
 <text x="622" y="79" font-size="11" fill="#c9a55c" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Toward Type I</text>
@@ -12,7 +12,7 @@
 <text x="268" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 0 · 7 techs · known at the start</text>
 <text x="504" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 1 · 54 techs · base cost 110</text>
 <text x="740" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 2 · 67 techs · base cost 380</text>
-<text x="976" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 3 · 73 techs · base cost 4,600</text>
+<text x="976" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 3 · 74 techs · base cost 4,600</text>
 <text x="1212" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 4 · 61 techs · base cost 4,800</text>
 <text x="1448" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 5 · 54 techs · base cost 10,000</text>
 <text x="1684" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 6 · 49 techs · base cost 22,000</text>
@@ -46,7 +46,7 @@
 <rect x="630" y="197" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="644" y="205" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Climate Modelling</text>
 <rect x="866" y="122" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
-<text x="880" y="130" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Battlenet Command</text>
+<text x="880" y="130" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Battlespace Command</text>
 <rect x="866" y="137" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="880" y="145" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sapient AI</text>
 <rect x="866" y="152" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
@@ -93,7 +93,7 @@
 <text x="1824" y="160" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Mind</text>
 <rect x="12" y="218" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="12" y="218" width="4" height="102" rx="0" fill="#56b4e9" stroke="none" />
-<text x="26" y="238" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Field Manipulation</text>
+<text x="26" y="238" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Field Physics</text>
 <text x="26" y="254" font-size="11" fill="#56b4e9" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
 <rect x="394" y="228" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="408" y="236" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deflector Grids</text>
@@ -104,7 +104,7 @@
 <circle cx="398" cy="277" r="3" fill="none" stroke="#56b4e9" stroke-width="2"/>
 <text x="408" y="281" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Radiation Shielding</text>
 <rect x="630" y="228" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
-<text x="644" y="236" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Stabilizers</text>
+<text x="644" y="236" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Stabilisers</text>
 <circle cx="634" cy="247" r="3" fill="none" stroke="#56b4e9" stroke-width="2"/>
 <text x="644" y="251" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tractor Fields</text>
 <rect x="630" y="258" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
@@ -301,8 +301,8 @@
 <text x="1824" y="463" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Intergalactic Survey</text>
 <rect x="1810" y="470" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="1824" y="478" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperspace Mastery</text>
-<rect x="12" y="550" width="2034" height="117" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="550" width="4" height="117" rx="0" fill="#3fc49b" stroke="none" />
+<rect x="12" y="550" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="550" width="4" height="132" rx="0" fill="#3fc49b" stroke="none" />
 <text x="26" y="570" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Biology</text>
 <text x="26" y="586" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
 <rect x="158" y="560" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
@@ -341,6 +341,8 @@
 <text x="880" y="643" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Adaptive Physiology</text>
 <rect x="866" y="650" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
 <text x="880" y="658" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Regenerative Medicine</text>
+<rect x="866" y="665" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="880" y="673" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Genome Mapping</text>
 <rect x="1102" y="560" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
 <text x="1116" y="568" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gene Tailoring</text>
 <rect x="1102" y="575" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
@@ -373,514 +375,514 @@
 <text x="1824" y="583" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Ecology</text>
 <rect x="1810" y="590" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
 <text x="1824" y="598" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ascendant Physiology</text>
-<rect x="12" y="671" width="2034" height="117" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="671" width="4" height="117" rx="0" fill="#3fc49b" stroke="none" />
-<text x="26" y="691" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Statecraft</text>
-<text x="26" y="707" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
-<rect x="158" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="172" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civil Administration</text>
-<rect x="394" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Public Education</text>
+<rect x="12" y="686" width="2034" height="117" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="686" width="4" height="117" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="706" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Statecraft</text>
+<text x="26" y="722" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="158" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="172" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civil Administration</text>
 <rect x="394" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bureaucratic Protocols</text>
+<text x="408" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Public Education</text>
 <rect x="394" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Heritage</text>
+<text x="408" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bureaucratic Protocols</text>
 <rect x="394" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Colonial Charters</text>
+<text x="408" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Heritage</text>
 <rect x="394" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Census Bureau</text>
-<rect x="630" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Vocational Training</text>
+<text x="408" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Colonial Charters</text>
+<rect x="394" y="756" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="408" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Census Bureau</text>
 <rect x="630" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Mass Entertainment</text>
+<text x="644" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Vocational Training</text>
 <rect x="630" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Bureaucracy</text>
-<circle cx="634" cy="730" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="644" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Xenolinguistics</text>
+<text x="644" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Mass Entertainment</text>
+<rect x="630" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="644" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Bureaucracy</text>
 <circle cx="634" cy="745" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="644" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Provincial Governance</text>
-<rect x="630" y="756" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civic Registries</text>
-<rect x="866" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Lifelong Learning</text>
+<text x="644" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Xenolinguistics</text>
+<circle cx="634" cy="760" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="644" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Provincial Governance</text>
+<rect x="630" y="771" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="644" y="779" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civic Registries</text>
 <rect x="866" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Synthesis</text>
+<text x="880" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Lifelong Learning</text>
 <rect x="866" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Psionic Theory</text>
+<text x="880" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Synthesis</text>
 <rect x="866" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Administration</text>
-<circle cx="870" cy="745" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Xenoarchaeology</text>
+<text x="880" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Psionic Theory</text>
+<rect x="866" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="880" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Administration</text>
 <circle cx="870" cy="760" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sector Administration</text>
+<text x="880" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Xenoarchaeology</text>
 <circle cx="870" cy="775" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="779" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Law</text>
-<rect x="1102" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Federalism</text>
+<text x="880" y="779" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sector Administration</text>
+<circle cx="870" cy="790" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="880" y="794" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Law</text>
 <rect x="1102" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Post-Scarcity Ethics</text>
+<text x="1116" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Federalism</text>
 <rect x="1102" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Algorithmic Bureaucracy</text>
+<text x="1116" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Post-Scarcity Ethics</text>
 <rect x="1102" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Archives</text>
-<circle cx="1106" cy="745" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1116" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precursor Studies</text>
-<rect x="1338" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Citizenship</text>
+<text x="1116" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Algorithmic Bureaucracy</text>
+<rect x="1102" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1116" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cultural Archives</text>
+<circle cx="1106" cy="760" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1116" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precursor Studies</text>
 <rect x="1338" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Polities</text>
+<text x="1352" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Citizenship</text>
 <rect x="1338" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Memetic Engineering</text>
-<circle cx="1342" cy="730" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1352" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Translators</text>
-<rect x="1338" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisational Planning</text>
-<rect x="1574" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Constitutionalism</text>
+<text x="1352" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Polities</text>
+<rect x="1338" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1352" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Memetic Engineering</text>
+<circle cx="1342" cy="745" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1352" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Translators</text>
+<rect x="1338" y="756" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1352" y="764" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisational Planning</text>
 <rect x="1574" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Time Governance</text>
-<circle cx="1578" cy="715" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1588" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precursor Inheritance</text>
-<rect x="1574" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisational Memory</text>
-<rect x="1810" y="681" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="689" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Commonwealth</text>
+<text x="1588" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Constitutionalism</text>
+<rect x="1574" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1588" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Time Governance</text>
+<circle cx="1578" cy="730" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1588" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precursor Inheritance</text>
+<rect x="1574" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1588" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisational Memory</text>
 <rect x="1810" y="696" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Eschatological Planning</text>
+<text x="1824" y="704" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Commonwealth</text>
 <rect x="1810" y="711" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Rights</text>
+<text x="1824" y="719" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Eschatological Planning</text>
 <rect x="1810" y="726" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Aeon Stewardship</text>
-<rect x="12" y="792" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="792" width="4" height="87" rx="0" fill="#3fc49b" stroke="none" />
-<text x="26" y="812" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Economics</text>
-<text x="26" y="828" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
-<rect x="394" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fiscal Administration</text>
+<text x="1824" y="734" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Rights</text>
+<rect x="1810" y="741" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1824" y="749" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Aeon Stewardship</text>
+<rect x="12" y="807" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="807" width="4" height="87" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="827" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Economics</text>
+<text x="26" y="843" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
 <rect x="394" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Market Regulation</text>
+<text x="408" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fiscal Administration</text>
 <rect x="394" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Standard Containers</text>
+<text x="408" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Market Regulation</text>
 <rect x="394" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Commodity Exchanges</text>
-<rect x="630" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Markets</text>
+<text x="408" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Standard Containers</text>
+<rect x="394" y="862" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="408" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Commodity Exchanges</text>
 <rect x="630" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Consumer Goods</text>
+<text x="644" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Markets</text>
 <rect x="630" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Letters of Credit</text>
+<text x="644" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Consumer Goods</text>
 <rect x="630" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bonded Warehouses</text>
+<text x="644" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Letters of Credit</text>
 <rect x="630" y="862" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Actuarial Science</text>
-<rect x="866" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Audit</text>
+<text x="644" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bonded Warehouses</text>
+<rect x="630" y="877" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="644" y="885" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Actuarial Science</text>
 <rect x="866" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Banking</text>
+<text x="880" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Audit</text>
 <rect x="866" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Futures Markets</text>
-<circle cx="870" cy="851" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tariff Unions</text>
-<rect x="866" y="862" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Policy</text>
-<rect x="1102" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Energy Currency</text>
+<text x="880" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Banking</text>
+<rect x="866" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="880" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Futures Markets</text>
+<circle cx="870" cy="866" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="880" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tariff Unions</text>
+<rect x="866" y="877" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="880" y="885" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Policy</text>
 <rect x="1102" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Commodities</text>
+<text x="1116" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Energy Currency</text>
 <rect x="1102" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Exchanges</text>
-<circle cx="1106" cy="851" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1116" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megaproject Finance</text>
-<rect x="1102" y="862" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Actuaries</text>
-<rect x="1338" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Abundance Economics</text>
+<text x="1116" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Commodities</text>
+<rect x="1102" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1116" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Exchanges</text>
+<circle cx="1106" cy="866" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1116" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megaproject Finance</text>
+<rect x="1102" y="877" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1116" y="885" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Actuaries</text>
 <rect x="1338" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Energy Markets</text>
+<text x="1352" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Abundance Economics</text>
 <rect x="1338" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reputation Economies</text>
-<circle cx="1342" cy="851" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1352" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megastructure Logistics</text>
+<text x="1352" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Energy Markets</text>
+<rect x="1338" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1352" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reputation Economies</text>
 <circle cx="1342" cy="866" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1352" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Clearing</text>
-<rect x="1574" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Kardashev Accounting</text>
+<text x="1352" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megastructure Logistics</text>
+<circle cx="1342" cy="881" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1352" y="885" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Interstellar Clearing</text>
 <rect x="1574" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Multi-Stellar Planning</text>
+<text x="1588" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Kardashev Accounting</text>
 <rect x="1574" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gift Economies</text>
+<text x="1588" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Multi-Stellar Planning</text>
 <rect x="1574" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Trade Law</text>
-<rect x="1810" y="802" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="810" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Economy</text>
+<text x="1588" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gift Economies</text>
+<rect x="1574" y="862" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1588" y="870" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Trade Law</text>
 <rect x="1810" y="817" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Entropy Budgeting</text>
+<text x="1824" y="825" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Economy</text>
 <rect x="1810" y="832" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Post-Exchange Economics</text>
-<rect x="12" y="883" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="883" width="4" height="87" rx="0" fill="#3fc49b" stroke="none" />
-<text x="26" y="903" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Security</text>
-<text x="26" y="919" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
-<rect x="394" y="893" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Patrols</text>
+<text x="1824" y="840" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Entropy Budgeting</text>
+<rect x="1810" y="847" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1824" y="855" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Post-Exchange Economics</text>
+<rect x="12" y="898" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="898" width="4" height="87" rx="0" fill="#3fc49b" stroke="none" />
+<text x="26" y="918" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Security</text>
+<text x="26" y="934" font-size="11" fill="#3fc49b" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
 <rect x="394" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Militia Doctrine</text>
+<text x="408" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Patrols</text>
 <rect x="394" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Signals Intelligence</text>
+<text x="408" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Militia Doctrine</text>
 <rect x="394" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Naval Academies</text>
+<text x="408" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Signals Intelligence</text>
 <rect x="394" y="953" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="408" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Customs Inspection</text>
-<circle cx="634" cy="897" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="644" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Convoy Doctrine</text>
-<rect x="630" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Marine Corps</text>
-<circle cx="634" cy="927" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="644" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Counter-Piracy Tactics</text>
-<rect x="630" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Logistics</text>
+<text x="408" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Naval Academies</text>
+<rect x="394" y="968" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="408" y="976" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Customs Inspection</text>
+<circle cx="634" cy="912" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="644" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Convoy Doctrine</text>
+<rect x="630" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="644" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Marine Corps</text>
+<circle cx="634" cy="942" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="644" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Counter-Piracy Tactics</text>
 <rect x="630" y="953" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="644" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Border Surveillance</text>
-<circle cx="870" cy="897" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Combined Arms</text>
-<rect x="866" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Bombardment Doctrine</text>
+<text x="644" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Logistics</text>
+<rect x="630" y="968" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="644" y="976" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Border Surveillance</text>
+<circle cx="870" cy="912" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="880" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Combined Arms</text>
 <rect x="866" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Counterintelligence</text>
+<text x="880" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Bombardment Doctrine</text>
 <rect x="866" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="880" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strategic Reserves</text>
-<circle cx="870" cy="957" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="880" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Fortification</text>
-<rect x="1102" y="893" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Staff Colleges</text>
+<text x="880" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Counterintelligence</text>
+<rect x="866" y="953" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="880" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strategic Reserves</text>
+<circle cx="870" cy="972" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="880" y="976" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Fortification</text>
 <rect x="1102" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">System Defence Grids</text>
-<circle cx="1106" cy="927" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1116" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Strike Doctrine</text>
-<rect x="1102" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Psychological Operations</text>
+<text x="1116" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Staff Colleges</text>
+<rect x="1102" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1116" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">System Defence Grids</text>
+<circle cx="1106" cy="942" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1116" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Strike Doctrine</text>
 <rect x="1102" y="953" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1116" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Denial</text>
-<rect x="1338" y="893" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Garrisons</text>
+<text x="1116" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Psychological Operations</text>
+<rect x="1102" y="968" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1116" y="976" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Denial</text>
 <rect x="1338" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Autonomy Doctrine</text>
+<text x="1352" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Garrisons</text>
 <rect x="1338" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1352" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strategic Deception</text>
-<circle cx="1342" cy="942" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
-<text x="1352" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Total Mobilisation</text>
-<rect x="1574" y="893" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Patrol Doctrine</text>
+<text x="1352" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fleet Autonomy Doctrine</text>
+<rect x="1338" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1352" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strategic Deception</text>
+<circle cx="1342" cy="957" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1352" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Total Mobilisation</text>
 <rect x="1574" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Scale Warfare</text>
+<text x="1588" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Patrol Doctrine</text>
 <rect x="1574" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1588" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Existential Risk Management</text>
-<path d="M1578 938 L1582 942 L1578 946 L1574 942 Z" fill="#c9a55c"/>
-<text x="1588" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Guardian Intelligences</text>
-<rect x="1810" y="893" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="901" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Pax Galactica</text>
+<text x="1588" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Scale Warfare</text>
+<rect x="1574" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1588" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Existential Risk Management</text>
+<path d="M1578 953 L1582 957 L1578 961 L1574 957 Z" fill="#c9a55c"/>
+<text x="1588" y="961" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Guardian Intelligences</text>
 <rect x="1810" y="908" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Denial</text>
-<rect x="1810" y="923" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
-<text x="1824" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sentinel Networks</text>
-<rect x="12" y="988" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="988" width="4" height="132" rx="0" fill="#e69f00" stroke="none" />
-<text x="26" y="1008" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industry</text>
-<text x="26" y="1024" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<rect x="158" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="172" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Automation</text>
-<rect x="394" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Urban Planning</text>
+<text x="1824" y="916" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Pax Galactica</text>
+<circle cx="1814" cy="927" r="3" fill="none" stroke="#3fc49b" stroke-width="2"/>
+<text x="1824" y="931" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Denial</text>
+<rect x="1810" y="938" width="8" height="8" rx="2" fill="#3fc49b" stroke="none" />
+<text x="1824" y="946" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sentinel Networks</text>
+<rect x="12" y="1003" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="1003" width="4" height="132" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="1023" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industry</text>
+<text x="26" y="1039" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="158" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="172" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Automation</text>
 <rect x="394" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Assembly Robotics</text>
+<text x="408" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Urban Planning</text>
 <rect x="394" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Prefab Habitats</text>
+<text x="408" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Assembly Robotics</text>
 <rect x="394" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Machine Tooling</text>
+<text x="408" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Prefab Habitats</text>
 <rect x="394" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Power Distribution</text>
-<rect x="630" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Mass Transit</text>
+<text x="408" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Machine Tooling</text>
+<rect x="394" y="1073" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="408" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Power Distribution</text>
 <rect x="630" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Chemical Refining</text>
+<text x="644" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Mass Transit</text>
 <rect x="630" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Habitation</text>
+<text x="644" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Chemical Refining</text>
 <rect x="630" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precision Manufacturing</text>
+<text x="644" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Habitation</text>
 <rect x="630" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Battery Chemistry</text>
+<text x="644" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Precision Manufacturing</text>
 <rect x="630" y="1073" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Closed Loop Recycling</text>
+<text x="644" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Battery Chemistry</text>
 <rect x="630" y="1088" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1096" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Geothermal Tapping</text>
+<text x="644" y="1096" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Closed Loop Recycling</text>
 <rect x="630" y="1103" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1111" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Robotic Workforce</text>
-<rect x="866" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Arcology Design</text>
+<text x="644" y="1111" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Geothermal Tapping</text>
+<rect x="630" y="1118" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="644" y="1126" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Robotic Workforce</text>
 <rect x="866" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Molecular Fabrication</text>
+<text x="880" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Arcology Design</text>
 <rect x="866" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Foundries</text>
+<text x="880" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Molecular Fabrication</text>
 <rect x="866" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Ecology</text>
+<text x="880" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Automated Foundries</text>
 <rect x="866" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Exotic Refining</text>
+<text x="880" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Industrial Ecology</text>
 <rect x="866" y="1073" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megascale Logistics</text>
-<rect x="1102" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Industry</text>
+<text x="880" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Exotic Refining</text>
+<rect x="866" y="1088" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1096" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megascale Logistics</text>
 <rect x="1102" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Self Replicating Factories</text>
+<text x="1116" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Industry</text>
 <rect x="1102" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Remodelling</text>
-<circle cx="1106" cy="1047" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1116" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Zero G Manufacturing</text>
-<rect x="1102" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matter Printing</text>
-<rect x="1338" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Industry</text>
+<text x="1116" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Self Replicating Factories</text>
+<rect x="1102" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1116" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Remodelling</text>
+<circle cx="1106" cy="1062" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1116" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Zero G Manufacturing</text>
+<rect x="1102" y="1073" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1116" y="1081" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matter Printing</text>
 <rect x="1338" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Von Neumann Swarms</text>
+<text x="1352" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Industry</text>
 <rect x="1338" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Disassembly</text>
+<text x="1352" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Von Neumann Swarms</text>
 <rect x="1338" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Perfect Recycling</text>
-<rect x="1574" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Disassembly</text>
+<text x="1352" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Disassembly</text>
+<rect x="1338" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Perfect Recycling</text>
 <rect x="1574" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Supply Chains</text>
+<text x="1588" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Disassembly</text>
 <rect x="1574" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matter Compilers</text>
+<text x="1588" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Supply Chains</text>
 <rect x="1574" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Autonomous Megaworks</text>
-<rect x="1810" y="998" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1006" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Industry</text>
+<text x="1588" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matter Compilers</text>
+<rect x="1574" y="1058" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1588" y="1066" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Autonomous Megaworks</text>
 <rect x="1810" y="1013" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Black Hole Forges</text>
+<text x="1824" y="1021" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Industry</text>
 <rect x="1810" y="1028" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Assembly</text>
-<rect x="12" y="1124" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="1124" width="4" height="132" rx="0" fill="#e69f00" stroke="none" />
-<text x="26" y="1144" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Materials</text>
-<text x="26" y="1160" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<rect x="394" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Core Mining</text>
+<text x="1824" y="1036" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Black Hole Forges</text>
+<rect x="1810" y="1043" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1824" y="1051" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Universal Assembly</text>
+<rect x="12" y="1139" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="1139" width="4" height="132" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="1159" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Materials</text>
+<text x="26" y="1175" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
 <rect x="394" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Alloy Smelting</text>
+<text x="408" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Core Mining</text>
 <rect x="394" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ore Beneficiation</text>
+<text x="408" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Alloy Smelting</text>
 <rect x="394" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ceramic Composites</text>
-<rect x="630" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Asteroid Mining</text>
+<text x="408" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ore Beneficiation</text>
+<rect x="394" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="408" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ceramic Composites</text>
 <rect x="630" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fortified Installations</text>
+<text x="644" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Asteroid Mining</text>
 <rect x="630" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Nanocomposites</text>
+<text x="644" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fortified Installations</text>
 <rect x="630" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rare Metal Refining</text>
+<text x="644" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Nanocomposites</text>
 <rect x="630" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cryogenic Storage</text>
+<text x="644" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rare Metal Refining</text>
 <rect x="630" y="1209" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Pressure Vessels</text>
-<rect x="866" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Room-Temperature Superconductors</text>
+<text x="644" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cryogenic Storage</text>
+<rect x="630" y="1224" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="644" y="1232" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Pressure Vessels</text>
 <rect x="866" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gas Giant Harvesting</text>
+<text x="880" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Room-Temperature Superconductors</text>
 <rect x="866" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Defense Grid</text>
+<text x="880" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gas Giant Harvesting</text>
 <rect x="866" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Metamaterials</text>
+<text x="880" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Defence Grid</text>
 <rect x="866" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Crust Extraction</text>
+<text x="880" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Metamaterials</text>
 <rect x="866" y="1209" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Catalytic Cracking</text>
+<text x="880" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Deep Crust Extraction</text>
 <rect x="866" y="1224" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1232" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Self Healing Alloys</text>
+<text x="880" y="1232" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Catalytic Cracking</text>
 <rect x="866" y="1239" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1247" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Integrated Escorts</text>
-<rect x="1102" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Neutronium Alloys</text>
+<text x="880" y="1247" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Self Healing Alloys</text>
+<rect x="866" y="1254" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1262" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Integrated Escorts</text>
 <rect x="1102" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Wind Mining</text>
+<text x="1116" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Neutronium Alloys</text>
 <rect x="1102" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperdiamond</text>
+<text x="1116" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Wind Mining</text>
 <rect x="1102" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Exotic Matter Lattices</text>
+<text x="1116" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperdiamond</text>
 <rect x="1102" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Core Tapping</text>
-<rect x="1338" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Degenerate Matter Forging</text>
+<text x="1116" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Exotic Matter Lattices</text>
+<rect x="1102" y="1209" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1116" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Planetary Core Tapping</text>
 <rect x="1338" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Monopole Materials</text>
-<path d="M1342 1164 L1346 1168 L1342 1172 L1338 1168 Z" fill="#c9a55c"/>
-<text x="1352" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Living Metal</text>
-<rect x="1338" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Lifting Materials</text>
+<text x="1352" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Degenerate Matter Forging</text>
+<rect x="1338" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Monopole Materials</text>
+<path d="M1342 1179 L1346 1183 L1342 1187 L1338 1183 Z" fill="#c9a55c"/>
+<text x="1352" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Programmable Matter</text>
 <rect x="1338" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Thermal Superconductors</text>
-<rect x="1574" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strange Matter Forging</text>
-<circle cx="1578" cy="1153" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1588" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">String Handling</text>
-<rect x="1574" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Lifting</text>
+<text x="1352" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Lifting Materials</text>
+<rect x="1338" y="1209" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Thermal Superconductors</text>
+<rect x="1574" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1588" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Strange Matter Forging</text>
+<circle cx="1578" cy="1168" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1588" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">String Handling</text>
 <rect x="1574" y="1179" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Femtotechnology</text>
-<rect x="1810" y="1134" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1142" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Horizon Materials</text>
+<text x="1588" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Lifting</text>
+<rect x="1574" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1588" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Femtotechnology</text>
 <rect x="1810" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Vacuum Engineered Matter</text>
-<circle cx="1814" cy="1168" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1824" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Eternal Structures</text>
-<rect x="12" y="1260" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="1260" width="4" height="102" rx="0" fill="#e69f00" stroke="none" />
-<text x="26" y="1280" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Propulsion</text>
-<text x="26" y="1296" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<rect x="158" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="172" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ion Thrusters</text>
-<rect x="394" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cargo Haulers</text>
+<text x="1824" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Horizon Materials</text>
+<rect x="1810" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1824" y="1172" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Vacuum Engineered Matter</text>
+<circle cx="1814" cy="1183" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1824" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Eternal Structures</text>
+<rect x="12" y="1275" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="1275" width="4" height="102" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="1295" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Propulsion</text>
+<text x="26" y="1311" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="158" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="172" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Ion Thrusters</text>
 <rect x="394" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Patrol Cutters</text>
+<text x="408" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Cargo Haulers</text>
 <rect x="394" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Beacon Engineering</text>
+<text x="408" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Patrol Cutters</text>
 <rect x="394" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fuel Cracking</text>
+<text x="408" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Beacon Engineering</text>
 <rect x="394" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reaction Control</text>
-<rect x="630" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Logistics Networks</text>
+<text x="408" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fuel Cracking</text>
+<rect x="394" y="1345" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="408" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reaction Control</text>
 <rect x="630" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fusion Torches</text>
+<text x="644" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Logistics Networks</text>
 <rect x="630" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tanker Logistics</text>
+<text x="644" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fusion Torches</text>
 <rect x="630" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fuel Efficiency</text>
+<text x="644" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tanker Logistics</text>
 <rect x="630" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Convoy Engineering</text>
-<rect x="866" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Autonomous Freighters</text>
+<text x="644" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fuel Efficiency</text>
+<rect x="630" y="1345" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="644" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Convoy Engineering</text>
 <rect x="866" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Antimatter Drives</text>
+<text x="880" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Autonomous Freighters</text>
 <rect x="866" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Long Haul Freighters</text>
-<circle cx="870" cy="1319" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="880" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Corridor Tugs</text>
-<rect x="866" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Drive Tuning</text>
-<circle cx="870" cy="1349" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="880" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Escort Carriers</text>
-<rect x="1102" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Conversion Drives</text>
+<text x="880" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Antimatter Drives</text>
+<rect x="866" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Long Haul Freighters</text>
+<circle cx="870" cy="1334" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="880" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Corridor Tugs</text>
+<rect x="866" y="1345" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Drive Tuning</text>
+<circle cx="870" cy="1364" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="880" y="1368" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Escort Carriers</text>
 <rect x="1102" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Inertialess Tugs</text>
+<text x="1116" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Conversion Drives</text>
 <rect x="1102" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bulk Carriers</text>
+<text x="1116" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Inertialess Tugs</text>
 <rect x="1102" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Sails</text>
+<text x="1116" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Bulk Carriers</text>
 <rect x="1102" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Warp Shunts</text>
-<rect x="1338" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Slings</text>
+<text x="1116" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Sails</text>
+<rect x="1102" y="1345" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1116" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Warp Shunts</text>
 <rect x="1338" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reactionless Drives</text>
-<circle cx="1342" cy="1304" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1352" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Ramjets</text>
-<rect x="1338" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Transit Gates</text>
-<rect x="1574" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Engines</text>
+<text x="1352" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Gravitic Slings</text>
+<rect x="1338" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Reactionless Drives</text>
+<circle cx="1342" cy="1319" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1352" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Ramjets</text>
+<rect x="1338" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Transit Gates</text>
 <rect x="1574" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Wormhole Freight</text>
+<text x="1588" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Engines</text>
 <rect x="1574" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Relativistic Convoys</text>
+<text x="1588" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Wormhole Freight</text>
 <rect x="1574" y="1315" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hypermass Drives</text>
-<rect x="1810" y="1270" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1278" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Drive Networks</text>
+<text x="1588" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Relativistic Convoys</text>
+<rect x="1574" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1588" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hypermass Drives</text>
 <rect x="1810" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Convoys</text>
-<circle cx="1814" cy="1304" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1824" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Transgalactic Drives</text>
-<rect x="12" y="1366" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="1366" width="4" height="87" rx="0" fill="#e69f00" stroke="none" />
-<text x="26" y="1386" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Voidcraft</text>
-<text x="26" y="1402" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<rect x="158" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="172" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Swarms</text>
-<rect x="394" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Assembly</text>
+<text x="1824" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Drive Networks</text>
+<rect x="1810" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1824" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Convoys</text>
+<circle cx="1814" cy="1319" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1824" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Transgalactic Drives</text>
+<rect x="12" y="1381" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="1381" width="4" height="87" rx="0" fill="#e69f00" stroke="none" />
+<text x="26" y="1401" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Spacecraft</text>
+<text x="26" y="1417" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<rect x="158" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="172" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Swarms</text>
 <rect x="394" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Station Keeping</text>
+<text x="408" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Assembly</text>
 <rect x="394" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Modular Hulls</text>
+<text x="408" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Station Keeping</text>
 <rect x="394" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="408" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Drydock Engineering</text>
-<rect x="630" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Asteroid Tugs</text>
-<circle cx="634" cy="1395" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="644" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Habitat Rings</text>
-<rect x="630" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="644" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Heavy Lift</text>
-<circle cx="634" cy="1425" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="644" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Salvage Engineering</text>
-<rect x="866" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Swarm Fabrication</text>
+<text x="408" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Modular Hulls</text>
+<rect x="394" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="408" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Drydock Engineering</text>
+<rect x="630" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="644" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Asteroid Tugs</text>
+<circle cx="634" cy="1410" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="644" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Habitat Rings</text>
+<rect x="630" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="644" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Heavy Lift</text>
+<circle cx="634" cy="1440" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="644" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Salvage Engineering</text>
 <rect x="866" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Shipyards</text>
-<circle cx="870" cy="1410" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="880" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megascale Engineering</text>
-<rect x="866" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Starbase Citadels</text>
+<text x="880" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Swarm Fabrication</text>
+<rect x="866" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Orbital Shipyards</text>
+<circle cx="870" cy="1425" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="880" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Megascale Engineering</text>
 <rect x="866" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="880" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Statite Engineering</text>
-<rect x="1102" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Scaffolding</text>
+<text x="880" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Starbase Citadels</text>
+<rect x="866" y="1451" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="880" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Statite Engineering</text>
 <rect x="1102" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Statites</text>
+<text x="1116" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Scaffolding</text>
 <rect x="1102" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Shell Segment Engineering</text>
+<text x="1116" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Statites</text>
 <rect x="1102" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1116" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Capital Hull Engineering</text>
-<circle cx="1106" cy="1440" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1116" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Great Work Logistics</text>
-<rect x="1338" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Closure</text>
+<text x="1116" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Shell Segment Engineering</text>
+<rect x="1102" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1116" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Capital Hull Engineering</text>
+<circle cx="1106" cy="1455" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1116" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Great Work Logistics</text>
 <rect x="1338" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Habitat Megastructures</text>
+<text x="1352" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Sphere Closure</text>
 <rect x="1338" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Shipyards</text>
+<text x="1352" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Habitat Megastructures</text>
 <rect x="1338" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1352" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fortress Stars</text>
-<circle cx="1342" cy="1440" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1352" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Work Restoration</text>
-<rect x="1574" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">World Ring Engineering</text>
+<text x="1352" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Shipyards</text>
+<rect x="1338" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1352" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Fortress Stars</text>
+<circle cx="1342" cy="1455" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1352" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Work Restoration</text>
 <rect x="1574" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matrioshka Shells</text>
+<text x="1588" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">World Ring Engineering</text>
 <rect x="1574" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Collapse Engineering</text>
+<text x="1588" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Matrioshka Shells</text>
 <rect x="1574" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Aperture</text>
+<text x="1588" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Collapse Engineering</text>
 <rect x="1574" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1588" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Nested Sphere Design</text>
-<rect x="1810" y="1376" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1384" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Works</text>
-<circle cx="1814" cy="1395" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
-<text x="1824" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Cluster Engineering</text>
-<rect x="1810" y="1406" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Black Hole Harness</text>
+<text x="1588" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Aperture</text>
+<rect x="1574" y="1451" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1588" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Nested Sphere Design</text>
+<rect x="1810" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1824" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Works</text>
+<circle cx="1814" cy="1410" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
+<text x="1824" y="1414" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Cluster Engineering</text>
 <rect x="1810" y="1421" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
-<text x="1824" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisation Scale Design</text>
-<rect x="26" y="1482" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
-<text x="42" y="1491" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
-<rect x="136" y="1482" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
-<text x="152" y="1491" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
-<rect x="246" y="1482" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
-<text x="262" y="1491" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<circle cx="361" cy="1487" r="4" fill="none" stroke="#7e8aa0" stroke-width="2"/>
-<text x="372" y="1491" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">waits on a deed</text>
-<path d="M491 1481 L497 1487 L491 1493 L485 1487 Z" fill="#c9a55c"/>
-<text x="504" y="1491" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found, never researched</text>
+<text x="1824" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Black Hole Harness</text>
+<rect x="1810" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
+<text x="1824" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisation Scale Design</text>
+<rect x="26" y="1497" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<text x="42" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="136" y="1497" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<text x="152" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="246" y="1497" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<text x="262" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<circle cx="361" cy="1502" r="4" fill="none" stroke="#7e8aa0" stroke-width="2"/>
+<text x="372" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">waits on a deed</text>
+<path d="M491 1496 L497 1502 L491 1508 L485 1502 Z" fill="#c9a55c"/>
+<text x="504" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found, never researched</text>
 </svg>

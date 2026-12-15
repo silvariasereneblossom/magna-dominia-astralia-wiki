@@ -157,6 +157,19 @@ The Matrioshka Brain gains the Chorus as its upgrade. O4a left `SetCurrent` and 
 
 Neither leaves a ruin. Since O6a a militarist AI at war fires the Lux Separatio, and an AI holding a Degenerative Collapse may fire it at its own empty star to site a Penrose Sphere (below, `07 D277 §28`).
 
+### CR6's military works (`07 D320`)
+
+Four works on starbases, merged 2026-12-15 (save 87). None has a ruin. Costs are per stage.
+
+| Work | Scale | Tech | Where | Cost and time | Effect |
+|---|---|---|---|---|---|
+| Drill Yards | Prima | `fleet_logistics` | a starbase of size 3 | 600 alloy, 80 components; 300 days; 4 credits upkeep | Fleets supported there refill crew at ×2; the starbase's hiring pool ×1.5 |
+| Fleet Drydock | Maiora | `drydock_engineering` | a starbase of size 4 | 2,500 alloy, 350 components, 80 machine tools; 600 days; 15 credits and 1 components upkeep | One capital-class yard slot, repair ×1.5, +12 docking |
+| Admiralty | Maiora | `fleet_staff_colleges` | a starbase of size 4, one an empire | two stages, each 2,000 alloy, 300 components, 60 machine tools; 540 days; 12 credits upkeep | Stage 1: crew training +25%. Stage 2, the Fleet Reserve Depot: +8 months on the reserve's cap |
+| Automaton Cradle | Magna | `fleet_autonomy_doctrine` | a starbase of size 5, one an empire | 4,000 alloy, 600 components, 150 machine tools; 720 days; 30 credits and 2 components upkeep | Capital and supercapital crews −15%; AI risk 2 |
+
+The AI orders each only for what its navy lacked at that plan, in one navy year in `navalYears` (CR6b): Drill Yards at war or past `drillShips` hulls, the Drydock when its docks are full, the Admiralty when crew is the limit, the Cradle for its capitals' share of crew. In the judged Huge runs (seeds 4 to 6, year 200) 22 to 24 of the 24 or 25 AI empires had finished Drill Yards, 5 to 8 a Drydock, 8 to 11 the Admiralty and 8 to 11 the Cradle; on Medium by year 100 only Drill Yards were built and no AI empire knew the Admiralty's or the Cradle's tech. One judged line failed (Medium capitals at year 100, 77% of main's on 16 seeds against a 95% line); 208 further seeds read 96%, inside the noise of a pair, and the owner's call on 2026-12-14 was "Merge it as is". RTS and TB behave the same.
+
 ### The game's own names (2026-11-26)
 
 Eleven works and five techs carry the game's own names (the owner's calls of 2026-11-26, `07 D292`). Only the display names changed: every id in `megastructures.json` and `techs.json` is kept, so saves, mods and sprites are untouched. Older decisions and milestone notes use the earlier names.
