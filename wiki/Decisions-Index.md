@@ -320,9 +320,9 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D317 | Quality of Life: amenities reimagined, all seven calls as recommended | 2026-12-05 | [Pops and society](Design-Pops-and-society), [Status at a glance](Status) |
 | D318 | The game's own names: about 40 borrowed names and their ids replaced, and a house naming convention | 2026-12-05 | [Civilisations and species](Design-Civilisations-and-species), [Modding and data](Design-Modding-and-data) |
 | D319 | Replace and upgrade buildings | 2026-12-05 | [Status at a glance](Status) |
-| D320 | Crew: ships need people, trained by an empire's buildings or hired at starbases | 2026-12-09 |  |
+| D320 | Crew: ships need people, trained by an empire's buildings or hired at starbases | 2026-12-09 | [Megastructures](Design-Megastructures), [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
 | D321 | Type II's window and research's pace: research slowed back to D293's tree share | 2026-12-09 |  |
-| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 |  |
+| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 | [Ships and fleets](Design-Ships-and-fleets) |
 
 ## Decisions by wiki page
 
@@ -339,14 +339,14 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Galaxy and hyperspace](Design-Galaxy-and-hyperspace)**: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D282, D283, D305, D306, D310
 - **[Ground combat](Design-Ground-combat)**: D7, D38, D89, D90, D91, D92, D112, D113, D116, D134, D137, D140, D145, D216, D294, D295
 - **[Ground exploration in 3D](Design-Ground-exploration)**: D89, D92, D231, D294, D296
-- **[Megastructures](Design-Megastructures)**: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D277, D278, D280, D283, D284, D292, D293
+- **[Megastructures](Design-Megastructures)**: D57, D70, D78, D79, D80, D81, D82, D113, D115, D136, D277, D278, D280, D283, D284, D292, D293, D320
 - **[Modding and data](Design-Modding-and-data)**: D49, D50, D52, D53, D54, D76, D83, D85, D95, D97, D277, D278, D282, D294, D318
 - **[Pops and society](Design-Pops-and-society)**: D14, D24, D26, D27, D28, D33, D86, D175, D214, D230, D241, D242, D264, D266, D273, D281, D283, D285, D286, D289, D301, D307, D308, D317
 - **[Precursors and the Expanse](Design-Precursors-and-the-expanse)**: D85, D277, D280, D281, D285, D287, D308
 - **[Presentation and UI](Design-Presentation-and-ui)**: D2, D3, D8, D19, D37, D41, D42, D76, D83, D84, D87, D88, D97, D106, D109, D153, D154, D180, D181, D182, D231, D238, D296, D304, D306, D307, D309, D310, D311, D312, D313
 - **[Progression](Design-Progression)**: D27, D28, D36, D214, D219, D230, D241, D273, D277, D278, D280, D281, D282, D283, D284, D288, D293, D301, D308, D314
 - **[Roadmap and status](Design-Roadmap-and-status)**: D1, D4, D8, D9, D10, D18, D32, D34, D36, D38, D39, D40, D42, D43, D46, D48, D49, D51, D70, D73, D86, D107, D150, D152, D169, D214, D231, D233, D239, D240, D260, D261, D263, D264, D270, D275, D276, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D290, D291, D292, D293, D294, D295, D296, D297, D298, D299, D300, D301, D302, D303, D304, D305, D306, D307, D308, D309, D310, D311, D312, D313, D314, D315
-- **[Ships and fleets](Design-Ships-and-fleets)**: D38, D44, D45, D46, D57, D65, D66, D67, D69, D70, D71, D72, D73, D79, D116, D134, D135, D140, D191, D288, D290, D297, D298, D299
+- **[Ships and fleets](Design-Ships-and-fleets)**: D38, D44, D45, D46, D57, D65, D66, D67, D69, D70, D71, D72, D73, D79, D116, D134, D135, D140, D191, D288, D290, D297, D298, D299, D320, D322
 - **[Starbases](Design-Starbases)**: D30, D39, D40, D113, D133, D149, D157, D273, D278, D284, D290
 - **[Starts and exploration](Design-Starts-and-exploration)**: D20, D23, D39, D41, D46, D55, D56, D85, D86, D97, D145, D162, D230, D278, D279, D285, D301, D305, D307, D314
 - **[Time and modes](Design-Time-and-modes)**: D6, D55, D57, D66, D89, D93, D94, D96, D97, D145, D162, D240, D242, D264, D278, D287, D309
@@ -357,7 +357,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[The game design in one page](Game-design)**: D20, D31, D39, D44, D277, D278, D280
 - **[Home](Home)**: D300
 - **[Project overview](Overview)**: D32, D233
-- **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D45, D46, D237, D238, D270, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D291, D294, D296, D298, D300, D301, D302, D303, D305, D307, D308, D313, D314, D315, D316, D317, D319
+- **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D45, D46, D237, D238, D270, D277, D278, D279, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D291, D294, D296, D298, D300, D301, D302, D303, D305, D307, D308, D313, D314, D315, D316, D317, D319, D320
 - **[Vision and pillars](Vision)**: D1, D3, D31, D39, D43, D44, D45, D47, D48, D49, D73, D233, D240, D277, D278, D280, D281, D284, D294, D295, D296, D302, D303, D304
 
 ## Related pages
