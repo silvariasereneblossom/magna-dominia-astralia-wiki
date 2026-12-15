@@ -24,6 +24,7 @@ Track AN: the stars, the bodies' rotation, the living sky, the odd stars and the
 - **Main is dearer than `d1ad4778` on rows the sky does not touch:** real space +21.9% and the battle +15.0% at 1440p on 12-15. The spec session: expected, from track HS's dressed hulls, whose cost the owner accepted.
 - **Bench runs of the newer trees were timed DIRTY** on the test host on 12-15 (the Windows System process, 6 to 13 s a run); the runs of `d1ad4778` were CLEAN. The dirty runs repeat within 0.7% and match 12-09's CLEAN figures within 0.3%.
 - **The first row of a bench run moves by itself:** the map at 1080p read 0.926 then 0.958 in one tree's two runs, and 1.072 then 0.979 in another's. Judged rows are at 1440p.
+- **Trim 2 step 1 missed and is not merged (15:16 to 16:37 ET on the test host; `track-an-trim2` `68b2e3b5`).** The live star's per-star values worked out once a vertex: the system view read 0.908 ms against main's 0.905 and `d1ad4778`'s 0.839 at 1440p, +8.2% where its judge allowed 5%, and both system view frames differed from main's by hash on the GTX 1060 (equal on the dev PC's card; the size not measured). The spec session, 16:50 ET: not merged, step 2 shelved, no sitting to size the difference. Recorded in `docs/23 §8`.
 
 ## Status changes
 
@@ -34,8 +35,9 @@ Track AN: the stars, the bodies' rotation, the living sky, the odd stars and the
 ## Open items
 
 - The trim's plain gate with trunk on the second test host, then its merge.
-- The live star's own pixels in the system view (still 8.3% over `d1ad4778`): a trim that changes what is drawn, for the owner with before and after shots.
+- The live star's own pixels in the system view (still about 8% over `d1ad4778`): shelved by the spec session on 12-15 after trim 2 step 1 missed.
 - The F star's granules from track HS's noise texture, with shots.
 - The star pass (SP1, the point-spread texture; SP2, brightness), each with its judges fixed first; SP3 held on the catalogue's licence.
-- HX2, opening with the bevel cut; ST4 with track ST.
+- ST4 with track ST. HX2's bevel cut is dropped (the spec session, 16:56 ET on 12-15): the board's row follows pixels, not triangles.
+- Main's colony board row, over its 0.6 ms line since CC3 merged (0.512 ms to 0.651 ms at 1440p): track CC's to fix inside CC4.
 - The owner's: the ESA request; the aperture, from SP1's sheet; the system view's axis; the opening's script; a 3.1 MB PDF a research fetch saved by accident.
