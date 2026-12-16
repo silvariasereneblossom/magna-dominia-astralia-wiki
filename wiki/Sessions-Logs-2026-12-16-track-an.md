@@ -33,6 +33,14 @@ Track AN: the stars, the bodies' rotation, the living sky, the odd stars and the
 - The first shots had no baked background under them; re-made at 02:03.
 - At 02:16 a run's watcher was stopped with its hidden build still going; two builds then shared one target folder and a link failed. That crate's incremental cache was cleared and the steps re-run one at a time. No result came from the collided run.
 
+## Later on 12-16 (11:23 to 17:15 ET): SP2 merged, seen in the real views, and SP2b
+
+- **The spec session, 11:24 ET:** SP2 is merged as `b3f95ea9`. Then the real-view shots for the owner, HX2 with its judges re-read, the F star's granules while HX2 waits; High stays at Standard's sky; the idle measure waits for a visible session the owner sets up.
+- **Shots through the real UI** (hidden, 11:26 to 11:49 ET; main `e9daf1b1` before SP2 against `fe82e2f9` with it, each tree its own copy and target; 2,880 × 1,620, so 1.5 pixels a point): real space draws the sky; nothing fights the star, the orbits or the cards; the galaxy map, the planet screens and the UI shot are the same files before and after. The system view is far quieter than before.
+- **The owner: "Make it fuller."** A sheet of the same views at white 3, white 4 and a limit of 7.5 (12:04 to 12:32 ET; one copy of main with one figure edited in the copy per variant). **The owner: "A: white at 3."**
+- **SP2b** (`fa258e8a`; the judges' third version, SHA-256 `93058375…bb86218`, 14:21 ET): dev PC checks pass, 19 of 22 bench frames equal main's, the three that draw a sky differing. the test host, 16:20 to 16:44 ET: Sol's-place sky +0.085 ms at 1440p against 0.10; the list 0.964 ms; one battle row +2.1% against the morning's SP2 runs on a 2% line, inside that row's own swing across the day's runs (2.354 to 2.440 ms on trees that draw it alike). Gate: `GATE EXIT 0` on `c7b24529`, 16:44 to 17:14 ET.
+- **AN's own slip:** my star count cannot tell stars from UI text in real-UI shots, so the real-view sheets carry no counts.
+
 ## Open
 
 - **The tree with the owner's calls was checked after the restart** (`53cedb38`, main `f75191a1` merged; dev PC, 04:17 to 05:11 ET): clippy and the tests pass (`render` 32 of 32, `app` frames 12 of 12); against main, each tree in its own copy and target, 17 of 18 bench frames, all nine sheets and Low's system shot are equal, and the one frame that differs is SP1's ladder, by the anchor. The six judge shots are in the notes (`sp2-shots/white2`).
