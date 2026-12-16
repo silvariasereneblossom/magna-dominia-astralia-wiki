@@ -322,7 +322,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D319 | Replace and upgrade buildings | 2026-12-05 | [Status at a glance](Status) |
 | D320 | Crew: ships need people, trained by an empire's buildings or hired at starbases | 2026-12-09 | [Megastructures](Design-Megastructures), [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
 | D321 | Type II's window and research's pace: research slowed back to D293's tree share | 2026-12-09 |  |
-| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 | [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
+| D322 | Game length: five presets, one pace each, progression stretched and the action real-time | 2026-12-09 | [Events and crises](Design-Events-and-crises), [Ships and fleets](Design-Ships-and-fleets), [Status at a glance](Status) |
 | D323 | Partisans in conquered colonies | 2026-12-15 |  |
 
 ## Decisions by wiki page
@@ -334,7 +334,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Combat](Design-Combat)**: D5, D39, D46, D48, D57, D65, D66, D67, D68, D69, D72, D93, D94, D112, D113, D134, D140, D149, D219, D231, D262, D284, D288, D290, D295, D297, D298
 - **[Diplomacy and war](Design-Diplomacy-and-war)**: D80, D85, D110, D111, D112, D113, D114, D115, D116, D138, D142, D146, D149, D217, D219, D235, D236, D237, D242, D275, D277, D278, D279, D284, D287, D290, D303, D316
 - **[Economy and resources](Design-Economy-and-resources)**: D4, D28, D33, D34, D39, D46, D55, D57, D58, D73, D100, D101, D102, D108, D109, D162, D194, D195, D200, D202, D236, D237, D242, D264, D265, D266, D273, D274, D282, D284, D290, D291, D299, D300, D307, D308, D313
-- **[Events and crises](Design-Events-and-crises)**: D85, D86, D98, D123, D125, D214, D217, D219, D230, D278, D280, D281, D287, D289, D290, D308, D315
+- **[Events and crises](Design-Events-and-crises)**: D85, D86, D98, D123, D125, D214, D217, D219, D230, D278, D280, D281, D287, D289, D290, D308, D315, D322
 - **[Factions and characters](Design-Factions-and-characters)**: D31, D36, D44, D47, D85, D86, D130, D133, D138, D139, D140, D141, D142, D143, D144, D145, D214, D216, D217, D218, D219, D230, D241, D271, D294, D295, D298, D301
 - **[Flight view](Design-Flight-view)**: D3, D120, D121, D122, D123, D124, D125, D126, D127, D128, D129, D134, D137, D231, D278, D290, D296, D299, D304
 - **[Galaxy and hyperspace](Design-Galaxy-and-hyperspace)**: D39, D43, D45, D46, D78, D79, D85, D114, D278, D279, D282, D283, D305, D306, D310
