@@ -1,6 +1,6 @@
 # Events and crises
 
-**Status:** in progress, as of 2026-12-05. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); track EV's EV0 (merged 2026-12-05) adds event text placeholders, keyed random draws, a daily MTTH roll at O(events) a day, AI empires answering events at once and event flags saved by name, and EV1's new events are on the track; faction agitation situations come from FC1. M20's crises (`07 D287`) are built and merged: the framework and the marauders (M20a, M20b, 2026-11-25), the Recusants (M20c, 2026-11-26), the endgame crisis in three variants (M20d-1 and M20d-2, 2026-11-28) and the crisis UI and AI response (M20e, 2026-11-29); beaten marauder fleets retreat by `07 D315`'s rule (merged 2026-12-04); 15 of M20's 16 boxes are ticked, with the bench box open. The precursor powers that the remnant and the Incursion will grow into are designed and unbuilt.
+**Status:** in progress, as of 2026-12-05. The events engine, the MVP's 40 events, three situations, archaeology, first contact and the precursor chain are built (M3, M6, M11); track EV's EV0 (merged 2026-12-05) adds event text placeholders, keyed random draws, a daily MTTH roll at O(events) a day, AI empires answering events at once and event flags saved by name, and EV1's new events are on the track; faction agitation situations come from FC1. M20's crises (`07 D287`) are built and merged: the framework and the marauders (M20a, M20b, 2026-11-25), the Recusants (M20c, 2026-11-26), the endgame crisis in three variants (M20d-1 and M20d-2, 2026-11-28) and the crisis UI and AI response (M20e, 2026-11-29); beaten marauder fleets retreat by `07 D315`'s rule (merged 2026-12-04); 15 of M20's 16 boxes are ticked, with the bench box open. The Incursion rework (`07 D287`) is built and merged: IN1c (2026-12-17, `073082cc`) and IN1f with IN2 and IN3 (2026-12-17, `0c84412d`, save 90), as of 2026-12-17. The precursor powers that the remnant and the Incursion will grow into are designed and unbuilt.
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -127,6 +127,25 @@ This is M20's crisis version. The precursor design (`07 D280 §14`) replaces it 
 - **The rising:** the most exposed empire with exposure at least 3 and colonies with synthetics loses min(15%, 3% × exposure) of its colonies, those with synthetics first and never the capital, and that share of its warships, to a machine faction on one of FC3's dormant rebel rows. It spreads to the next exposed empire at each stage.
 - **Endings:** reintegration (the machine row's surrender), alliance (a fourth peace term, an independence peace plus a defensive pact) or neutrality (white peace). The Uprising pays no `crisisDefeated` score, since its fleets are not crisis-tagged.
 
+### The Incursion rework (built, IN1c and IN1f)
+
+In an all-AI galaxy M20d's Incursion ended every AI empire. The owner's design of 2026-12-16 (`07 D287`) has the AI hold out while the player closes the portals, and her calls of 2026-12-16 and 2026-12-17 shaped it (DESIGN change log). Built on track T in stages, each judged on fresh seeds by a hashed judge (`docs/judges/in1*-judge.py`).
+
+**IN1c**, merged 2026-12-17 (`073082cc`), with IN1 and IN1b under it:
+- **AIs answer sieges** on their own colonies (`ai::crisis`).
+- **The refill:** each month the Incursion tops its fleets up toward its fleet power at onset, a share that decays from 100% to 40% over six months; stages and new entries no longer raise it. It tops up at most four fleets an entry.
+- **Bombardment** in every war scales with the orbiting fleet power against the colony's defence (`hulls.json` `bombardPower` 0.1).
+- Its judge failed the hold-out bar narrowly (median 3 AIs holding a colony at year 300 against 5); the owner merged it as an improvement ("IN1c now, IN1d if it passes").
+
+**IN1f**, merged 2026-12-17 (`0c84412d`, save 90), with IN1d, IN1e, IN2 and IN3 under it:
+- **Salvage (IN2):** each battle won against Incursion hulls has a 25% chance of a part, mid tier 6 to high tier 7 by stage, as ten found techs.
+- **The fellows (IN3):** +10 opinion a year for each pair that both fought the Incursion, −5 in a year either does not (civics opposed or unfriendly excluded); a weakened empire may plead for a protectorate; federations form in wartime.
+- **What counts as fighting it (IN1e):** a year in which an empire's colonies were besieged counts, not only its fleets' battles (the owner: "Besieged counts too").
+- **Sweeps (IN1e, IN1f):** idle AI fleets sweep Incursion fleets in their own systems or within `ai.json` `crisis.sweepCells` (10), but never a fleet in a portal's system: the portals stay the player's.
+- **The truce (IN1d, IN1f):** while the Incursion lives, two empires keep a truce if their boon is above 0 or both fought it this year. The sim refuses an AI's war, claim or federation war on such a pair, and a structure's sever declares no war on one; peace acceptance counts `narrative.json` `endgame.truceValue` (50) (the owner: "Truce + your stage").
+- **The judge** (`in1f-judge.py`, seeds 4096–4111): the median seed keeps 6 AIs holding a colony at year 300, the boon reaches 400 by year 250, every weakened AI is in a federation or a subject, no AI sortie goes to a portal and no war begins between fellows. Its two failed bars were dropped by the owner on 2026-12-17: war-years halved ("Fellows only": the truce stays between fellows, so wars between other pairs go on) and survival at year 600 ("Accept it": with no player the war is endless until the portals fall).
+- **RTS and TB** alike: the AI's sweeps run in its periodic plan; the truce is checked when a command is validated.
+
 ### Crisis UI and AI response (built, M20e)
 
 Merged 2026-11-29 (`dbe31cf7`, +451 lines of Rust). A red "Crisis (n)" alert in the top bar opens a panel listing each crisis's stage, fleets, next wave and the player's tribute, with every number's breakdown through `Query::Crisis`. The map rings each crisis's seats and entries and, once sensed, the sealed system. Notices mark a start, each stage, a fall and a defeat, in the feed and in TB's turn report; a start, a fall or a defeat pauses the RTS clock under a "Crisis pause" setting, on by default. Against a machine row the peace buttons read "neutrality" and "reintegration". Empires targeted by the same crisis in a year get a common-enemy opinion row of +50 each way (call 10). M20's closing run on seeds 1–3 to year 201 started the endgame in year 200 on all three (`00-status`).
@@ -166,10 +185,14 @@ Events, situations and their stages run on daily systems and heap timers in both
 | Endgame wave scale | Waves follow the strongest empire's fleet power; endgame ships capped at 1,000 | 2026-11-28 | `07 D290 §14` |
 | Crisis UI | Panel with breakdowns, map marks, a "Crisis pause" setting, a common-enemy row of +50 | 2026-11-28 | `07 D287` M20e |
 | Precursor powers | The remnant and the Otherworlders (the Incursion) are to be reworked by `D280`'s phases | 2026-11-22 | `07 D280 §14` |
+| The AI against the Incursion | AIs hold out while the player closes the portals; a truce and the fellows' stage ("Truce + your stage") | 2026-12-16 | `07 D287`, DESIGN |
+| A besieged year | Counts as having fought the Incursion ("Besieged counts too") | 2026-12-17 | `07 D287`, DESIGN |
+| IN1f's bars | Survival at year 600 dropped ("Accept it"); the truce stays between fellows ("Fellows only") | 2026-12-17 | `07 D287`, DESIGN |
 
 ## Not yet built or still open
 
 - **M20's bench box** stays open while M9's row reads over its line, on main as well (`05 M20`).
+- **The Incursion with no player:** the AIs hold out to year 300 on the median seed but fall by year 600; the owner accepted this on 2026-12-17. Wars between empires that did not fight the Incursion together go on as before.
 - **The precursor rework of M20's crises:** PR1a and PR1b for the remnant (on track PR since 2026-12-04; PR1 and PR2 passed their judged runs and wait for a gate) and PR8 for the Otherworlders as the Incursion, plus the Manifestation (`07 D281` X4). See [Precursors and the Expanse](Design-Precursors-and-the-expanse).
 - **The remnant's Concord event and the sealed system's relic** wait for the lore (`07 D287` M20c).
 - **The Ravening as a player origin** is tabled (`07 D287` call 7).
@@ -185,7 +208,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 
 - **The remnant.** M20c as built (`07 D287`, 2026-11-26) demands tribute and attacks refusers, and `01 §12.3`'s awakened-empire row still says it "demands tribute"; `07 D280 §14` (2026-11-22) has the awake remnant ask nothing unless a line is crossed, and wake on Type II, Lux Separatio or a broken seal. The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280`.
 - **The Incursion.** `07 D280 §14` makes the Extradimensional Incursion the Otherworlders, tied to the Elder work and the door; M20d-1 and `01 §12.3` describe a generic portal crisis on Automata hulls.
-- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Incursion's wave as 0.25 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power.
+- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Incursion's wave as 0.25 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power; since IN1c (2026-12-17) the Incursion refills toward its own fleet power at onset, decaying to 40%, and `01 §12.3` does not say so.
 
 ## Sources
 
