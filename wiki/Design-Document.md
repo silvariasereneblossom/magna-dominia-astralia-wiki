@@ -4932,7 +4932,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 
 - **The remnant.** M20c as built (`07 D287`, 2026-11-26) demands tribute and attacks refusers, and `01 §12.3`'s awakened-empire row still says it "demands tribute"; `07 D280 §14` (2026-11-22) has the awake remnant ask nothing unless a line is crossed, and wake on Type II, Lux Separatio or a broken seal. The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280`.
 - **The Incursion.** `07 D280 §14` makes the Extradimensional Incursion the Otherworlders, tied to the Elder work and the door; M20d-1 and `01 §12.3` describe a generic portal crisis on Automata hulls.
-- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Incursion's wave as 0.25 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power; since IN1c (2026-12-17) the Incursion refills toward its own fleet power at onset, decaying to 40%, and `01 §12.3` does not say so.
+- **Wave scale in `01 §12.3`.** `01 §12.3` gives the Ravening's feed as 0.05 × the galactic fleet power; `07 D290 §14` (2026-11-28) changed the endgame waves to the strongest single empire's fleet power. The Incursion's part of §12.3 was brought up to IN1c and IN1f on 2026-12-17.
 
 ## Sources
 
