@@ -6014,8 +6014,14 @@ Web GPU rows are not measured (`08 §1`).
 - **Buses:** interface, effects, ambience and music under the master, each a slider on a 40 dB taper, plus a mute. Each sound plays at most every 70 ms. A paused, idle game queues nothing; the audio thread keeps the music going (`07 D88`).
 - **Cues:** clicks; settings and planet view open and close; a rejected command errs; completions chime; research, eras, colonies and events notify; stalls, lost fleets, recessions, intercepts and conquests warn; the player's fleets jumping whoosh; weapon fire, hits and explosions in battle (`07 D88`).
 - **Effects:** 19 CC0 effects (Kenney packs and OpenGameArt), mono, 32 kHz, 157 KB (`07 D88`).
-- **Music as built:** three CC0 beds from OpenGameArt, one per era, each a 56 s loop at 48 kbps mono, 759 KB together. A procedural synthesis (`ui::audio::Synth`) plays where no bed fits: a battle, a crisis, an era without a bed, and the ambience bus always. Music crossfades over 3 s when the mood changes (`07 D88`).
-- **Music direction (owner, 2026-11-17):** by mood, leaning orchestral. Exploration, trade and peace get atmospheric beds with orchestral colour, not piano; war, battles, crises and the late eras get orchestral percussion, brass and choir. The procedural synthesis stays as the fallback. The chosen beds will replace the current three under the same budget (about 1 MB of Opus on the web) (`07 D238`).
+- **Music as built (track MU, 0.3.3):** a 32-track soundtrack, about 3 h: 20 peace tracks and 12 war tracks, 25 by Scott Buckley (CC-BY 4.0) and 7 by vitalezzz (CC0), chosen by the owner (`docs/research/2026-12-04-soundtrack.md`, `07 D238`). `assets/audio/music.json` lists each track's pool, eras or tags and credit line; `tools datacheck` checks the files, the credits and the pools. Stereo Ogg Vorbis q2, loudness-matched to -16 LUFS (`scripts/encode-soundtrack.ps1`), 117.2 MB in `assets/audio/soundtrack/`, plain git files.
+  - **Pools:** an era plays the peace pool, its era's tracks drawn sooner; the player at war or a crisis in reach plays the war pool's W and C tracks; a battle on screen for 2 s plays its B tracks, and 10 s after it closes the interrupted track resumes where it was (within 5 minutes).
+  - **Order:** a weighted shuffled bag per pool, each track once per bag, never the same track twice in a row. Silence between tracks, 30–120 s in peace and 5–20 s at war, with the ambience bus under it. A declared war fades the peace track out over 3 s; a peace lets the war track finish, or fades it over 8 s if more than 90 s are left.
+  - **Delivery:** native streams each file from `soundtrack/` beside the executable (`scripts/stage.ps1` ships it); the web plays each track through the browser's own `<audio>` element, fetched when it starts (W2); the initial download is unchanged and the service worker leaves the tracks alone.
+  - **Fallback:** where no track can play (no folder, a failed fetch), the procedural synthesis (`ui::audio::Synth`) plays the mood as before, one log line is written a session, and a track is tried again every 30 s, never a frame at a time (test `missing_soundtrack_folder`). The three era beds are gone (-759 KB).
+  - **Credits:** every credit line on the credits screen and in `assets/audio/CREDITS.md`; the music player (Settings, Audio, and the menu) shows the track and artist, with Previous, Play or Pause, Next and the list; a picked track plays to its end whatever the mood. The main menu opens on "Hymn to the Dawn".
+  - **RTS and TB** alike; pause does not stop the music, and an idle paused game wakes once per track change.
+- **Music direction (owner, 2026-11-17, 2026-12-03):** by mood, leaning orchestral, as a full Stellaris-like soundtrack with RimWorld-style war and peace selection (`07 D238`).
 
 ### The egui UI
 
@@ -6255,7 +6261,7 @@ Sources: `git log main` merge commits and `00-status`. Every merge passed a plai
 - **Open from R3a** (for U2a or U2b): the Fleets console's rows are cut off at the hero column; in the designer at 1024 × 768 a capital's or supercapital's fitting runs past the fold (`docs/23 §8`, "U2's layout list").
 - **R2's deferred pieces:** warming a layer's assets on hover and notices with a jump button (U2's signal rail) (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
-- **Music:** the owner asked for a full soundtrack with peace and war pools (2026-12-03) and kept all 32 candidates; they were downloaded outside the repository on 2026-12-04. On the web each track streams when it is about to play (`07 D238`). Playback is not recorded as built.
+- **Music:** the soundtrack, main menu music and the music player are in 0.3.3 (above).
 - **Web GPU rows** are not measured (`08 §1`).
 - **Species art:** the portrait ids are a hook left by M14 (`05 M14`).
 - **Free-text names:** names come from each species' list; no free-text names yet (`DESIGN.md`, `07 D97`).
