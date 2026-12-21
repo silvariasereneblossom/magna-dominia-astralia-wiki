@@ -10,7 +10,7 @@ An empire climbs from Type 0 to Type III, and each type needs a rating and a fin
 
 ## The tech tree
 
-404 techs in twelve categories and eight tiers, one mark per tech. From [Progression](Design-Progression).
+415 techs in twelve categories and eight tiers, one mark per tech. From [Progression](Design-Progression).
 
 ![The tech tree: one mark per tech, by category and tier](img/tech-tree-overview.svg)
 
@@ -20,7 +20,7 @@ The same chart with every tech named: [the full tech tree](img/tech-tree.svg) (o
 
 ## The great works by scale
 
-The 63 great works (Opera Astralia) in their four scales, with the Kardashev gates, the strategic weapons and the works that exist only as ruins. From [Megastructures](Design-Megastructures).
+The 70 great works (Opera Astralia) in their four scales, with the Kardashev gates, the strategic weapons and the works that exist only as ruins. From [Megastructures](Design-Megastructures).
 
 ![The great works in four scales](img/great-works.svg)
 
@@ -47,7 +47,7 @@ These are Mermaid diagrams, drawn on the pages they belong to:
 
 ## Screenshots
 
-Screenshots are taken on the test host at each milestone and kept under `docs/screens/`, one folder per milestone. The interface has been reskinned by track U since the earlier ones were taken (from 2026-11-28), so a caption gives the milestone and its date. [Presentation and UI](Design-Presentation-and-ui) shows the look as of 2026-12-02.
+Screenshots are taken on the test host at each milestone and kept under `docs/screens/`, one folder per milestone. The interface has been reskinned by track U since the earlier ones were taken (from 2026-11-28), so a caption gives the milestone and its date. [Presentation and UI](Design-Presentation-and-ui) has the later ones.
 
 | | |
 |---|---|

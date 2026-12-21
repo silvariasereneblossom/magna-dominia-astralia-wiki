@@ -28,9 +28,30 @@ This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`d
 - Relative Markdown links to `.md` files, with GitHub heading anchors for sections.
 - The code and the project's check scripts are the source of truth; then `docs/07` for decisions and `docs/01` for rules. The wiki describes them. Where two sources disagree, the page records both under "Discrepancies noted" and does not pick one.
 - Pages end with a **Related pages** section.
-- Status is dated: "as of 2026-12-02", never "currently".
+- Status is dated: "as of 2026-12-21", never "currently".
+- Every document is living (the owner, 2026-12-21). A branch updates every page its change makes untrue, in the same branch.
+- Every living page carries a check line under its title, described below.
 - Commits follow the host repo's rules: authored by the owner only, no attribution trailer; push only when asked.
 - Verification command for this project: `scripts/gate-remote.ps1`.
+
+## The check line
+
+A comment under a page's title says when the page was last checked against the code, which files it describes, and which counts it states:
+
+```
+<!-- checked 2026-12-21 18:13 | paths: crates/sim/src/pops.rs data/content/jobs.json | counts: jobs.json:jobs=31 techs.json:techs[tier=3]=74 save=94 -->
+```
+
+- **paths** are files or folders, separated by spaces. List what would make the page untrue, not everything it mentions.
+- **counts** are `file:key=number` for a list under `data/content/`, with an optional `[field=value]`; `file:=number` for a file that is itself a list; and `save` and `version` for the save version and the game's.
+
+```
+python .github/scripts/docs_check.py [page ...]
+```
+
+The script prints each page whose paths have commits that the page's last check doesn't include, each count that no longer matches the content, and each page with no check line. It reports only: it changes nothing, and no gate runs it. After checking a page, correct it and set the line's date and time. A page changed in the same branch as its code needs only the new date.
+
+Records have no check line: research notes, judges, session logs, past entries of `docs/07` and `docs/00-status.md`, and the owner's own prose.
 
 ## Keeping it current
 
@@ -38,6 +59,7 @@ This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`d
 |---|---|
 | The owner makes a design call | The decision in `docs/07`, the tracker `docs/DESIGN.md`, and the affected page under `design/`, in the same commit. Then rerun `python .github/scripts/wiki_decisions.py` |
 | A milestone merges | The page under `design/` (its status line and "Not yet built" list), `status.md`, and the status table on `home.md` |
+| Code or content changes a rule or a number | The numbered document with the rule, the page under `design/`, `docs/06` for a schema, `docs/08` for a budget, and `CHANGELOG.md` |
 | The tech tree or the great works change | Rerun `python .github/scripts/wiki_charts.py` |
 | A document is added under `docs/` | A row in `docs.md`; rerun `jeverifier wiki map` for `map.md` |
 | A page is added | A link from `home.md`, and from `design/index.md` if it is a system page |

@@ -10,7 +10,7 @@ The project was named Magnum Dominium Astrale until the owner's rename of 2026-1
 |---|---|---|
 | Economy is the spine | Every action moves goods, prices, pops and credits; military, diplomacy and research are paid for by the economy | [Economy and resources](Design-Economy-and-resources), [Pops and society](Design-Pops-and-society) |
 | Trade is physical and visible | Every unit of every good is somewhere and moves by shipment; flows are drawn on the map and can be pirated, blockaded and taxed | [Trade and logistics](Design-Trade-and-logistics) |
-| Civilisations progress | Technology, traditions, government, ethics and eras change what an empire is, and pops push back | [Progression](Design-Progression), [Factions and characters](Design-Factions-and-characters) |
+| Civilisations progress | Technology, institutions, government, ethics and eras change what an empire is, and pops push back | [Progression](Design-Progression), [Factions and characters](Design-Factions-and-characters) |
 | Planets are places | Each planet has a hex surface to survey and build on; the home system is the first map | [Colonies and surfaces](Design-Colonies-and-surfaces), [Starts and exploration](Design-Starts-and-exploration) |
 | One simulation, two clocks | Real time with pause and turn-based are two controllers over one tick loop | [Time and modes](Design-Time-and-modes) |
 | Native-first, browser-capable, always cheap | One codebase, a desktop binary and a WebAssembly build; idle costs nothing | [Architecture and performance](Design-Architecture-and-performance) |
@@ -36,10 +36,10 @@ flowchart LR
 - **`ai`** plans for each AI empire once per 30 days on a staggered day.
 - **`data`** deserialises the JSON content under `data/content/` and validates it (`tools datacheck`). Gameplay numbers live there, not in Rust.
 - **`tactics`** is the tactical combat engine for battles the player plays or watches; other battles go through the calibrated resolver in `sim`.
-- **`view`**, **`ui`**, **`render`** and **`app`** present the snapshot with egui on the `glow` backend.
+- **`view`**, **`ui`**, **`render`** and **`app`** present the snapshot with egui and a `wgpu` renderer (WebGL2 where the browser has no WebGPU).
 - **`tools`** is the headless runner: determinism hashes, benches against the CPU budget lines, replay, balance runs and the gate.
 
-The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`. `CLAUDE.md` says eight; the difference is `tactics`, and the question is open with the owner (DESIGN.md, open questions).
+The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`. `CLAUDE.md` says eight; the difference is `tactics`, and correcting it is open with the owner (DESIGN.md, open questions).
 
 ## Where the truth for each thing lives
 
@@ -49,14 +49,14 @@ The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`
 | What is the current design of a system, in one place | The [design pages](Design-Index) of this wiki, which summarise and cite the rows below |
 | The exact rules and numbers | docs/01-game-design.md |
 | What the owner decided, and when | docs/07-open-decisions.md (D-numbered; a later decision overrides `01` until folded in) |
-| Area designs added after the base spec | `docs/09` to `docs/27`, listed in the [document index](Docs) |
+| Area designs added after the base spec | `docs/09` to `docs/34`, listed in the [document index](Docs) |
 | The state of each pillar and the change log of owner calls | docs/DESIGN.md, the tracker the spec session updates after every call |
 | What is built and verified | docs/00-status.md and docs/05-milestones.md |
 | How the code is built | docs/02-architecture.md, docs/06-data-schemas.md |
 | What the code may cost | docs/08-cpu-budget.md, which outranks feature convenience |
 | Whether a change is verified | The remote gate, `scripts/gate-remote.ps1`; only its log on the test host claims a criterion |
 
-The code and the gate are the final authority. The wiki describes them and is checked against them (Protocols 2 and 3).
+The code, the content files and the gate are the final authority. The wiki describes them and is checked against them (Protocols 2 and 3, and `.github/scripts/docs_check.py`).
 
 ## How work is run
 

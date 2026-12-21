@@ -19,7 +19,7 @@ The [doc map](Map) lists every section heading of these documents. The [decision
 | Document | What it is | Role | Wiki page |
 |---|---|---|---|
 | README.md | What the game is, how to play a build, how to develop | Authority for build and run instructions | [Project overview](Overview) |
-| SPEC.md | The first specification: vision, pillars, inspirations, scope tiers, glossary | Authority for the vision and the glossary; its status line and counts date from 2026-11-06 | [Vision and pillars](Vision) |
+| SPEC.md | The first specification: vision, pillars, inspirations, scope tiers, glossary | Authority for the vision and the glossary; brought up to date on 2026-12-21 | [Vision and pillars](Vision) |
 | CLAUDE.md | The rules for implementing sessions | Authority | Tracks and hosts |
 | CHANGELOG.md | Changes by release | Record | [Roadmap and status](Design-Roadmap-and-status) |
 | CREDITS.md | Code, assets and their licences | Authority | |
@@ -38,9 +38,9 @@ The [doc map](Map) lists every section heading of these documents. The [decision
 | 07-open-decisions.md | The decision record: D1 onward, each with its alternatives | **Authority** for decisions; a later decision overrides an earlier one and overrides `01` | [Decision index](Decisions-Index) |
 | 08-cpu-budget.md | The CPU budgets, the refused patterns, how they are measured | **Authority**; outranks feature convenience | [Performance](Engineering-Performance) |
 
-## Area scopes (`docs/09` to `docs/27`)
+## Area scopes (`docs/09` to `docs/34`)
 
-State is as of 2026-12-02; [Status at a glance](Status) has the detail.
+State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 
 | Document | Subject | Decided in | State | Wiki page |
 |---|---|---|---|---|
@@ -51,19 +51,25 @@ State is as of 2026-12-02; [Status at a glance](Status) has the detail.
 | 13-ships-fleets-megastructures.md | Hulls, fleet structure, megastructures | `07 D69`–`D72`, `D78`–`D82` | Built (H1, S1, S2) | [Ships and fleets](Design-Ships-and-fleets), [Megastructures](Design-Megastructures) |
 | 14-resource-model.md | Energy, rare metals, fuels: the 17 commodities | `07 D73` | Built (E1) | [Economy and resources](Design-Economy-and-resources) |
 | 15-ground-combat.md | Ground combat on the hex surface | `07 D89`–`D92` | Built (GC1) | [Ground combat](Design-Ground-combat) |
-| 16-flight-view.md | The flight view of the persona's fleet | `07 D120`–`D129` | Built (F1) | [Flight view](Design-Flight-view) |
-| 17-civilisations-discovery-terraforming.md | Civics, species, the tech tree, precursors, terraforming | `07 D285`, `D301` and others | Ethics and civics built (M15); the rest designed | [Civilisations and species](Design-Civilisations-and-species) |
+| 16-flight-view.md | The flight view of the persona's fleet | `07 D120`–`D129` | Built (F1); its look and real space followed in HS1 and RS1 to RS3 | [Flight view](Design-Flight-view) |
+| 17-civilisations-discovery-terraforming.md | Civics, species, the tech tree, precursors, terraforming | `07 D285`, `D301` and others | Ethics, civics and most of peoples and terraforming built; the rest designed | [Civilisations and species](Design-Civilisations-and-species) |
 | 18-presentation-and-ui.md | The immersive presentation pass | `07 D231`, `D232` | Its milestone order was replaced by `docs/23` | [Presentation and UI](Design-Presentation-and-ui) |
 | 19-factions-and-characters.md | Political factions and the people in them | `07 D214` | Built (FC1–FC4) | [Factions and characters](Design-Factions-and-characters) |
 | 20-tech-hooks.md | Techs whose full effect waits on another system | `07 D278 §7` | A working list for track T | [Progression](Design-Progression) |
 | 21-lore-bible.md | The owner's lore: the precursors, the Severance, the door | `07 D280` | Draft; the lore is the owner's to write | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
-| 22-ground-3d-scoping.md | Ground exploration and interaction in 3D | `07 D294` | Designed | [Ground exploration](Design-Ground-exploration) |
+| 22-ground-3d-scoping.md | Ground exploration and interaction in 3D | `07 D294` | Designed; after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
 | 23-ux-pass.md | The UI/UX pass on track U | `07 D296`, `D304`, `D309` | In progress | [Presentation and UI](Design-Presentation-and-ui) |
-| 24-combat-rework.md | Damage types, armour by hit size, the tech curve, 125 weapons | `07 D297`, `D298` | In progress (CW0, CW1 built) | [Combat](Design-Combat) |
+| 24-combat-rework.md | Damage types, armour by hit size, the tech curve, 125 weapons | `07 D297`, `D298` | Built (CW0 to CW8); three matchups carried | [Combat](Design-Combat) |
 | 25-ai-strength.md | The AI strength programme and competence-first difficulty | `07 D302`, `D303` | In progress (AS0 built) | [AI and victory](Design-Ai-and-victory) |
-| 26-research-rework.md | Disciplines, six slots, knowledge and implementation | `07 D314` | Designed | [Progression](Design-Progression) |
+| 26-research-rework.md | Disciplines, six slots, knowledge and implementation | `07 D314` | RR1 and RR2 built; RR3 designed | [Progression](Design-Progression) |
 | 27-scale.md | The scale of money, resources and people | `07 D313` | Scoped on 2026-12-02; the owner answered its five calls the same day; SC1 and SC2 built 2026-12-03 | [Economy and resources](Design-Economy-and-resources) |
-| 28-ai-robustness.md | The AI robustness pass: probe suite, consequence preview, solvency, a sparring bot and a playtest protocol (RB0–RB3) | the owner's ask of 2026-12-03 | Scoped; seven calls open | [AI and victory](Design-Ai-and-victory) |
+| 28-ai-robustness.md | The AI robustness pass: probe suite, consequence preview, solvency, a sparring bot and a playtest protocol (RB0–RB3) | the owner's ask of 2026-12-03 | Accepted (`07 D316`); RB0, RB2 and RB3a built, RB1 parked | [AI and victory](Design-Ai-and-victory) |
+| 29-star-types.md | The real range of stars, how they look and what they change | the owner's ask of 2026-12-05 | Built (ST0 to ST3, ST5) | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
+| 30-galactic-centre.md | Sagittarius A* on the Milky Way | the owner's ask of 2026-12-05 | Built (GC) | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
+| 31-ship-detail.md | Two design languages for ships and visible fittings | the owner's five calls of 2026-12-05 | In progress; the dressed fleet built 2026-12-15 | [Ships and fleets](Design-Ships-and-fleets) |
+| 32-crew.md | Crew: who can man a navy | `07 D320` | Built (CR0 to CR6) | [Ships and fleets](Design-Ships-and-fleets) |
+| 33-game-length.md | One pace per game length | `07 D322` | Built (GP0 to GP6) | [Time and modes](Design-Time-and-modes) |
+| 34-origins.md | A life path for the persona, a founding story for the empire | the owner's calls of 2026-12-21 | In progress (OR1, OR4, OR5 built) | [Starts and exploration](Design-Starts-and-exploration) |
 
 ## The design tracker
 
@@ -75,8 +81,8 @@ State is as of 2026-12-02; [Status at a glance](Status) has the detail.
 
 | Folder | What it holds |
 |---|---|
-| docs/daily/ | One summary per day since 2026-11-30: changes merged, the owner's decisions, autonomous calls, issues tracked. 2026-11-30, 2026-12-01 |
-| docs/release/ | The notes of each release: 0.1.0, 0.2.0 |
+| docs/daily/ | One summary per day from 2026-11-30 to 2026-12-03: changes merged, the owner's decisions, autonomous calls, issues tracked. 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, and the questions of 2026-12-04. Later days are in the session logs |
+| docs/release/ | The notes of the first releases: 0.1.0, 0.2.0; the known balance gaps for testers; `README.txt`, which ships in every package. Later releases are described in `CHANGELOG.md` |
 | `docs/screens/` | Screenshots taken on the host for each milestone, one folder per milestone (`g1` to `g4`, `c1`, `c2`, `h1`, `s1`, `s2`, `f1`, `gc1`, `m8c`, `m12b`, `m14`, `p2`, `r1`, `r2`, `t4`, `u1`, `uf1` to `uf3`, `d307`, `d310`). [Visual aids](Visuals) shows a selection |
 
 ## Research notes (`docs/research/`)

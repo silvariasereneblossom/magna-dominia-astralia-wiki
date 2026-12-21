@@ -62,43 +62,39 @@ What the game is meant to be and how it fits together.
 
 ## Implementation status
 
-As of 2026-12-04. **Built** means merged into `main` and verified on the test host; **in progress** means on a track or partly merged; **designed** means decided and not started. [Status at a glance](Status) has the detail for every row.
+Checked 2026-12-21. **Built** means merged into `main`; **in progress** means partly merged, with more decided; **designed** means decided and not started. [Status at a glance](Status) says what is missing in each row, who is on it and what waits on the owner.
 
-| System | Status | Notes |
-|--------|--------|-------|
-| Time and modes | Built | Daily tick; real time with pause and monthly turns over one simulation |
-| Galaxy and hyperspace | Built | No lanes: a hyperspace grid with weather, corridors, warp, Hyperspace Locks; five galaxy shapes and a Milky Way for Sol starts |
-| Deep space | Built | Depth, attrition, encounters, caches and ruins |
-| Starts | Built | The standard origin, the Sol start, an origin picker, Lore and Sandbox galaxies |
-| Colonies and surfaces | In progress | Hex surfaces, districts, buildings, domes, habitats; terraforming's world measures are built and its projects are on a track |
-| Pops and society | Built | Cohorts, jobs with player-set priorities, happiness, migration, taxation; Quality of Life tiers in place of amenities |
+| System | Status | What is in the game |
+|--------|--------|---------------------|
+| Time and modes | Built | Real time with pause, or turns, over one simulation; five game lengths, 450 years by default |
+| Galaxy and hyperspace | Built | No lanes: a hyperspace with weather, corridors, warp and Gateways; five galaxy shapes and the Milky Way |
+| Star types | Built | 22 kinds of star, planets placed by starlight, Sagittarius A* |
+| Starts and origins | In progress | The standard start and the Sol start; Lore and Sandbox galaxies; eight empire origins and the life path are in the simulation, without screens yet |
+| Colonies and surfaces | In progress | Districts and buildings on a 3D hex board; domes, habitats; terraforming projects |
+| Pops and society | Built | Cohorts, jobs, happiness, migration, taxation, Quality of Life |
 | Robots and synthetics | Built | Two machine strata and four rights grades |
 | Starbases | Built | Small colonies in eight sizes; stations of sections |
-| Economy and resources | Built | 17 commodities, a market per colony, credits backed by energy |
-| Economy AI | In progress | The supply-aware governor, the AI budget fixes, a cash reserve (switched off) the AI solvency step (RB2) and its churn guard are built |
-| Trade and logistics | Built | Hubs and spokes, physical freight, piracy, trade fleets, the Galactic Exchange |
-| Ships and fleets | Built | 64 hulls in six lineages, fitting, the fleet hierarchy, the rework's first weapons; failed orders say why in the feed; crew, trained or hired, beside docking |
-| Capital complements | In progress | Escorts ride in capitals; the AI's lean to capitals and the interface are designed |
-| Combat | In progress | The tactical engine and the resolver are built; the combat rework has its damage model, statuses, CW3's weapons and CW4's tier 1–7 weapons (CW4a, CW4b) built |
-| Ground combat | Built | A front across the colony's hex surface |
-| Great works | Built | 70 works in four scales, ruins, capture, the Kardashev gates; four military works for crews and capitals |
-| Technology | In progress | 404 techs in eight tiers; the research rework's research pool over six slots and its implementation step are built |
-| Institutions, ethics and civics | In progress | Ethics, drift and 30 civics are built; institutions are partly built (I1, I2a, I2b, I3) |
-| Peoples | In progress | Lore and Sandbox galaxies, five placeholder core peoples, the species creator and the persona's own people with birthrights are built; humanity and more peoples are on a track |
-| Genemodding | In progress | A gene pool per species and the Biological path, on a track since 2026-12-04 |
-| Character | Built | The persona, the personal fleet, skills, companions, heirs, employee modes; the live 3D character creator is on a track |
-| Politics and factions | Built | Parties, notables, intrigue; new players start as a democracy |
-| Diplomacy and war | In progress | Treaties, wars, pacts, vassals and federations are built, with a war's consequences previewed before you declare; laws and intel are designed |
-| Crises | Built | Marauders (beaten fleets retreat), the Recusants, the endgame crisis; AIs hold out against the Incursion, salvage its parts and keep a truce with those who fought it (2026-12-17) |
-| Events | In progress | The events engine and the MVP's 40 events are built, with EV0's groundwork (AI answers, flags saved by name); EV1's hyperspace, archaeology and intrigue events are on the track |
-| Precursor powers | In progress | The Recusants and the Automata are built (PR1, PR2); the Concord remnant, the door and the Ascendancy victory are on the track |
-| The Expanse and psionics | In progress | Psionic energy, the five-step meter, the Manifestation, on a track since 2026-12-04 |
-| AI empires | In progress | AI empires play the same rules; the AI strength programme has its arena built; the AI robustness pass has its probe suite (RB0) built |
-| Flight view | In progress | The persona's fleet flown through hyperspace in 3D (HS1), and real space inside a system for the flagship with its acts (RS3, 2026-12-07); later 3D hyperspace phases are on tracks |
-| Interface | In progress | The Astrolabe look, the consoles, the look pass and the control skin on look B (the game's own keys, dropdowns, bars and heading plates) are built, and so are the side flows on the kit, the Captain's tabs as cards, picture slots on the planet's Overview, New Game's Your Empire card and the Captain's Service tab (merged 2026-12-07), and picture slots with glyph-and-number costs on the Captain's, the Designer's, the Empire's, the Diplomacy and the Research screens' cards and rows, and one kit for controls with its written rule (switch, check box, joined plates, keys, close and Back) (both merged 2026-12-09), and the voice pass (one rule each for figures, units, dates, case and coefficients; merged 2026-12-09), and the narrow window's first part with calendar years from 2177 in one date form, "2179.01.07" (merged 2026-12-14), and six rough screens redrawn on the kit: the colony's Replace menu, the Expedition tab, the Empire's parties and megastructures, the Log, the end screen and the Genetics tab (merged 2026-12-15), and the narrow window's second part, which makes 800 points wide a supported window (merged 2026-12-15), and the last rough screens: the system view's labels, real space's read-out, a slim top strip in a battle and notices in player-facing words (merged 2026-12-16), and a layout pass after a whole-game read of every screen at three window sizes, which makes the front screens, Settings, Research, real space and the flight card fit an 800 by 600 window (merged 2026-12-16); the crew's screens are built and merged with the crews; and battle readability with track HS: plates over ships, one colour a side (a setting), a card for a picked ship with its weapons in their fire colours, fire colours by weapon, and plain English section marks (merged 2026-12-16) |
-| Graphics and audio | Built | Lit sprites, generated planets, the painted galaxy; living stars, rotation and an opening animation are on a track |
-| Star types | In progress | Twenty-one real star classes, planets placed by starlight, the stars' hazards and riches, Sol's real neighbours and Sagittarius A* are built (2026-12-09); the stars' looks are next, with track AN |
-| Ground exploration in 3D | Designed | The renderer and the gameplay hooks are scoped; it waits for after release |
-| Modding | Built | JSON registries and folder mods; code mods designed |
-| Performance | Built | CPU cost is the first constraint and every merge is benched against its budget lines; a second performance pass is planned (`07 D300`) |
-| Distribution | Open | Releases 0.1.0 and 0.2.0 are private; the storefront's mechanics are an open question |
+| Economy and trade | In progress | 17 commodities, a market per colony, physical freight, piracy, the Galactic Exchange |
+| Ships and fleets | Built | 98 hulls in six lineages, fitting, the fleet hierarchy, crew |
+| Escorts | In progress | Small ships ride in capitals' clamps and fight; the designer's picker is to come |
+| Combat | Built | Battles in 3D to play, watch or simulate, and a resolver for the rest |
+| Ground combat | Built | A front across the colony's hexes; partisans in conquered colonies |
+| Great works | Built | 70 works in four scales, and the Kardashev climb |
+| Technology | In progress | 415 techs in eight tiers, one research pool over six slots |
+| Institutions, ethics and civics | In progress | 12 institutions, ethics drift, 30 civics |
+| Peoples and genemodding | In progress | Five core peoples, a species creator, gene pools, lifespans |
+| Character | In progress | The persona, a personal fleet, skills, companions, heirs, employee modes; a 3D creator |
+| Politics and factions | Built | Parties, notables, civil wars, intrigue |
+| Diplomacy and war | In progress | Treaties, wars, pacts, vassals, federations |
+| Events and the tutorial | In progress | Discovery, archaeology, intrigue and first-contact events; a briefing and first goals |
+| Crises | Built | Marauders, the Recusants, the Incursion, the Ravening, the Machine Uprising |
+| Precursor powers | In progress | The Recusants, the Automata, the Crossing and the Threshold victory |
+| The Expanse and psionics | Designed | Nothing yet |
+| AI empires | In progress | AI empires under the player's rules, measured by an arena |
+| Flight view | In progress | Hyperspace and real space flown in 3D |
+| Interface | In progress | The Astrolabe look on every console, down to windows 800 points wide |
+| Graphics and sound | In progress | 3D ships, battles and colonies, living stars, a 32-track soundtrack; high-quality textures are in work |
+| Ground exploration in 3D | Designed | Planned for after release |
+| Modding | In progress | Folder mods with patches; data packs and code mods to come |
+| Performance | In progress | CPU cost is the first constraint; two late-game lines are missed and tracked |
+| Distribution | Open | Private releases up to 0.3.2, with a Windows installer |

@@ -16,19 +16,19 @@ The game was named Magnum Dominium Astrale on 2026-11-13 (`07 D1`) and renamed b
 
 | Overhead | What it means | Where it is enforced |
 |---|---|---|
-| **CPU** | The simulation stays cheap through a 300-year game on the largest galaxy. No per-entity per-tick polling, no stop-the-world recalculation, no redraw when nothing changed. The owner's ceiling is 15 seconds per late-game year. | `docs/08-cpu-budget.md`, which outranks feature convenience; the bench rows of the gate. See [Performance](Engineering-Performance) |
+| **CPU** | The simulation stays cheap through the whole game on the largest galaxy. No per-entity per-tick polling, no stop-the-world recalculation, no redraw when nothing changed. The owner's ceiling is 15 seconds per late-game year. | `docs/08-cpu-budget.md`, which outranks feature convenience; the bench rows of the gate. See [Performance](Engineering-Performance) |
 | **Player** | Complexity comes from systems interacting, and every recurring small decision has an automation default the simulation performs by itself. The player steers and the simulation runs. | Each feature states its automation default. See [Time and modes](Design-Time-and-modes) |
 | **Developer** | One language (Rust), no game engine, content as data, a deterministic simulation with a headless runner, so balance and regression testing are scripts. Minimal lines of code. | `CLAUDE.md`; the gate. See [Architecture and performance](Design-Architecture-and-performance) |
 
 ## The six founding pillars
 
-The pillars are quoted from `SPEC.md §2`. The right-hand column says how each stands on 2026-12-02.
+The pillars are quoted from `SPEC.md §2`. The right-hand column says how each stands on 2026-12-21.
 
 | # | Pillar | In the specification's words | How it stands |
 |---|---|---|---|
 | 1 | **Economy is the spine** | Everything a player does moves goods, prices, pops and credits. Military, diplomacy and research exist to shape the economy and are paid for by it. | Built. The economy runs on 17 commodities and an energy-backed currency (`docs/14`, `07 D73`). [Economy and resources](Design-Economy-and-resources) |
-| 2 | **Trade is physical and visible** | Goods are produced at one market and consumed at another. They can be pirated, blockaded, taxed and subsidised, and the flows are drawn on the map. | Built. The specification's "hyperlanes" were replaced by open hyperspace routes (`07 D43`), and since `07 D39` nothing teleports: every construction draws from its own system. [Trade and logistics](Design-Trade-and-logistics) |
-| 3 | **Civilisations progress, not just grow** | Technology, traditions, government, ethics and eras change what an empire is, and pops push back. | Built and widened: a tech tree of 404 techs that climbs the Kardashev scale (`07 D278`), great works (`07 D277`), parties and notables (`docs/19`). [Progression](Design-Progression) |
+| 2 | **Trade is physical and visible** | Goods are produced at one market and consumed at another. They can be pirated, blockaded, taxed and subsidised, and the flows are drawn on the map. | Built. Goods travel by hyperspace routes, not lanes (`07 D43`), and since `07 D39` nothing teleports: every construction draws from its own system. [Trade and logistics](Design-Trade-and-logistics) |
+| 3 | **Civilisations progress, not just grow** | Technology, institutions, government, ethics and eras change what an empire is, and pops push back. | Built and widened: a tech tree of 415 techs that climbs the Kardashev scale (`07 D278`), great works (`07 D277`), parties and notables (`docs/19`). [Progression](Design-Progression) |
 | 4 | **Planets are places, and the home system is the first map** | Each planet has a surface of hexes. Empires begin as near-space civilisations that must exploit their own system before they earn interstellar flight. | Built. [Colonies and surfaces](Design-Colonies-and-surfaces), [Starts and exploration](Design-Starts-and-exploration) |
 | 5 | **One simulation, two clocks** | Real time with pause and turn-based are two controllers over one deterministic tick loop. No system is written twice. | Built. [Time and modes](Design-Time-and-modes) |
 | 6 | **Native-first, browser-capable, always cheap** | One Rust codebase ships a desktop binary and a WebAssembly build. Idle costs nothing. | Built. Since 2026-11-18 the native client is the real target and the web build stays single-threaded (`07 D240`). [Architecture and performance](Design-Architecture-and-performance) |
@@ -48,19 +48,21 @@ The specification of 2026-11-01 describes an economy-first 4X. The owner's later
 | **An endgame with a story** | Three precursor powers to defeat, a door to open, and the Expanse, a third realm reached through psionics. | `07 D280`, `D281`, `docs/21`; [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | **An AI that is strong before it is given bonuses** | Difficulty below the default makes the AI play worse. The default and Hard play at full strength with no bonuses. Only the top tiers get a resource edge. | `07 D302`, `D303`, `docs/25`; [AI and victory](Design-Ai-and-victory) |
 | **A look of its own** | The owner's two goals for the interface, in her words: "make the UX/UI sleek, thematic, and visually appealing based on this game's theme and atmosphere (space exploration/colonization), but also with a bit of elegance and aesthetic flourish to differentiate", and "easy to learn, hard to master". Her direction for its feel is "imagery and material over ornament". | `docs/23`, `07 D296`, `D304`; [Presentation and UI](Design-Presentation-and-ui) |
-| **The ground in 3D** | The next large expansion after the interface pass is ground exploration and interaction in 3D. | `docs/22`, `07 D294`; [Ground exploration](Design-Ground-exploration) |
+| **The ground in 3D** | Ground exploration and interaction in 3D is a large expansion planned for after release (the owner, 2026-12-04). The colony's hexes are already a 3D board. | `docs/22`, `07 D294`; [Ground exploration](Design-Ground-exploration) |
+| **Games of any length** | One pace for each of five game lengths, from 200 to 800 years, so that progress stretches while ships, battles and people keep real time. | `07 D322`, `docs/33`; [Time and modes](Design-Time-and-modes) |
+| **Stars and a sky that are real** | Star types, colours, sizes and the night sky come from real figures, "as accurate as possible to real stars". | `docs/29`, `docs/30`; [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
+| **Detailed, high-quality textures** | The owner on 2026-12-21: "the detailed, high quality textures are the big things I feel like we need to land the feel I'm looking for". | `DESIGN.md`; [Presentation and UI](Design-Presentation-and-ui) |
+| **An empire with an origin, a person with a past** | Origins become a founding story for the empire and a life path, picked step by step, for the persona. | `docs/34`; [Starts and exploration](Design-Starts-and-exploration) |
 
 ## What is taken from each inspiration
 
 From `SPEC.md §3`:
 
-| Source | Taken | Left behind |
+| Source | Taken | Deliberately left behind |
 |---|---|---|
-| Stellaris | Pops, strata and jobs; districts and buildings; anomalies and archaeology; traditions and ascension; ethics and factions; the ship designer; situations; starbases | Real-time only; per-planet micromanagement at scale; a 3D galaxy; an empire-wide abstract stockpile for every resource |
-| Starsector | Per-market supply and demand; accessibility; shortages with teeth; piracy that feeds on trade; colony stability; physical trade fleets | Manually piloted combat; exploration as a single ship |
-| Civilization | Turn structure with simultaneous resolution; eras; policies and governments as discrete choices; tile-based terrain exploration, applied to planet surfaces; score victory | One unit per tile; city-by-city builds |
-
-Later calls took more from Starsector than this table says: a flight view of the persona's fleet (`07 D3`, answered 2026-11-13), a tactical engine with a piloting toggle (`07 D48`), stations built of sections (`07 D284`) and the persona itself, which also draws on Mount & Blade (`07 D47`).
+| Stellaris | Pops, strata and jobs; districts and buildings; anomalies and archaeology; traditions and ascension (as institutions); ethics and factions; ship designer; situations; starbases | Real-time only; per-planet micromanagement at scale; 3D galaxy; empire-wide abstract stockpile for *every* resource |
+| Starsector | Per-market supply and demand; accessibility; shortages with teeth; piracy that feeds on trade; colony stability; physical trade fleets | Nothing now. The first scope left out piloted combat and exploration as a single ship; the owner brought both in (battles you can play, `docs/11`; the flight view, `docs/16`) |
+| Civilization | Turn structure with simultaneous resolution; eras; policies and governments as discrete choices; tile-based terrain exploration (applied to planet surfaces); score victory | One-unit-per-tile tactical warfare; city-by-city builds |
 
 ## Scope
 
@@ -69,15 +71,6 @@ The specification defines three tiers (`SPEC.md §4`): an **MVP** that an outsid
 ## How the vision is kept
 
 The owner sets the direction and makes every design call. Each call is put to her as a short multiple choice with a recommended option, recorded in the decision record (`docs/07-open-decisions.md`) with the alternatives, and summarised in the tracker (`docs/DESIGN.md`) in the same commit. The [decision index](Decisions-Index) lists all of them. A later decision overrides an earlier one and overrides `docs/01-game-design.md` until it is folded in.
-
-## Where the specification lags
-
-`SPEC.md` was written on 2026-11-01 and its status line was last revised on 2026-11-06. These statements in it no longer hold:
-
-- **Hyperlanes.** Pillar 2 says goods "travel along hyperlanes". `07 D43` removed the lanes.
-- **Piloted combat.** The inspiration table lists "manually piloted combat" as left behind. `07 D48` added a tactical engine in which small actions can be piloted.
-- **Counts.** The scope table gives 10 commodities, about 60 techs for the MVP and about 250 for 1.0. The content holds 17 commodities and 404 techs.
-- **Document map.** `SPEC.md §5` lists `docs/00` to `docs/09`. The [document index](Docs) lists every document.
 
 ## Sources
 

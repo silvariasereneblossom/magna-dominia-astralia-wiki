@@ -6,14 +6,14 @@ The GitHub Wiki also carries every page below joined into one document, `Design-
 
 ## The world
 
-- [Time and modes](Design-Time-and-modes) — the tick, the month, real time and turns, automation defaults
+- [Time and modes](Design-Time-and-modes) — the tick, the month, real time and turns, game lengths, automation defaults
 - [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) — generation, the hyperspace grid and its weather, corridors, warp, Hyperspace Locks, deep space
 - [Starts and exploration](Design-Starts-and-exploration) — the pre-FTL opening, the Sol start, survey, sensors and fog
-- [Flight view](Design-Flight-view) — the persona's fleet in hyperspace
+- [Flight view](Design-Flight-view) — the persona's fleet flown in hyperspace and inside systems
 
 ## Places and people
 
-- [Colonies and surfaces](Design-Colonies-and-surfaces) — hex surfaces, districts, buildings, domes, habitats, expeditions
+- [Colonies and surfaces](Design-Colonies-and-surfaces) — hex surfaces, districts, buildings, domes, habitats, expeditions, terraforming
 - [Pops and society](Design-Pops-and-society) — cohorts, jobs, happiness, migration, taxation, ethics
 - [Starbases](Design-Starbases) — starbases as small colonies, the claim, stations of sections
 
@@ -24,15 +24,15 @@ The GitHub Wiki also carries every page below joined into one document, `Design-
 
 ## Military
 
-- [Ships and fleets](Design-Ships-and-fleets) — hulls, lineages, fitting, fleet structure and doctrine
+- [Ships and fleets](Design-Ships-and-fleets) — hulls, lineages, fitting, crew, escorts, fleet structure and doctrine
 - [Combat](Design-Combat) — the tactical engine and the resolver
-- [Megastructures](Design-Megastructures) — kilo, mega and giga tiers
+- [Megastructures](Design-Megastructures) — the great works in four scales: Prima, Maiora, Magna and Grandia
 - [Ground combat](Design-Ground-combat) — armies, fronts, occupation
 
 ## Civilisation
 
-- [Progression](Design-Progression) — technology, traditions, civics, policies, eras, modifiers
-- [Civilisations and species](Design-Civilisations-and-species) — species, civics, precursors, discovery
+- [Progression](Design-Progression) — technology, institutions, civics, policies, eras, modifiers
+- [Civilisations and species](Design-Civilisations-and-species) — peoples, traits, gene pools, civics, discovery
 - [Factions and characters](Design-Factions-and-characters) — the persona, leaders, political factions
 - [Diplomacy and war](Design-Diplomacy-and-war) — relations, federations, war, capture
 - [Events and crises](Design-Events-and-crises) — the event grammar, situations, archaeology, crises
@@ -45,11 +45,11 @@ The GitHub Wiki also carries every page below joined into one document, `Design-
 - [Modding and data](Design-Modding-and-data) — JSON content, schemas, folder mods
 - [Presentation and UI](Design-Presentation-and-ui) — graphics, audio, screens, the interface pass
 - [Ground exploration](Design-Ground-exploration) — exploring and acting on the ground in 3D (designed)
-- [Roadmap and status](Design-Roadmap-and-status) — scope tiers, milestones, tracks, releases
+- [Roadmap and status](Design-Roadmap-and-status) — scope tiers, milestones, releases
 
 ## Keeping it current
 
-A design page changes in the same commit as the decision or rule it describes. After an owner call, the spec session records the decision in `07`, updates the tracker (DESIGN.md) and the affected design page, then runs Protocol 4 over the changed files. Protocol 2 (`jeverifier wiki check .`) lists pairs of statements that may contradict each other across these pages and the source docs.
+A design page changes in the same branch as the code, decision or rule it describes (the owner, 2026-12-21: every document is living). `python .github/scripts/docs_check.py` lists the pages whose code or content changed since they were last checked. After an owner call, the spec session records the decision in `07`, updates the tracker (DESIGN.md) and the affected design page, then runs Protocol 4 over the changed files. Protocol 2 (`jeverifier wiki check .`) lists pairs of statements that may contradict each other across these pages and the source docs.
 
 ## Related pages
 

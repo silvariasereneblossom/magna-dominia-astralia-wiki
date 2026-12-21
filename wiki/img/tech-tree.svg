@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2058 1528" width="2058" height="1528" role="img" aria-label="The tech tree, 405 techs by category and tier">
-<title>The tech tree, 405 techs by category and tier</title>
-<rect x="0" y="0" width="2058" height="1528" rx="8" fill="#070a12" stroke="none" />
-<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The tech tree: 405 techs, 12 categories, tiers 0 to 7</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2058 1543" width="2058" height="1543" role="img" aria-label="The tech tree, 415 techs by category and tier">
+<title>The tech tree, 415 techs by category and tier</title>
+<rect x="0" y="0" width="2058" height="1543" rx="8" fill="#070a12" stroke="none" />
+<text x="20" y="34" font-size="20" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'Chakra Petch','IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">The tech tree: 415 techs, 12 categories, tiers 0 to 7</text>
 <text x="20" y="54" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">One mark per tech, by category (rows) and tier (columns). Prerequisite lines are left out; the Research screen draws them.</text>
 <rect x="153" y="66" width="938" height="18" rx="3" fill="#1a2233" stroke="none" />
 <text x="622" y="79" font-size="11" fill="#c9a55c" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Toward Type I</text>
@@ -15,8 +15,8 @@
 <text x="976" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 3 · 74 techs · base cost 4,600</text>
 <text x="1212" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 4 · 61 techs · base cost 4,800</text>
 <text x="1448" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 5 · 54 techs · base cost 10,000</text>
-<text x="1684" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 6 · 49 techs · base cost 22,000</text>
-<text x="1920" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 7 · 39 techs · base cost 50,000</text>
+<text x="1684" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 6 · 53 techs · base cost 22,000</text>
+<text x="1920" y="100" font-size="11" fill="#d5deec" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Tier 7 · 45 techs · base cost 50,000</text>
 <rect x="12" y="112" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="12" y="112" width="4" height="102" rx="0" fill="#56b4e9" stroke="none" />
 <text x="26" y="132" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Computing</text>
@@ -157,6 +157,8 @@
 <text x="1824" y="251" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Causal Engineering</text>
 <rect x="1810" y="258" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="1824" y="266" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Forging</text>
+<path d="M1814 273 L1818 277 L1814 281 L1810 277 Z" fill="#c9a55c"/>
+<text x="1824" y="281" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Halo Ion Bolt</text>
 <rect x="12" y="324" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="12" y="324" width="4" height="102" rx="0" fill="#56b4e9" stroke="none" />
 <text x="26" y="344" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Particles</text>
@@ -301,6 +303,8 @@
 <text x="1824" y="463" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Intergalactic Survey</text>
 <rect x="1810" y="470" width="8" height="8" rx="2" fill="#56b4e9" stroke="none" />
 <text x="1824" y="478" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hyperspace Mastery</text>
+<path d="M1814 485 L1818 489 L1814 493 L1810 489 Z" fill="#c9a55c"/>
+<text x="1824" y="493" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Nightfall Phase Lance</text>
 <rect x="12" y="550" width="2034" height="132" rx="3" fill="#101521" stroke="#2a354b" />
 <rect x="12" y="550" width="4" height="132" rx="0" fill="#3fc49b" stroke="none" />
 <text x="26" y="570" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Biology</text>
@@ -729,6 +733,8 @@
 <text x="1588" y="1187" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Star Lifting</text>
 <rect x="1574" y="1194" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1588" y="1202" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Femtotechnology</text>
+<path d="M1578 1209 L1582 1213 L1578 1217 L1574 1213 Z" fill="#c9a55c"/>
+<text x="1588" y="1217" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Swage Cannon</text>
 <rect x="1810" y="1149" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1824" y="1157" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Horizon Materials</text>
 <rect x="1810" y="1164" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
@@ -799,14 +805,22 @@
 <text x="1588" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Relativistic Convoys</text>
 <rect x="1574" y="1330" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1588" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Hypermass Drives</text>
+<path d="M1578 1345 L1582 1349 L1578 1353 L1574 1349 Z" fill="#c9a55c"/>
+<text x="1588" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Bowsprit Missile Rack</text>
+<path d="M1578 1360 L1582 1364 L1578 1368 L1574 1364 Z" fill="#c9a55c"/>
+<text x="1588" y="1368" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Tuyere Heavy Torpedo</text>
 <rect x="1810" y="1285" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1824" y="1293" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Drive Networks</text>
 <rect x="1810" y="1300" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1824" y="1308" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Stellar Convoys</text>
 <circle cx="1814" cy="1319" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
 <text x="1824" y="1323" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Transgalactic Drives</text>
-<rect x="12" y="1381" width="2034" height="87" rx="3" fill="#101521" stroke="#2a354b" />
-<rect x="12" y="1381" width="4" height="87" rx="0" fill="#e69f00" stroke="none" />
+<path d="M1814 1330 L1818 1334 L1814 1338 L1810 1334 Z" fill="#c9a55c"/>
+<text x="1824" y="1338" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Capstan Rocket Pod</text>
+<path d="M1814 1345 L1818 1349 L1814 1353 L1810 1349 Z" fill="#c9a55c"/>
+<text x="1824" y="1353" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Anvil Torpedo</text>
+<rect x="12" y="1381" width="2034" height="102" rx="3" fill="#101521" stroke="#2a354b" />
+<rect x="12" y="1381" width="4" height="102" rx="0" fill="#e69f00" stroke="none" />
 <text x="26" y="1401" font-size="13" fill="#d5deec" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Spacecraft</text>
 <text x="26" y="1417" font-size="11" fill="#e69f00" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
 <rect x="158" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
@@ -867,6 +881,8 @@
 <text x="1588" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Dyson Aperture</text>
 <rect x="1574" y="1451" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1588" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Nested Sphere Design</text>
+<path d="M1578 1466 L1582 1470 L1578 1474 L1574 1470 Z" fill="#c9a55c"/>
+<text x="1588" y="1474" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Lanyard Spine Driver</text>
 <rect x="1810" y="1391" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1824" y="1399" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Galactic Works</text>
 <circle cx="1814" cy="1410" r="3" fill="none" stroke="#e69f00" stroke-width="2"/>
@@ -875,14 +891,18 @@
 <text x="1824" y="1429" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Black Hole Harness</text>
 <rect x="1810" y="1436" width="8" height="8" rx="2" fill="#e69f00" stroke="none" />
 <text x="1824" y="1444" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Civilisation Scale Design</text>
-<rect x="26" y="1497" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
-<text x="42" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
-<rect x="136" y="1497" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
-<text x="152" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
-<rect x="246" y="1497" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
-<text x="262" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
-<circle cx="361" cy="1502" r="4" fill="none" stroke="#7e8aa0" stroke-width="2"/>
-<text x="372" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">waits on a deed</text>
-<path d="M491 1496 L497 1502 L491 1508 L485 1502 Z" fill="#c9a55c"/>
-<text x="504" y="1506" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found, never researched</text>
+<path d="M1814 1451 L1818 1455 L1814 1459 L1810 1455 Z" fill="#c9a55c"/>
+<text x="1824" y="1459" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Furnace Spine</text>
+<path d="M1814 1466 L1818 1470 L1814 1474 L1810 1470 Z" fill="#c9a55c"/>
+<text x="1824" y="1474" font-size="11" fill="#d5deec" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Rift-Salvaged Nova Spine</text>
+<rect x="26" y="1512" width="10" height="10" rx="2" fill="#56b4e9" stroke="none" />
+<text x="42" y="1521" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Physics</text>
+<rect x="136" y="1512" width="10" height="10" rx="2" fill="#3fc49b" stroke="none" />
+<text x="152" y="1521" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Society</text>
+<rect x="246" y="1512" width="10" height="10" rx="2" fill="#e69f00" stroke="none" />
+<text x="262" y="1521" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">Engineering</text>
+<circle cx="361" cy="1517" r="4" fill="none" stroke="#7e8aa0" stroke-width="2"/>
+<text x="372" y="1521" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">waits on a deed</text>
+<path d="M491 1511 L497 1517 L491 1523 L485 1517 Z" fill="#c9a55c"/>
+<text x="504" y="1521" font-size="12" fill="#7e8aa0" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">found, never researched</text>
 </svg>
