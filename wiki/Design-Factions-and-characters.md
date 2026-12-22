@@ -1,6 +1,6 @@
 # Factions and characters
 
-**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path with its screens (OR1 and OR3, 2026-12-21, save 92) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15), the life path with its screens (OR1 and OR3, 2026-12-21, save 92), and the three persona gaps (survey charts; fuel, repairs and readiness at foreign ports; an Assign key for hired officers; save 97) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -22,7 +22,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 |---|---|
 | Trader | 2,000 plain credits and one Freighter (civilian hull, 120 alloys, cargo 150) |
 | Mercenary | 1,000 credits and 2 corvettes |
-| Settler | 1,000 credits, one colony ship with its cargo, one corvette (`07 D44`) |
+| Settler | 1,000 credits, one colony ship with its cargo, one corvette (`07 D44`), and survey charts of the three nearest unclaimed systems with a world to settle (2026-12-21) |
 | Commander | Ensign in an AI-run empire 0, with 2 corvettes (`persona.json` `kits`) |
 | Leader | governor of one colony of an AI-run empire 0 |
 | Scientist | captain of a new science ship at the capital (`07 D218`, the owner's call 1) |
@@ -42,12 +42,13 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 Each stays open 180 days. Taking one needs reputation ≥ 0 with the issuer. Completion is detected from events the sim already emits; deadlines sit on the timer heap. A contract taken and left to expire costs −5 reputation. Survey and war contracts were cut (`07 D133`).
 - **Reputation** per empire runs −100..100, drifting 1 per 30 days toward 0: +5 per contract, +1 a month in a post, −8 for a demand and −4 for a threat to a fleet in real space, −15 for smuggling caught, −20 for a betrayal, −30 for an operation exposed. At ≤ −30 the persona is an **outlaw** there (patrols engage, no docking); at ≥ 30 **trusted** (shipyard access, gear, commissions, −5% prices); at ≥ 60 **favoured** (holdings in their space).
+- **Fuel, repairs and readiness at foreign ports** (the owner, 2026-12-21; `01 §19`): a port that trades with the persona sells its own fleet a full tank at the port's fuel price and spread, and repairs by the day for the alloys they take plus 50% labour. It also keeps the fleet's guns ready by the day, for 0.4 of the armed ships' monthly upkeep a point; without that an idle free captain's guns are useless within a year. `Query::Port` gives the three bills with their terms. AI empires don't use it.
 - **Holdings** are persona-owned starbase rows; built: 90 days to build, a 500-unit Warehouse, a Trade Post without tariff, raids on undefended holdings. Leasing, the other modules and the tier-3 upgrade are not built (`07 D133`).
 
 ### The personal fleet (M12a, `01 §19.1`, `07 D44`)
 
 - **The persona always has a personal fleet,** in every framework; in Empire mode it is the ruler's own fleet, formed by the two starting corvettes. Its size is capped at `4 + renown / 50` ships.
-- **Per-ship fitting**, for its ships only: weapon groups, hull mods, one officer per ship, d-mods (lasting damage on salvaged or badly repaired hulls), and s-mods (hull mods built in by a story point at no slot cost). Navies use designs, so per-ship state stays bounded.
+- **Per-ship fitting**, for its ships only: weapon groups, hull mods, one officer per ship (assigned by its captain in every framework; an employee may post only its own officers to its own ships), d-mods (lasting damage on salvaged or badly repaired hulls), and s-mods (hull mods built in by a story point at no slot cost). Navies use designs, so per-ship state stays bounded.
 - **Templates:** a fitted ship can be saved as a template, which becomes an empire design without its officer, d-mods and s-mods.
 - **Attention:** `5 + Governance rank + institution trees opened (at most 3)` colonies (`07 D282`). Each ungoverned colony beyond attention costs −2 stability on every ungoverned colony and +2 administrative capacity used. A colony under a governor does not count. The player is never forced to delegate.
 - **Physical presence:** at a colony without a governor, changing its designation, starting a megastructure or terraforming, founding its starbase or upgrading it past size 4, and resolving its situations need the personal fleet in the system. A governed colony's governor does these remotely.
@@ -282,6 +283,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 | Persona's hero brigade | To be built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
 | Persona origins | About 12, each a start template, a story event chain and a modifier (to be replaced by the life path) | 2026-11-29 | `07 D301` call 4 |
 | The life path | Four steps in the character creator; the career sets the kit; the game picks the home and offers two others; birthrights give way to persona traits | 2026-12-21 | `docs/34 §8` |
+| Persona gaps | The Settler starts with charts; ports that trade with the persona sell fuel and repairs, and readiness for a price; hired officers get an Assign key | 2026-12-21 | `docs/DESIGN.md`, 13:33 and 18:12 ET |
 | Longer lives | Leaders and personas roll 110–130 years; old age from 100; rulers can be cloned | 2026-12-09, built 12-14 | `docs/DESIGN.md`, GM-L |
 | Starting government | New players, Sol starts included, default to Democratic with Meritocracy and Parliamentary System (was Autocratic with Martial Code); Parliamentary System holds the player to democracy, so leaving it takes about 400 influence and 10 years; the empire creator starts under any authority | 2026-12-05 | `07 D36` (amended), the owner |
 

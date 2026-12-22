@@ -250,7 +250,7 @@ Continuous while the 30-day rolling satisfaction is under 1 (`01 §7.6`):
 | job inputs (ore, gas, rare ore, rare metals) | downstream job output × sat (that day) |
 | alloys, components | construction and shipbuilding progress × sat (daily draw) |
 | energy | machines' job output × sat; synthetics' happiness −25 × (1 − sat); machines wear out five times as fast after 90 days at sat < 0.5 (`07 D289`) |
-| fuel | a fleet docked here cannot fill its tank; a dry fleet moves at a quarter of its speed and loses 2 readiness per 30 days on top of its supply's rate |
+| fuel | a fleet docked here cannot fill its tank; a dry fleet moves at a quarter of its speed and loses 2 readiness a day on top of its supply's rate |
 
 A starbase short of an upkeep commodity runs its yard, repair and upgrades at half rate (`01 §10.4`).
 

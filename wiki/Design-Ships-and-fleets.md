@@ -271,6 +271,7 @@ A fleet is **in supply** within the supply range of a friendly starbase whose ma
 | In supply | readiness +10 per 30 days, to 100 |
 | Docked at a starbase | repair at the size's rate (1.5–5% a day) paid in alloys from its market (1 alloy per 100 points); refuel from its fuel stock |
 | Out of supply | no refuel, no repair, readiness −5 per 30 days |
+| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel |
 | Deep space, above depth 2 | per day, per cell of depth: readiness −0.5, fuel +10%, hull 0.1% (`07 D45`) |
 
 Readiness sets battle performance: in the tactical engine, rate of fire × `0.25 + 0.75 × readiness` and accuracy × `0.5 + 0.5 × readiness` (`07 D65`); in the resolver, damage × `readiness / 100` (`01 §10.3`). Each minute of a tactical battle costs every fleet 2 readiness (`07 D66`). A fleet at readiness 0 starts no fight (`05 M8`).

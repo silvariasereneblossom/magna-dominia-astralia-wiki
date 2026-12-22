@@ -1,6 +1,6 @@
 # Status at a glance
 
-As of 2026-12-21, every MVP milestone of Magna Dominia Astralia is built, and a whole game can be played natively or in a browser. The latest release is 0.3.2 (2026-12-17), private on GitHub; 0.3.3 was built and not published, and `main` is at 0.3.4. The save version is 96, and saves from 0.2.0 on still load. The owner's present direction is detailed, high-quality textures, the origins redesign and a guided start (`DESIGN.md`, 2026-12-21).
+As of 2026-12-21, every MVP milestone of Magna Dominia Astralia is built, and a whole game can be played natively or in a browser. The latest release is 0.3.2 (2026-12-17), private on GitHub; 0.3.3 was built and not published, and `main` is at 0.3.4. The save version is 97, and saves from 0.2.0 on still load. The owner's present direction is detailed, high-quality textures, the origins redesign and a guided start (`DESIGN.md`, 2026-12-21).
 
 This page gives each system's state in a few lines. The system's own page has the rules and the history, and 00 Status logs every merge with its gate.
 
@@ -29,10 +29,10 @@ This page gives each system's state in a few lines. The system's own page has th
 | Institutions, ethics, civics | in progress | 12 institutions in place of traditions (`07 D282`, I1 to I3); ethics drift; 30 civics | The later institution phases, I4 and I5 | [Progression](Design-Progression) |
 | Genemodding | in progress | Gene pools (GM1), leader lifespans and ruler cloning (GM-L), the Genetics tab | The rest of the Biological path (GM2 on) (`07 D286`) | [Civilisations and species](Design-Civilisations-and-species) |
 | Peoples | in progress | Five core peoples under placeholder names, the species creator, the persona's own people (SP1a, SP1b, SP1d) | Their new names, on a track; SP1c; the owner writes the peoples (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
-| Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
+| Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b); survey charts for the Settler, fuel, repairs and readiness at foreign ports, an Assign key for hired officers (save 97) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil wars, intrigue (FC1 to FC4) | Nothing | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Treaties, wars, pacts, vassals, federations; a war's consequences shown before it is declared | Federation laws (M18d) and intel levels (M18e) | [Diplomacy and war](Design-Diplomacy-and-war) |
-| Events and the tutorial | in progress | Discovery, hyperspace, archaeology, intrigue and first-contact events (EV0 to EV4); a briefing and first goals (TU1); guided first steps in faction mode (TU2) | The persona kits' guided steps, which wait for track ST's persona gaps; the plain prose pass, on a track | [Events and crises](Design-Events-and-crises) |
+| Events and the tutorial | in progress | Discovery, hyperspace, archaeology, intrigue and first-contact events (EV0 to EV4); a briefing and first goals (TU1); guided first steps in faction mode (TU2) | The persona kits' guided steps; the plain prose pass, on a track | [Events and crises](Design-Events-and-crises) |
 | Crises | built | The marauders with a mid-game return, the Recusants, the Incursion as a war with salvage and truces, the Ravening, the Machine Uprising (`07 D287`) | Nothing recorded beyond the precursor phases | [Events and crises](Design-Events-and-crises) |
 | Precursor powers | in progress | The Recusants, the Automata, the site registry and codex, the precursor threads, the Crossing and the Threshold victory, the powers' AI (PR1 to PR4, PR6, PR7a) (`07 D280`) | PR7b, and PR8, the Otherworlders | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | The Expanse and psionics | designed | Nothing merged | X1 to X5 (`07 D281`) | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
@@ -52,7 +52,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 
 | Track | Working on |
 |---|---|
-| ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers, in testing. Then the origins' later phases |
+| ST | The origins' later phases, now that the persona gaps are merged (`docs/34`) |
 | U | Ways into hyperspace from the map and from a starbase, waiting for their checks; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | Hyperspace's look: the medium, the openings, storms and streams (`docs/42`, on a branch). PD2, the sky and the shores, waits for its gate; then the glow of the galaxy's core |
 | EV | The plain rewrite of technology and event text, approved and waiting for its gate; event rows that open in the Log, and a Log kept in saves; then the persona kits' guided steps |

@@ -1703,7 +1703,7 @@ to build and upgrade speed, the core's and sections' hull and damage, and the sa
 
 ### Supply and docking
 
-A fleet is in supply within its supply range of a friendly starbase: readiness +10 per 30 days (to 100). Out of supply: no refuel, no repair, readiness −5 per 30 days. Docked means at an own starbase in the system. A docked fleet also takes on crew from the empire's reserve, up to its whole need in 30 days, and contract crew can be hired from the starbase's own pool, 250 a pop of the owner's colonies in the system (`07 D320`; see [ships-and-fleets.md](Design-Ships-and-fleets)). The supply bits are rebuilt with the trade network rather than rechecked daily against fuel stock (`07 D40`).
+A fleet is in supply within its supply range of a friendly starbase: readiness +10 per 30 days (to 100). Out of supply: no refuel, no repair, readiness −5 per 30 days. Docked means at an own starbase in the system. A starbase also sells the persona's own fleet fuel, repairs and readiness when it belongs to another empire that trades with the persona ([factions-and-characters.md](Design-Factions-and-characters)). A docked fleet also takes on crew from the empire's reserve, up to its whole need in 30 days, and contract crew can be hired from the starbase's own pool, 250 a pop of the owner's colonies in the system (`07 D320`; see [ships-and-fleets.md](Design-Ships-and-fleets)). The supply bits are rebuilt with the trade network rather than rechecked daily against fuel stock (`07 D40`).
 
 ### Combat and capture
 
@@ -2062,7 +2062,7 @@ Continuous while the 30-day rolling satisfaction is under 1 (`01 §7.6`):
 | job inputs (ore, gas, rare ore, rare metals) | downstream job output × sat (that day) |
 | alloys, components | construction and shipbuilding progress × sat (daily draw) |
 | energy | machines' job output × sat; synthetics' happiness −25 × (1 − sat); machines wear out five times as fast after 90 days at sat < 0.5 (`07 D289`) |
-| fuel | a fleet docked here cannot fill its tank; a dry fleet moves at a quarter of its speed and loses 2 readiness per 30 days on top of its supply's rate |
+| fuel | a fleet docked here cannot fill its tank; a dry fleet moves at a quarter of its speed and loses 2 readiness a day on top of its supply's rate |
 
 A starbase short of an upkeep commodity runs its yard, repair and upgrades at half rate (`01 §10.4`).
 
@@ -2833,6 +2833,7 @@ A fleet is **in supply** within the supply range of a friendly starbase whose ma
 | In supply | readiness +10 per 30 days, to 100 |
 | Docked at a starbase | repair at the size's rate (1.5–5% a day) paid in alloys from its market (1 alloy per 100 points); refuel from its fuel stock |
 | Out of supply | no refuel, no repair, readiness −5 per 30 days |
+| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel |
 | Deep space, above depth 2 | per day, per cell of depth: readiness −0.5, fuel +10%, hull 0.1% (`07 D45`) |
 
 Readiness sets battle performance: in the tactical engine, rate of fire × `0.25 + 0.75 × readiness` and accuracy × `0.5 + 0.5 × readiness` (`07 D65`); in the resolver, damage × `readiness / 100` (`01 §10.3`). Each minute of a tactical battle costs every fleet 2 readiness (`07 D66`). A fleet at readiness 0 starts no fight (`05 M8`).
@@ -4439,7 +4440,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 # Factions and characters
 
-**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path with its screens (OR1 and OR3, 2026-12-21, save 92) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15), the life path with its screens (OR1 and OR3, 2026-12-21, save 92), and the three persona gaps (survey charts; fuel, repairs and readiness at foreign ports; an Assign key for hired officers; save 97) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -4461,7 +4462,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 |---|---|
 | Trader | 2,000 plain credits and one Freighter (civilian hull, 120 alloys, cargo 150) |
 | Mercenary | 1,000 credits and 2 corvettes |
-| Settler | 1,000 credits, one colony ship with its cargo, one corvette (`07 D44`) |
+| Settler | 1,000 credits, one colony ship with its cargo, one corvette (`07 D44`), and survey charts of the three nearest unclaimed systems with a world to settle (2026-12-21) |
 | Commander | Ensign in an AI-run empire 0, with 2 corvettes (`persona.json` `kits`) |
 | Leader | governor of one colony of an AI-run empire 0 |
 | Scientist | captain of a new science ship at the capital (`07 D218`, the owner's call 1) |
@@ -4481,12 +4482,13 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 Each stays open 180 days. Taking one needs reputation ≥ 0 with the issuer. Completion is detected from events the sim already emits; deadlines sit on the timer heap. A contract taken and left to expire costs −5 reputation. Survey and war contracts were cut (`07 D133`).
 - **Reputation** per empire runs −100..100, drifting 1 per 30 days toward 0: +5 per contract, +1 a month in a post, −8 for a demand and −4 for a threat to a fleet in real space, −15 for smuggling caught, −20 for a betrayal, −30 for an operation exposed. At ≤ −30 the persona is an **outlaw** there (patrols engage, no docking); at ≥ 30 **trusted** (shipyard access, gear, commissions, −5% prices); at ≥ 60 **favoured** (holdings in their space).
+- **Fuel, repairs and readiness at foreign ports** (the owner, 2026-12-21; `01 §19`): a port that trades with the persona sells its own fleet a full tank at the port's fuel price and spread, and repairs by the day for the alloys they take plus 50% labour. It also keeps the fleet's guns ready by the day, for 0.4 of the armed ships' monthly upkeep a point; without that an idle free captain's guns are useless within a year. `Query::Port` gives the three bills with their terms. AI empires don't use it.
 - **Holdings** are persona-owned starbase rows; built: 90 days to build, a 500-unit Warehouse, a Trade Post without tariff, raids on undefended holdings. Leasing, the other modules and the tier-3 upgrade are not built (`07 D133`).
 
 ### The personal fleet (M12a, `01 §19.1`, `07 D44`)
 
 - **The persona always has a personal fleet,** in every framework; in Empire mode it is the ruler's own fleet, formed by the two starting corvettes. Its size is capped at `4 + renown / 50` ships.
-- **Per-ship fitting**, for its ships only: weapon groups, hull mods, one officer per ship, d-mods (lasting damage on salvaged or badly repaired hulls), and s-mods (hull mods built in by a story point at no slot cost). Navies use designs, so per-ship state stays bounded.
+- **Per-ship fitting**, for its ships only: weapon groups, hull mods, one officer per ship (assigned by its captain in every framework; an employee may post only its own officers to its own ships), d-mods (lasting damage on salvaged or badly repaired hulls), and s-mods (hull mods built in by a story point at no slot cost). Navies use designs, so per-ship state stays bounded.
 - **Templates:** a fitted ship can be saved as a template, which becomes an empire design without its officer, d-mods and s-mods.
 - **Attention:** `5 + Governance rank + institution trees opened (at most 3)` colonies (`07 D282`). Each ungoverned colony beyond attention costs −2 stability on every ungoverned colony and +2 administrative capacity used. A colony under a governor does not count. The player is never forced to delegate.
 - **Physical presence:** at a colony without a governor, changing its designation, starting a megastructure or terraforming, founding its starbase or upgrading it past size 4, and resolving its situations need the personal fleet in the system. A governed colony's governor does these remotely.
@@ -4721,6 +4723,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 | Persona's hero brigade | To be built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
 | Persona origins | About 12, each a start template, a story event chain and a modifier (to be replaced by the life path) | 2026-11-29 | `07 D301` call 4 |
 | The life path | Four steps in the character creator; the career sets the kit; the game picks the home and offers two others; birthrights give way to persona traits | 2026-12-21 | `docs/34 §8` |
+| Persona gaps | The Settler starts with charts; ports that trade with the persona sell fuel and repairs, and readiness for a price; hired officers get an Assign key | 2026-12-21 | `docs/DESIGN.md`, 13:33 and 18:12 ET |
 | Longer lives | Leaders and personas roll 110–130 years; old age from 100; rulers can be cloned | 2026-12-09, built 12-14 | `docs/DESIGN.md`, GM-L |
 | Starting government | New players, Sol starts included, default to Democratic with Meritocracy and Parliamentary System (was Autocratic with Martial Code); Parliamentary System holds the player to democracy, so leaving it takes about 400 influence and 10 years; the empire creator starts under any authority | 2026-12-05 | `07 D36` (amended), the owner |
 
@@ -5732,7 +5735,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 96. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 97. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -5842,7 +5845,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 96 with SP1. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 97 with the persona gaps. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -6150,7 +6153,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 96 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 97 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -6820,7 +6823,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 
 # Roadmap and status
 
-**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 96.
+**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 97.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 

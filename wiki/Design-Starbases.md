@@ -74,7 +74,7 @@ to build and upgrade speed, the core's and sections' hull and damage, and the sa
 
 ### Supply and docking
 
-A fleet is in supply within its supply range of a friendly starbase: readiness +10 per 30 days (to 100). Out of supply: no refuel, no repair, readiness −5 per 30 days. Docked means at an own starbase in the system. A docked fleet also takes on crew from the empire's reserve, up to its whole need in 30 days, and contract crew can be hired from the starbase's own pool, 250 a pop of the owner's colonies in the system (`07 D320`; see [ships-and-fleets.md](Design-Ships-and-fleets)). The supply bits are rebuilt with the trade network rather than rechecked daily against fuel stock (`07 D40`).
+A fleet is in supply within its supply range of a friendly starbase: readiness +10 per 30 days (to 100). Out of supply: no refuel, no repair, readiness −5 per 30 days. Docked means at an own starbase in the system. A starbase also sells the persona's own fleet fuel, repairs and readiness when it belongs to another empire that trades with the persona ([factions-and-characters.md](Design-Factions-and-characters)). A docked fleet also takes on crew from the empire's reserve, up to its whole need in 30 days, and contract crew can be hired from the starbase's own pool, 250 a pop of the owner's colonies in the system (`07 D320`; see [ships-and-fleets.md](Design-Ships-and-fleets)). The supply bits are rebuilt with the trade network rather than rechecked daily against fuel stock (`07 D40`).
 
 ### Combat and capture
 
