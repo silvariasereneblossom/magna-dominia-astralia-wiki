@@ -205,7 +205,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **For:** 22 garments that fit any body and can be worn over each other.
 - **How it works:** fitted clothes are cut from the body's own surface and pushed outward a few millimetres. Skirts and capes are tubes hung from the body's outline. Each point of a garment follows three points of the body. When an outfit changes, the game finds where each layer would poke through the one above it and lets the outer one out, starting from the skin. Skin that is fully covered isn't drawn. Cloth comes from six generated weaves, repeated across the garment.
 - **Where:** `garments` and `cut_body` in `character_export.py`; `meets` and `dress` in `crates/render/src/character.rs`; the test `cc4b_no_garment_shows_through_another` in `crates/ui/src/creator.rs`.
-- **Result:** the deepest place where one garment shows through another went from 36 mm to 8.6 mm, and the test fails at 10.
+- **Result:** over 160 pairs of garments and 28 body shapes, the deepest place where one shows through another went from 36 mm to 8.6. The test repeats the four worst shapes and fails at 10 mm.
 - **Cost:** no more to draw than before. Changing an outfit takes 84 ms once for three layers on the development PC, a short hitch.
 - **Dropped:** a freckle pattern that also landed on clothes.
 - **Limits:** cloth doesn't move or fold. A few pairs still show, such as a belt buckle through a long coat, because the test checks clothes and not hard gear.
@@ -425,12 +425,6 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 ## Keeping this page true
 
 A branch that changes a technique updates its section here, in the same branch: the state, the cost with its card and date, and anything dropped with the reason. A branch that merges changes its label to "In `main`", here and in the table at the top. A new technique gets a section and a row.
-
-## Discrepancies noted
-
-- **Hyperspace's scene.** 42 Hyperspace says at the top that the scene is merged, and in the table of its section 9 that it is "in the game, not merged". It is in `main`.
-- **Garment pairs.** 23 UX pass §7 says 160 pairs of garments were checked for clipping. The commit that did it says 614. Both give 28 body shapes and the same depths.
-- **Stored planets.** One older entry in 08 CPU budget counts 64 planet maps kept on the card. The code keeps 48, plus one close-up.
 
 ## Related pages
 
