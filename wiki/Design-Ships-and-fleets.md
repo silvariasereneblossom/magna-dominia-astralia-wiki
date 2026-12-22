@@ -342,12 +342,12 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Not yet built or still open
 
-- **H2e-2** (the escort picker in the designer, the escort chip and breakdown in the fleet manager) and the items H2c left (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-21. See "Capital complements (H2)" above.
+- **Known gap: H2e-2** (the escort picker in the designer, the escort chip and breakdown in the fleet manager), planned and parked on 2026-12-17, and the items H2c left (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-21. See "Capital complements (H2)" above.
 - **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes (`07 D290 §14`).
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
 - **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
-- **Boarding capture.** Automata hulls are to be captured by Boarding (`13 §3`, `01 §19.2`); the skill's key `persona.capture` still has no reader, so exotic hulls come only from derelicts.
+- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40`, on its branch).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
 - **Leaders feeding the hierarchy.** `07 D72` set coordination 0 and admiral level 3 "until M11's leaders"; the fixed values are still the only ones the caps read.

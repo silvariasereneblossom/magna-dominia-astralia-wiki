@@ -130,8 +130,10 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | HX1, HX2a, HX2b | The colony's hexes as a 3D board, its relief, its district and feature models | built 2026-12-09, 2026-12-16, 2026-12-17 |
 | AN1–AN5, SP1, SP2 | Turning bodies, living and odd stars; each system's night sky as a physical star field | built 2026-12-09 to 2026-12-16 |
 | CC1–CC4 | The live 3D character creator: body, hair, skin, marks, 22 garments, cybernetics, gear | built 2026-12-08 to 2026-12-15 |
+| CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
-| MB1, OR3, the build panel | The living main menu; the origin and life path screens; the build panel in groups | in progress on track U |
+| MB1 | The living main menu | built 2026-12-21 |
+| OR3, the build panel | The origin and life path screens; the build panel in groups | in progress on track U |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |

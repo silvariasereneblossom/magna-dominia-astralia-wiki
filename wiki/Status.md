@@ -29,7 +29,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | Institutions, ethics, civics | in progress | 12 institutions in place of traditions (`07 D282`, I1 to I3); ethics drift; 30 civics | The later institution phases, I4 and I5 | [Progression](Design-Progression) |
 | Genemodding | in progress | Gene pools (GM1), leader lifespans and ruler cloning (GM-L), the Genetics tab | The rest of the Biological path (GM2 on) (`07 D286`) | [Civilisations and species](Design-Civilisations-and-species) |
 | Peoples | in progress | Five placeholder core peoples, the species creator, the persona's own people (SP1a, SP1b, SP1d) | SP1c; the owner writes the peoples (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
-| Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments, cybernetics and gear (CC1 to CC4) | Clothes that clip into each other, being fixed; CC5 | [Factions and characters](Design-Factions-and-characters) |
+| Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil wars, intrigue (FC1 to FC4) | Nothing | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Treaties, wars, pacts, vassals, federations; a war's consequences shown before it is declared | Federation laws (M18d) and intel levels (M18e) | [Diplomacy and war](Design-Diplomacy-and-war) |
 | Events and the tutorial | in progress | Discovery, hyperspace, archaeology, intrigue and first-contact events (EV0 to EV4); a briefing and guided first goals (TU1) | Guided first steps (TU2) and the plain prose pass, both on tracks | [Events and crises](Design-Events-and-crises) |
@@ -38,7 +38,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | The Expanse and psionics | designed | Nothing merged | X1 to X5 (`07 D281`) | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | AI empires | in progress | AI empires under the player's rules; a strength arena and a probe suite (AS0, RB0); the sparring bot | The strength programme AS1 to AS5 and competence-first difficulty (`docs/25`); the plan's time is over its line (issue 3) | [AI and victory](Design-Ai-and-victory) |
 | Flight view | in progress | Hyperspace flown in 3D (HS1); real space inside a system with its acts (RS1 to RS3) | The later phases, O1 to O3 and RS4 (`docs/23 §4`) | [Flight view](Design-Flight-view) |
-| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide | The living main menu (MB1), the origin screens and the build panel's tidy-up | [Presentation and UI](Design-Presentation-and-ui) |
+| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1) | The origin screens and the build panel's tidy-up | [Presentation and UI](Design-Presentation-and-ui) |
 | Graphics | in progress | A `wgpu` renderer with HDR and bloom; 3D ships, battles, hyperspace and colonies; living stars | Planet detail (PD1), the backdrop (PD2), and the texture work TX0 to TX3 with new memory budgets | [Presentation and UI](Design-Presentation-and-ui) |
 | Sound | built | A 32-track soundtrack by mood, a music player, a main menu theme | The opening movie, later | [Presentation and UI](Design-Presentation-and-ui) |
 | Ground exploration in 3D | designed | Nothing built | GR0 to GR3 (`07 D294`), after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
@@ -53,10 +53,10 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers. Then the origins' later phases |
-| U | OR3, the origin and life path screens; MB1, the living main menu (approved, waiting on its gate); then the build panel |
+| U | OR3, the origin and life path screens; then the build panel |
 | AN | PD1, planet detail (approved with two fixes); then PD2, nebulae and the backdrop |
 | EV | TU2, guided first steps; the plain rewrite of technology and event text |
-| CC | CC4b, clothes that clip into each other; TX3, textures for people and clothes |
+| CC | TX3, textures for people and clothes |
 | RS | TX0, the texture system |
 | HS | TX1, ship textures and the shared style guide |
 | The ground-scope session | TX2, colony surface textures |

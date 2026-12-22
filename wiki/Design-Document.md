@@ -2900,12 +2900,12 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Not yet built or still open
 
-- **H2e-2** (the escort picker in the designer, the escort chip and breakdown in the fleet manager) and the items H2c left (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-21. See "Capital complements (H2)" above.
+- **Known gap: H2e-2** (the escort picker in the designer, the escort chip and breakdown in the fleet manager), planned and parked on 2026-12-17, and the items H2c left (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-21. See "Capital complements (H2)" above.
 - **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes (`07 D290 §14`).
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
 - **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
-- **Boarding capture.** Automata hulls are to be captured by Boarding (`13 §3`, `01 §19.2`); the skill's key `persona.capture` still has no reader, so exotic hulls come only from derelicts.
+- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40`, on its branch).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
 - **Leaders feeding the hierarchy.** `07 D72` set coordination 0 and admiral level 3 "until M11's leaders"; the fixed values are still the only ones the caps read.
@@ -3180,7 +3180,7 @@ A battle is won by the side whose ships remain when it ends. War score gives +2 
 | Officers on the personal fleet: +2% fleet damage per officer skill | built | `07 D140` |
 | Helm: evasion +0.5, +1 and +3%, speed +1, +2 and +6% as each rank comes | built, in both engines | `persona.json`, `persona::helm_factors` |
 | Four weapon talents | built (CW5c) | `docs/24 §5.5` |
-| Boarding: capture of disabled hulls | a row with no reader | `persona.json` (`persona.capture`) |
+| Boarding: capture of disabled hulls | **known gap:** the skill does nothing in battle; planned with the specialist ships (`docs/40`, track C) | `persona.json` (`persona.capture`) |
 
 ### Battle reports and playback
 
@@ -3247,7 +3247,7 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
 - **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
-- **Captures.** `07 D66` left ship captures to M12's Boarding, whose row has no reader.
+- **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40`, on its branch).
 - **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 
 ## Discrepancies noted
@@ -3812,10 +3812,7 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 - **Bombardment's opinion penalty** (`01 §10.5`'s first design) has no code.
 - **Surface exploration** (sites, ruins and encounters on hexes) was left out of the MVP with hooks (`07 D92`; `07` D7). `07 D294` (2026-11-28) makes third-person free roam on the surface a later goal of the 3D ground work; see [ground-exploration.md](Design-Ground-exploration).
 - **AI invasion tuning.** M10's invasion numbers were left to the economy balance pass (`07 D116`).
-
-## Discrepancies noted
-
-- **How the front advances.** `15 §3`'s design flips one hex for each won day; the built rule ties the number of held hexes to the share of the defence pool taken (`05 GC1`, `ground::day`). No record says the owner was asked about the change.
+- **Known gap: how the front advances.** `15 §3`'s design flips one hex for each won day. The built rule ties the number of held hexes to the share of the defence pool taken (`05 GC1`, `ground::day`), and no record says the owner was asked. Track C has been asked about it (2026-12-21).
 
 ## Sources
 
@@ -4720,7 +4717,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 
 - **Fanatic parties** are left to 1.x.
 - **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
-- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). Track C scopes them (`docs/DESIGN.md`, 2026-12-21 18:12).
+- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40`, on its branch; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.
@@ -5885,7 +5882,7 @@ The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on
 
 ### Idle cost
 
-A paused, idle game steps nothing and draws no frame (the test `app::frames`). Its CPU line, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
+A paused, idle game steps nothing and draws no frame (the test `app::frames`). The main menu is the owner's one exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). Its CPU line, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 
@@ -6588,7 +6585,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
 - **Flight and hyperspace:** HS4 and HS5, RS4 and ambient freighters.
 - **Stars and planets:** planet rings and cloud bands, motion while the game is paused, the opening, and Sol's real star catalogue (SP3, held). Planet detail (PD1) is in work.
-- **Approved on 2026-12-21, not on `main`:** the living main menu (MB1), textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
+- **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **Web GPU rows** are not measured (`08 §1`).
@@ -6933,8 +6930,10 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | HX1, HX2a, HX2b | The colony's hexes as a 3D board, its relief, its district and feature models | built 2026-12-09, 2026-12-16, 2026-12-17 |
 | AN1–AN5, SP1, SP2 | Turning bodies, living and odd stars; each system's night sky as a physical star field | built 2026-12-09 to 2026-12-16 |
 | CC1–CC4 | The live 3D character creator: body, hair, skin, marks, 22 garments, cybernetics, gear | built 2026-12-08 to 2026-12-15 |
+| CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
-| MB1, OR3, the build panel | The living main menu; the origin and life path screens; the build panel in groups | in progress on track U |
+| MB1 | The living main menu | built 2026-12-21 |
+| OR3, the build panel | The origin and life path screens; the build panel in groups | in progress on track U |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |

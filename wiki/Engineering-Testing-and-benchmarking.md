@@ -126,13 +126,13 @@ The test hosts' disks sit in overcommitted storage pools (the spec session's rul
 
 ## GitHub Actions
 
-**None of these checks a merge today** (the repository's settings and logs, 2026-12-21). `ci.yml` is switched off and last ran on 2026-11-17. The repository has no Cloudflare secrets, so nothing is deployed by it. `nightly.yml` runs each night and shows green, but its build fails for want of the ALSA library; the pipe into `tee` hides the failure, so it gives no balance results. `release.yml` works, for Linux only. The table says what each file does when it runs.
+**None of these checks a merge today** (the repository's settings and logs, 2026-12-21). `ci.yml` is switched off and last ran on 2026-11-17. The repository has no Cloudflare secrets, so nothing is deployed by it. `nightly.yml` was switched off on 2026-12-21 at the owner's word, and balance runs on the test host. From mid-November it had shown green while its build failed without the ALSA library, because the pipe into `tee` hid the failure. Both faults are fixed in the file, but it has not been run since. `release.yml` works, for Linux only. The table says what each file does when it runs.
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
 | `ci.yml`, native job (off) | push to `main` and pull requests, except changes only to `docs/**` and `*.md`; manual | format, clippy, the lint fixture, `datacheck`, nextest, `det`, release build, bench (table in the job summary), binary size ≤ 15 MB, `cargo deny` on Linux. Linux only on push and pull request; Linux, Windows and macOS when started by hand |
 | `ci.yml`, wasm job (off) | same | `trunk build --release`, size ≤ 8 MB raw and ≤ 2.5 MB brotli (the wasm is well past both now), the determinism test in headless Chromium, then a Cloudflare Pages deploy on pushes to `main` |
-| `nightly.yml` | 03:17 UTC daily; manual | `tools balance --years 200` on 3 seeds, CSVs uploaded (none produced, above) |
+| `nightly.yml` (off) | 03:17 UTC daily; manual | `tools balance --years 200` on 3 seeds, with the table in the job summary and the CSVs uploaded |
 | `release.yml` | tags `v*` | a Linux release build staged with licence files and attached to a GitHub Release; it passed for 0.2.0 and 0.3.0 to 0.3.2. The Windows installer and the web zip are built with `scripts/package.ps1` |
 | `sync-wiki.yml` | pushes to `main` touching `docs/wiki/**` | mirrors this wiki to the GitHub Wiki, and a scrubbed copy to a public repository |
 

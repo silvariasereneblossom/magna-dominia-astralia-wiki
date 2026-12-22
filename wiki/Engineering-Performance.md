@@ -36,7 +36,7 @@ The reference machine is the test host: a virtual machine with 8 logical cores o
 | Huge year 275 with the endgame crisis and D290's navies (seed 1 census) | 15 s guard | 4.65 s a year over years 250–275, worst tick 13.35 ms (2026-11-28, `501db67`); about 4.7 s a year (2026-11-28, `07 D300`); after D290b's fuel burns, 5.57 s a year over years 250–275 and a 19.09 ms worst tick (2026-11-29) | `07 D290`, `D300` |
 | Huge AI-only stress run (≈ 3,000 colonies) | tracked, not a gate | 6.09 s a year, 23.4 ms worst tick (2026-11-18) | `07 D239` |
 | War storm on Huge year 300 | 15 s a year; worst day 75 ms since 2026-12-17 (the owner; 12 ms before) | 14.25 s a year, worst day 60.7 ms (combat 33.9, dispatch 12.2), median day 37.6 ms, on 12,103 ships in 948 fleets (the test host, 2026-12-17); 13.69 s with H2d. On the second test host: 7.29 s and 36.90 ms (2026-12-08). Earlier: 12.34 s at about 10% of systems contested; about 15.3 s and 75–80 ms at 30% (2026-11-21) | GitHub issue 2; `07 D262`; `DESIGN.md` change log |
-| Idle, paused, 60 seconds | under 50 ms of CPU | **Over:** 141 to 1,375 ms on screen on 2026-12-08, before the idle fixes merged that evening (`d6db66f4`); no later reading was found. No frame is drawn | `DESIGN.md` change log |
+| Idle, paused, 60 seconds | under 50 ms of CPU | **Over:** 141 to 1,375 ms on screen on 2026-12-08, before the idle fixes merged that evening (`d6db66f4`); no later reading was found. No frame is drawn. The living main menu (MB1, 2026-12-21), before a game, is a separate row of `08 §1` with no line set | `DESIGN.md` change log |
 | Speed 3 at Medium year 150 | ≤ 3% of a core | **Over:** 7.6 to 13.4% on `main` (2026-12-08, before the same fixes) | `DESIGN.md` change log |
 
 Read plainly:

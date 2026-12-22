@@ -227,7 +227,7 @@ A battle is won by the side whose ships remain when it ends. War score gives +2 
 | Officers on the personal fleet: +2% fleet damage per officer skill | built | `07 D140` |
 | Helm: evasion +0.5, +1 and +3%, speed +1, +2 and +6% as each rank comes | built, in both engines | `persona.json`, `persona::helm_factors` |
 | Four weapon talents | built (CW5c) | `docs/24 §5.5` |
-| Boarding: capture of disabled hulls | a row with no reader | `persona.json` (`persona.capture`) |
+| Boarding: capture of disabled hulls | **known gap:** the skill does nothing in battle; planned with the specialist ships (`docs/40`, track C) | `persona.json` (`persona.capture`) |
 
 ### Battle reports and playback
 
@@ -294,7 +294,7 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
 - **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
-- **Captures.** `07 D66` left ship captures to M12's Boarding, whose row has no reader.
+- **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40`, on its branch).
 - **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 
 ## Discrepancies noted

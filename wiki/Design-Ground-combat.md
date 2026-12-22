@@ -165,10 +165,7 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 - **Bombardment's opinion penalty** (`01 §10.5`'s first design) has no code.
 - **Surface exploration** (sites, ruins and encounters on hexes) was left out of the MVP with hooks (`07 D92`; `07` D7). `07 D294` (2026-11-28) makes third-person free roam on the surface a later goal of the 3D ground work; see [ground-exploration.md](Design-Ground-exploration).
 - **AI invasion tuning.** M10's invasion numbers were left to the economy balance pass (`07 D116`).
-
-## Discrepancies noted
-
-- **How the front advances.** `15 §3`'s design flips one hex for each won day; the built rule ties the number of held hexes to the share of the defence pool taken (`05 GC1`, `ground::day`). No record says the owner was asked about the change.
+- **Known gap: how the front advances.** `15 §3`'s design flips one hex for each won day. The built rule ties the number of held hexes to the share of the defence pool taken (`05 GC1`, `ground::day`), and no record says the owner was asked. Track C has been asked about it (2026-12-21).
 
 ## Sources
 

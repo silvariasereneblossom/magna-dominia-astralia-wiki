@@ -329,7 +329,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
 - **Flight and hyperspace:** HS4 and HS5, RS4 and ambient freighters.
 - **Stars and planets:** planet rings and cloud bands, motion while the game is paused, the opening, and Sol's real star catalogue (SP3, held). Planet detail (PD1) is in work.
-- **Approved on 2026-12-21, not on `main`:** the living main menu (MB1), textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
+- **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **Web GPU rows** are not measured (`08 §1`).
