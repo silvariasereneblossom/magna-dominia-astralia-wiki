@@ -56,21 +56,21 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | U | The player's order to build a beacon road, which no screen has today; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | Hyperspace's look: the medium, the openings, storms and streams (`docs/42`, on a branch). PD2, the sky and the shores, waits for its gate; then the glow of the galaxy's core |
 | EV | The plain rewrite of technology and event text, approved and waiting for its gate; event rows that open in the Log, and a Log kept in saves; then the persona kits' guided steps |
-| CC | TX3, people: hair, faces and skin, round five as test pictures against photographs; the better light goes into the game first; blinking and expressions are being planned |
-| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. Grey shapes of the civil ships |
+| CC | TX3, people: the creator's better light waits for its gate; the new heads are approved and the rest are being built, with an eye colour setting; then face presets and finer face options (the owner, 2026-12-22); blinking and expressions are being planned |
+| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The civil ships and the Void Leviathan, approved in grey and going to paint |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
-| SP | The names of the five core peoples, waiting for their gate; grey shapes of the great works built round a star (`docs/41`, on a branch) |
+| SP | The names of the five core peoples, waiting for their gate; the five great works round a star, approved in grey and going to paint (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values; the small faults of `known-faults.md` |
 | HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`), both plans on branches: the first hyperspace pictures from the game's renderer are with the owner; the turning starbase is next in the game, then warships in the system view, now that unseen fleets are hidden there. TX1's painted cruiser, destroyer and frigate add at most about 0.1 ms to a battle frame |
-| The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; how settlements grow by size and age, second round; grey shapes of stations, habitats and belts |
+| The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; settlements in five sizes and three ages, approved and being built; the habitat, small station and belt rocks, approved in grey and going to paint |
 
 ## Waiting on the owner
 
 **Coming to her for a look**
-- TX3's heads in the game, with the new skin colours beside the old.
+- Three saved faces, old beside new.
 - The glow of the galaxy's core, before and after, on the early map.
 - The sixteen persona traits drafted in `docs/34 §10`.
-- Hyperspace, from the game's own camera; grey shapes for the 3D world; the ages of a settlement, second round.
+- Hyperspace at its own larger scale, with a clip of a fleet in flight; painted samples for the 3D world; a mock-up of the face presets and options; settlements from the game's own camera.
 - Each upload of the texture pack needs her yes.
 
 **Release**
