@@ -1,6 +1,6 @@
 # Starts and exploration
 
-**Status:** built, as of 2026-12-21. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01); Lore and Sandbox galaxies with five placeholder core peoples (SP1a, `07 D285`, merged 2026-12-04) and the species creator (SP1b, 2026-12-05); archaeology's eight digs and the codex (PR6a and PR6b, 2026-12-07 and 2026-12-09). Eight empire origins and the persona's life path are in the simulation (OR1, OR4 and OR5, merged 2026-12-21), with no screen to pick them yet.
+**Status:** built, as of 2026-12-21. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01); Lore and Sandbox galaxies with five core peoples (SP1a, `07 D285`, merged 2026-12-04; named 2026-12-21) and the species creator (SP1b, 2026-12-05); archaeology's eight digs and the codex (PR6a and PR6b, 2026-12-07 and 2026-12-09). Eight empire origins and the persona's life path are in the simulation (OR1, OR4 and OR5, merged 2026-12-21); New Game and the character creator have had their screens since OR3 (merged 2026-12-22).
 
 Every empire begins as a fledgling near-space civilisation with no faster-than-light travel: a homeworld, three small off-world colonies and four resource stations in one home system. The home system is the first map, and interstellar flight is earned by exploiting it and researching Hyperspace Drive, which leads to the First Jump. The player can instead start in a realistic Sol system. After the First Jump, science ships explore outward: systems move from unknown to sensed to surveyed, surveys roll anomalies, and sensors set what each empire can see.
 
@@ -213,7 +213,7 @@ No tech widens these ranges. The techs with a sensor bonus lengthen how far ever
 ## Not yet built or still open
 
 - AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
-- The five core peoples' names and texts are placeholders until the owner writes them (`07 D285`).
+- The five core peoples have the owner's names since 2026-12-21; their histories wait for her, and the world names chosen with them wait for a field (`07 D285`, `docs/21 §11`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.

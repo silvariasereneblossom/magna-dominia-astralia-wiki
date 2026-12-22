@@ -504,7 +504,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 
 # Starts and exploration
 
-**Status:** built, as of 2026-12-21. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01); Lore and Sandbox galaxies with five placeholder core peoples (SP1a, `07 D285`, merged 2026-12-04) and the species creator (SP1b, 2026-12-05); archaeology's eight digs and the codex (PR6a and PR6b, 2026-12-07 and 2026-12-09). Eight empire origins and the persona's life path are in the simulation (OR1, OR4 and OR5, merged 2026-12-21), with no screen to pick them yet.
+**Status:** built, as of 2026-12-21. The standard origin and exploration in M3–M8c, the Sol start in M9, first contact, archaeology and the precursor chain in M11, shared sensor cover for allies in M18a; Sol's fixed place in a Milky Way galaxy (`07 D305`, merged 2026-11-30); persona origins (M15d) and the new-game Origin picker (merged 2026-12-01); Lore and Sandbox galaxies with five core peoples (SP1a, `07 D285`, merged 2026-12-04; named 2026-12-21) and the species creator (SP1b, 2026-12-05); archaeology's eight digs and the codex (PR6a and PR6b, 2026-12-07 and 2026-12-09). Eight empire origins and the persona's life path are in the simulation (OR1, OR4 and OR5, merged 2026-12-21); New Game and the character creator have had their screens since OR3 (merged 2026-12-22).
 
 Every empire begins as a fledgling near-space civilisation with no faster-than-light travel: a homeworld, three small off-world colonies and four resource stations in one home system. The home system is the first map, and interstellar flight is earned by exploiting it and researching Hyperspace Drive, which leads to the First Jump. The player can instead start in a realistic Sol system. After the First Jump, science ships explore outward: systems move from unknown to sensed to surveyed, surveys roll anomalies, and sensors set what each empire can see.
 
@@ -717,7 +717,7 @@ No tech widens these ranges. The techs with a sensor bonus lengthen how far ever
 ## Not yet built or still open
 
 - AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
-- The five core peoples' names and texts are placeholders until the owner writes them (`07 D285`).
+- The five core peoples have the owner's names since 2026-12-21; their histories wait for her, and the world names chosen with them wait for a field (`07 D285`, `docs/21 §11`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.
@@ -4180,9 +4180,9 @@ None open on 2026-12-21.
 
 # Civilisations and species
 
-**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six placeholder core peoples counting Humanity (SP1a, 2026-12-04, save 70), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
+**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six core peoples counting Humanity (SP1a, 2026-12-04, save 70; the other five named by the owner on 2026-12-21), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
 
-This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples' names, worlds and histories are placeholders for the owner to write.
+This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples have their names; their histories, governments and bodies are the owner's to write.
 
 ## How it works
 
@@ -4190,7 +4190,7 @@ This system is what a civilisation is made of: the species its pops belong to, t
 
 A species is data (`01 §3`, `species.json`): a name list, a portrait, a ship set, a home world type and up to four traits from a trait list with point costs, on a budget of 2. Traits are modifiers on the cohorts of that species, so they reach the economy through the modifier pathway ([Progression](Design-Progression)).
 
-Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a. The five core names are placeholders.
+Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a. The owner named the five on 2026-12-21 (`docs/21 §11`), and each has four empire names, 20 first names and 16 family names. New Game shows a line or two on who a core people are.
 
 | Species | Kind | Home world | Its own traits |
 |---|---|---|---|
@@ -4198,11 +4198,11 @@ Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a.
 | Orrin | generic | generated | Nimble, Keen-Eyed |
 | Sesk | generic | generated | Hardy, Stalwart |
 | Lumen | generic | generated | Keen-Eyed |
-| Placeholder A | core | ocean | Intelligent |
-| Placeholder B | core | desert | Industrious |
-| Placeholder C | core | tundra | Hardy, Stalwart |
-| Placeholder D | core | tropical | Prolific, Nimble |
-| Placeholder E | core | alpine | Long-lived |
+| Nimlow (`core_a`) | core | ocean | Intelligent |
+| Kettock (`core_b`) | core | desert | Industrious |
+| Brammond (`core_c`) | core | tundra | Hardy, Stalwart |
+| Farrivane (`core_d`) | core | tropical | Prolific, Nimble |
+| Athmere (`core_e`) | core | alpine | Long-lived |
 | Humanity | core | continental; Sol in a Lore galaxy | Charismatic |
 
 Of the 23 traits, twelve can be picked for a people. Ten more come only from genes (below), and one belongs to a crisis.
@@ -4278,7 +4278,7 @@ Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which
 
 ### The peoples (SP1)
 
-The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. Every name is a placeholder for the owner.
+The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. The five core peoples' names are the owner's, final since 2026-12-21; the worlds chosen with them are not used yet (`docs/21 §11`).
 
 | Kind of people | Written by | Origin in the lore | Where it appears |
 |---|---|---|---|
@@ -4398,7 +4398,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 ## Not yet built or still open
 
-- **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
 - **Origins:** the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.

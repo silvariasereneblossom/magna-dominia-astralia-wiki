@@ -1,8 +1,8 @@
 # Civilisations and species
 
-**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six placeholder core peoples counting Humanity (SP1a, 2026-12-04, save 70), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
+**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six core peoples counting Humanity (SP1a, 2026-12-04, save 70; the other five named by the owner on 2026-12-21), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
 
-This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples' names, worlds and histories are placeholders for the owner to write.
+This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples have their names; their histories, governments and bodies are the owner's to write.
 
 ## How it works
 
@@ -10,7 +10,7 @@ This system is what a civilisation is made of: the species its pops belong to, t
 
 A species is data (`01 §3`, `species.json`): a name list, a portrait, a ship set, a home world type and up to four traits from a trait list with point costs, on a budget of 2. Traits are modifiers on the cohorts of that species, so they reach the economy through the modifier pathway ([Progression](Design-Progression)).
 
-Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a. The five core names are placeholders.
+Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a. The owner named the five on 2026-12-21 (`docs/21 §11`), and each has four empire names, 20 first names and 16 family names. New Game shows a line or two on who a core people are.
 
 | Species | Kind | Home world | Its own traits |
 |---|---|---|---|
@@ -18,11 +18,11 @@ Ten rows: four generic ones from M14 (`07 D99`), and six core peoples from SP1a.
 | Orrin | generic | generated | Nimble, Keen-Eyed |
 | Sesk | generic | generated | Hardy, Stalwart |
 | Lumen | generic | generated | Keen-Eyed |
-| Placeholder A | core | ocean | Intelligent |
-| Placeholder B | core | desert | Industrious |
-| Placeholder C | core | tundra | Hardy, Stalwart |
-| Placeholder D | core | tropical | Prolific, Nimble |
-| Placeholder E | core | alpine | Long-lived |
+| Nimlow (`core_a`) | core | ocean | Intelligent |
+| Kettock (`core_b`) | core | desert | Industrious |
+| Brammond (`core_c`) | core | tundra | Hardy, Stalwart |
+| Farrivane (`core_d`) | core | tropical | Prolific, Nimble |
+| Athmere (`core_e`) | core | alpine | Long-lived |
 | Humanity | core | continental; Sol in a Lore galaxy | Charismatic |
 
 Of the 23 traits, twelve can be picked for a people. Ten more come only from genes (below), and one belongs to a crisis.
@@ -98,7 +98,7 @@ Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which
 
 ### The peoples (SP1)
 
-The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. Every name is a placeholder for the owner.
+The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. The five core peoples' names are the owner's, final since 2026-12-21; the worlds chosen with them are not used yet (`docs/21 §11`).
 
 | Kind of people | Written by | Origin in the lore | Where it appears |
 |---|---|---|---|
@@ -218,7 +218,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 ## Not yet built or still open
 
-- **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
 - **Origins:** the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.

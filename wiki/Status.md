@@ -28,7 +28,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | Technology | in progress | 415 techs in eight tiers, insight, diffusion and Kardashev gates (`07 D278`); one research pool over six slots (RR1) and implementation (RR2) | RR3, how techs spread between empires (`07 D314`) | [Progression](Design-Progression) |
 | Institutions, ethics, civics | in progress | 12 institutions in place of traditions (`07 D282`, I1 to I3); ethics drift; 30 civics | The later institution phases, I4 and I5 | [Progression](Design-Progression) |
 | Genemodding | in progress | Gene pools (GM1), leader lifespans and ruler cloning (GM-L), the Genetics tab | The rest of the Biological path (GM2 on) (`07 D286`) | [Civilisations and species](Design-Civilisations-and-species) |
-| Peoples | in progress | Five core peoples under placeholder names, the species creator, the persona's own people (SP1a, SP1b, SP1d) | Their new names, on a track; SP1c; the owner writes the peoples (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
+| Peoples | in progress | Five core peoples, named by the owner on 2026-12-21 (Nimlow, Kettock, Brammond, Farrivane, Athmere), the species creator, the persona's own people (SP1a, SP1b, SP1d) | SP1c; the owner writes the peoples' histories; their world names wait for a field (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
 | Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b); survey charts for the Settler, fuel, repairs and readiness at foreign ports, an Assign key for hired officers (save 97) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil wars, intrigue (FC1 to FC4) | Nothing | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Treaties, wars, pacts, vassals, federations; a war's consequences shown before it is declared | Federation laws (M18d) and intel levels (M18e) | [Diplomacy and war](Design-Diplomacy-and-war) |
@@ -59,7 +59,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | CC | TX3, people: the new heads and the creator's better light are approved and wait for one gate together; then face presets and finer face options (the owner, 2026-12-22), with an eye colour setting; blinking and expressions are being planned |
 | RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
-| SP | The names of the five core peoples, waiting for their gate; the five great works round a star, approved in grey and going to paint (`docs/41`, on a branch) |
+| SP | The names of the five core peoples are merged (2026-12-22). Next: the five great works round a star, painted, with a sample of the Swarm and the Ringworld lit by their own star (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values. The first set of small faults is merged (2026-12-22): closed borders for exploring ships, sensor technologies for every fleet |
 | HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`). The new flight view and the 3D warships in the system view are merged. Next: hyperspace's slower pace, waiting for its gate; the turning starbase; storms and streams |
 | The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; settlements in five sizes and three ages, approved and being built; the habitat and three belt rocks are painted and approved; the small station and the other rocks follow |
@@ -76,7 +76,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 - The storefront's mechanics (`07 D9`) and code signing (`07 D270`).
 
 **Names and lore, which she writes**
-- The five core peoples (`07 D285`), whose names she chose on 2026-12-21, the eight empire origins and the life path's text (`docs/34`, marked placeholders), the precursor powers (`07 D280 §12`), the Expanse (`07 D281 §15`) and the ship lineages.
+- The five core peoples' histories, governments and bodies (`07 D285`; their names are final since 2026-12-21, `docs/21 §11`), the eight empire origins and the life path's text (`docs/34`, marked placeholders), the precursor powers (`07 D280 §12`), the Expanse (`07 D281 §15`) and the ship lineages.
 
 **Reviews of calls already made**
 - The `07` call sets D34 to D36, D38, D40, D42 and D46, and the spec session's autonomous calls (`DESIGN.md`).
