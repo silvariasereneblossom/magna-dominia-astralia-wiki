@@ -10,6 +10,7 @@ This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`d
 | `vision.md` | The vision, the governing constraint, the pillars and the owner's later directions |
 | `game-design.md` | The whole game design in one page, with the systems diagram |
 | `status.md` | Where the project stands: each system's state, the tracks, what waits on the owner |
+| `known-faults.md` | What is known to be wrong and not fixed: faults, design rules the game does not follow, performance targets missed. Internal only |
 | `overview.md` | The project in one page: the crates, where the truth for each thing lives |
 | `design/` | The design document: `index.md` plus one page per system, each with the same sections (status, how it works, key decisions, not yet built, discrepancies, sources) |
 | `decisions/index.md` | Every decision of `docs/07-open-decisions.md` by id and by wiki page. Generated |
@@ -62,6 +63,7 @@ Records have no check line: research notes, judges, session logs, past entries o
 | Code or content changes a rule or a number | The numbered document with the rule, the page under `design/`, `docs/06` for a schema, `docs/08` for a budget, and `CHANGELOG.md` |
 | The tech tree or the great works change | Rerun `python .github/scripts/wiki_charts.py` |
 | A document is added under `docs/` | A row in `docs.md`; rerun `jeverifier wiki map` for `map.md` |
+| A fault is found, or fixed | A row in `known-faults.md`: added with its file and line, or removed in the same branch as the fix |
 | A page is added | A link from `home.md`, and from `design/index.md` if it is a system page |
 
 ## Diagrams and images

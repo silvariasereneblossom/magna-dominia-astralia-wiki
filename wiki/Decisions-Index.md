@@ -62,7 +62,7 @@ D1 to D19 carry no date in their headings: the owner accepted the recommended op
 | D43 | Hyperspace replaces hyperlanes | 2026-11-12 | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Roadmap and status](Design-Roadmap-and-status), [Trade and logistics](Design-Trade-and-logistics), [Status at a glance](Status), [Vision and pillars](Vision) |
 | D44 | One game: your fleet and your empire | 2026-11-12 | [Factions and characters](Design-Factions-and-characters), [Ships and fleets](Design-Ships-and-fleets), [The game design in one page](Game-design), [Vision and pillars](Vision) |
 | D45 | Deep space: danger and reward rising with depth | 2026-11-12 | [Civilisations and species](Design-Civilisations-and-species), [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Ships and fleets](Design-Ships-and-fleets), [Vision and pillars](Vision) |
-| D46 | Calls made in M8c beyond the spec | 2026-11-13 | [Combat](Design-Combat), [Economy and resources](Design-Economy-and-resources), [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Ships and fleets](Design-Ships-and-fleets), [Starts and exploration](Design-Starts-and-exploration), [Trade and logistics](Design-Trade-and-logistics), [Status at a glance](Status) |
+| D46 | Calls made in M8c beyond the spec | 2026-11-13 | [Combat](Design-Combat), [Economy and resources](Design-Economy-and-resources), [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Ships and fleets](Design-Ships-and-fleets), [Starts and exploration](Design-Starts-and-exploration), [Trade and logistics](Design-Trade-and-logistics), Known faults, [Status at a glance](Status) |
 | D47 | The character: Starsector and Mount & Blade | 2026-11-13 | [Factions and characters](Design-Factions-and-characters), [Vision and pillars](Vision) |
 | D48 | The tactical combat engine | 2026-11-13 | [Combat](Design-Combat), [Roadmap and status](Design-Roadmap-and-status), [Vision and pillars](Vision) |
 | D49 | Moddability, simplicity and performance from architecture | 2026-11-13 | [Architecture and performance](Design-Architecture-and-performance), [Modding and data](Design-Modding-and-data), [Roadmap and status](Design-Roadmap-and-status), Tracks and hosts, [Vision and pillars](Vision) |
@@ -81,7 +81,7 @@ D1 to D19 carry no date in their headings: the owner accepted the recommended op
 | D57 | Calls made in E1 beyond `docs/14` | 2026-11-14 | [Architecture and performance](Design-Architecture-and-performance), [Combat](Design-Combat), [Economy and resources](Design-Economy-and-resources), [Megastructures](Design-Megastructures), [Ships and fleets](Design-Ships-and-fleets), [Time and modes](Design-Time-and-modes), [Trade and logistics](Design-Trade-and-logistics), [Performance: goals, decisions and caveats](Engineering-Performance) |
 | D58 | E1's stall box: the metric, the slots and the time-boxed balance | 2026-11-14 | [Economy and resources](Design-Economy-and-resources) |
 | D65 | C1's engine: the tactical core and its numbers | 2026-11-13 | [Combat](Design-Combat), [Ships and fleets](Design-Ships-and-fleets) |
-| D66 | C1's hand-over between the strategic sim and the battle | 2026-11-13 | [Combat](Design-Combat), [Ships and fleets](Design-Ships-and-fleets), [Time and modes](Design-Time-and-modes) |
+| D66 | C1's hand-over between the strategic sim and the battle | 2026-11-13 | [Combat](Design-Combat), [Ships and fleets](Design-Ships-and-fleets), [Time and modes](Design-Time-and-modes), Known faults |
 | D67 | C2's large actions and the drop-in | 2026-11-13 | [Combat](Design-Combat), [Ships and fleets](Design-Ships-and-fleets) |
 | D68 | C2's calibration of the resolver | 2026-11-13 | [Combat](Design-Combat) |
 | D69 | H1's fitting layout, shared with M12a | 2026-11-13 | [Combat](Design-Combat), [Ships and fleets](Design-Ships-and-fleets) |
@@ -102,7 +102,7 @@ D1 to D19 carry no date in their headings: the owner accepted the recommended op
 | D86 | M11's numbers and the acceptance as built | 2026-11-14 | [AI empires and victory](Design-Ai-and-victory), [Architecture and performance](Design-Architecture-and-performance), [Civilisations and species](Design-Civilisations-and-species), [Events and crises](Design-Events-and-crises), [Factions and characters](Design-Factions-and-characters), [Pops and society](Design-Pops-and-society), [Roadmap and status](Design-Roadmap-and-status), [Starts and exploration](Design-Starts-and-exploration), [Testing and benchmarking](Engineering-Testing-and-benchmarking), Tracks and hosts |
 | D87 | G4's motion | 2026-11-14 | [Presentation and UI](Design-Presentation-and-ui) |
 | D88 | G4's audio | 2026-11-14 | [Presentation and UI](Design-Presentation-and-ui) |
-| D89 | GC1's ground combat: scale, representation and modes | 2026-11-14 | [Ground combat](Design-Ground-combat), [Ground exploration in 3D](Design-Ground-exploration), [Time and modes](Design-Time-and-modes) |
+| D89 | GC1's ground combat: scale, representation and modes | 2026-11-14 | [Ground combat](Design-Ground-combat), [Ground exploration in 3D](Design-Ground-exploration), [Time and modes](Design-Time-and-modes), Known faults |
 | D90 | GC1's units, defences and orbital support | 2026-11-14 | [Ground combat](Design-Ground-combat) |
 | D91 | GC1's persona, companions, occupation and AI | 2026-11-14 | [Ground combat](Design-Ground-combat) |
 | D92 | GC1's RTS and TB, surface exploration and budget | 2026-11-14 | [Colonies and surfaces](Design-Colonies-and-surfaces), [Ground combat](Design-Ground-combat), [Ground exploration in 3D](Design-Ground-exploration) |
@@ -134,7 +134,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D111 | M10's model: opinion, treaties and acceptance | 2026-11-14 | [Diplomacy and war](Design-Diplomacy-and-war) |
 | D112 | M10's wars, score, exhaustion and peace | 2026-11-14 | [Combat](Design-Combat), [Diplomacy and war](Design-Diplomacy-and-war), [Ground combat](Design-Ground-combat) |
 | D113 | M10's starbase capture | 2026-11-14 | [Combat](Design-Combat), [Diplomacy and war](Design-Diplomacy-and-war), [Ground combat](Design-Ground-combat), [Megastructures](Design-Megastructures), [Starbases](Design-Starbases) |
-| D114 | M10's allied Gateways | 2026-11-14 | [Diplomacy and war](Design-Diplomacy-and-war), [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
+| D114 | M10's allied Gateways | 2026-11-14 | [Diplomacy and war](Design-Diplomacy-and-war), [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), Known faults |
 | D115 | M10's Lance war | 2026-11-14 | [Diplomacy and war](Design-Diplomacy-and-war), [Megastructures](Design-Megastructures) |
 | D116 | M10's AI: diplomacy, war orders and the navy | 2026-11-14 | [AI empires and victory](Design-Ai-and-victory), [Diplomacy and war](Design-Diplomacy-and-war), [Ground combat](Design-Ground-combat), [Ships and fleets](Design-Ships-and-fleets), [Trade and logistics](Design-Trade-and-logistics) |
 | D120 | F1's flight view: what it is and shows | 2026-11-14 | [Flight view](Design-Flight-view) |
@@ -356,6 +356,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Testing and benchmarking](Engineering-Testing-and-benchmarking)**: D32, D51, D86, D107, D147, D170, D261, D262, D263, D282, D291, D302, D303, D305, D307, D308, D312
 - **Tracks and hosts**: D32, D49, D86, D169, D260
 - **[The game design in one page](Game-design)**: D20, D31, D39, D44, D277, D278, D280, D322
+- **Known faults**: D46, D66, D89, D114
 - **[Project overview](Overview)**: D32, D233
 - **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D43, D46, D270, D277, D278, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D294, D298, D305, D313, D314, D317, D319, D320, D322, D323
 - **[Vision and pillars](Vision)**: D1, D3, D31, D39, D43, D44, D45, D47, D48, D49, D73, D233, D240, D277, D278, D280, D281, D284, D294, D295, D296, D302, D303, D304, D322
