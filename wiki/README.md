@@ -80,7 +80,7 @@ There are three copies of the wiki, and only the first is edited.
 | Copy | Where | Who can read it | What it leaves out |
 |---|---|---|---|
 | The source | `docs/wiki/` in this repository | Collaborators on the private repository | Nothing |
-| The internal mirror | This repository's GitHub Wiki | Collaborators on the private repository | Pages that start with `<!-- INTERNAL ONLY -->`: the session logs and the context map |
+| The internal mirror | This repository's GitHub Wiki | Collaborators on the private repository | Everything under `sessions/`, marked or not, and pages that start with `<!-- INTERNAL ONLY -->`: the context map |
 | The external mirror | The public repository `magna-dominia-astralia-wiki`, `wiki/` folder and Wiki tab | Anyone | The internal-only pages; every page under a `skip` prefix in `.github/wiki-public.json` (the tracks and hosts page); links into this private repository, which become plain labels; the test hosts' names and paths, which are replaced; and the build refuses to publish if a text on the deny list survives |
 
 `.github/workflows/sync-wiki.yml` builds both mirrors on every push to `main` that touches `docs/wiki/`. `.github/scripts/wiki_sync.py` flattens the folders into page names (`design/combat.md` becomes `Design-Combat`), rewrites links, copies the embedded images to `img/`, and generates `Design-Document` (all design pages as one document) and the sidebar. The public copy is pushed to the public repository, whose own Action mirrors its `wiki/` folder to its Wiki tab.

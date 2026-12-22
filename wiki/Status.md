@@ -28,7 +28,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | Technology | in progress | 415 techs in eight tiers, insight, diffusion and Kardashev gates (`07 D278`); one research pool over six slots (RR1) and implementation (RR2) | RR3, how techs spread between empires (`07 D314`) | [Progression](Design-Progression) |
 | Institutions, ethics, civics | in progress | 12 institutions in place of traditions (`07 D282`, I1 to I3); ethics drift; 30 civics | The later institution phases, I4 and I5 | [Progression](Design-Progression) |
 | Genemodding | in progress | Gene pools (GM1), leader lifespans and ruler cloning (GM-L), the Genetics tab | The rest of the Biological path (GM2 on) (`07 D286`) | [Civilisations and species](Design-Civilisations-and-species) |
-| Peoples | in progress | Five placeholder core peoples, the species creator, the persona's own people (SP1a, SP1b, SP1d) | SP1c; the owner writes the peoples (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
+| Peoples | in progress | Five core peoples under placeholder names, the species creator, the persona's own people (SP1a, SP1b, SP1d) | Their new names, on a track; SP1c; the owner writes the peoples (`07 D285`) | [Civilisations and species](Design-Civilisations-and-species) |
 | Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil wars, intrigue (FC1 to FC4) | Nothing | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Treaties, wars, pacts, vassals, federations; a war's consequences shown before it is declared | Federation laws (M18d) and intel levels (M18e) | [Diplomacy and war](Design-Diplomacy-and-war) |
@@ -62,12 +62,13 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 | SP | The names of the five core peoples |
 | T | The small faults of `known-faults.md` |
 | HS | TX1, ships: the painted cruiser is approved as the look of the fleet; the other 17 hulls, destroyer and frigate first. The brighter livery, at its gate |
-| The ground-scope session | TX2, colony surface textures |
+| The ground-scope session | TX2, the colony board: approved with shadows and smaller district marks, inside 2.0 ms at 1440p |
 
 ## Waiting on the owner
 
 **Coming to her for a look**
-- One full-quality sample each from TX1, TX2 and TX3, before any bulk work.
+- TX3's heads, another round. TX1's cruiser and TX2's colony board are approved.
+- The glow of the galaxy's core, before and after, on the early map.
 - The sixteen persona traits drafted in `docs/34 §10`.
 - The rewritten events, in play: she has not yet spoken on their voice.
 - Each upload of the texture pack needs her yes.
@@ -77,7 +78,7 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 - The storefront's mechanics (`07 D9`) and code signing (`07 D270`).
 
 **Names and lore, which she writes**
-- The five core peoples (`07 D285`), the eight empire origins and the life path's text (`docs/34`, marked placeholders), the precursor powers (`07 D280 §12`), the Expanse (`07 D281 §15`) and the ship lineages.
+- The five core peoples (`07 D285`), whose names she chose on 2026-12-21, the eight empire origins and the life path's text (`docs/34`, marked placeholders), the precursor powers (`07 D280 §12`), the Expanse (`07 D281 §15`) and the ship lineages.
 
 **Reviews of calls already made**
 - The `07` call sets D34 to D36, D38, D40, D42 and D46, and the spec session's autonomous calls (`DESIGN.md`).
