@@ -48,7 +48,7 @@ The class coverage and the dealt/taken multipliers are `lineages[]` in `data/con
 | Merchant Republic | Line builds 5% cheaper |
 | Technocracy | Lumen +5% shields |
 
-Hulls are drawn as 3D models in battle, in the Fleets view, in the designer and in flight (2026-12-15; `docs/31`): 18 models, three styles for each of the six classes (`07 D311`, `D312`), with the design's own look and paint, and a part standing on each mount for the weapon fitted there. No named hull has a model of its own. G2's sprites (`05 G2`) stay for the map, and stand in on the web until the models have loaded.
+Hulls are drawn as 3D models in battle, in the Fleets view, in the designer and in flight (2026-12-15; `docs/31`), and warships in the system view (2026-12-22; `docs/41`): 18 models, three styles for each of the six classes (`07 D311`, `D312`), with the design's own look and paint, and a part standing on each mount for the weapon fitted there. No named hull has a model of its own. G2's sprites (`05 G2`) stay for the map, and stand in on the web until the models have loaded.
 
 ### The catalogue
 

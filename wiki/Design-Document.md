@@ -461,6 +461,8 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, corrido
 - `05 M8c`'s bench box is unticked. The full tick was 15–17% over M8b's; that line was replaced when P1 re-baselined the budget (`docs/08 §1`), and P1's route plan read 214–225 µs at calibration 1.2, inside 200 µs × calibration.
 - AI Hyperspace Locks: nothing in the AI's works planner (`ai::works`) rules the Lock out, and nothing prefers it. It comes only as "a kind it holds none of", after the works that answer a need. How often one is built has no recorded count.
 - **3D hyperspace** (track HS): HS1 merged 2026-12-04, HS2 and HS3 on 2026-12-08. The plan's HS4 and HS5 have no merge on record.
+- **AI beacon roads:** no AI code orders `BuildCorridor`, so only the player builds corridors (read 2026-12-22).
+- **Hyperspace as its own place** (the owner, 2026-12-22): beacons that make it safe, streams, AI empires that build and follow roads. Designed in `docs/42`; the rules are settled; the look, the numbers and the balance are not.
 - The looks of the new star classes, ST4 (`docs/29 §5`), and Sagittarius A*'s look and map mark, GC3 (`docs/30`), are not built.
 
 ## Discrepancies noted
@@ -761,7 +763,7 @@ None.
 
 # Flight view
 
-**Status:** built, as of 2026-12-21, except the last two visual steps. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are not built. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
+**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene is on `track-hs-flight` (2026-12-22, not merged) and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -777,10 +779,10 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 
 | Aspect | Rule |
 |---|---|
-| Window | about 41 × 41 cells (about 900 map units at Medium), zoomable between 21 and 81 cells on the wheel, and closer still, to about 4 cells, where the camera follows low behind the fleet (HS2) |
-| The medium | in 3D since HS1, as volumes over the flight plane: the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
-| Places | systems and starbases in the window; found deep sites and outposts; signals |
-| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day, its sensor ring |
+| Window | the map's layout with far more room: the usual gap between two stars is 8 units, and the view is 12 units across, 4 to 40 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
+| The medium | one folded medium in many colours (`docs/42`): storms stand up in amber, and beacon roads are calm, ice-blue lanes with a light at each beacon and small ones between. It replaced HS1's volumes, which held the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
+| Places | systems as openings with their star inside and their name over them, paler with distance (only those the player has found); found deep sites and outposts; signals |
+| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day |
 | Other fleets | those within sensor range, with their routes when visible, and a marker on a scheduled intercept with a sensed hostile |
 | Route marks | each day coloured by danger: whichever is higher of the storm and the encounter odds |
 | Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, with a line to where they are heading |
@@ -803,7 +805,8 @@ Click to move, plus nudge keys (`07 D121`):
 | Tab | cycles the player's fleets in hyperspace |
 | Q / E, middle or Alt drag, Home | turn the camera, orbit it, reset it (HS1); WASD follows the camera's turn |
 | C | the close follow camera, on or off (HS2) |
-| Esc | returns to the map, centred on the fleet |
+| *Steer This Fleet*, on the card | off, the view follows the fleet and gives it no orders, and its route rolls incidents again from tomorrow |
+| Esc, or the wheel past the widest | returns to the map as it was, centred on the fleet |
 | F (on the map) | flies the persona's fleet (`07 D137`) |
 
 Held-key steering every tick was rejected because it is non-deterministic under frame timing and would re-plan a route every day.
@@ -949,7 +952,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- **HS4** (the field peeling back at the seam with real space) and **HS5**: not built. `flight.rs` fades the view's marks there until HS4.
+- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The owner has yet to decide how fast days pass while flying. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
 - **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
 - **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
 - RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.
@@ -2610,7 +2613,7 @@ The class coverage and the dealt/taken multipliers are `lineages[]` in `data/con
 | Merchant Republic | Line builds 5% cheaper |
 | Technocracy | Lumen +5% shields |
 
-Hulls are drawn as 3D models in battle, in the Fleets view, in the designer and in flight (2026-12-15; `docs/31`): 18 models, three styles for each of the six classes (`07 D311`, `D312`), with the design's own look and paint, and a part standing on each mount for the weapon fitted there. No named hull has a model of its own. G2's sprites (`05 G2`) stay for the map, and stand in on the web until the models have loaded.
+Hulls are drawn as 3D models in battle, in the Fleets view, in the designer and in flight (2026-12-15; `docs/31`), and warships in the system view (2026-12-22; `docs/41`): 18 models, three styles for each of the six classes (`07 D311`, `D312`), with the design's own look and paint, and a part standing on each mount for the weapon fitted there. No named hull has a model of its own. G2's sprites (`05 G2`) stay for the map, and stand in on the web until the models have loaded.
 
 ### The catalogue
 
@@ -6300,8 +6303,8 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Galaxy background | G1: fBm nebula and star field baked once per galaxy on the GPU into a tileable texture; parallax 0.3 px per world unit of camera travel. Since UF2b (2026-12-01) the galaxy layer also draws a painted galaxy baked once per world from the systems' own density (see "The galaxy's look" below). A system's own view shows the real stars around it instead, by their distance and brightness (SP2, 2026-12-16) | `07 D42`, `D306` |
 | Stars | **In a system** (and in real space): a turning sphere with its surface, limb and corona, coloured by its temperature; binaries, neutron stars, pulsars and black holes have their own looks (AN2 and AN2b, 2026-12-09). Low keeps a flat disc. **On the galaxy map:** a limb-darkened disc with a glow and corona, in its real colour (AN3). Its glow is `30 + 26 × (blue − ½ red)` pixels, held to 24–56, and home systems are larger. The living sky (AN5) adds eclipses, flares, novae and distant supernovae, except on Low and under *Reduced Motion*. The corona turns only on High | `07 D42`, `docs/23 §8` |
 | Territory | The centroid dual of a Delaunay triangulation over the systems plus unowned fill points; borders drawn from an edge distance in the fragment shader; re-meshed only when a claim the player sees changes | `07 D42` |
-| Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines. The flight view draws hyperspace as a 3D scene (HS1 to HS3, 2026-12-04 and 12-08; see [Flight view](Design-Flight-view)) | `02 §11.2` |
-| Ships, stations, structures | Blender Cycles renders each design from straight above into albedo and normal-with-emissive atlases; the shader lights the quad from the system's star (upper left on the galaxy map). Two instances per ship: a `GLYPH` (the class arrowhead below 18 px on screen) and the lit `SPRITE`; LOD decided in the shader. 150 sprites in six lineages. Since then a ship is a lit 3D model on the Fleets and Designer consoles (R3a), in the flight view (HS1), in real space (RS3a) and in battles (BS1); 18 hulls, six classes in three shapes, with a part on each mount of the fitting. The galaxy map and the system view keep the sprites | `07 D76`, `00-status` (G2), `docs/23 §8` |
+| Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines. The flight view draws hyperspace as a 3D place of its own (`docs/42`, 2026-12-22; see [Flight view](Design-Flight-view)) | `02 §11.2` |
+| Ships, stations, structures | Blender Cycles renders each design from straight above into albedo and normal-with-emissive atlases; the shader lights the quad from the system's star (upper left on the galaxy map). Two instances per ship: a `GLYPH` (the class arrowhead below 18 px on screen) and the lit `SPRITE`; LOD decided in the shader. 150 sprites in six lineages. Since then a ship is a lit 3D model on the Fleets and Designer consoles (R3a), in the flight view (HS1), in real space (RS3a) and in battles (BS1); 18 hulls, six classes in three shapes, with a part on each mount of the fitting. Since 2026-12-22 warships are models in the system view too, on Standard and High, at small heights off the plane (`docs/41 §3`). The galaxy map keeps the sprites, and so does the system view for civil ships and creatures, and for every ship on Low and in the browser | `07 D76`, `00-status` (G2), `docs/23 §8` |
 | Planets | A procedural equirectangular texture per body, baked on the GPU on first view from its seed and class, drawn as a lit rotating sphere with a Fresnel atmosphere rim. Sixteen looks (continental, ocean, tropical, arid, desert, savanna, alpine, tundra, arctic, barren, molten, toxic, frozen, gas giant, ice giant, asteroid). Since AN1 (2026-12-09) a world turns by its own day and tilt: a 24-hour day takes 24 s, others 12 to 240 s, and a locked world does not turn. Low does not turn | `07 D83`, `docs/23 §8` |
 | Planet cache | 48 worlds, each two maps with their mip chains: the ground at 256×128 and the surface (slopes, clouds, settlement) at 128×64, 10 MB in all; LRU by last view; one close-up pair at 1024×512 (5.3 MB) for the planet screen or the world the system view is about, not on Low | `07 D83`; PD1, `23 §8` |
 | Sol | The 15 named major bodies use NASA, JPL and USGS public-domain maps at 512×256 WebP (0.17 MB); close up, twelve have them at 1024×512, four with real heights, and Earth its night lights (1 MB) | `07 D41`, `D83`; PD1 |
@@ -6597,7 +6600,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 | UF3 and U2's layout | Hero top right; compact 56 px outliner cards; the round time control replaces the speed buttons (in U2c, not built) | 2026-12-01 | `07 D309` |
 | UI polish | System view first; the Empire console's planet inside a banner; the ledger as in the first mockup | 2026-12-03 | `07 D309`, `docs/23 §8` |
 | Galaxy view brightness | Option A: faint stars at galaxy zoom, the painting brightened so the dust carries the shape; stars as before zoomed in | 2026-12-01 | `07 D310` |
-| Ships as 3D models | Option A: a first R3 slice (R3a), one model per size class in the Fleets hero and the designer; sprites elsewhere until R3 proper (3D since in flight, real space and battles) | 2026-12-01 | `07 D311` |
+| Ships as 3D models | Option A: a first R3 slice (R3a), one model per size class in the Fleets hero and the designer; sprites elsewhere until R3 proper (3D since in flight, real space, battles and, for warships, the system view) | 2026-12-01 | `07 D311` |
 | Hull shapes and paint | Line, Lance and Wedge per class and paint per design, as R3b right after R3a (placed by the spec session) | 2026-12-02 | `07 D312` |
 
 ## Not yet built or still open
@@ -6608,7 +6611,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
-- **Flight and hyperspace:** HS4 and HS5, RS4 and ambient freighters.
+- **Flight and hyperspace:** `docs/42`'s rules and the rest of its scene, RS4 and ambient freighters.
 - **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
 - **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).

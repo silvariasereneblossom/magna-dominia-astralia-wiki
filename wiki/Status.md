@@ -53,26 +53,24 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The origins' later phases, now that the persona gaps are merged (`docs/34`) |
-| U | Ways into hyperspace from the map and from a starbase, waiting for their checks; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
-| AN | Hyperspace's look: the medium, the openings, storms and streams (`docs/42`, on a branch). PD2, the sky and the shores, waits for its gate; then the glow of the galaxy's core |
+| U | Ways into hyperspace from the map and from a starbase, next to merge now that hyperspace is in; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
+| AN | The sky, the shores and the softer glow of the galaxy's core, with the Milky Way's gold kept, approved and waiting for one gate together; then hyperspace's storms and streams (`docs/42`) |
 | EV | Event rows that open in the Log, and a Log kept in saves; story events; a happiness fault; the persona kits' guided steps. The rewritten events and the dig fixes are merged |
 | CC | TX3, people: the creator's better light waits for its gate; the new heads are approved and the rest are being built, with an eye colour setting; then face presets and finer face options (the owner, 2026-12-22); blinking and expressions are being planned |
-| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The civil ships and the Void Leviathan, approved in grey and going to paint |
+| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples, waiting for their gate; the five great works round a star, approved in grey and going to paint (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values; the small faults of `known-faults.md` |
-| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`), both plans on branches: the first hyperspace pictures from the game's renderer are with the owner; the turning starbase is next in the game, then warships in the system view, now that unseen fleets are hidden there. TX1's painted cruiser, destroyer and frigate add at most about 0.1 ms to a battle frame |
-| The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; settlements in five sizes and three ages, approved and being built; the habitat, small station and belt rocks, approved in grey and going to paint |
+| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`). The new flight view and the 3D warships in the system view are merged. Next: hyperspace's slower pace, waiting for its gate; the turning starbase; storms and streams |
+| The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; settlements in five sizes and three ages, approved and being built; the habitat and three belt rocks are painted and approved; the small station and the other rocks follow |
 
 ## Waiting on the owner
 
 **Coming to her for a look**
 - Three saved faces, old beside new.
-- The Milky Way's middle with its gold back, beside today's map.
-- Hyperspace with ice blue roads and the 3D warships in the system view, tested and waiting for her yes to merge.
-- The painted habitat and three belt rocks; whether the other civil ships are painted like the freighter and the Leviathan.
+- Whether the credits say that 18 warship shapes began as Meshy models.
 - The sixteen persona traits drafted in `docs/34 §10`.
-- Hyperspace at its own larger scale, with a clip of a fleet in flight; painted samples for the 3D world; a mock-up of the face presets and options; settlements from the game's own camera.
+- A film of hyperspace at its slower pace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
 - Each upload of the texture pack needs her yes.
 
 **Release**

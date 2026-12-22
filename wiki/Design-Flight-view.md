@@ -1,6 +1,6 @@
 # Flight view
 
-**Status:** built, as of 2026-12-21, except the last two visual steps. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are not built. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
+**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene is on `track-hs-flight` (2026-12-22, not merged) and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -16,10 +16,10 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 
 | Aspect | Rule |
 |---|---|
-| Window | about 41 × 41 cells (about 900 map units at Medium), zoomable between 21 and 81 cells on the wheel, and closer still, to about 4 cells, where the camera follows low behind the fleet (HS2) |
-| The medium | in 3D since HS1, as volumes over the flight plane: the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
-| Places | systems and starbases in the window; found deep sites and outposts; signals |
-| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day, its sensor ring |
+| Window | the map's layout with far more room: the usual gap between two stars is 8 units, and the view is 12 units across, 4 to 40 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
+| The medium | one folded medium in many colours (`docs/42`): storms stand up in amber, and beacon roads are calm, ice-blue lanes with a light at each beacon and small ones between. It replaced HS1's volumes, which held the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
+| Places | systems as openings with their star inside and their name over them, paler with distance (only those the player has found); found deep sites and outposts; signals |
+| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day |
 | Other fleets | those within sensor range, with their routes when visible, and a marker on a scheduled intercept with a sensed hostile |
 | Route marks | each day coloured by danger: whichever is higher of the storm and the encounter odds |
 | Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, with a line to where they are heading |
@@ -42,7 +42,8 @@ Click to move, plus nudge keys (`07 D121`):
 | Tab | cycles the player's fleets in hyperspace |
 | Q / E, middle or Alt drag, Home | turn the camera, orbit it, reset it (HS1); WASD follows the camera's turn |
 | C | the close follow camera, on or off (HS2) |
-| Esc | returns to the map, centred on the fleet |
+| *Steer This Fleet*, on the card | off, the view follows the fleet and gives it no orders, and its route rolls incidents again from tomorrow |
+| Esc, or the wheel past the widest | returns to the map as it was, centred on the fleet |
 | F (on the map) | flies the persona's fleet (`07 D137`) |
 
 Held-key steering every tick was rejected because it is non-deterministic under frame timing and would re-plan a route every day.
@@ -188,7 +189,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- **HS4** (the field peeling back at the seam with real space) and **HS5**: not built. `flight.rs` fades the view's marks there until HS4.
+- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The owner has yet to decide how fast days pass while flying. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
 - **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
 - **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
 - RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.
