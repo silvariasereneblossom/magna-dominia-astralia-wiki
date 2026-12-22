@@ -211,11 +211,18 @@ Support ships sail in the support group and draw stock loaded at a docked market
 | Repair tender | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
 | Supply tender | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
 
+| Towline (tug) | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
+| Pathreader (survey ship) | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
+
+The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Voyagehall and the Scrapcrane have no job yet; `docs/40` scopes them.
+
+**The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
+
 On a hyperspace route, repair stock halves hull wear and supply stock halves readiness attrition (`07 D72`). A fleet halted in hyperspace (an intercept, an ambush, a deep group, a cancelled move) has its supply re-checked where it stops; a tender with stock still keeps it supplied (`07 D191`).
 
 ### Movement
 
-Fleets cross hyperspace on routes planned at departure at the slowest ship's speed, after a 3-day jump windup at the system edge; within a system, moving between a body, the starbase and the edge takes `1 + |orbit_a − orbit_b|` days and no fuel (`01 §10.2`). Routes, intercepts and depth are on [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace); flying a fleet by hand is on [flight-view.md](Design-Flight-view).
+Fleets cross hyperspace on routes planned at departure at the slowest ship's speed (a ship in tow moves at the tug's), after a 3-day jump windup at the system edge; within a system, moving between a body, the starbase and the edge takes `1 + |orbit_a − orbit_b|` days and no fuel (`01 §10.2`). Routes, intercepts and depth are on [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace); flying a fleet by hand is on [flight-view.md](Design-Flight-view).
 
 ### Fuel
 

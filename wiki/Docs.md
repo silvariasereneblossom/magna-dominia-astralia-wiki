@@ -70,6 +70,7 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 32-crew.md | Crew: who can man a navy | `07 D320` | Built (CR0 to CR6) | [Ships and fleets](Design-Ships-and-fleets) |
 | 33-game-length.md | One pace per game length | `07 D322` | Built (GP0 to GP6) | [Time and modes](Design-Time-and-modes) |
 | 34-origins.md | A life path for the persona, a founding story for the empire | the owner's calls of 2026-12-21 | In progress (OR1, OR4, OR5 built) | [Starts and exploration](Design-Starts-and-exploration) |
+| 40-specialist-ships.md | Jobs for the Voyagehall, Scrapcrane, Pathreader and Towline, cradles, utility fleets, and the persona effects nothing reads | `07 D324` | In progress (SP1 built: Towline, Pathreader) | [Ships and fleets](Design-Ships-and-fleets) |
 
 ## The design tracker
 

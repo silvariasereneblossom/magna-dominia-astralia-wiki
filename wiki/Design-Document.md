@@ -312,7 +312,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 ### Travel
 
 - **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 45–90 units apart are about 5–9 days at speed 100 in calm space (`01 §10.2`).
-- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed.
+- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Towline's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
 - **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
 - **Settled, never stepped.** The route's cells, entry days, arrival day, fuel and storm damage are computed at departure, stored in a shared route arena (a CSR column, no per-fleet `Vec`) and applied by settling on the route's events. A fleet in transit does no work on the ticks between them.
@@ -420,7 +420,7 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 | Stash | a derelict destroyer at half hull (20%), a load of 50–200 into the hold (30%), or 200–800 credits |
 | Rich resource field | a deposit of amount 6–10 of ore, gas, rare ore, research or exotic matter, mined by a deep outpost |
 
-- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
+- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only a Pathreader, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
 - **Deep outposts:** `BuildOutpost` loads the bill (120 alloys, 10 components) at the own starbase market where the construction ship stands when ordered. The ship flies to the found field and builds for 90 days. The hold fills at 6 per deposit unit per 30 days, up to 500, and a freighter standing at the outpost loads what fits and unloads where it docks. A Pharos in reach ships the hold itself. Nothing teleports (`07 D39`). A research field reports to the ledger like a research station.
 - **Ruins:** megastructure ruins sit at 6% of systems, 80% of them in cells of depth 6 or more; deep ruins are claimed by beating automata (`07 D78`, `D79`; see [megastructures.md](Design-Megastructures)).
 
@@ -655,8 +655,8 @@ Fog never reveals fleets outside sensor range. There are no levels of intel on f
 
 | Source | Range (jumps) |
 |---|---|
-| Military fleet | 1 |
-| Science ship, cruiser or battleship | 2 |
+| A fleet | its best ship's: most hulls 1; a cruiser, battleship, science ship or Pathreader 2 |
+| A Pathreader in the fleet | +1 |
 | Starbase | by size, 1–5 |
 | Sensor Suite; Pathwright Array | +1; +2 |
 | Source in a nebula | −2, minimum 0 (own system only) |
@@ -2769,11 +2769,18 @@ Support ships sail in the support group and draw stock loaded at a docked market
 | Repair tender | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
 | Supply tender | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
 
+| Towline (tug) | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
+| Pathreader (survey ship) | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
+
+The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Voyagehall and the Scrapcrane have no job yet; `docs/40` scopes them.
+
+**The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
+
 On a hyperspace route, repair stock halves hull wear and supply stock halves readiness attrition (`07 D72`). A fleet halted in hyperspace (an intercept, an ambush, a deep group, a cancelled move) has its supply re-checked where it stops; a tender with stock still keeps it supplied (`07 D191`).
 
 ### Movement
 
-Fleets cross hyperspace on routes planned at departure at the slowest ship's speed, after a 3-day jump windup at the system edge; within a system, moving between a body, the starbase and the edge takes `1 + |orbit_a − orbit_b|` days and no fuel (`01 §10.2`). Routes, intercepts and depth are on [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace); flying a fleet by hand is on [flight-view.md](Design-Flight-view).
+Fleets cross hyperspace on routes planned at departure at the slowest ship's speed (a ship in tow moves at the tug's), after a 3-day jump windup at the system edge; within a system, moving between a body, the starbase and the edge takes `1 + |orbit_a − orbit_b|` days and no fuel (`01 §10.2`). Routes, intercepts and depth are on [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace); flying a fleet by hand is on [flight-view.md](Design-Flight-view).
 
 ### Fuel
 
@@ -2993,7 +3000,7 @@ One combat tick per day per contested system or cell (`01 §10.3`):
 - **Damage** (CW1, `docs/24 §1.2`): the raw size `D = damage × (readiness / 100) × (1 ± 0.1 rng)` goes through the hit both engines share. Each weapon has a type: kinetic (×1.5 against shields, ×0.6 against armour), energy (×0.6, ×1.5), explosive (×1, ×1) or dual (half kinetic, half energy). Shields absorb what they can and pass the rest back at raw size. Armour takes `Da² / (Da + Aeff)`, never under 15% of `Da`, with `Aeff` at least 5% of the rating, so small guns fade against heavy plate. The hull takes the rest at raw size. The resolver's armour pool is the design's armour × the class's measured `spread` (0.63 on a frigate to 0.96 on a super-capital, 1.32 on a starbase); against a capital or super-capital a hit meets its thick or thin facing by chance (CW7).
 - **Shields in battle** are the engine's capacitor counted in days: 3× the design's shields; a day that opens at a quarter full or more draws 36%, a day under it recharges 72%; a hit that empties it drops the shields for the rest of the day.
 - **Side withdrawal:** as in the engine, every fleet of a side whose ships fall under 20% of their hull withdraws that day.
-- **Destruction.** A ship at 0 hull is destroyed; 30% of its alloys stay as debris in the system. The persona's fleet salvages it in real space (RS3b, 2026-12-07; [flight-view.md](Design-Flight-view)); construction ships collecting it is not built.
+- **Destruction.** A ship at 0 hull is destroyed; 30% of its alloys stay as debris in the system. A Raider, which costs nobody anything, counts as 40 alloys (`wreck`, SP1). The persona's fleet salvages it in real space (RS3b, 2026-12-07; [flight-view.md](Design-Flight-view)); construction ships collecting it is not built.
 - **Disengagement.** A side whose fleet hull share falls under its stance's threshold (aggressive 20%, patrol 50%, evasive and raid 80%, blockade 30%) takes the **emergency jump**: a straight 3-day jump to the nearest own system by map distance, with no route, so nothing meets it in flight; each ship has a 10% chance to fail and be destroyed (`07 D46`). A fleet's doctrine retreat share raises the side's threshold (`07 D72`).
 - **Shields** regenerate 10% a day out of combat.
 
@@ -3990,7 +3997,7 @@ The last measured pace, in 300-year test games of 8 AI empires each (`07 D321`; 
 
 The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. Its first phase, RR1 (one pool, the slots and their shares, progress kept on the tech, the goal walk per slot), merged on 2026-12-03 (save v65). RR2, implementation, merged on 2026-12-05 (save v73). RR3 to RR6 are not built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
 
-**Implementation as built** (`01 §9.1`). A known tech that opens a building, hull, part, policy option or great work must be implemented before that thing can be used; its modifiers apply at once. 155 of the 415 techs open a thing. An implementation is a project at the capital: credits are paid when it starts and goods are drawn over its days, both by tier. Two run at once and eight wait in a queue. Each empire in contact that has implemented the tech takes 10% off the bill, to half. Auto starts them from a budget, 25% of the month's margin by default. The top bar counts the techs not implemented.
+**Implementation as built** (`01 §9.1`). A known tech that opens a building, hull, part, policy option or great work must be implemented before that thing can be used; its modifiers apply at once. 156 of the 415 techs open a thing. An implementation is a project at the capital: credits are paid when it starts and goods are drawn over its days, both by tier. Two run at once and eight wait in a queue. Each empire in contact that has implemented the tech takes 10% off the bill, to half. Auto starts them from a budget, 25% of the month's margin by default. The top bar counts the techs not implemented.
 
 What the scope proposed (`docs/26`; the first two phases are built, the rest is a plan):
 
@@ -4006,7 +4013,7 @@ What the scope proposed (`docs/26`; the first two phases are built, the rest is 
 | Call | Her answer |
 |---|---|
 | What each slot holds | "6 free slots, and you gain an extra slot for a given amount of admin capacity" (her own words; the recommended option was a discipline with its own project) |
-| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs then (buildings, hulls, parts, policies, great works), 155 of 415 now; research costs stay as they are. A tech that opens a weapon needs implementing too (2026-12-03) |
+| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs then (buildings, hulls, parts, policies, great works), 156 of 415 now; research costs stay as they are. A tech that opens a weapon needs implementing too (2026-12-03) |
 | The form of synergy | "Pairs and named paths (Recommended)" |
 | How fast knowledge spreads | "Slow, still needs the capital/implementation component" (her own words): about forty years for a tier-3 tech from one commercial-pact partner, and a tech that opens a thing still needs implementing |
 
@@ -5721,7 +5728,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 94. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 96. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -5829,7 +5836,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 96 with SP1. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -6137,7 +6144,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 94 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 96 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -6800,7 +6807,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 
 # Roadmap and status
 
-**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 94.
+**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 96.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 

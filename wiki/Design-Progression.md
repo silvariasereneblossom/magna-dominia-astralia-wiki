@@ -145,7 +145,7 @@ The last measured pace, in 300-year test games of 8 AI empires each (`07 D321`; 
 
 The research rework is the owner's direction of 2026-12-02 (`07 D314`), scoped by track T in docs/26. Its first phase, RR1 (one pool, the slots and their shares, progress kept on the tech, the goal walk per slot), merged on 2026-12-03 (save v65). RR2, implementation, merged on 2026-12-05 (save v73). RR3 to RR6 are not built. The owner asked to move research away from the physics / society / engineering frame toward more specialisation, with one research total divided between six slots, and with research in two components: knowledge that spreads slowly by trade and openness, and implementation that takes faction-scale capital "(or immense personal wealth)" (`07 D314`).
 
-**Implementation as built** (`01 §9.1`). A known tech that opens a building, hull, part, policy option or great work must be implemented before that thing can be used; its modifiers apply at once. 155 of the 415 techs open a thing. An implementation is a project at the capital: credits are paid when it starts and goods are drawn over its days, both by tier. Two run at once and eight wait in a queue. Each empire in contact that has implemented the tech takes 10% off the bill, to half. Auto starts them from a budget, 25% of the month's margin by default. The top bar counts the techs not implemented.
+**Implementation as built** (`01 §9.1`). A known tech that opens a building, hull, part, policy option or great work must be implemented before that thing can be used; its modifiers apply at once. 156 of the 415 techs open a thing. An implementation is a project at the capital: credits are paid when it starts and goods are drawn over its days, both by tier. Two run at once and eight wait in a queue. Each empire in contact that has implemented the tech takes 10% off the bill, to half. Auto starts them from a budget, 25% of the month's margin by default. The top bar counts the techs not implemented.
 
 What the scope proposed (`docs/26`; the first two phases are built, the rest is a plan):
 
@@ -161,7 +161,7 @@ What the scope proposed (`docs/26`; the first two phases are built, the rest is 
 | Call | Her answer |
 |---|---|
 | What each slot holds | "6 free slots, and you gain an extra slot for a given amount of admin capacity" (her own words; the recommended option was a discipline with its own project) |
-| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs then (buildings, hulls, parts, policies, great works), 155 of 415 now; research costs stay as they are. A tech that opens a weapon needs implementing too (2026-12-03) |
+| How far implementation reaches | "Only techs that open a thing": 81 of the 404 techs then (buildings, hulls, parts, policies, great works), 156 of 415 now; research costs stay as they are. A tech that opens a weapon needs implementing too (2026-12-03) |
 | The form of synergy | "Pairs and named paths (Recommended)" |
 | How fast knowledge spreads | "Slow, still needs the capital/implementation component" (her own words): about forty years for a tier-3 tech from one commercial-pact partner, and a tech that opens a thing still needs implementing |
 
