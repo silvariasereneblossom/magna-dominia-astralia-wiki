@@ -1049,7 +1049,9 @@ Planet size `s` (5–25) gives rings `r = clamp(ceil(s/5), 1, 5)` and `H = 1 + 3
 
 Each hex carries a terrain (plains, hills, mountains, forest, wetland, ocean, desert, tundra, ice, volcanic, crater), a feature (none ≈ 60%, ore_deposit, gas_vent, crystal_field, fertile_basin, geothermal, ruins, alien_life, crash_site, monolith, hazard) and a state (hidden → surveyed). Habitats and starbases have a terrain of their own, deck. Terrain follows the planet class. Contents are generated once from the body seed when a colony is founded, then stored; only terraforming that changes the class re-rolls the terrain. A new colony starts with the centre ring (7 hexes) surveyed; homeworlds with 19.
 
-**The board.** The planet screen draws the hexes in 3D or flat, by a switch. In 3D each hex stands as tall as its terrain (HX1, 2026-12-09), with mountains, hills, volcanoes and trees on top (HX2a, 2026-12-16) and models for the seven districts, ten features and districts under construction (HX2b, 2026-12-17). The player drags to turn it and zooms with the wheel. Low graphics and Reduced Motion keep the flat view. It is presentation only.
+**The board.** The planet screen draws the hexes in 3D or flat, by a switch. In 3D each hex stands as tall as its terrain (HX1, 2026-12-09), with mountains, hills, volcanoes and trees on top (HX2a, 2026-12-16) and models for the seven districts, ten features and districts under construction (HX2b, 2026-12-17). A colony in the open air wears its own cities, mines and farms (TX2, 2026-12-22; `docs/38 §9`): five sizes, from Landing Camp to Tower-City, by its people, and three ages by its owner's progress, the second from Arcology Design or Type I and the third from Matter Printing or Type II. An age is saved with the colony and never falls, even under a less advanced conqueror. Domes and habitats keep the older models. The player drags to turn it and zooms with the wheel. Low graphics and Reduced Motion keep the flat view. With a tool in hand, the board draws every hex's line, and dims and hatches the hexes the tool can't take (TX2's step 1, 2026-12-22). A district's mark is a small plate at its hex's near edge. It is presentation only.
+
+Its limits are 0.6 ms of GPU time at 1440p on the GTX 1060, measured at 0.52 without the glow (`08 §1`), 200 triangles for a terrain shape and 400 for a model.
 
 ### Districts and caps
 
@@ -1227,6 +1229,7 @@ Placement, zoning, expeditions, hazard clearing and colony-ship orders are Comma
 
 - **Terraforming gas giants (TF1d).** Designed, about 300 lines: a giant is stripped to a core world late in the game, at the Giant's Hearth.
 - **The 3D board's lighting piece** (after HX2b).
+- **The 3D board's real materials (`docs/38`).** Ground that blends where terrains meet, buildings with lit windows, and a sun shadow with soft shade. The owner approved the sample on 2026-12-21, with shadows, smaller district marks and a cost line of 2.0 ms on the GTX 1060 (glow included, at every zoom; `08 §1`). The build plan, in eight steps, is `docs/38 §8`; the first, smaller marks and clear hex lines, is built on today's board, with the hexes a tool can't use dimmed and striped; the owner approved both on 2026-12-22. The board's sun will follow the planet's own turning, night included, for looks only (the owner, 2026-12-22). Today's board stays until the last step. More and finer detail on the PC (`docs/38 §4.2`) was approved from a second sample on 2026-12-22 and is not built.
 - **Planetary exploration (PX1, ≈ 2.0k LOC).** Expedition teams (a leader, a companion or the persona in person) will crawl hidden hexes on timers, finding rated resource nodes that boost districts, relics usable as items or planet bonuses, treasure caches, and dangers that hook into ground combat (`docs/17 §3.7`).
 - **The private sector's scope.** Private wealth is spent only on zoned construction.
 - **A per-colony tax override** and species-specific buildings.
@@ -1247,6 +1250,8 @@ None open. Those listed here before were settled against the code on 2026-12-21.
 - 09 §4 Colonies as mild citybuilders
 - 17 §3.6 Terraforming, §3.7 Planetary exploration
 - 15 D92
+- 38 Ground and district textures (the board's planned look)
+- 08 CPU budget (HX1's row)
 - 05 milestones (M4a, M4b, M6, M8b), 00 status, DESIGN tracker
 
 ## Related pages
@@ -6710,7 +6715,7 @@ Source: `docs/22 §2.4`. The High items come in GR6 (≈ 0.9k lines) once the fl
 
 **The art direction** (`docs/22 §2.2`): stylised PBR over procedural terrain, with light, fog and atmosphere doing the work. Each world's sky, fog, haze and sun colour come from its planet class and its star. The hex grid shows as a faint holographic projection on the terrain. Vegetation is sparse instanced alien flora. Brigades are kits in their lineage's armour animated by vertex-animation textures (VAT); only heroes are full skinned characters.
 
-**Terrain** (`docs/22 §2.3`): the G3 planet noise evaluated at a higher frequency for a patch around the colony, shaped by the hex terrain (mountains lift, ocean sinks, craters stamp a bowl). At about 600 m per hex, a 91-hex surface is about 6.5 km across, in one 2048² heightfield at about 4 m per texel. The terrain is cosmetic: heights live on the GPU, never in the sim, and outcomes read only the hex's `terrain` and `feature` fields. A later real-time battle that needs line of sight will get a CPU, `libm`-deterministic height function in `tactics`.
+**Terrain** (`docs/22 §2.3`): the G3 planet noise evaluated at a higher frequency for a patch around the colony, shaped by the hex terrain (mountains lift, ocean sinks, craters stamp a bowl). At about 600 m per hex, a 91-hex surface is about 6.5 km across, in one 2048² heightfield at about 4 m per texel. The terrain is cosmetic: heights live on the GPU, never in the sim, and outcomes read only the hex's `terrain` and `feature` fields. Its ground materials are planned in `docs/38`, shared with the colony's 3D board. A later real-time battle that needs line of sight will get a CPU, `libm`-deterministic height function in `tactics`.
 
 ### The web tier (G3D-4, G3D-5, G3D-6)
 
@@ -6794,6 +6799,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 ## Not yet built or still open
 
 - **Every ground milestone** (GR0–GR6) is unbuilt as of 2026-12-21.
+- **The ground materials** are approved from a sample (the owner, 2026-12-21) and not yet built (`docs/38 §8`).
 - **GR4** brings PX1, the surface exploration sim (`docs/17 §3.7`), with it (the owner, 2026-12-17).
 - **Free roam** (G3D-2 C) is a later goal with no milestone or scope.
 - **The budget rows** are planned, not measured; GR0 will fill them in, including whether `wgpu` exposes WebGPU's compatibility mode (`docs/22 §3.1`, `§7`).
@@ -6811,6 +6817,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 - 23 The UI/UX pass (§7 the character creator, §8 track U's order)
 - 07 Decisions: `D89`–`D92`, `D231`, `D294`, `D296`
 - 15 Ground combat
+- 38 Ground and district textures (the ground materials, and §7 what this view reuses)
 - 00 Status (R1's merge, 2026-11-28)
 - DESIGN tracker (change log, 2026-11-28; G3D-5 and G3D-6 as autonomous rows)
 

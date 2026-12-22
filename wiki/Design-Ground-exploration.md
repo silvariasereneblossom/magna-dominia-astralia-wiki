@@ -46,7 +46,7 @@ Source: `docs/22 §2.4`. The High items come in GR6 (≈ 0.9k lines) once the fl
 
 **The art direction** (`docs/22 §2.2`): stylised PBR over procedural terrain, with light, fog and atmosphere doing the work. Each world's sky, fog, haze and sun colour come from its planet class and its star. The hex grid shows as a faint holographic projection on the terrain. Vegetation is sparse instanced alien flora. Brigades are kits in their lineage's armour animated by vertex-animation textures (VAT); only heroes are full skinned characters.
 
-**Terrain** (`docs/22 §2.3`): the G3 planet noise evaluated at a higher frequency for a patch around the colony, shaped by the hex terrain (mountains lift, ocean sinks, craters stamp a bowl). At about 600 m per hex, a 91-hex surface is about 6.5 km across, in one 2048² heightfield at about 4 m per texel. The terrain is cosmetic: heights live on the GPU, never in the sim, and outcomes read only the hex's `terrain` and `feature` fields. A later real-time battle that needs line of sight will get a CPU, `libm`-deterministic height function in `tactics`.
+**Terrain** (`docs/22 §2.3`): the G3 planet noise evaluated at a higher frequency for a patch around the colony, shaped by the hex terrain (mountains lift, ocean sinks, craters stamp a bowl). At about 600 m per hex, a 91-hex surface is about 6.5 km across, in one 2048² heightfield at about 4 m per texel. The terrain is cosmetic: heights live on the GPU, never in the sim, and outcomes read only the hex's `terrain` and `feature` fields. Its ground materials are planned in `docs/38`, shared with the colony's 3D board. A later real-time battle that needs line of sight will get a CPU, `libm`-deterministic height function in `tactics`.
 
 ### The web tier (G3D-4, G3D-5, G3D-6)
 
@@ -130,6 +130,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 ## Not yet built or still open
 
 - **Every ground milestone** (GR0–GR6) is unbuilt as of 2026-12-21.
+- **The ground materials** are approved from a sample (the owner, 2026-12-21) and not yet built (`docs/38 §8`).
 - **GR4** brings PX1, the surface exploration sim (`docs/17 §3.7`), with it (the owner, 2026-12-17).
 - **Free roam** (G3D-2 C) is a later goal with no milestone or scope.
 - **The budget rows** are planned, not measured; GR0 will fill them in, including whether `wgpu` exposes WebGPU's compatibility mode (`docs/22 §3.1`, `§7`).
@@ -147,6 +148,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 - 23 The UI/UX pass (§7 the character creator, §8 track U's order)
 - 07 Decisions: `D89`–`D92`, `D231`, `D294`, `D296`
 - 15 Ground combat
+- 38 Ground and district textures (the ground materials, and §7 what this view reuses)
 - 00 Status (R1's merge, 2026-11-28)
 - DESIGN tracker (change log, 2026-11-28; G3D-5 and G3D-6 as autonomous rows)
 

@@ -41,7 +41,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Portrait light](#portrait-light) | On a branch | in the branch's face figure |
 | [The colony board](#the-colony-board) | In `main` | 0.52 ms |
 | [Ground textures](#ground-textures) | Planned; a sample approved | sample 1.85 to 2.36 ms, target 2.0 |
-| [Towns, mines and farms](#towns-mines-and-farms) | On a branch | 0.61 to 0.65 ms, 1.38 at full zoom |
+| [Towns, mines and farms](#towns-mines-and-farms) | In `main` | 0.61 to 0.65 ms, 1.38 at full zoom |
 | [Stars](#stars) | In `main` | system view 0.91 ms; one star filling half the view 1.79 ms |
 | [The night sky](#the-night-sky) | In `main` | 0.085 ms more |
 | [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main`; a softer, golden middle on a branch | map 1.32 ms; branch 1.56 ms |
@@ -241,18 +241,18 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 - **For:** ground that looks like one landscape and holds up close.
 - **How it will work:** about twelve sets of ground (rock, sand, snow and so on) shared by every world and tinted for each kind of planet. They blend where two terrains meet. Water, lava and hex lines are drawn by the shader. The sample was made in Python and Blender: worn-down heights, with free photo scans (Poly Haven, CC0) used for fine grain only and the game's own colours laid under them.
-- **Where:** `assets/blender/tx2/` and `docs/38-ground-textures.md`, on `track-gx-cities`.
+- **Where:** `assets/blender/tx2/` and `docs/38-ground-textures.md`.
 - **Cost:** the sample's lighter version of 19 hexes, in the game's renderer on the GTX 1060 at 1440p, 2026-12-21: 1.85 ms at the opening view and 2.26 to 2.36 close up. The target is 2.0. Drawing the sun's shadow adds 0.27 to 0.57 ms, depending on its sharpness.
 - **Dropped:** photo scans at their true size (a flat haze from the game's camera), real height surveys (soft, with streaks on steep ground), scanned trees (a brown mass), loose stones (they looked like litter), and hiding repeats by mixing three copies of a texture while drawing (1.6 to 2.1 ms).
 - **Limits:** it waits for a feature of the texture system that isn't built, several same-sized textures in one stack.
 
 ### Towns, mines and farms
 
-**On a branch (`track-gx-cities`).** The owner approved the pictures on 2026-12-22, for looks only.
+**In `main` since 2026-12-22.** The owner approved the pictures the same day, for looks only.
 
 - **For:** settlements that grow with their people and look more modern as the empire advances.
 - **How it works:** a script lays out one hex of buildings from a list of rules and random numbers. The game holds 54 finished models: cities in five sizes and three ages, mines and farms in three sizes and two ages, each in two layouts. The world's id and the hex's place choose the layout and one of six turns, so neighbours differ. The age is one saved byte for each colony and never goes back.
-- **Where:** `towns.py` and `settle.py` in `assets/blender/tx2/`, `assets/models/settle.bin` (1.4 MB) and `crates/ui/src/settle.rs`, on the branch.
+- **Where:** `towns.py` and `settle.py` in `assets/blender/tx2/`, `assets/models/settle.bin` (1.4 MB) and `crates/ui/src/settle.rs`.
 - **Cost:** 37 hexes, nine of them city, on today's ground, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom.
 - **Dropped:** building cities in the game from 110 separate parts (whole models are simpler), rings of every age in one city (the ages looked alike), and orange windows (now a warmer gold).
 - **Limits:** only worlds with open air. There is no lighter set for the browser, and no night on the board in play. Whether streets join across hexes is not confirmed: each hex is laid out alone.
@@ -379,7 +379,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
   - **The renderer alone:** no window at all. `--model-shot <model> <picture>` draws one model, `--sky-shots` skies, `--hyper-shots <folder>` hyperspace, and `--gpu-bench-shots <folder>` a picture of every timed scene.
 - **Where:** `crates/app/src/shots.rs` lists every set in its opening comment. The options are read in `crates/app/src/lib.rs`.
 - **Limits:** desktop only. A still can't show shimmer or bad motion, so moving things need a film or a run of pictures.
-- **On branches:** `--town-shots` for settlements (`track-gx-cities`).
+- **For settlements:** `--town-shots`.
 
 ### Timing the graphics card
 
