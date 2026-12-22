@@ -54,11 +54,14 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 |---|---|
 | ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers. Then the origins' later phases |
 | U | OR3, the origin and life path screens; then the build panel |
-| AN | PD1, planet detail (approved with two fixes); then PD2, nebulae and the backdrop |
-| EV | TU2, guided first steps; the plain rewrite of technology and event text |
-| CC | TX3, textures for people and clothes |
+| AN | PD1, planet detail: approved, its gate failed once on a rim that flickered on AMD cards, fixed and going again; then PD2, the coasts and the background stars |
+| EV | TU2, guided first steps, at its gate; then the plain rewrite of technology and event text |
+| CC | TX3, people: hair and skin, a third round against photographs and how the large engines draw them; clothes wait for it |
 | RS | TX0, the texture system |
-| HS | TX1, ship textures and the shared style guide |
+| C | SP1, specialist ships: the Towline and the Pathreader |
+| SP | The names of the five core peoples |
+| T | The small faults of `known-faults.md` |
+| HS | TX1, the cruiser: its shape rebuilt and approved, now being painted; the other 17 hulls wait for it. The brighter livery on every ship |
 | The ground-scope session | TX2, colony surface textures |
 
 ## Waiting on the owner
