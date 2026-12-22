@@ -664,7 +664,7 @@ Fog never reveals fleets outside sensor range. There are no levels of intel on f
 | Sensor Suite; Pathwright Array | +1; +2 |
 | Source in a nebula | −2, minimum 0 (own system only) |
 
-No tech widens an empire's sensor range: the techs with a sensor bonus lengthen only how far the persona's own fleet finds deep sites. Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace)). The nebula's old "fleets hidden unless adjacent" rule was dropped with the lanes (`07 D46`).
+No tech widens these ranges. The techs with a sensor bonus lengthen how far every fleet of the empire sees in hyperspace, a cell each, for finding deep sites and sighting groups. Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace)). The nebula's old "fleets hidden unless adjacent" rule was dropped with the lanes (`07 D46`).
 
 **Shared cover** (M18a, `07 D279`, merged 2026-11-23): allies share sensor cover, each seeing what the other's starbases and fleets sense. It is read through an unsaved alliance mask rather than rescanned from the allies' sources, and each empire's own recompute raises the systems it covers to sensed for its allies.
 
@@ -677,7 +677,7 @@ No tech widens an empire's sensor range: the techs with a sensor bonus lengthen 
 - **Research project:** `days = 20 × level / (1 + 0.1 × skill)`. Completion fires a weighted event from that anomaly's pool (small resource, deposit reveal, tech boost, chain start, special project). There is no failure outcome; bad outcomes are rare and event-driven.
 - A ship that finds an anomaly while auto-exploring researches it at once and then resumes exploring (`07 D23`).
 
-**Auto-explore** (standing order, on by default when idle): the First Jump when the drive is known, then the nearest open anomaly project, then the rest of the current system, then the nearest sensed system that isn't surveyed, by map distance. It skips systems with a pirate pocket, the Recusants' sealed system and any system another own science ship is bound for. It doesn't weigh hostile fleets or closed borders. A path may cross systems the empire has not sensed. Auto-explore is one of the three automation defaults on the settings screen (`07 D145`; see [time-and-modes.md](Design-Time-and-modes)).
+**Auto-explore** (standing order, on by default when idle): the First Jump when the drive is known, then the nearest open anomaly project, then the rest of the current system, then the nearest sensed system that isn't surveyed, by map distance. It skips systems with a pirate pocket, the Recusants' sealed system and any system another own science ship is bound for. It skips systems behind closed borders, as the player's own order does, and a ship left with nowhere to go sets off when an open-borders treaty or an alliance opens them. It doesn't weigh hostile fleets, and neither does the player's order. A path may cross systems the empire has not sensed. Auto-explore is one of the three automation defaults on the settings screen (`07 D145`; see [time-and-modes.md](Design-Time-and-modes)).
 
 **Deep survey:** a science ship holding a hyperspace cell for 20 days reveals every deep site within 3 cells.
 
@@ -894,7 +894,7 @@ Three modifier keys, registered by M12a with their sources and read only aboard 
 | Key | Persona skill | Effect |
 |---|---|---|
 | `hyper.incident` | Navigation | the incident odds, −10%, −20% and −30% as each rank comes |
-| `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`) |
+| `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`); the sensor techs' cells count on every fleet of the empire, the persona's only on its own (2026-12-21) |
 | `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 
 Techs carry `hyper.sensor` and `hyper.incident` rows too, such as Long-Range Scanners and Storm Forecasting (`techs.json`). The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).
@@ -2635,7 +2635,7 @@ Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfl
 
 Support and civilian hulls (16): Wayfinder (science), Masonwright (construction), Seedbearer (colony), Cartling / Haulwright / Bulkmaw (freighters S / M / L), Fuelwick / Brimfull / Wellspring (tankers S / M / L), Marshaldeck (transport), Voyagehall (liner), Scrapcrane (salvage rig), Pathreader (survey ship), Towline (tug), Mendhold (repair tender), Provender (supply tender). The freighters S and L, the three tankers, the liner, salvage rig, survey ship, tug and both tenders are new in H1 (`07 D71`). Voyagehall and Scrapcrane have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
-**Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85%; two hulls are outside it, down from 35 (`00-status.md`).
+**Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls, and `tools calibrate` and the bench row check that band; two hulls are outside it, down from 35 (`00-status.md`).
 
 `01 §10.1` prints the four Line reference hulls and the common civilian hulls; every other hull's numbers are its `hulls.json` row.
 
@@ -2929,7 +2929,6 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Discrepancies noted
 
-- **The hull balance check.** `tools calibrate` and the bench row still test 25–75%, while the owner accepted HB1's band up to 85%; the row fails by design until the line in `crates/tools` moves.
 - **Two squadron definitions.** `13 §5`: "Squadrons form automatically from ships of one class and lineage, 5–20 strong". `07 D72` (fleet hierarchy): "form squadrons by class and lineage, up to `squad` (20) each". `07 D65` (small tactical action): "By side and hull class in order of battle, 10 ships each" (`tactics.squad` 10). `07 D67` (large action): "Squadrons of up to 20 ships of one class" (`tactics.squadLarge` 20). The sources do not say whether the hierarchy's squadrons and the battle squadrons are meant to be the same groups.
 - **An escort's weight in fleet capacity.** `07 D288 §2` calls "an escort counts as half a ship" a spec proposal, not an owner call; `07 D290 §12` and H2a as built (`07 D288 §10`) apply it. No source read records the owner confirming it.
 
@@ -4314,7 +4313,7 @@ The content asks for twelve portrait sets (six reserved, about six generic), whi
 **Built** (M11, `07 D85`, `D86`):
 
 - **Six precursor sites** placed at galaxy generation; each is a project of 180 days whose event gives a **clue**. Every opened deep cache also gives a clue (S1's caches, [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)).
-- **The sixth clue** reveals the precursor home system and fires `precursor_home`; the home is the lowest system id among the six sites, and it is surveyed in full. `01 §4.2` describes the reward as "relic + unique system modifier".
+- **The sixth clue** reveals the precursor home system and fires `precursor_home`; the home is the lowest system id among the six sites, and it is surveyed in full. The event's one choice, Study the Records, gives 200 unity, +10% physics research for good and 50 points toward Guardian Intelligences. The relic and the unique system modifier of the first design were not built.
 - The deep-space **Automata** guard caches; the **Precursor** hull lineage comes from salvage; ruined Maiora and Magna works sit in deep space and sometimes in normal space ([Megastructures](Design-Megastructures)).
 - Four techs are gated on clues: Precursor Ciphers (1 clue), Precursor Studies (3), Precursor Inheritance and Galactic Denial (6 each) (`techs.json`; `07 D278 §5` had about twelve).
 
@@ -5656,7 +5655,7 @@ score = 0.5 × pops
       + 2 × colonies                       (starbase colonies aside)
       + 0.02 × researched techs' base cost
       + 0.001 × cumulative trade value
-      + 10 × completed tradition trees     (adopted with every perk)
+      + 10 × finished institution trees
       + fleetPower / 100
       + eraBonus                           (0 / 50 / 150 / 400)
       + 500 × crises defeated              (since M20)

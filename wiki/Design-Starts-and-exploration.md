@@ -160,7 +160,7 @@ Fog never reveals fleets outside sensor range. There are no levels of intel on f
 | Sensor Suite; Pathwright Array | +1; +2 |
 | Source in a nebula | −2, minimum 0 (own system only) |
 
-No tech widens an empire's sensor range: the techs with a sensor bonus lengthen only how far the persona's own fleet finds deep sites. Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace)). The nebula's old "fleets hidden unless adjacent" rule was dropped with the lanes (`07 D46`).
+No tech widens these ranges. The techs with a sensor bonus lengthen how far every fleet of the empire sees in hyperspace, a cell each, for finding deep sites and sighting groups. Routes also find deep sites within their sensor radius (see [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace)). The nebula's old "fleets hidden unless adjacent" rule was dropped with the lanes (`07 D46`).
 
 **Shared cover** (M18a, `07 D279`, merged 2026-11-23): allies share sensor cover, each seeing what the other's starbases and fleets sense. It is read through an unsaved alliance mask rather than rescanned from the allies' sources, and each empire's own recompute raises the systems it covers to sensed for its allies.
 
@@ -173,7 +173,7 @@ No tech widens an empire's sensor range: the techs with a sensor bonus lengthen 
 - **Research project:** `days = 20 × level / (1 + 0.1 × skill)`. Completion fires a weighted event from that anomaly's pool (small resource, deposit reveal, tech boost, chain start, special project). There is no failure outcome; bad outcomes are rare and event-driven.
 - A ship that finds an anomaly while auto-exploring researches it at once and then resumes exploring (`07 D23`).
 
-**Auto-explore** (standing order, on by default when idle): the First Jump when the drive is known, then the nearest open anomaly project, then the rest of the current system, then the nearest sensed system that isn't surveyed, by map distance. It skips systems with a pirate pocket, the Recusants' sealed system and any system another own science ship is bound for. It doesn't weigh hostile fleets or closed borders. A path may cross systems the empire has not sensed. Auto-explore is one of the three automation defaults on the settings screen (`07 D145`; see [time-and-modes.md](Design-Time-and-modes)).
+**Auto-explore** (standing order, on by default when idle): the First Jump when the drive is known, then the nearest open anomaly project, then the rest of the current system, then the nearest sensed system that isn't surveyed, by map distance. It skips systems with a pirate pocket, the Recusants' sealed system and any system another own science ship is bound for. It skips systems behind closed borders, as the player's own order does, and a ship left with nowhere to go sets off when an open-borders treaty or an alliance opens them. It doesn't weigh hostile fleets, and neither does the player's order. A path may cross systems the empire has not sensed. Auto-explore is one of the three automation defaults on the settings screen (`07 D145`; see [time-and-modes.md](Design-Time-and-modes)).
 
 **Deep survey:** a science ship holding a hyperspace cell for 20 days reveals every deep site within 3 cells.
 

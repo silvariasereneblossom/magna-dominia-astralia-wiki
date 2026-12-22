@@ -173,7 +173,7 @@ score = 0.5 × pops
       + 2 × colonies                       (starbase colonies aside)
       + 0.02 × researched techs' base cost
       + 0.001 × cumulative trade value
-      + 10 × completed tradition trees     (adopted with every perk)
+      + 10 × finished institution trees
       + fleetPower / 100
       + eraBonus                           (0 / 50 / 150 / 400)
       + 500 × crises defeated              (since M20)

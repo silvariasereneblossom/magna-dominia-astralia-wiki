@@ -60,7 +60,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples, waiting for their gate; the five great works round a star, approved in grey and going to paint (`docs/41`, on a branch) |
-| T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values; the small faults of `known-faults.md` |
+| T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values. The first set of small faults is merged (2026-12-22): closed borders for exploring ships, sensor technologies for every fleet |
 | HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`). The new flight view and the 3D warships in the system view are merged. Next: hyperspace's slower pace, waiting for its gate; the turning starbase; storms and streams |
 | The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; settlements in five sizes and three ages, approved and being built; the habitat and three belt rocks are painted and approved; the small station and the other rocks follow |
 

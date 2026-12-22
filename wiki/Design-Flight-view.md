@@ -131,7 +131,7 @@ Three modifier keys, registered by M12a with their sources and read only aboard 
 | Key | Persona skill | Effect |
 |---|---|---|
 | `hyper.incident` | Navigation | the incident odds, −10%, −20% and −30% as each rank comes |
-| `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`) |
+| `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`); the sensor techs' cells count on every fleet of the empire, the persona's only on its own (2026-12-21) |
 | `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 
 Techs carry `hyper.sensor` and `hyper.incident` rows too, such as Long-Range Scanners and Storm Forecasting (`techs.json`). The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).

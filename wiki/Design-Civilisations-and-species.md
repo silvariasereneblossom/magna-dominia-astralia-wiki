@@ -133,7 +133,7 @@ The content asks for twelve portrait sets (six reserved, about six generic), whi
 **Built** (M11, `07 D85`, `D86`):
 
 - **Six precursor sites** placed at galaxy generation; each is a project of 180 days whose event gives a **clue**. Every opened deep cache also gives a clue (S1's caches, [Galaxy and hyperspace](Design-Galaxy-and-hyperspace)).
-- **The sixth clue** reveals the precursor home system and fires `precursor_home`; the home is the lowest system id among the six sites, and it is surveyed in full. `01 §4.2` describes the reward as "relic + unique system modifier".
+- **The sixth clue** reveals the precursor home system and fires `precursor_home`; the home is the lowest system id among the six sites, and it is surveyed in full. The event's one choice, Study the Records, gives 200 unity, +10% physics research for good and 50 points toward Guardian Intelligences. The relic and the unique system modifier of the first design were not built.
 - The deep-space **Automata** guard caches; the **Precursor** hull lineage comes from salvage; ruined Maiora and Magna works sit in deep space and sometimes in normal space ([Megastructures](Design-Megastructures)).
 - Four techs are gated on clues: Precursor Ciphers (1 clue), Precursor Studies (3), Precursor Inheritance and Galactic Denial (6 each) (`techs.json`; `07 D278 §5` had about twelve).
 
