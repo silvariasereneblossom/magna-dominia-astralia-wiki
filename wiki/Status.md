@@ -61,7 +61,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples, waiting for their gate; grey shapes of the great works built round a star (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values; the small faults of `known-faults.md` |
-| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`), both plans on branches: the first picture from the game's own camera, the turning starbase, then ships in the system view. TX1's painted cruiser, destroyer and frigate wait for their cost in battle |
+| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`), both plans on branches: the first hyperspace pictures from the game's renderer are with the owner; the turning starbase is next in the game, then warships in the system view, now that unseen fleets are hidden there. TX1's painted cruiser, destroyer and frigate add at most about 0.1 ms to a battle frame |
 | The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; how settlements grow by size and age, second round; grey shapes of stations, habitats and belts |
 
 ## Waiting on the owner

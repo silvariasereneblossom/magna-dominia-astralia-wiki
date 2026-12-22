@@ -665,6 +665,8 @@ No tech widens an empire's sensor range: the techs with a sensor bonus lengthen 
 
 **Shared cover** (M18a, `07 D279`, merged 2026-11-23): allies share sensor cover, each seeing what the other's starbases and fleets sense. It is read through an unsaved alliance mask rather than rescanned from the allies' sources, and each empire's own recompute raises the systems it covers to sensed for its allies.
 
+**What a fleet needs to show:** it is the player's own, or it stands in a system the player's or an ally's sensors cover now (`fog::fleet_visible`). The galaxy map, the flight view, the turn replay, a system's own view and real space all ask this one rule. The last two have done so since 0.3.4; before that they drew every fleet in the system.
+
 ### Survey and anomalies
 
 - **Survey time** per body: `days = 8 + 0.4 × size` (gas and ice giants 12, asteroid belts 6), divided by the empire's survey speed, which techs raise. The scientist's skill doesn't shorten it.
