@@ -67,7 +67,6 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 ## Waiting on the owner
 
 **Coming to her for a look**
-- Whether the credits say that 18 warship shapes began as Meshy models.
 - The sixteen persona traits drafted in `docs/34 §10`.
 - A film of hyperspace at its slower pace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
 - Each upload of the texture pack needs her yes.
