@@ -61,7 +61,7 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 | C | SP2, the next specialist ships (the Scrapcrane and the Voyagehall), not started |
 | SP | The names of the five core peoples |
 | T | The small faults of `known-faults.md` |
-| HS | TX1, ships: the painted cruiser is approved as the look of the fleet; the other 17 hulls, destroyer and frigate first. The brighter livery, at its gate |
+| HS | TX1, ships: the painted cruiser is approved as the look of the fleet; the destroyer and frigate are being painted, then the starbase (SD6), then the other hulls. The brighter livery is merged. The plan for the whole world in 3D (the owner, 2026-12-22) |
 | The ground-scope session | TX2, the colony board: approved with shadows and smaller district marks, inside 2.0 ms at 1440p |
 
 ## Waiting on the owner
