@@ -63,6 +63,7 @@ Records have no check line: research notes, judges, session logs, past entries o
 | Code or content changes a rule or a number | The numbered document with the rule, the page under `design/`, `docs/06` for a schema, `docs/08` for a budget, and `CHANGELOG.md` |
 | The tech tree or the great works change | Rerun `python .github/scripts/wiki_charts.py` |
 | An art, graphics or sound technique is added, changed, measured or dropped, or merges | Its section and its row in [Art and graphics techniques](Engineering-Art-and-graphics-techniques): the state, the cost with its card and date, and what was dropped and why. **The track does this in the branch that changes the technique** |
+| The owner approves a look, or an approved look reaches `main` | The portfolio, `docs/portfolio/index.html`: a line in `works` with its picture, the state (`way` when approved, `in` when merged) and the date, then the artifact page is published again. **The spec session does this**, for the owner's word of 2026-12-22 that the portfolio is updated in real time |
 | A document is added under `docs/` | A row in `docs.md`; rerun `jeverifier wiki map` for `map.md` |
 | A fault is found, or fixed | A row in `known-faults.md`: added with its file and line, or removed in the same branch as the fix |
 | A page is added | A link from `home.md`, and from `design/index.md` if it is a system page |
