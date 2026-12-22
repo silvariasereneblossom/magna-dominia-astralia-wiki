@@ -38,7 +38,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | The Expanse and psionics | designed | Nothing merged | X1 to X5 (`07 D281`) | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | AI empires | in progress | AI empires under the player's rules; a strength arena and a probe suite (AS0, RB0); the sparring bot | The strength programme AS1 to AS5 and competence-first difficulty (`docs/25`); the plan's time is over its line (issue 3) | [AI and victory](Design-Ai-and-victory) |
 | Flight view | in progress | Hyperspace flown in 3D (HS1); real space inside a system with its acts (RS1 to RS3) | The later phases, O1 to O3 and RS4 (`docs/23 §4`) | [Flight view](Design-Flight-view) |
-| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1), the origin and life path screens (OR3), the starbase's build list in groups, the ship designer's larger view | The fleet cards | [Presentation and UI](Design-Presentation-and-ui) |
+| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1), the origin and life path screens (OR3), the starbase's build list in groups, the ship designer's larger view, the fleet order cards | The rest of the polish review | [Presentation and UI](Design-Presentation-and-ui) |
 | Graphics | in progress | A `wgpu` renderer with HDR and bloom; 3D ships, battles, hyperspace and colonies; living stars; planets with relief, clouds, town lights and rings (PD1, 2026-12-21) | The backdrop (PD2), and the texture work TX0 to TX3 with new memory budgets | [Presentation and UI](Design-Presentation-and-ui) |
 | Sound | built | A 32-track soundtrack by mood, a music player, a main menu theme | The opening movie, later | [Presentation and UI](Design-Presentation-and-ui) |
 | Ground exploration in 3D | designed | Nothing built | GR0 to GR3 (`07 D294`), after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
@@ -48,29 +48,29 @@ This page gives each system's state in a few lines. The system's own page has th
 
 ## Tracks
 
-The work in hand on 2026-12-21. A track that merged its last piece and has nothing new is not listed.
+The work in hand on 2026-12-22. A track that merged its last piece and has nothing new is not listed.
 
 | Track | Working on |
 |---|---|
-| ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers. Then the origins' later phases |
-| U | The fleet order cards |
-| AN | PD2, the sky and the shores: new shores for worlds with a sea, and livelier background stars, both approved; timing on the graphics host |
-| EV | The plain rewrite of technology and event text; then the persona kits' guided steps |
+| ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers, in testing. Then the origins' later phases |
+| U | The player's order to build a beacon road, which no screen has today; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
+| AN | Hyperspace's look: the medium, the openings, storms and streams (`docs/42`, on a branch). PD2, the sky and the shores, waits for its gate; then the glow of the galaxy's core |
+| EV | The plain rewrite of technology and event text, approved and waiting for its gate; event rows that open in the Log, and a Log kept in saves; then the persona kits' guided steps |
 | CC | TX3, people: hair, faces and skin, round five as test pictures against photographs; the better light goes into the game first; blinking and expressions are being planned |
-| RS | TX0, the texture system: the packing tool and reader (P1) are merged; next the game loading packs, then shipping them with the installer |
-| C | SP2, the next specialist ships (the Scrapcrane and the Voyagehall), not started |
-| SP | The names of the five core peoples |
-| T | The small faults of `known-faults.md` |
-| HS | TX1, ships: the painted cruiser is approved as the look of the fleet; the destroyer and frigate are being painted, then the starbase (SD6), then the other hulls. The brighter livery is merged. The plan for the whole world in 3D (the owner, 2026-12-22) |
-| The ground-scope session | TX2, the colony board: approved with shadows and smaller district marks, inside 2.0 ms at 1440p |
+| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. Grey shapes of the civil ships |
+| C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
+| SP | The names of the five core peoples, waiting for their gate; grey shapes of the great works built round a star (`docs/41`, on a branch) |
+| T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values; the small faults of `known-faults.md` |
+| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`), both plans on branches: the first picture from the game's own camera, the turning starbase, then ships in the system view. TX1's painted cruiser, destroyer and frigate wait for their cost in battle |
+| The ground-scope session | TX2, the colony board: smaller marks and dimmed hexes approved and waiting for their gate; a finer sample picture; how settlements grow by size and age, second round; grey shapes of stations, habitats and belts |
 
 ## Waiting on the owner
 
 **Coming to her for a look**
-- TX3's heads, another round. TX1's cruiser and TX2's colony board are approved.
+- TX3's heads in the game, with the new skin colours beside the old.
 - The glow of the galaxy's core, before and after, on the early map.
 - The sixteen persona traits drafted in `docs/34 §10`.
-- The rewritten events, in play: she has not yet spoken on their voice.
+- Hyperspace, from the game's own camera; grey shapes for the 3D world; the ages of a settlement, second round.
 - Each upload of the texture pack needs her yes.
 
 **Release**

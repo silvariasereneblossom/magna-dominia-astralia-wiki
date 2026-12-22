@@ -134,6 +134,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
 | MB1 | The living main menu | built 2026-12-21 |
 | The build panel | The starbase's build list in four groups | built 2026-12-21 |
+| The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
 | The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
