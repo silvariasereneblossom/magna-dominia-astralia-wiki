@@ -39,7 +39,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | AI empires | in progress | AI empires under the player's rules; a strength arena and a probe suite (AS0, RB0); the sparring bot | The strength programme AS1 to AS5 and competence-first difficulty (`docs/25`); the plan's time is over its line (issue 3) | [AI and victory](Design-Ai-and-victory) |
 | Flight view | in progress | Hyperspace flown in 3D (HS1); real space inside a system with its acts (RS1 to RS3) | The later phases, O1 to O3 and RS4 (`docs/23 §4`) | [Flight view](Design-Flight-view) |
 | Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1) | The origin screens and the build panel's tidy-up | [Presentation and UI](Design-Presentation-and-ui) |
-| Graphics | in progress | A `wgpu` renderer with HDR and bloom; 3D ships, battles, hyperspace and colonies; living stars | Planet detail (PD1), the backdrop (PD2), and the texture work TX0 to TX3 with new memory budgets | [Presentation and UI](Design-Presentation-and-ui) |
+| Graphics | in progress | A `wgpu` renderer with HDR and bloom; 3D ships, battles, hyperspace and colonies; living stars; planets with relief, clouds, town lights and rings (PD1, 2026-12-21) | The backdrop (PD2), and the texture work TX0 to TX3 with new memory budgets | [Presentation and UI](Design-Presentation-and-ui) |
 | Sound | built | A 32-track soundtrack by mood, a music player, a main menu theme | The opening movie, later | [Presentation and UI](Design-Presentation-and-ui) |
 | Ground exploration in 3D | designed | Nothing built | GR0 to GR3 (`07 D294`), after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
 | Modding | in progress | Folder mods with patches, saves keyed by name (P2) | Data packs (M21); WebAssembly code mods | [Modding and data](Design-Modding-and-data) |
@@ -54,7 +54,7 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 |---|---|
 | ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers. Then the origins' later phases |
 | U | OR3, the origin and life path screens; then the build panel |
-| AN | PD1, planet detail, at its gate; then PD2: new shores and livelier background stars, both approved |
+| AN | PD2, the sky and the shores: new shores for worlds with a sea, and livelier background stars, both approved; timing on the graphics host |
 | EV | TU2, guided first steps, at its gate; then the plain rewrite of technology and event text |
 | CC | TX3, people: hair and skin, a third round against photographs and how the large engines draw them; clothes wait for it |
 | RS | TX0, the texture system |

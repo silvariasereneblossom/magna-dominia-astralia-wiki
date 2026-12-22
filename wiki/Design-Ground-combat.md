@@ -8,7 +8,7 @@ Colonies change hands by invasion. An empire recruits brigades of data-defined k
 
 ### Recruiting and carrying armies
 
-Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Marshaldeck (see [ships-and-fleets.md](Design-Ships-and-fleets)). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
+Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Marshaldeck (see [ships-and-fleets.md](Design-Ships-and-fleets)). Any fleet with a transport in it can board them, whichever ship leads (SP1, 2026-12-21). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
 
 ### Army kinds
 

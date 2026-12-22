@@ -354,7 +354,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
 - **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
-- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40`, on its branch).
+- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
 - **Leaders feeding the hierarchy.** `07 D72` set coordination 0 and admiral level 3 "until M11's leaders"; the fixed values are still the only ones the caps read.

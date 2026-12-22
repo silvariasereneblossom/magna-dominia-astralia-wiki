@@ -289,7 +289,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 
 - **Fanatic parties** are left to 1.x.
 - **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
-- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40`, on its branch; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
+- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.

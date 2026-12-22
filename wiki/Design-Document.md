@@ -819,7 +819,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
   `p = min(base × (1 + 2 × storm + 0.5 × (drag − 1) + 0.25 × max(d − 2, 0)) × (1 − 0.5 × corridor), cap)`
 
-  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%.
+  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. A Pathreader in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside the persona's own share (below).
 - **When it is rolled:** like encounters, a pure function of `(seed, cell, day)`, found when the route is planned. `hyper::next_event` schedules `EV_INCIDENT` on the heap, with no polling. Firing it does not change the route.
 - **Who:** every empire's fleets under the same rules; the AI takes each event's default option. Pirates and deep factions roll none.
 
@@ -827,7 +827,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
 Piloted travel covers the fleet the player flies in the view. There are no incident dice; what happens comes from what is there, and flying well is how trouble is avoided (the owner's call, 2026-11-14).
 
-- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`.
+- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`. A Pathreader takes the damage to 0.7, not the fuel (SP1).
 - **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
   - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
@@ -908,7 +908,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | Follow | — | keeps the course on that fleet until it leaves |
 | Attack | 1 | opens the battle at once |
 | Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
-| Scan | 2, +1 for each point of sensor range | the fleet's hulls and cargo |
+| Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and a Pathreader's reach (SP1) | the fleet's hulls and cargo |
 | Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
 | Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |
 | Visit | 0.5 | opens the system's derelict or signal |
@@ -2423,7 +2423,7 @@ The owner's calls of 2026-11-21 (`07 D275`), built and merged 2026-11-22:
 - **Loading and unloading.** Docked at the source it loads each priority's stock above half its target (the dispatcher's reserve). Docked at the destination it unloads into stock **outside the import cap and the freight allowance**, which is what a convoy is for. A convoy adds nothing to freight capacity (call 1 A; `01 §8.2`'s trade-fleet capacity term was dropped).
 - **The leg** is an ordinary fleet move with fuel, storms, intercepts and incidents. A convoy destroyed loses its cargo to the sector's loot pool. A war declared or joined while fleets fly hyperspace routes planned at peace reruns `hyper::refresh` for the new side's fleets in hyperspace, so routes that cross on a cell and day intercept instead of passing through each other; the cost falls on the war's first day only (the war-time route refresh, the owner's call, track C, merged 2026-11-30; `00-status`).
 - **Cross-empire** unloading pays as the dispatcher's pact flows do (source price × the indices' ratio, no tariff cash); no pact, no route.
-- **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its lead hull's alloys. Premiums and payouts book on the ships expense row.
+- **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its lead hull's alloys, which are a warship's when one flies in the same fleet (since SP1 the first warship leads). Premiums and payouts book on the ships expense row.
 - **Automation.** An idle freighter with automation on takes a route from its capital's market to an own market in another system that cannot land its demand (`07 D274`'s test). The AI builds up to two freighters (`ai.caps.tradeFleets`) while it has capped markets.
 - **Hulls.** The Freighter carries 150; the small and large freighters carry 60 and 400 (`hulls.json`).
 
@@ -2912,7 +2912,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
 - **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
-- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40`, on its branch).
+- **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
 - **Leaders feeding the hierarchy.** `07 D72` set coordination 0 and admiral level 3 "until M11's leaders"; the fixed values are still the only ones the caps read.
@@ -3254,7 +3254,7 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
 - **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
-- **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40`, on its branch).
+- **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 
 ## Discrepancies noted
@@ -3662,7 +3662,7 @@ Colonies change hands by invasion. An empire recruits brigades of data-defined k
 
 ### Recruiting and carrying armies
 
-Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Marshaldeck (see [ships-and-fleets.md](Design-Ships-and-fleets)). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
+Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Marshaldeck (see [ships-and-fleets.md](Design-Ships-and-fleets)). Any fleet with a transport in it can board them, whichever ship leads (SP1, 2026-12-21). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
 
 ### Army kinds
 
@@ -4724,7 +4724,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 
 - **Fanatic parties** are left to 1.x.
 - **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
-- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40`, on its branch; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
+- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.
@@ -5889,7 +5889,7 @@ The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on
 
 ### Idle cost
 
-A paused, idle game steps nothing and draws no frame (the test `app::frames`). The main menu is the owner's one exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). Its CPU line, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
+A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU line of the idle game, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 
@@ -5927,7 +5927,7 @@ Banned (`08 §4`, `CLAUDE.md`):
 - `HashMap` iteration in the sim.
 - `std::time`, I/O and `rand::thread_rng` in the sim; threads outside `sim::par`.
 - UI code that formats strings or sorts rows every frame.
-- Repainting while paused with no input; polling timers in the UI loop.
+- Repainting while paused with no input, but for an open system's turning worlds (PD1); polling timers in the UI loop.
 
 ### Benches and the remote gate
 
@@ -6267,7 +6267,7 @@ The 3D ground work's data path is designed and not built (`07 D294`, the owner's
 
 - **Built:** the `wgpu` renderer, the Astrolabe look, the five layers, every console in the new language, live stars and skies, 3D hyperspace and real space, battles in 3D, colonies as 3D hexes, the character creator for the persona, the tutorial, the 32-track soundtrack and the main menu's theme.
 - **Not built:** rendered backdrops and illustrated events (UF4), a UI sound kit (UF5), most of learnability (UL), the scripted first hour (U3), and live portraits. The full list is under "Not yet built or still open".
-- **In work, not on `main`:** planet detail (PD1), textures and their budgets (TX0 to TX3) (`DESIGN.md`).
+- **In work, not on `main`:** nebulae and the backdrop (PD2), textures and their budgets (TX0 to TX3) (`DESIGN.md`).
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look paid for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view), so each frame cost a few texture fetches per pixel. Lit 3D models, bloom and live stars were added on top of it. A paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -6279,7 +6279,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 - **Backend.** `wgpu` through `egui-wgpu`, with a WebGL2 fallback, since R1 (track U, merged 2026-11-28): HDR targets, bloom and tone mapping, PBR glTF meshes, instancing and a 3D camera. R1 matched the `glow` look within 1.3/255 mean pixel difference apart from bloom; GPU frames at 1440p on the GTX 1060 measured 0.72–2.04 ms; the shell uses a 117 MB working set and starts in 0.77–0.80 s (the line raised to ≤ 128 MB); +1,533 Rust lines, and 675 lines of WGSL against 451 of GLSL (`00-status`, 2026-11-28). Before R1 the backend was `glow` (OpenGL 3.3 / WebGL2), chosen by the M0 measurement: 76 MB resident and a 0.30 s cold start, against 165–215 MB and 0.78–1.26 s for `wgpu`, which also failed the idle test then (`03 §3`); the owner reversed that choice for the presentation pass (`07 D231` #4).
 - **The `Backend` trait** in `render` began with six calls (`upload_instances`, `draw_layer`, `upload_texture`, `set_viewport`, `begin`, `end`). G1 added `bake_background` (`07 D42`) and G3 added `bake_planet` (`07 D83`), so a backend is still one file. It has grown since with R1's meshes, models and 3D camera and CC1's characters, to 14 calls (`render::backend`).
 - **WebGL2 limits.** All pipelines use only vertex and instance buffers, uniforms of 16 KiB or less and textures, the intersection of OpenGL 3.3 and WebGL2 (`02 §11.2`, `10 §5`).
-- **Repaint on demand.** The UI requests a frame when a new snapshot arrives, on input, and during animations; otherwise no frames are produced. A paused game with no pointer movement renders nothing (`02 §11.1`), proved by `app::frames` (`00-status`, G1).
+- **Repaint on demand.** The UI requests a frame when a new snapshot arrives, on input, and during animations; otherwise no frames are produced. A paused game with no pointer movement renders nothing (`02 §11.1`), proved by `app::frames` (`00-status`, G1), but for the turning worlds of an open system or the planet screen (PD1, the owner's exception, 2026-12-21; `docs/08`).
 - **Shaders.** Under G1 the GLSL sources lived in `crates/render/src/shaders` and `tools shaders` validated them for `#version 330 core` and `300 es` (`07 D42`). Since R1 the shaders are WGSL (`crates/render/src/shaders`), and `tools shaders` validates each one, for WebGL2 as well.
 
 ### Graphics by element
@@ -6292,8 +6292,8 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines. The flight view draws hyperspace as a 3D scene (HS1 to HS3, 2026-12-04 and 12-08; see [Flight view](Design-Flight-view)) | `02 §11.2` |
 | Ships, stations, structures | Blender Cycles renders each design from straight above into albedo and normal-with-emissive atlases; the shader lights the quad from the system's star (upper left on the galaxy map). Two instances per ship: a `GLYPH` (the class arrowhead below 18 px on screen) and the lit `SPRITE`; LOD decided in the shader. 150 sprites in six lineages. Since then a ship is a lit 3D model on the Fleets and Designer consoles (R3a), in the flight view (HS1), in real space (RS3a) and in battles (BS1); 18 hulls, six classes in three shapes, with a part on each mount of the fitting. The galaxy map and the system view keep the sprites | `07 D76`, `00-status` (G2), `docs/23 §8` |
 | Planets | A procedural equirectangular texture per body, baked on the GPU on first view from its seed and class, drawn as a lit rotating sphere with a Fresnel atmosphere rim. Sixteen looks (continental, ocean, tropical, arid, desert, savanna, alpine, tundra, arctic, barren, molten, toxic, frozen, gas giant, ice giant, asteroid). Since AN1 (2026-12-09) a world turns by its own day and tilt: a 24-hour day takes 24 s, others 12 to 240 s, and a locked world does not turn. Low does not turn | `07 D83`, `docs/23 §8` |
-| Planet cache | One RGBA8 texture array of 64 layers, each 256×128 with its mip chain: 128 KB a layer, about 10.7 MB in all; LRU by last view; the planet screen has its own 512×256 texture | `07 D83` |
-| Sol | The 15 named major bodies use NASA, JPL and USGS public-domain maps at 512×256 WebP (0.17 MB) | `07 D41`, `D83` |
+| Planet cache | 48 worlds, each two maps with their mip chains: the ground at 256×128 and the surface (slopes, clouds, settlement) at 128×64, 10 MB in all; LRU by last view; one close-up pair at 1024×512 (5.3 MB) for the planet screen or the world the system view is about, not on Low | `07 D83`; PD1, `23 §8` |
+| Sol | The 15 named major bodies use NASA, JPL and USGS public-domain maps at 512×256 WebP (0.17 MB); close up, twelve have them at 1024×512, four with real heights, and Earth its night lights (1 MB) | `07 D41`, `D83`; PD1 |
 | Hex surface | One egui textured mesh: 12 terrains and 10 features rendered by Blender into one 1024×416 atlas (40 KB lossy WebP); hidden hexes as flat fog. Since HX1 (2026-12-09) the board is drawn in 3D, as lit prisms with relief (HX2a) and district and feature models (HX2b, 2026-12-17). The flat board is what Low and *Reduced Motion* draw, and the player can switch to it | `07 D84`, `docs/23 §8` |
 | Magna Opera Astralia | Builders for the Matrioshka Brain, Dyson Sphere, Ringworld, Sun Dredge and Nicoll-Dyson Lance; drawn around the star, 110 units across | `07 D84` |
 | Motion | Hyperspace storms blend toward next month by the month's fraction; corridors shimmer; fleets trail six days of route in hyperspace and the last quarter of an in-system leg; a jump in or out gets a 1.6 s glint | `07 D87` |
@@ -6310,11 +6310,11 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Row | Budget native / web | Measured (host GTX 1060) |
 |---|---|---|
 | Map frame, Huge, all layers, 1080p | ≤ 2 ms / ≤ 4 ms | 0.329 ms p50 (G1); 0.431 ms with G4's weather in the shader; 0.802 ms (R1); 0.994 ms, and 1.350 ms at 1440p, with the living sky (2026-12-15) |
-| System view, 30 bodies and 40 ships, 1080p | ≤ 2 ms / ≤ 4 ms | 0.066 ms (G1); 0.147 ms with G3's lit spheres and sprites |
+| System view, 30 bodies and 40 ships, 1080p | ≤ 2 ms / ≤ 4 ms | 0.066 ms (G1); 0.147 ms with G3's lit spheres and sprites; 0.544 ms with PD1 (2026-12-21, the whole frame; main 0.533) |
 | Same at 4K (2 pixels per point) | ≤ 2 ms | map 0.952 ms p50, system 0.213 ms; map 2.965 ms and system 1.977 ms on 2026-12-15. The map is over this line, which was set for a faster card |
 | Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). `08 §1` has no figure since battles became 3D |
-| Texture memory | ≤ 64 MB | 42.5 MB at 1080p, 48.4 MB at 4K (G3, mip chains and full planet cache counted) |
-| First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks |
+| Texture memory | ≤ 64 MB | 50.5 MB at 1080p, 62.4 MB at 4K (PD1, everything High holds at once) |
+| First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1) |
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
 
@@ -6564,11 +6564,12 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 | Backend | `glow`, by the M0 measurement; `wgpu` removed 2026-11-02. Reversed by `D231` #4; `wgpu` since R1 (2026-11-28) | 2026-11-01 | `07 D19`, `03 §3` |
 | Ship lighting | Rendered once from above into atlases, lit by the shader from the system's star | 2026-11-05 | `07 D37` |
 | Planets | Procedural GPU textures on first view, lit rotating spheres; Sol's bodies use fixed public-domain textures | 2026-11-11 | `07 D37`, `D41` |
+| Planets close up (PD1) | Relief, a drifting cloud layer, scattering air, sea glint, town lights by population, rings (Sol's as measured, one other giant in ten), larger real maps for Sol; the worlds turn on while paused (the owner's exception) | 2026-12-21 | `23 §8` |
 | Post-processing | None for the look of G1 to G4. Reversed by `D231` #5; bloom and tone mapping since R1 | 2026-11-11 | `07 D37` |
 | Art timing | A G-track of four milestones interleaved with the sim; G1 after M8 | 2026-11-08 | `07 D37` |
 | GPU budgets | Four GPU rows in `08 §1`, measured on the host's GTX 1060 | 2026-11-11 | `07 D37` |
 | Music (first call) | A CC0 bed where one fits, procedural synthesis where none does; a commission or licensed score is a 1.0 call | 2026-11-11 | `07 D37` |
-| Planet cache size | 128 KB per layer (256×128 with mips) instead of `10 §2`'s 256 KB per body, to stay under 64 MB | 2026-11-14 | `07 D83` |
+| Planet cache size | 128 KB per layer (256×128 with mips) instead of `10 §2`'s 256 KB per body, to stay under 64 MB; since PD1 160 KB for a world's two maps, 48 of them | 2026-11-14; 2026-12-21 | `07 D83`; PD1 |
 | Two atlases | Normal map carries emissive strength in blue; two atlases from three maps, two fetches per pixel | 2026-11-14 | `07 D76` |
 | Asset budget room | Only the 2× atlases ship; the normal atlas at 1×; the albedo atlas as lossy WebP | 2026-11-14 | `07 D84`, `D88` |
 | Immersive presentation | The fifteen calls of `18 §0`, reversing the `glow` choice and `D37`'s "none" for the coming presentation pass | 2026-11-16 | `07 D231` |
@@ -6591,7 +6592,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
 - **Flight and hyperspace:** HS4 and HS5, RS4 and ambient freighters.
-- **Stars and planets:** planet rings and cloud bands, motion while the game is paused, the opening, and Sol's real star catalogue (SP3, held). Planet detail (PD1) is in work.
+- **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
 - **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
@@ -6972,6 +6973,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | RR1, RR2 | One research pool over six slots; knowledge and implementation (`07 D314`, `docs/26`) | built 2026-12-03 and 2026-12-05 (save 73); RR3 designed |
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
 | SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c designed |
+| SP1 (specialist ships) | The Towline tows, the Pathreader scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |
 | D319 | Replace and upgrade a building in place | built 2026-12-07 to 2026-12-14 |

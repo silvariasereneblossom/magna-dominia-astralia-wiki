@@ -10,7 +10,7 @@ The governing statement is `08`'s opening: the game must stay cheap on the CPU a
 
 | Goal | Line | Source |
 |---|---|---|
-| A paused game costs nothing | 0% CPU, no wake-ups; under 50 ms of CPU over 60 paused seconds | `08 §1`, `§5` |
+| A paused game costs nothing, but for the turning worlds of an open system or the planet screen (the owner's exception, PD1, 2026-12-21) | 0% CPU, no wake-ups; under 50 ms of CPU over 60 paused seconds | `08 §1`, `§5` |
 | Normal play is a rounding error | speed 3 at Medium year 150 takes ≤ 3% of one core natively, ≤ 8% on the web | `08 §1` |
 | The late game stays fast on the largest map | Huge year 300 at the design scale (≈ 450–1,000 colonies): one game year ≤ 3 s, worst tick ≤ 12 ms | `07 D234`, `D239` |
 | Headroom for far more content than the MVP ships | the stress profile (Huge, ≈ 1,200 colonies, ≈ 6,000 cohorts, ≈ 40,000 ships, 20 commodities, crises active): one game year ≤ 15 s | `08 §6` (the owner's ceiling) |

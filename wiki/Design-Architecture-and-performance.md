@@ -161,7 +161,7 @@ The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on
 
 ### Idle cost
 
-A paused, idle game steps nothing and draws no frame (the test `app::frames`). The main menu is the owner's one exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). Its CPU line, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
+A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU line of the idle game, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 
@@ -199,7 +199,7 @@ Banned (`08 §4`, `CLAUDE.md`):
 - `HashMap` iteration in the sim.
 - `std::time`, I/O and `rand::thread_rng` in the sim; threads outside `sim::par`.
 - UI code that formats strings or sorts rows every frame.
-- Repainting while paused with no input; polling timers in the UI loop.
+- Repainting while paused with no input, but for an open system's turning worlds (PD1); polling timers in the UI loop.
 
 ### Benches and the remote gate
 

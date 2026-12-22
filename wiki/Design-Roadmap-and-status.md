@@ -165,6 +165,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | RR1, RR2 | One research pool over six slots; knowledge and implementation (`07 D314`, `docs/26`) | built 2026-12-03 and 2026-12-05 (save 73); RR3 designed |
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
 | SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c designed |
+| SP1 (specialist ships) | The Towline tows, the Pathreader scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |
 | D319 | Replace and upgrade a building in place | built 2026-12-07 to 2026-12-14 |

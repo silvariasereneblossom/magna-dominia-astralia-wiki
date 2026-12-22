@@ -55,6 +55,10 @@ Screenshots are taken on the test host at each milestone and kept under `docs/sc
 | The Empire console (UF3, 2026-12-01) | A star system (G3, 2026-11-14) |
 | ![A planet's hex surface](img/screens-g3-planet-surface.png) | ![Great works in a star system](img/screens-s2-gigastructures-system.png) |
 | A planet's hex surface (G3, 2026-11-14) | Great works in a system (S2, 2026-11-14) |
+| ![Saturn, its shadow across its rings](img/screens-pd1-saturn.png) | ![The Moon from its real map and heights](img/screens-pd1-moon.png) |
+| Saturn close up (PD1, 2026-12-21) | The Moon close up (PD1, 2026-12-21) |
+| ![A homeworld's night side](img/screens-pd1-night-side.png) | ![Jupiter close up](img/screens-pd1-jupiter.png) |
+| A homeworld of 42 billion by night (PD1, 2026-12-21) | Jupiter close up (PD1, 2026-12-21) |
 | ![A small fleet action in the command view](img/screens-c1-battle-command.png) | ![A large fleet action watched from above](img/screens-c2-large-watch.png) |
 | A small fleet action, command view (C1, 2026-11-13) | A large fleet action (C2, 2026-11-13) |
 | ![The flight view of the persona's fleet](img/screens-f1-flight-view.png) | ![A ground battle across a colony's surface](img/screens-gc1-ground-battle.png) |

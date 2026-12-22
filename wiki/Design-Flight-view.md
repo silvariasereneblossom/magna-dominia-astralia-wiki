@@ -61,7 +61,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
   `p = min(base × (1 + 2 × storm + 0.5 × (drag − 1) + 0.25 × max(d − 2, 0)) × (1 − 0.5 × corridor), cap)`
 
-  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%.
+  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. A Pathreader in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside the persona's own share (below).
 - **When it is rolled:** like encounters, a pure function of `(seed, cell, day)`, found when the route is planned. `hyper::next_event` schedules `EV_INCIDENT` on the heap, with no polling. Firing it does not change the route.
 - **Who:** every empire's fleets under the same rules; the AI takes each event's default option. Pirates and deep factions roll none.
 
@@ -69,7 +69,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
 Piloted travel covers the fleet the player flies in the view. There are no incident dice; what happens comes from what is there, and flying well is how trouble is avoided (the owner's call, 2026-11-14).
 
-- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`.
+- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`. A Pathreader takes the damage to 0.7, not the fuel (SP1).
 - **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
   - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
@@ -150,7 +150,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | Follow | — | keeps the course on that fleet until it leaves |
 | Attack | 1 | opens the battle at once |
 | Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
-| Scan | 2, +1 for each point of sensor range | the fleet's hulls and cargo |
+| Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and a Pathreader's reach (SP1) | the fleet's hulls and cargo |
 | Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
 | Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |
 | Visit | 0.5 | opens the system's derelict or signal |
