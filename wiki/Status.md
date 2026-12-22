@@ -57,7 +57,7 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 | AN | PD2, the sky and the shores: new shores for worlds with a sea, and livelier background stars, both approved; timing on the graphics host |
 | EV | TU2, guided first steps, at its gate; then the plain rewrite of technology and event text |
 | CC | TX3, people: hair and skin, a third round against photographs and how the large engines draw them; clothes wait for it |
-| RS | TX0, the texture system |
+| RS | TX0, the texture system: the packing tool and reader (P1) are merged; next the game loading packs, then shipping them with the installer |
 | C | SP2, the next specialist ships (the Scrapcrane and the Voyagehall), not started |
 | SP | The names of the five core peoples |
 | T | The small faults of `known-faults.md` |

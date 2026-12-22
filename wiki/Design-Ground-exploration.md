@@ -87,7 +87,7 @@ The governing rule: the ground view adds no sim systems and no per-tick work (`d
 | Terrain generation on first view (GPU) | ≤ 30 ms | ≤ 80 ms |
 | Probe GI bake on first view | ≤ 50 ms total | ≤ 120 ms total |
 | Opening the ground view | ≤ 1 s | ≤ 3 s |
-| GPU memory with the view open | ≤ 1.5 GB | ≤ 768 MB |
+| GPU memory with the view open | the preset's texture budget plus 512 MB (`docs/39 §1`) | ≤ 768 MB |
 | Resident memory added | ≤ +250 MB | wasm heap ≤ 1 GB total |
 | Sim tick cost | 0 | 0 |
 | Paused, no input, view open | 0 frames | 0 frames |
