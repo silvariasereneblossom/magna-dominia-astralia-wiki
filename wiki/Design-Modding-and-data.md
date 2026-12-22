@@ -1,6 +1,6 @@
 # Modding and data
 
-**Status:** built, as of 2026-12-02. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; the great works' registry cap raised to 128 in D277 O1 (2026-11-27); species skins as data in U1 (2026-11-28); WebAssembly code mods are designed for 1.0.
+**Status:** built, as of 2026-12-21. Data registries and saves by name in P2 step 1, the mod system and schema validation in P2 step 3, web zip import in M13; the launcher's Mods screen on 2026-12-07; the great works' registry cap raised to 128 in D277 O1 (2026-11-27); species skins as data in U1 (2026-11-28); WebAssembly code mods are designed for 1.0.
 
 All game content (commodities, jobs, buildings, techs, hulls, events, AI weights and the rest) is JSON validated against schemas and interned to dense indices at load, so the engine names almost no content in code. A mod is a folder of JSON that adds, replaces, patches or removes records by id; the merged set is validated as one, and saves record which mods were loaded. The goal, set by the owner, is a game as moddable as its reference games, with less code and no lost function (`07 D49`).
 
@@ -8,13 +8,14 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 
 ### Content as JSON
 
-- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-12-02: `ai.json`, `bodies.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `government.json`, `hulls.json`, `institutions.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, plus the `events/` and `strings/` folders. `institutions.json` replaced `traditions.json` on 2026-12-01, when D282 I1 turned the traditions into twelve institution trees (`07 D282`).
-- Presentation data outside `data/content/`: `assets/ui/skins.json`, the species skins (U1, merged 2026-11-28, with a contrast check in `datacheck`; `00-status`), and `assets/models/models.json`, the glTF model manifest that `tools models` checks in the gate (A1, merged 2026-11-28). Whether a mod can patch these two files is not stated in the sources read.
+- Content lives in `data/content/`, one file per kind (`02 §15`, `06`). The files on disk on 2026-12-21: `ai.json`, `battle_fx.json`, `bodies.json`, `bodyplans.json`, `buildings.json`, `colonies.json`, `commodities.json`, `constructions.json`, `districts.json`, `economy.json`, `exploration.json`, `galaxy.json`, `genes.json`, `government.json`, `hulls.json`, `institutions.json`, `jobs.json`, `megastructures.json`, `narrative.json`, `persona.json`, `policies.json`, `species.json`, `starbases.json`, `stars.json`, `strata.json`, `surface.json`, `techs.json`, `tutorial.json`, `weapons.json`, plus the `events/` and `strings/` folders. `institutions.json` replaced `traditions.json` on 2026-12-01, when D282 I1 turned the traditions into twelve institution trees (`07 D282`).
+- Presentation data outside `data/content/`: `assets/ui/skins.json`, the species skins (U1, merged 2026-11-28, with a contrast check in `datacheck`; `00-status`), and `assets/models/models.json`, the glTF model manifest that `tools models` checks in the gate (A1, merged 2026-11-28). A mod cannot patch these: `data::mods::layer` takes only the files under `data/content/`.
+- `data/pace.json`, beside `data/content/`, gives each time key its class, so a longer game paces it (`07 D322`, `docs/33`). `datacheck` refuses a time key without a class.
 - Ids are `snake_case` strings unique within their kind. Cross-references use ids and resolve to indices at load (`06`).
 - **All rates in content are per 30 days** (outputs, inputs, upkeep, baskets, decay). The registry divides them by 30 when it builds the daily tables (`06`).
 - Every numeric modifier goes through the modifier system with a key from the key registry (`06 §10`). Text lives in `strings/en.json` keyed `kind.id.field`, with placeholders `{planet}`, `{empire}`, `{leader}`, `{n}` (`06 §13`).
-- Content is embedded in the binary with `include_bytes!` for release (`02 §15`).
-- `commodities.json` holds 17 commodities on 2026-11-23 (the E1 resource model; see [Economy and resources](Design-Economy-and-resources)).
+- Content is embedded in the binary (`02 §15`).
+- `commodities.json` holds 17 commodities (the E1 resource model; see [Economy and resources](Design-Economy-and-resources)).
 
 ### Schemas and validation
 
@@ -38,7 +39,7 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 
 ### Registries with caps
 
-The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, strata, job kinds, construction kinds, building kinds, district kinds, hull classes, fleet stances, modifier keys, deep factions and gear slots. At load each registry assigns dense indices in load order; the sim uses the indices and content refers by string id. Rules with behaviour attach to kinds through flags in the data (for example a construction kind's `drawsFrom`), not through `match` on a constant.
+The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, strata, job kinds, construction kinds, building kinds, district kinds, hull classes, fleet stances, modifier keys, deep factions and gear. At load each registry assigns dense indices in load order; the sim uses the indices and content refers by string id. Rules with behaviour attach to kinds through flags in the data (for example a construction kind's `drawsFrom`), not through `match` on a constant.
 
 **Caps** are validation limits checked by `datacheck` (`07 D50`):
 
@@ -53,7 +54,7 @@ The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, s
 | Hulls and stances | 255 |
 | Great works (`megastructures.json`) | 128, doubled from 64 by the owner's call in `07 D277` and built in D277 O1 on 2026-11-27 (`data::structures::STRUCTURES`; the new-game switch per work became a `u128`, which old save headers still decode) |
 | Institution trees | 16, room for mods' trees without a save bump (`Ledgers::inst_held` is `[u16; 16]`; the spec session's call, 2026-12-01) |
-| Persona backgrounds | 250 (M15d, 2026-12-01) |
+| Persona backgrounds and birthrights | 250 each (M15d, 2026-12-01) |
 | Techs | 512 (`07 D278`) |
 
 Table rows are as wide as the content's counts, not the caps: the first build sized rows to the caps and the economy row rose 13–15% on the host, so a registry-backed column became a `Row<T, W>` whose width is fixed per world (`07 D50`).
@@ -63,7 +64,7 @@ Table rows are as wide as the content's counts, not the caps: the first build si
 - a commodity's `role` (`food`, `goods`, `luxury`, `fuel`, `alloy`), each role on exactly one commodity;
 - a job's `crew: true` (the one starbase crew job);
 - `strata.json`, lowest stratum first, each `{ id, income, happinessWeight, extraLuxury?, basket }`;
-- `constructions.json`, one row per engine construction kind (`ship`, `station`, `found`, `upgrade`, `district`, `building`, `habitat`, `clear`, `army`, `corridor`, `gateway`, `outpost`) with `drawsFrom`, `yardRate`, `yardSlot`, `demandFloor`, `lapsesOnConquest`;
+- `constructions.json`, one row per engine construction kind (`ship`, `station`, `found`, `upgrade`, `district`, `building`, `habitat`, `clear`, `army`, `corridor`, `structure`, `outpost`, `restore`, `tier`, `section`, `implement`, `refit`) with `drawsFrom`, `yardRate`, `yardSlot`, `demandFloor`, `lapsesOnConquest`;
 - each `colonies.json` kind's `role` (`surface`, `domed`, `habitat`, `starbase`), a designation's `home: true`, `economy.json`'s `governor.alloyBuilding`;
 - `ai.json`'s producer table, warship order and input, admin buildings, idle stance and pact settings, checked by `ai::parse`.
 
@@ -73,11 +74,11 @@ What still names ids in code: the dev staging helpers for the bench and the scre
 
 Events are compiled at load into an enum tree interpreted over `(world, scope)`, with no closures or boxed trait objects per event; trigger buckets index events by trigger kind (`02 §10`). The grammar (`06 §11`):
 
-- **Triggers:** `on_survey`, `on_project_complete`, `on_colonize`, `on_hex_survey`, `on_daily_mtth` (with `mtthDays`, rolled with `p_day = 1 − 2^(−1/mtthDays)`), `on_contact`, `on_tech`, `on_era`, `on_leader_death`, `on_battle_end`, `on_fired`. No trigger may depend on which clock is active.
-- **Conditions:** `all`, `any`, `not`, `flag`, `flagGlobal`, `stat` comparisons, `has` (tech, building, district, civic, tradition, perk, treaty, trait), `ethicsPole`, `era`, `year`, scope switches, `random`, and `pred` (a Rust predicate registered by id, the escape hatch).
-- **Effects:** `ledger`, `stock`, `modifier`, `flag`, `event` (with `delayDays`), `situation`, `spawnFleet`, `reveal`, `tech`, `ethics`, `leader`, `hex`, `opinion`, scope switches and `weighted` branches.
+- **Triggers** (13, `crates/data/src/events.rs`): `on_survey`, `on_project_complete`, `on_colonize`, `on_hex_survey`, `on_daily_mtth` (with `mtthDays`, rolled with `p_day = 1 − 2^(−1/mtthDays)`), `on_contact`, `on_tech`, `on_era`, `on_leader_death`, `on_battle_end`, `on_hyperspace`, `on_conquer`, `on_fired`. No trigger may depend on which clock is active.
+- **Conditions**, as built: `all`, `any`, `not`, `flag`, `projectKind`, `stat` comparisons, `feature`, `random`, `star`, `dig` and `bodyClass`. There are no scope switches and no Rust predicates.
+- **Effects**, as built: `ledger`, `purse`, `stock`, `modifier`, `flag`, `event` (with `delayDays`), `situation`, `partisans`, `secede`, `leader`, `clue`, `fleet`, `reveal`, `tech`, `tribute`, `hex`, `opinion` and `weighted` branches.
 
-Events with options interrupt unless hidden; turn-based mode defers them to the turn report. Unanswered events take their default option after `timeoutDays` in both clocks (`02 §10`). Situations, leaders, archaeology and species are data in `narrative.json` (`06 §12`, `07 D85`, `D97`).
+Events with options interrupt unless hidden; turn-based mode defers them to the turn report. Unanswered events take their default option after `timeoutDays` in both clocks (`02 §10`). Situations, leaders and archaeology are data in `narrative.json` (`06 §12`, `07 D85`, `D97`); species are in `species.json`.
 
 ### Folder mods with patches
 
@@ -126,8 +127,8 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A column the save predates takes its type's default, or the value `serialize::DEFAULTS` lists for it: the migration as data. A table the save predates starts empty.
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
-- Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version moves with each merge that adds saved state. It went from 53 to 55 on 2026-11-30 and from 55 to 59 on 2026-12-01 (`docs/daily/2026-11-30.md`, `2026-12-01.md`). Most new columns restore by name with no bump. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
+- The save version is 94 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -181,7 +182,7 @@ Modifier keys built from these ids follow them: `research.speed.voidcraft` is no
 
 ### Ground content and its editor (designed, not built)
 
-The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D294`, the owner's calls of 2026-11-28). G3D-9 A: Blender for meshes and set pieces and an in-game `egui` developer editor for rules, placement and previews, both writing `datacheck`-validated, mod-patchable JSON. G3D-10 A: ground presentation files stay outside the content hash, so changing them does not change a save's mod hash. See [Ground exploration in 3D](Design-Ground-exploration).
+The 3D ground work's data path is designed and not built (`07 D294`, the owner's calls of 2026-11-28); the owner placed the work after release (`DESIGN` change log, 2026-12-04). G3D-9 A: Blender for meshes and set pieces and an in-game `egui` developer editor for rules, placement and previews, both writing `datacheck`-validated, mod-patchable JSON. G3D-10 A: ground presentation files stay outside the content hash, so changing them does not change a save's mod hash. See [Ground exploration in 3D](Design-Ground-exploration).
 
 ## Key decisions
 
@@ -191,7 +192,7 @@ The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D
 | Mod format | Folders with patches: a manifest with load order; add, replace, merge-patch or remove by id; strings and assets by path; the merged set validated; mod hashes in saves | 2026-11-13 | `07 D49`, `12 §1` |
 | Code mods | Data and the grammar in MVP; sandboxed deterministic WebAssembly in 1.0. Replaced `SPEC.md §4`'s placement of scripted mods (WASM or Lua) in post-1.0 | 2026-11-13 | `07 D49` |
 | Core kinds | Data registries with caps (commodities up to 32, strata up to 8) | 2026-11-13 | `07 D49` |
-| Old saves | Pruned until 1.0 (the previous version only); from 1.0 every release keeps its migrations | 2026-11-13 | `07 D49`, `12 §1` |
+| Old saves | Pruned until 1.0 (the previous version only; since relaxed to version 28 and later); from 1.0 every release keeps its migrations | 2026-11-13 | `07 D49`, `12 §1` |
 | Rows as wide as the content | Caps are validation limits; table rows follow the content's counts, since cap-wide rows cost the economy row 13–15%. Replaced `12 §1`'s "arrays sized to the cap" | 2026-11-13 | `07 D50` |
 | Saves by name | Tables and columns restore by name; `serialize::DEFAULTS` is the migration list; save version 13 | 2026-11-13 | `07 D50` |
 | Layering | A mod's JSON merges into the base JSON before parsing; ids merge in any array; `files` listed, not globbed; one installed set per process; mod list in the save header (v16) | 2026-11-14 | `07 D52` |
@@ -207,18 +208,15 @@ The 3D ground work's data path is designed and not built as of 2026-12-02 (`07 D
 - **WebAssembly code mods** with fuel metering and fixed hooks (1.0, `12 §1`).
 - **Multiplayer's refusal** to start with a different mod set (1.0, `12 §2`).
 - **Hot reload** of content in dev builds: cut (`07 D54`).
-- **An in-game mod menu or enable list:** none in MVP (`07 D52`). The 1.0 milestone M21 lists "pack manifest, load order, override rules, in-game pack manager, mod validation UI" (`05`, 1.0 table).
-- **Mod removal screen** on the web: none until M14's settings (`DESIGN.md`, M13 call). No later record of it was found.
-- **Gear slots** as a registry waited for C1's fitting (`12 §3` built note); no later record of the registry was found.
+- **What is left of M21** ("pack manifest, load order, override rules, in-game pack manager, mod validation UI", `05`'s 1.0 table): the native Mods screen switches mods on and off and says which cannot load (2026-12-07). Installing or removing a mod there, and changing the load order by hand, are not built.
+- **A mods list on the web:** the browser imports a zip and keeps it; no screen there lists or removes one.
 - **Content still named in code:** the dev staging helpers for the bench and screenshots, and tests (`07 D54`).
 - **Species and empire skins.** Species skins exist as data in `assets/ui/skins.json` since U1 (2026-11-28). Panel frames as moddable data, from the presentation pass, are not recorded as built in the sources read (see [Presentation and UI](Design-Presentation-and-ui)).
 
 ## Discrepancies noted
 
-- **Commodity count in the schema doc.** `06 §1` says "Exactly the 10 ids in `01 §7.2` for MVP", while `commodities.json` holds 17 records and `DESIGN.md` describes 17 commodities from E1. `06 §1`'s P2 note raises the cap to 32 but does not restate the count.
-- **M21's scope against P2.** The 1.0 table in `05` describes M21 "Modding data packs" as "pack manifest, load order, override rules, in-game pack manager, mod validation UI" at 1.2k lines, while `07 D52` records the manifest, load order and override rules as built in P2. It is not recorded whether M21 is reduced to the pack manager and validation UI.
-- **Which saves load.** `07 D49` and `D50` keep only the previous save version loading until 1.0; T1's record says "a v28–v37 save loads" (`07 D278`), and the 0.2.0 notes say the build "loads saves back to 0.1.0's". No decision found that widened the rule.
-- **Migrations dropped.** `12 §1` says "The v2–v10 migration chain and its fixtures are dropped, about 1.2k lines"; `07 D50` records the v2–v11 chain and "nine fixtures" deleted. The later record is the more specific.
+- **M21's scope against P2.** The 1.0 table in `05` describes M21 "Modding data packs" as "pack manifest, load order, override rules, in-game pack manager, mod validation UI" at 1.2k lines, while `07 D52` records the manifest, load order and override rules as built in P2. It is not recorded whether M21 is reduced to what is left.
+- **Which saves load.** `07 D49` and `D50` keep only the previous save version until 1.0. The code loads version 28 and later. No decision found records the wider rule.
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Flight view
 
-**Status:** built, with real space in progress, as of 2026-12-04. F1 (merged 2026-11-15, save v23), with the persona hooks wired by M12a. Its continuation into real space inside a system (`07 D296`, `docs/23 §4`) is on its own track, RS: RS1, the persona's position in a system (save v68), and RS2, the real-space view for the player's flagship, merged on 2026-12-04; RS3 and RS4 are not built. 3D hyperspace is track HS (`docs/23 §4.1`): HS1, the flight view in 3D with the fleets as 3D hulls and the volumes drawn (merged on the evening of 2026-12-04, `cefcce08`; its flight frame 1.22 ms at 1440p against 1.5, about the 2D map's cost), with HS2–HS5 not built.
+**Status:** built, as of 2026-12-21, except the last two visual steps. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are not built. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -16,10 +16,10 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 
 | Aspect | Rule |
 |---|---|
-| Window | about 41 × 41 cells (about 900 map units at Medium), zoomable between 21 and 81 cells on the wheel; the camera eases after the fleet |
-| The medium | the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae |
+| Window | about 41 × 41 cells (about 900 map units at Medium), zoomable between 21 and 81 cells on the wheel, and closer still, to about 4 cells, where the camera follows low behind the fleet (HS2) |
+| The medium | in 3D since HS1, as volumes over the flight plane: the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
 | Places | systems and starbases in the window; found deep sites and outposts; signals |
-| Subject fleet | its sprite moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day, its sensor ring |
+| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day, its sensor ring |
 | Other fleets | those within sensor range, with their routes when visible, and a marker on a scheduled intercept with a sensed hostile |
 | Route marks | each day coloured by danger: whichever is higher of the storm and the encounter odds |
 | Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, with a line to where they are heading |
@@ -37,9 +37,11 @@ Click to move, plus nudge keys (`07 D121`):
 | Click a system or starbase | `FleetMove` to that system |
 | Right-click | a move to the fleet's current cell: the fleet halts in hyperspace |
 | WASD or arrows | one command per key press: a move to the cell 4 cells ahead in that direction, from where the fleet is now |
-| Hover | plots the route the planner would take, its days, fuel and the strip of odds, through `Query::Plot { fleet, cell }` on the query channel, answered by the simulation's own planner on the live world and never committed; asked once per hovered cell change |
+| Hover | plots the route the planner would take, its days, the share of the tank it needs and what is aboard (a short fleet's plot flies at its slow speed, as the move does, since 2026-12-16), and the strip of odds, through `Query::Plot { fleet, cell }` on the query channel, answered by the simulation's own planner on the live world and never committed; asked once per hovered cell change |
 | `R` | toggles the route stance between `direct` and `cautious` |
 | Tab | cycles the player's fleets in hyperspace |
+| Q / E, middle or Alt drag, Home | turn the camera, orbit it, reset it (HS1); WASD follows the camera's turn |
+| C | the close follow camera, on or off (HS2) |
 | Esc | returns to the map, centred on the fleet |
 | F (on the map) | flies the persona's fleet (`07 D137`) |
 
@@ -91,7 +93,7 @@ Effects come through the events engine (`07 D124`):
 
 **No incident costs fuel.** A route's fuel is fixed when it is planned, so an incident that burned fuel mid-route would empty a tank whose planned speed did not change.
 
-**The eight MVP incidents** (`events/hyperspace.json`), shared by both modes: the simulated table for un-piloted fleets, and the content of the signals a piloted fleet flies into.
+**The incidents** (`events/hyperspace.json`) are shared by both modes: the simulated table for un-piloted fleets, and the content of the signals a piloted fleet flies into. F1 shipped these eight; the later content passes (EV) added more, and the file now holds 38 events with their follow-ups.
 
 | Incident | Where | Effect |
 |---|---|---|
@@ -127,23 +129,34 @@ Three modifier keys, registered by M12a with their sources and read only aboard 
 
 | Key | Persona skill | Effect |
 |---|---|---|
-| `hyper.incident` | Navigation | the incident odds, −10 / 20 / 30% by rank |
+| `hyper.incident` | Navigation | the incident odds, −10%, −20% and −30% as each rank comes |
 | `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`) |
 | `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 
-The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).
+Techs carry `hyper.sensor` and `hyper.incident` rows too, such as Long-Range Scanners and Storm Forecasting (`techs.json`). The `persona.aboard` stat lets incident conditions test for the persona, so companion and story incidents need no engine change. See [factions-and-characters.md](Design-Factions-and-characters).
 
-### Real space (designed, not built)
+### Real space (RS1 to RS3, built)
 
-Real space is designed and not built as of 2026-12-02. The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view continues inside a system, Starsector-style, on the new track U; the design is `docs/23 §4` and its milestone is RS.
+The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes on inside a system, Starsector-style. The design and the as-built notes are in `docs/23 §4`.
 
-- **The flow** (`docs/23 §4.1`). The hyperspace view will be drawn in 3D with its rules unchanged. At a system's edge a short emergence (≤ 1.5 s, skippable, no loading screen) will open the system in 3D at a compressed scale, where the persona's fleet flies with F1's controls. Flying to the edge or pressing *Jump* will return to hyperspace.
-- **The arrival rift** (the owner, 2026-12-04). The opening hyperspace's field tears on arrival will show the arrival system's own star, drawn as real space draws it, growing as the rift widens. View only, alike in RTS and TB.
-- **Other fleets** (`§4.2`). Every fleet in the system will be drawn at a position given by a pure function, `realspace::pos(seed, fleet id, day, anchor)`: parked fleets orbit their anchor, arriving and leaving fleets glide between the edge and the anchor, patrols loop. The simulation will not move them. Ambient freighters will be drawn from real shipments in the inbound ring, inspect-only in this pass.
-- **The simulation piece** (`§4.3`). Only the persona's fleet will get an in-system position: two fixed-point coordinates set by a `PilotTo` command and advanced on the day tick. It is saved, so the save version goes up. `realspace::pos` is evaluated only for the persona's current system, on its moves and on day change. A hostile fleet whose sensor range covers the persona at a day boundary will move to intercept.
-- **Interactions** (`§4.4`), all commands within range: hail, dock, follow or escort, attack (C1's tactical battle), scan, salvage and visit.
-- **RTS and TB.** In RTS, flight runs with the clock. In TB the persona's real-space moves are planned in the turn and resolve at *End turn*. Only the persona flies; the player's other fleets can be watched.
-- **Order and size.** Track U's order is A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3 (`docs/23 §8`, with UF placed by `07 D304`). RS is estimated at about 1.8k lines plus 0.4k in the simulation. Its persona position and in-system evaluation get a bench row (`docs/23 §9`).
+- **The flow.** When the persona's fleet arrives, a short emergence (Escape or Space skips it, *Reduced motion* makes it a plain fade, no loading screen) opens the system in 3D at the system view's scale, and the persona's fleet flies on. Flying to the edge or pressing *Jump* (J) returns to hyperspace. Without a persona fleet, arrival works as before.
+- **The arrival rift** (the owner, 2026-12-04; HS3). The opening torn in hyperspace's field shows the arrival system's own star, growing as it widens. View only, alike in RTS and TB. The field peeling back around it is HS4; until then it fades.
+- **Flying.** A click or WASD sets a target (`PilotTo`), right-click stops, F frees the camera or puts it back on the fleet. The fleet moves toward its target each day at a fixed speed. Only the persona's fleet holds a position in a system (saved since save 68).
+- **Other fleets** stand where a pure function puts them, `realspace::pos(seed, fleet id, day, anchor)`: parked fleets orbit their anchor, arriving and leaving fleets glide between the edge and the anchor, patrols loop. The simulation does not move them, and works the positions out only for the persona's system, on its day step. They are drawn as 3D hulls. A hostile fleet whose sensors reach the persona at a day boundary moves to intercept.
+- **What the persona can do.** A click on a fleet, a world or the starbase opens a card. Each act needs the persona's fleet in range (`exploration.json` `realSpace`, in orbits):
+
+| Act | Range | What it does |
+|---|---|---|
+| Follow | — | keeps the course on that fleet until it leaves |
+| Attack | 1 | opens the battle at once |
+| Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
+| Scan | 2, +1 for each point of sensor range | the fleet's hulls and cargo |
+| Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
+| Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |
+| Visit | 0.5 | opens the system's derelict or signal |
+
+- **When the persona's fleet fights** (the owner, question 19): only when it is intercepted, when it attacks, or when it docks at a starbase with an armed hostile in the system. Sharing a system no longer opens a battle for it.
+- **RTS and TB.** In RTS, flight runs with the clock. In TB the persona's moves and acts are orders that apply when the turn resolves. Only the persona flies; the player's other fleets can be watched.
 
 ### Budget
 
@@ -175,13 +188,15 @@ Real space is designed and not built as of 2026-12-02. The owner decided on 2026
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- Real space (track RS, RS1–RS4, `07 D296`, `docs/23 §4`): RS1 and RS2 merged on 2026-12-04; RS3a and RS3b (Follow, Attack, Dock, Scan, Hail, Salvage and Visit, with real space's fleets as 3D hulls) on 2026-12-07. RS2's 1440p real-space GPU row missed its ≤ 0.5 ms judge at 0.700 ms p50, on record, below the system view's own 0.820 ms. RS3 (RS3a first: the acts Follow, Attack, Dock and Scan, and the fight rule of the owner's question 19) and RS4 are not built as of 2026-12-04. The 3D hyperspace view of `docs/23 §4.1` is track HS (HS1–HS5), not built. `07 D296` moved the presentation pass ahead of the MVP, reversing `07 D231` #13. See [presentation-and-ui.md](Design-Presentation-and-ui).
-- Sensor and storm-forecast techs feeding `hyper.sensor` and `hyper.incident` are listed as hooks in the tech tree rework (`07 D278`).
+- **HS4** (the field peeling back at the seam with real space) and **HS5**: not built. `flight.rs` fades the view's marks there until HS4.
+- **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
+- **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
+- RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.
 
 ## Discrepancies noted
 
 - **HUD contents.** `docs/16` (D120) lists "the fleet's fuel (days left at today's burn), readiness and power"; `07 D120` lists "fuel, readiness, hull, supplies, the band and today's odds"; `05 F1` (as built) lists "fuel and days left, readiness, hull, the band, the storm, today's odds, the arrival". The game has no supplies commodity (`DESIGN.md` lists Starsector-style supplies as offered and not scoped). This page follows `05 F1`.
-- **TB turn animation.** `docs/16` (D127) says "when a turn resolves, the view animates the turn's path over about a second (G4's turn replay)". `05 F1`'s cut-if-late list includes "the turn replay's animation in TB beyond the map's own", and its implementation notes say only "in TB the view shows where the turn left the fleet"; the logged deviations do not say whether the animation was cut.
+- **TB turn animation.** `docs/16` (D127) says "when a turn resolves, the view animates the turn's path over about a second (G4's turn replay)". `05 F1`'s implementation notes say only "in TB the view shows where the turn left the fleet". In real space the persona does ease along its path as the turn's days resolve (RS2).
 - **What a piloted fleet stops rolling.** `05 F1` says "A piloted fleet's incident and encounter rolls lapse", while `docs/16` (D125) and `07 D125` speak only of "a piloted fleet's roll already scheduled for today", and `docs/16` §4 describes the chase as replacing "a piloted fleet's instant encounter". Whether M8c's intercepts with other empires' sensed hostile footprints still apply to a piloted fleet is not stated beyond "a group waiting on the route is a rival there, so M8c's intercept decides the meeting".
 
 ## Sources
@@ -190,7 +205,7 @@ Real space is designed and not built as of 2026-12-02. The owner decided on 2026
 - 07 Decisions: the owner's answer to D3 (2026-11-13, top of the file), D120–D129, D134, D137, D231, D278, D290 (§15, D290b as built), D296, D299, D304
 - 23 The UI/UX pass, §4 Hyperspace to real space
 - 05 Milestones: F1, M12a
-- 00 Status (F1 merge, 2026-11-15; M-QA2, 2026-11-20)
+- 00 Status (F1 merge, 2026-11-15; M-QA2, 2026-11-20; HS1 to HS3 and RS1 to RS3b, 2026-12-04 to 08)
 - 01 §2.1 Hyperspace
 - 18 Presentation and UI
 - DESIGN.md (pillar "Interstellar travel view"; autonomous calls of 2026-11-14; change log)

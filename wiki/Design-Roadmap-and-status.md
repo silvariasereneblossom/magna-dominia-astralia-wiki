@@ -20,7 +20,7 @@ Decisions that moved the first specification's tiers and numbers:
 
 - **Commodities:** 17, from E1's resource model (`07 D73`; `D4` deferred the count to E1).
 - **Techs:** an open tree of 415 techs in eight tiers (`07 D278`, `05 T`).
-- **Megastructures:** kilo, mega and giga tiers in MVP (`07 D70`), built in S1 and S2.
+- **Megastructures:** three scales in MVP, four today (Prima, Maiora, Magna and Grandia Opera Astralia, `07 D277`) (`07 D70`), built in S1 and S2.
 - **Combat:** one deterministic tactical engine (play, watch, simulate) with a calibrated resolver, in place of abstract combat alone (`07 D48`, C1, C2).
 - **Code mods:** sandboxed WebAssembly in 1.0, not post-1.0 (`07 D49`).
 - **Built ahead of their 1.0 slot:** factions as FC1–FC4 (replacing M15's factions), employee modes (M16), trade fleets, subsidies, the Galactic Exchange and smuggling (M17), pacts, vassals and federations (M18a–c), gateway trade and the AI's great-work advisor (M19a, M19c), ethics drift, civics and persona origins (M15a–d, `07 D301`), crises (M20a–e) and robots and synthetics (SY1).
@@ -151,8 +151,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | M19 | Gateway trade links and the AI's megastructure advisor (`07 D283`) | in progress: M19a (gateway trade) and M19c (the AI builds the great work its personality needs) built 2026-11-23; M19b (ascension paths) designed and moved to a later milestone (`05`, 1.0 table) |
 | M20 | Crises: marauders, the Recusants, endgame crisis in 3 variants with escalation (`07 D287`) | built: M20a (framework) and M20b (marauders) 2026-11-25, M20c (the remnant) 2026-11-26, M20d-1 (the Incursion, the Ravening, escalation) and M20d-2 (the Machine Uprising) 2026-11-28, M20e (crisis UI and AI response) 2026-11-29 |
 | SY1 | Robots, synthetics and machine rights (`07 D289`) | built: SY1a (robots) 2026-11-26, SY1b (synthetics) 2026-11-27 |
-| M21 | Modding data packs: pack manager, validation UI (see [Modding and data](Design-Modding-and-data)) | designed |
-| M22 | Full content: techs, traditions, 300 events, situations, species packs, portraits, music | designed |
+| M21 | Modding data packs: pack manager, validation UI (see [Modding and data](Design-Modding-and-data)) | partly built: the manifest, load order and merge rules (P2) and the Mods list with switches (2026-12-07) |
+| M22 | Full content: techs, institution trees, 300 events, situations, species packs, portraits, music | in progress: 415 techs, 194 of 300 events, 6 of 10 situations, the soundtrack |
 | M23 | 1.0 release: balance, performance (stress year ≤ 15 s), accessibility, itch.io and Steam-ready build | designed |
 
 **Systems added since the MVP list** (merge dates from `git log main`):
@@ -257,9 +257,7 @@ Rules the tracks share: each track has its own range of decision ids (for exampl
 
 ## Discrepancies noted
 
-- **Where the MVP ends.** `05`'s preamble says "Order: M0 → M13 is the MVP (release 0.1). M14 → M21 is 1.0", while `05`'s own headings name M14 "MVP release 0.1" and its 1.0 table lists M15–M23.
 - **0.1.0's platforms.** `00-status` records the 2026-11-19 publication with the Windows and web zips only ("No Linux build yet (the host's WSL has no Rust toolchain)"), while `docs/release/0.1.0-notes.md` lists a Linux zip "built by GitHub Actions and not tested". The notes also describe a 2026-11-20 in-place rebuild, and `07 D270` (2026-11-20) fixed the Linux workflow, so the Linux zip may date from the rebuild; the sources do not say.
-- **Distribution channel.** `07 D9` (owner, 2026-11-13) chose the sereneblossom.gay storefront, while `03 §9` still describes "the web build ... → Cloudflare Pages" and `03 §8` has `main` deploying to production on Cloudflare Pages. Every release so far is a private GitHub release, and 0.1.0 and 0.2.0 also went to the invite-only tester room.
 - **What "0.2" means.** `18 §3.6` still describes the presentation pass as "0.2, the milestones below" under the owner's 2026-11-16 timing call (`07 D231` call 13). Release 0.2.0 shipped gameplay work and none of the presentation milestones, and `07 D296` (2026-11-28) reversed call 13, moving the pass ahead of the MVP on track U.
 - **M12c's phases.** The merge of 2026-11-28 is named "M12c phase 2", and `05` has no M12c section; the sources read do not say what phase 1 was or whether it was merged.
 

@@ -1,14 +1,14 @@
 # Diplomacy and war
 
-**Status:** in progress, as of 2026-12-02. M10 (opinion, treaties, claims, wars, peace, the war AI), M18a (defensive pacts, alliances, migration treaties, calls to war), M18b (vassalage, merged 2026-11-24) and M18c (federations, merged 2026-11-24) are built, with M17b's embargo, ST1's retreat at capture (2026-11-24) and the war-time route refresh (2026-11-30); M18d–e (federation laws, intel) are designed on the owner's answers and not built (`00-status.md`, `07 D279`).
+**Status:** in progress, as of 2026-12-21. Built: M10 (opinion, treaties, claims, wars, peace, the war AI), M17b's embargo, M18a (defensive pacts, alliances, migration treaties, calls to war), M18b (vassals), M18c (federations), the war preview (RB1-ui, 2026-12-05), first contacts that move opinion (EV4, 2026-12-15), partisans in conquered colonies (GC2, 2026-12-16), and the Incursion's truce, pleas and wartime federations (IN1f, 2026-12-17). Not built: M18d (federation laws) and M18e (intel) (`07 D279`).
 
-Diplomacy is how empires, and the persona, deal with each other: an opinion that every party can read term by term, treaties that link trade networks and research, claims and wars over systems, and peace terms that move colonies. Wars are paid for by the economy and bounded by exhaustion, so no war runs forever. Late in the design come alliances that join each other's wars, vassals on negotiable terms, and federations that vote by fleet, diplomatic and economic weight.
+Diplomacy is how empires, and the persona, deal with each other: an opinion that every party can read term by term, treaties that link trade networks and research, claims and wars over systems, and peace terms that move colonies. Wars are paid for by the economy and bounded by exhaustion, so no war runs forever. Allies join each other's wars, vassals serve on negotiable terms, and federations vote by fleet, diplomatic and economic weight.
 
 ## How it works
 
 ### Contact first
 
-Diplomacy needs comms. Sensing an unknown empire's ship or starbase starts a 60-day contact project per empire pair; its completion opens comms both ways and fires `on_contact` for both sides (M11, `07 D85`; [Events and crises](Design-Events-and-crises)).
+Diplomacy needs comms. Sensing an unknown empire's ship or starbase starts a 60-day contact project per empire pair; its completion opens comms both ways and fires `on_contact` for both sides, whose events have choices since EV4 (M11, `07 D85`; [Events and crises](Design-Events-and-crises)).
 
 ### Opinion (built, M10)
 
@@ -23,6 +23,10 @@ Diplomacy needs comms. Sensing an unknown empire's ship or starbase starts a 60-
 | Research agreement | +15 |
 | Open borders | +10 |
 | Defensive pact | +40 (M18a, `07 D279` rule 1) |
+| Alliance | +50 (M18a) |
+| Migration treaty | +10 (M18a) |
+| Policies | what the other's policies mean to its ethics (SY1b, `07 D289`) |
+| First contact | what the contact's events gave, fading; a hostile one costs at most 10 (EV4) |
 | Rivalry | −100 toward the declarer |
 | Guarantee | +30 from the guaranteed toward the guarantor |
 | Trust | +1 per 30 days since the oldest unbroken treaty, up to +100 |
@@ -33,9 +37,13 @@ Diplomacy needs comms. Sensing an unknown empire's ship or starbase starts a 60-
 | Stormcaller fired | −40 with every empire in contact (`07 D277 §23`) |
 | Lux Separatio fired | −80, and war with the owners cut off (`07 D277 §25`) |
 | Degenerative Collapse fired | −200, and every treaty with the firer ends (`07 D277 §25`) |
-| Common enemy (M20e) | +50 each way while one crisis targeted both empires this year (`07 D287`, DESIGN 2026-11-28) |
+| Common enemy (M20e) | +50 each way while one crisis targeted both empires this year (`07 D287`, DESIGN 2026-11-28); not for the Incursion |
+| Fought the Incursion together (IN3) | +10 for each year both fought it, −5 for each year either did not, down to 0 (`07 D287`) |
 | Vassal terms (M18b) | "Terms" −10 per tax step, −10 per levy step, −15 for no diplomacy; "Terms imposed" −50 over 10 years (`07 D279`) |
 | Embargo (M17b) | −50 with the target, −10 with its partners |
+| Caught smuggling (M17d) | −15 for a year |
+| Refused a call to war (M18a) | −50 for a defensive call, −10 for an offensive one, for 120 months |
+| Left the federation (M18c) | −50 for 120 months |
 | Caught spying (FC4) | −30, decaying by months |
 | Ruler's relation with the persona | × 0.25 (`07 D142`) |
 
@@ -65,14 +73,16 @@ Attitude buckets: hostile < −200, unfriendly < −50, neutral, friendly > 50, 
 
 The acceptance score is `opinion / 10 + Σ dealValue × personalityWeights − trustRisk`; the AI accepts above 0, and the UI shows the breakdown with no hidden rolls (`01 §11.2`). Deal values 2 / 3 / 2 / 1; risk 2 for open borders and 10 when the proposer broke a treaty with it; the defensive pact's content value −3 and the alliance's −2 (`07 D111`, `D279`).
 
-The AI's diplomacy advisor runs on its planning day (`07 D116`): peace first (status quo, then white peace, when its own acceptance is above 0); one treaty a plan from those its personality values most; one rival, the contact it likes least once under −50; war by its personality's power ratio. **Commercial pacts:** the AI proposes one only from year 25, only when both sides hold at least 2 trade hubs and meet the budget's reserve (`07 D242`), and accepts one only from its reserve (`07 D237`).
+The AI's diplomacy advisor runs on its planning day (`07 D116`): peace first (status quo, then white peace, when its own acceptance is above 0); one treaty a plan from those its personality values most; one rival, the contact it likes least once under −50; war by its personality's power ratio. **Commercial pacts:** the AI proposes one only from year 25 of a 300-year game (paced by the game's length, `07 D322`), only when both sides hold at least 2 trade hubs and meet the budget's reserve (`07 D242`), and accepts one only from its reserve (`07 D237`).
 
 ### Claims and war (built, M10)
 
 - **Claims** cost `50 + 25 × claimsHeld` influence, halved on systems within 4 cells of an own system. They lapse at peace (`07 D112`).
 - **Declaring war** needs comms, no NAP, no truce, and for conquest a claim on the target. The target's guarantors (and from M18a its pact partners and allies, by their answers) join; treaties across the sides end.
-- **War goals:** conquer claims and humiliate (MVP); reunify and independence for civil wars (FC3, [Factions and characters](Design-Factions-and-characters)). Liberate, vassalise and disarm are built (M18b, merged 2026-11-24).
+- **War goals:** conquer claims and humiliate (MVP); independence for civil wars (FC3, [Factions and characters](Design-Factions-and-characters)). Liberate, vassalise and disarm are built (M18b, merged 2026-11-24).
 - **Occupation is conquest during a war:** invasion and capture transfer a colony, and the war records each colony taken with its owner before. A colony retaken by its owner ends its occupation.
+- **Partisans** (GC2, merged 2026-12-16, `07 D323`): a colony taken in a war starts a Resistance situation while that war lasts. A garrison holds it down. At 100 partisans rise, sized against the colony's defence, and if they win the battle the colony returns to its former owner ([Ground combat](Design-Ground-combat)).
+- **The preview** (RB1-ui, 2026-12-05, `07 D316`): before the player declares war, claims, joins a war or ends a treaty, the Diplomacy screen shows who would join each side, the fleet power on both, and the opinion cost.
 - **Starbase capture:** a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire (the starbase, its system and its starbase colony), at 10% hull, once no armed ship hostile to the captor still fights in that battle (`07 D113`, `D149`). Other colonies in the system still need an invasion ([Ground combat](Design-Ground-combat)). Since ST1 (merged 2026-11-24), every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`, `07 D284` call 3; [Starbases](Design-Starbases)).
 - **Great works follow capture** (O5, 2026-11-29): works go with their colony row on capture or at peace; a captured Grandia work sleeps for 1,800 days. At war, an armed fleet may raze a hostile work in 90 days once its owner's starbase in that system is gone (`RazeWork`), and a Concord Waygate is closed to anyone at war with its holder (`07 D277 §26`; [Megastructures](Design-Megastructures)).
 - **The Lance:** a strike on an empire's fleet or starbase while not at war with it declared war on it, to humiliate (`07 D115`). The Lance was removed in O1 (2026-11-27, `07 D277 §8`); of the strategic weapons that replace it, firing the Lux Separatio means war with the owners it cuts off (`07 D277 §25`).
@@ -103,12 +113,12 @@ A 10-year truce follows. The receiver's acceptance is `own exhaustion − other'
 
 ### The AI at war (built)
 
-- **War target:** after the First Jump and at peace, the weakest contact it outguns by its personality's ratio (`ai.json` `war`: militarist 1.0, expansionist 1.5, industrialist 2.0, trader and scholar 3.0), under +50 opinion, with no NAP or truce. It claims the target's two systems nearest its capital while a claim's influence stays in reserve, and declares to conquer once it holds a claim (`07 D116`). FC3 divides the ratio by `1 + hawk` from the governing coalition's war-hawk weight; a `war` of 0 still never declares. From M18a, a target's defensive-pact partners' fleet power counts with its own.
-- **War orders:** at war the target fleet power is half as much again; the strongest idle fleet attacks the enemy system nearest the capital, a claimed one first, once its power is twice what stands there.
+- **War target:** after the First Jump and at peace, the weakest contact it outguns by its personality's ratio (`ai.json` `war`: militarist 1.0, expansionist 1.5, industrialist 2.0, trader and scholar 3.0), under +50 opinion, with no NAP or truce. It claims the target's two systems nearest its capital while a claim's influence stays in reserve, and declares to conquer once it holds a claim (`07 D116`). It never picks the Recusants, nor an empire it keeps the Incursion's truce with. FC3 divides the ratio by `1 + hawk` from the governing coalition's war-hawk weight; a `war` of 0 still never declares. A target's defensive-pact partners, levied vassals and federation fellows count in its strength.
+- **War orders:** at war the navy budget is half as much again (`07 D290`); the strongest idle fleet attacks the enemy system nearest the capital, a claimed one first, once its power is twice what stands there.
 - **Invasions** go through ground combat's front: transports load `force_needed × 1.5` and invade the enemy colony needing least force that is reachable and uncontested (`07 D116`).
-- **The navy** buys its parts at the yard within the reserve and builds warships at war or when under half its target power.
+- **The navy** is sized by a budget of upkeep a month, saves for cruisers and larger hulls, and gathers weak fleets into its strongest when it has too many (`07 D290`, H2d; [AI and victory](Design-Ai-and-victory)).
 
-On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 M10`).
+At M10's merge the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 M10`).
 
 **Great works at war** (O6a, merged 2026-11-30): a militarist AI at war fires a charged Stormcaller or Lux Separatio at the enemy region with the most trade; an idle armed fleet standing at an enemy's gate work or Grandia work razes it; and an AI keeps its Waygates shut to its rivals (`07 D277 §28`; [Megastructures](Design-Megastructures)).
 
@@ -117,7 +127,7 @@ On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 
 ### Vassals (built, M18b; merged 2026-11-24)
 
 **M18b, vassalage** (`07 D279`; +713 lines of Rust, save v42, `00-status.md`):
-- A vassal contract has four terms: **tax** (0, 5, 10, 15 or 25% of the vassal's monthly income), **levies** (none; defensive; all), **diplomacy rights** (full, or none: treaties only with its liege and the liege's federation) and the **subject type**.
+- A vassal contract has four terms: **tax** (0, 5, 10, 15 or 25% of the vassal's monthly surplus), **levies** (none; defensive; all), **diplomacy rights** (full, or none: treaties only with its liege and the liege's federation) and the **subject type**.
 - **Treaties the terms end carry no blame** (the owner's call, merged 2026-12-03, `07 D279`): when terms without diplomacy end a vassal's treaties with others, no broken-treaty or treaty-breaker opinion is booked against it; a treaty it ends by its own choice still costs it.
 
 | Subject type | Tax | Levies | Diplomacy | Perk |
@@ -132,15 +142,16 @@ On the host, the first war came in years 10.5, 2.7 and 35.5 on seeds 1–3 (`05 
 - **War goals:** vassalise (surrender makes the loser a Vassal), liberate (frees a vassal of the target), disarm (disbands the loser's fleets above half its pre-war power); vassalise costs influence like a claim.
 - **Independence:** a vassal whose fleet power exceeds its liege's ÷ 1.5 and whose opinion is under −50 declares a war of independence; or buys out for 1,000 influence; or goes free when its liege is destroyed, refuses its defence or becomes a vassal itself.
 - Domination victory counts vassals' pops (M18b as built, `07 D279`; [AI and victory](Design-Ai-and-victory)).
-- **The tribute's base** (the owner's call C, 2026-11-25; merged 2026-11-26): a vassal's tribute, federation dues and the lords' keep are levied on taxes, issuance and stations (income rows 0–3), not on sales turnover (`07 D290 §13`, DESIGN 2026-11-25, `00-status.md`).
+- **The tax's base.** A vassal's tax is a share of its surplus: its 30-day income less its committed upkeep, so a vassal at a loss pays nothing (the owner, 2026-12-03, `07 D308`). Federation dues and the lords' keep are levied on taxes, issuance and stations (income rows 0–3), not on sales turnover (`07 D290 §13`).
+- **The Incursion's plea** (IN3, 2026-12-17): an empire left with half or less of the colonies it held when the Incursion began may plead to become a free AI empire's subject ([Events and crises](Design-Events-and-crises)).
 
 ### Federations (built, M18c; merged 2026-11-24)
 
-**M18c, federations** (`07 D279`; +705 lines of Rust, save v44, `00-status.md`): founded by two empires holding an alliance; others join by the president's invitation and a weighted vote; up to 6 members. The president rotates every 10 years to the member with the highest contribution over the term. A member's vote weight is `(fleet_i ÷ Σfleet + dipl_i ÷ Σdipl + econ_i ÷ Σecon) ÷ 3`, where diplomatic weight is `1 + treaties held + Σ max(0, opinion of it) ÷ 100` and economic weight the monthly credit income. More than half the total weight carries a vote. Wars, laws, invitations and expulsions vote this way; an attacked member calls every member. As built (`07 D279`, M18c's build calls): AI members vote at the motion and the player's vote waits 30 days (unanswered is no); only the president moves; a carried war binds every member; dues are 2% of income from the founding; a fallen member or a foreign liege's subject leaves at no cost, and under two members the federation ends. The federation is a section of the diplomacy screen. The AI proposes founding to an ally of 10 years' trust; a president moves to expel the member it likes least once under −50, else invites the defensive partner it likes most; a target's federation members count in its strength (`07 D279`, M18c call 7).
+**M18c, federations** (`07 D279`; +705 lines of Rust, save v44, `00-status.md`): founded by two empires holding an alliance, or by a pair that fought the Incursion together to 100 on that opinion row (IN3); others join by the president's invitation and a weighted vote; up to 6 members. The president rotates every 10 years to the member with the highest contribution over the term. A member's vote weight is `(fleet_i ÷ Σfleet + dipl_i ÷ Σdipl + econ_i ÷ Σecon) ÷ 3`, where diplomatic weight is `1 + treaties held + Σ max(0, opinion of it) ÷ 100` and economic weight the monthly credit income. More than half the total weight carries a vote. Wars, laws, invitations and expulsions vote this way; an attacked member calls every member. As built (`07 D279`, M18c's build calls): AI members vote at the motion and the player's vote waits 30 days (unanswered is no); only the president moves; a carried war binds every member; dues are 2% of income from the founding; a fallen member or a foreign liege's subject leaves at no cost, and under two members the federation ends. The federation is a section of the diplomacy screen. The AI proposes founding to an ally of 10 years' trust; a president moves to expel the member it likes least once under −50, else invites the defensive partner it likes most; a target's federation members count in its strength (`07 D279`, M18c call 7).
 
 ### Designed, not built: M18d–e (`07 D279`)
 
-M18d moved after track C's navy scale-up (`07 D290`) and H2 (DESIGN, 2026-11-25); `05 H2` places H2 after M18c, "possibly before M18d".
+M18d was placed after track C's navy scale-up (`07 D290`) and H2 (DESIGN, 2026-11-25). Neither phase is on a track as of 2026-12-21.
 
 **M18d, laws** (about 600 lines), each voted once per law per 10 years:
 
@@ -179,32 +190,30 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 | War-hawk weight | A governing coalition's Militarist or Pacifist lean scales the AI's war ratio | 2026-11-20 | `07 D217` |
 | Starbase defeat | Capture stays; every fleet of the losing empire in the system retreats at capture (built in ST1, merged 2026-11-24) | 2026-11-23 | `07 D284` call 3 |
 | M18c's build calls | AI members vote at the motion, the player's vote waits 30 days; the fleet share reads military ships; 2% dues from the founding; a carried war binds every member; the federation as a section of the diplomacy screen | 2026-11-24 | `07 D279` M18c calls 1–9, DESIGN |
-| Tribute and dues base | A vassal's tribute, federation dues and the lords' keep levied on taxes, issuance and stations (income rows 0–3) | 2026-11-25 | `07 D290 §13`, `D279` |
+| Dues base | Federation dues and the lords' keep levied on taxes, issuance and stations (income rows 0–3) | 2026-11-25 | `07 D290 §13`, `D279` |
+| Vassal tax base | A share of the vassal's surplus, not of its gross taxes | 2026-12-03 | `07 D308` |
 | Machine Uprising peace | A fourth peace term, Ally (white peace plus a defensive pact) | 2026-11-27 | `07 D287`, DESIGN |
 | Great works and capture | Works follow their colony on capture; `RazeWork`; Waygates closed at war | 2026-11-29 | `07 D277 §26` |
 | War-time route refresh | A war declared or joined refreshes the new side's hyperspace routes, so crossing routes intercept | 2026-11-30 | the owner, DESIGN 2026-11-30 |
+| Partisans | Only in colonies taken in a war, while it lasts; a rising is sized against the colony's defence | 2026-12-15 | `07 D323` |
+| The Incursion's truce | An AI starts no war, claim or federation war on an empire that fought the Incursion beside it | 2026-12-17 | `07 D287` |
 | Coalitions | Aggression draws pacts and coalitions; peaceful growth does not (designed, AS3) | 2026-11-29 | `07 D303` AS-5 |
 
 ## Not yet built or still open
 
-- **M18d–e:** federation laws and intel. The research pool waits for the tech tree's cost function (`07 D278`).
-- **`tools det`'s scripted federation war** (`05 M18`'s acceptance; still missing at M18c's merge, `00-status.md`, and the sources read do not record it since).
+- **M18d–e:** federation laws and intel.
+- **`tools det`'s scripted federation war** (`05 M18`'s acceptance; not in `tools` as of 2026-12-21).
 - **Defensive pact, alliance and federation bench rows:** a declaration with a full federation on each side, and the AI plan max with alliances, vassals and federations formed, within 5% of main (`07 D279`); not in at M18c's merge.
 - **Coalitions and the aggression record** (`07 D303` AS-5, `docs/25 §3.5`) are designed for AS3, with a save bump; not built ([AI and victory](Design-Ai-and-victory)).
 - **The Stormcaller's casus belli** is not built (`07 D277 §23`, O3-b).
-- **1.0 first contact events** with choices (hostile, cautious, open) are not built (`01 §4.2`).
 - **Espionage beyond FC4's operations** is M18e's intel.
-- **Stale text to fold:** `01 §11.2`'s 1.0 list still names defensive pact, alliance and migration treaty (built in M18a) and embargo (built in M17b); `01 §11.4` still weights federation votes by fleet power; `07 D146` still says "only a player with commercial pacts" can win economically, written before `07 D242` let AIs propose pacts; DESIGN's pillar row still reads "designed (M10)" after M10's merge on 2026-11-14.
-
-## Discrepancies noted
-
-- **Starbase capture in `01`.** ST1's retreat at capture is built (`00-status.md`, 2026-11-24; `07 D284`), while `01 §10.4` still introduces the station as "Designed, not built" ([Starbases](Design-Starbases)).
+- **The AI's own war-joining** (RB1 and RB1-lite: a front budget and the dogpile rule of `07 D316`) is built on parked branches and not merged; the AI's war choice is as described above (28 AI robustness).
 
 ## Sources
 
 - 01 §11 Diplomacy and war, 01 §4.2 Interstellar exploration (first contact)
 - 05 M10, 05 1.0 milestones (M18)
-- 07 decisions: `D80`, `D85`, `D110`–`D116`, `D142`, `D149`, `D217`, `D219`, `D235`–`D237`, `D242`, `D275`, `D277` (§8, §23, §25, §26, §28), `D279`, `D284`, `D287`, `D290` (§13), `D303`
+- 07 decisions: `D80`, `D85`, `D110`–`D116`, `D142`, `D149`, `D217`, `D219`, `D235`–`D237`, `D242`, `D275`, `D277` (§8, §23, §25, §26, §28), `D279`, `D284`, `D287`, `D290` (§13), `D303`, `D308`, `D316`, `D322`, `D323`
 - 19 Factions and characters (§6 war load)
 - 25 AI strength (§3.5 coalitions)
 - DESIGN.md (M10 autonomous calls, change log: M18c's calls, the tribute base, the war-time route refresh)

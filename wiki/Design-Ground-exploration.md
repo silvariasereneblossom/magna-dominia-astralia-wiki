@@ -1,8 +1,10 @@
 # Ground exploration in 3D
 
-**Status:** designed, as of 2026-12-02. Scoped in `docs/22` (merged 2026-11-28) and decided by the owner's calls in `07 D294` (2026-11-28); none of the ground milestones GR0–GR6 is built. Their foundation, R1's `wgpu` renderer, was merged on 2026-11-28 on track U.
+**Status:** designed, not built, as of 2026-12-21. Scoped in `docs/22` (merged 2026-11-28) and decided by the owner's calls in `07 D294` (2026-11-28). The owner placed it after release on 2026-12-04, and folded surface exploration (PX1) into it on 2026-12-17 (`DESIGN` change log). None of the ground milestones GR0–GR6 is built. Two things they build on are: R1's `wgpu` renderer (2026-11-28) and the character creator's rig (December 2026).
 
-Ground exploration and interaction in 3D is the owner's next big expansion (DESIGN change log, 2026-11-28). It will add a 3D view of a colony's surface on top of the existing hex sim: the terrain shaped by the hexes, settlements and features, the daily ground front animated, the persona and companions as hero units, and later surface exploration and in-person battles. The view reads the sim through `SimView` and the query channel and changes it only through commands, so it adds no sim systems and no per-tick work (`docs/22 §5`). The persona's hero brigade (GR3) is the one sim rule it brings (`07 D294` G3D-7). [Ground combat](Design-Ground-combat) describes the built hex front that the view will present.
+The planet screen's own hexes are already drawn in 3D, as a board of lit prisms with relief and district models (HX1 and HX2, December 2026). That is a different view, covered in [Colonies and surfaces](Design-Colonies-and-surfaces).
+
+Ground exploration and interaction in 3D is the owner's planned expansion after release (DESIGN change log, 2026-11-28 and 2026-12-04). It will add a 3D view of a colony's surface on top of the existing hex sim: the terrain shaped by the hexes, settlements and features, the daily ground front animated, the persona and companions as hero units, and later surface exploration and in-person battles. The view reads the sim through `SimView` and the query channel and changes it only through commands, so it adds no sim systems and no per-tick work (`docs/22 §5`). The persona's hero brigade (GR3) is the one sim rule it brings (`07 D294` G3D-7). [Ground combat](Design-Ground-combat) describes the built hex front that the view will present.
 
 ## How it works
 
@@ -64,7 +66,7 @@ Source: `docs/22 §2.4`. The High items come in GR6 (≈ 0.9k lines) once the fl
 
 **The persona's hero brigade (G3D-7 A).** It will be built with GR3: strength from skills, gear and boons; present on its hex; a death roll saved by a story point (M12b's deferral). Companions lead brigades as heroes (`07 D294`). This is the ground side of the owner's direction that, at equal tech, the persona is a stronger unit in ground combat than anyone else's (DESIGN change log, 2026-11-28; see [Factions and characters](Design-Factions-and-characters)).
 
-**Characters.** `docs/22 §4.3` expected R4's offline portraits to widen to live characters. `07 D296` (U-3) then replaced R4 with a live, rigged 3D persona per body plan that also serves GR3's heroes, so GR3 comes after the character creator (CC) and reuses its rig (`docs/23 §7`, `§8`; see [Presentation and UI](Design-Presentation-and-ui)).
+**Characters.** `docs/22 §4.3` expected R4's offline portraits to widen to live characters. `07 D296` (U-3) then replaced R4 with a live, rigged 3D persona per body plan that also serves GR3's heroes, so GR3 reuses the rig of the character creator, which is built (CC1 to CC4; `docs/23 §7`, `§8`; see [Presentation and UI](Design-Presentation-and-ui)).
 
 ### The editor (G3D-9) and the save hash (G3D-10)
 
@@ -94,7 +96,7 @@ Scene limits that keep the Standard frame near 9 ms: ≤ 1.5 M visible triangles
 
 ### Milestones
 
-All come after R1 (`docs/22 §7`). The timing call (G3D-8 A) places them after R1, as the expansion following the presentation pass (`07 D294`).
+All come after R1 (`docs/22 §7`). The timing call (G3D-8 A) placed them after R1, as the expansion following the presentation pass (`07 D294`). On 2026-12-04 the owner moved them after release.
 
 | # | Milestone | Contents | Est. LOC |
 |---|---|---|---|
@@ -106,7 +108,7 @@ All come after R1 (`docs/22 §7`). The timing call (G3D-8 A) places them after R
 | GR5 | In-person battles | a real-time ground battle on the `tactics` pattern, with a CPU height function for line of sight | ≈ 4k engine + 0.8k view |
 | GR6 | The High ceiling | TAA with a spatial upscale, GTAO, froxel fog, SSR, contact shadows, auto-exposure | ≈ 0.9k |
 
-GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender export scripts. Each milestone's acceptance is its budget rows on the host, the idle frame test, the asset sizes and screenshots for the owner (`docs/22 §7`). On track U's queue, GR0–GR3 follow R2, with GR3 after CC (`docs/23 §8`). Each piece lands with the first milestone that needs it: tile streaming, a material-graph editor, a generic scene graph, ragdolls and physics are refused until a call needs them (`docs/22 §6.3`).
+GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender export scripts. Each milestone's acceptance is its budget rows on the host, the idle frame test, the asset sizes and screenshots for the owner (`docs/22 §7`). Each piece lands with the first milestone that needs it: tile streaming, a material-graph editor, a generic scene graph, ragdolls and physics are refused until a call needs them (`docs/22 §6.3`).
 
 ## Key decisions
 
@@ -119,15 +121,16 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 | G3D-5 Web frame policy | A: the sim keeps its 8 ms slice; the renderer drops resolution, then caps at 30 fps at speed 4+ (the spec session, on the recommendation) | 2026-11-28 | `07 D294` |
 | G3D-6 Ground assets | A: ≤ 5 MB in the 25 MB first download, ≤ 40 MB in a streamed Ground HD pack (the spec session, on the recommendation) | 2026-11-28 | `07 D294` |
 | G3D-7 Persona brigade | A: the hero brigade built with GR3; companions lead brigades as heroes | 2026-11-28 | `07 D294` |
-| G3D-8 When | A: after R1, as the expansion following the presentation pass | 2026-11-28 | `07 D294` |
+| G3D-8 When | A: after R1, as the expansion following the presentation pass; moved to after release | 2026-11-28, 2026-12-04 | `07 D294`, `DESIGN` change log |
+| Surface exploration | Folded into the 3D ground work instead of a flat version first | 2026-12-17 | `DESIGN` change log |
 | G3D-9 Editor | A: the hybrid, Blender plus an in-game `egui` dev editor, both writing validated, mod-patchable JSON | 2026-11-28 | `07 D294` |
 | G3D-10 Save hash | A: ground presentation files outside the content hash | 2026-11-28 | `07 D294` |
 | Ground heroes' rig | GR3's heroes reuse the character creator's rig; GR3 after CC | 2026-11-28 | `07 D296`, `docs/23 §8` |
 
 ## Not yet built or still open
 
-- **Every ground milestone** (GR0–GR6) is unbuilt as of 2026-12-02; no merge in `git log main` names one.
-- **GR4** waits for PX1, the surface exploration sim (`docs/17 §3.7`), itself post-MVP (`docs/22 §7`).
+- **Every ground milestone** (GR0–GR6) is unbuilt as of 2026-12-21.
+- **GR4** brings PX1, the surface exploration sim (`docs/17 §3.7`), with it (the owner, 2026-12-17).
 - **Free roam** (G3D-2 C) is a later goal with no milestone or scope.
 - **The budget rows** are planned, not measured; GR0 will fill them in, including whether `wgpu` exposes WebGPU's compatibility mode (`docs/22 §3.1`, `§7`).
 - **A runtime animation crate** (for example `ozz-animation-rs`) is to be evaluated in GR3 (`docs/22 §6.1`).
@@ -136,8 +139,6 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 
 ## Discrepancies noted
 
-- **When the ground work starts.** `07 D294` G3D-8 and `docs/22 §7` put GR0 right after R1 (order R1 → GR0 → GR1 → GR2 → GR3). `docs/23 §8` (2026-11-28, later the same day) queues GR0–GR3 after R2, with GR3 after CC. R2 merged on 2026-11-29, so both readings allow GR0 to start; the sources read do not say whether GR1–GR3 wait for track U's later milestones.
-- **R1's state in `docs/22`.** `docs/22 §0` says "R1 has not been built: `render` is still `glow`". R1 merged into `main` on 2026-11-28 (`00-status`).
 - **Free roam.** `docs/22 §9` calls G3D-2's option C "a second game; not recommended", and `§6.1` ties tile streaming to it; the owner chose it as an eventual goal (`07 D294`). No later source sizes it.
 
 ## Sources

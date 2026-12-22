@@ -1,6 +1,6 @@
 # Combat
 
-**Status:** built, with a rework in progress, as of 2026-12-04. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1. The combat rework of `docs/24` (`07 D297`, `D298`) has CW0, the probes (merged 2026-11-28), and CW1, the damage model (merged 2026-11-30), and CW2, statuses and synergy (merged 2026-12-02), on `main`; CW3a+b (save 67) and CW3c, the weapon roster as CW3 built it, merged on 2026-12-04. CW3d's T1–T2 weapons land as CW4a, merged on the evening of 2026-12-04 (`f61f5ff0`; its AI-plan row, judged on the all-AIs planning day, at +0.16%, after a design-journal scan fix); CW4b's tiers 3 to 7 merged late the same evening (`33a4ffc6`; its planning-day and live M20d rows passing); CW5 and CW6 are not built. Escorts in battle (H2b) merged on 2026-12-01. The resolver's calibration bounds are held below the original target.
+**Status:** built, as of 2026-12-21. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1, escorts in battle in H2b (2026-12-01). The combat rework of `docs/24` (`07 D297`, `D298`) is merged from CW0 to CW8 (2026-11-28 to 2026-12-15) except CW5b, the AI fitting against what it has seen of its enemies. CW9 and CW10, two later tries at one calibration row, failed their tests and are not in. Per-hull durability (HB1) merged 2026-12-17. Battles are drawn in 3D since 2026-12-15 and have a battle screen since 2026-12-16. The resolver agrees with the engine within 23 points of win rate and 22 of losses, with four matchups carried; the original target of 5 and 10 was not met.
 
 Space battles run on two engines. Every battle the player's empire is in runs on one deterministic tactical engine, which the player can **play** (pilot a ship or command squadrons), **watch** in real time, or **simulate** headless, all three giving the same result. Every other battle runs on a fast daily resolver of range bands and stances, calibrated against the tactical engine. Small actions put up to 100 ships a side at per-ship fidelity; large actions put thousands of ships into squadrons, with a drop-in to a small action inside them.
 
@@ -34,21 +34,21 @@ A battle in hyperspace is fought at the cell's place, `SystemId(1024 + cell)`, s
 
 One combat tick per day per contested system or cell (`01 §10.3`):
 
-- **Bands.** Bands are ordered short < medium < long; a weapon fires when the engagement band ≤ its band. The day's band is the closest any engaging ship's computer prefers, approached one band a day from long.
-- **Targeting.** Each ship with a weapon off cooldown and a target in band picks a weighted random enemy; the computer type weights smallest, largest or nearest in band.
-- **Hit chance** = `clamp(accuracy − evasion × (1 − tracking), 0.05, 0.95)`, plus a measured `kineticHit` per target class for kinetic shots (frigate +0.09 to capital +0.34, `docs/24 §6.2`). The calibration scales the expected number of hits, with a second hit above 1, never a hit's size.
-- **Damage** (CW1, `docs/24 §1.2`): the raw size `D = damage × (readiness / 100) × (1 ± 0.1 rng)` goes through the hit both engines share. Each weapon has a type: kinetic (×1.5 against shields, ×0.6 against armour), energy (×0.6, ×1.5) or explosive (×1, ×1). Shields absorb what they can and pass the rest back at raw size. Armour takes `Da² / (Da + Aeff)`, never under 15% of `Da`, with `Aeff` at least 5% of the rating, so small guns fade against heavy plate. The hull takes the rest at raw size. The resolver's armour pool is the design's armour × the class's measured `spread` (0.63–0.96).
+- **Bands.** Bands are ordered short < medium < long; a weapon fires when the engagement band ≤ its band. The day's band is the closest any engaging ship prefers, approached one band a day from long. Since CW7 a ship's preference comes from its doctrine's or its officer's share of its longest reach, as in the engine, and no longer from its computer.
+- **Targeting.** Each ship with a weapon off cooldown and a target in band picks a weighted random enemy; the computer type weights smallest, largest or nearest.
+- **Hit chance** = `clamp(accuracy − evasion × (1 − tracking), 0.05, 0.95)`, plus a measured `familyHit` per target class for kinetic, energy and missile shots (kinetic +0.05 on a frigate to +0.37 on a capital; the others between −0.11 and +0.07; `docs/24 §6.2`). The calibration scales the expected number of hits, with a second hit above 1, never a hit's size.
+- **Damage** (CW1, `docs/24 §1.2`): the raw size `D = damage × (readiness / 100) × (1 ± 0.1 rng)` goes through the hit both engines share. Each weapon has a type: kinetic (×1.5 against shields, ×0.6 against armour), energy (×0.6, ×1.5), explosive (×1, ×1) or dual (half kinetic, half energy). Shields absorb what they can and pass the rest back at raw size. Armour takes `Da² / (Da + Aeff)`, never under 15% of `Da`, with `Aeff` at least 5% of the rating, so small guns fade against heavy plate. The hull takes the rest at raw size. The resolver's armour pool is the design's armour × the class's measured `spread` (0.63 on a frigate to 0.96 on a super-capital, 1.32 on a starbase); against a capital or super-capital a hit meets its thick or thin facing by chance (CW7).
 - **Shields in battle** are the engine's capacitor counted in days: 3× the design's shields; a day that opens at a quarter full or more draws 36%, a day under it recharges 72%; a hit that empties it drops the shields for the rest of the day.
 - **Side withdrawal:** as in the engine, every fleet of a side whose ships fall under 20% of their hull withdraws that day.
-- **Destruction.** A ship at 0 hull is destroyed; 30% of its alloys stay as debris recoverable by a construction ship (salvage of debris is not built, `05 M8`).
+- **Destruction.** A ship at 0 hull is destroyed; 30% of its alloys stay as debris in the system. The persona's fleet salvages it in real space (RS3b, 2026-12-07; [flight-view.md](Design-Flight-view)); construction ships collecting it is not built.
 - **Disengagement.** A side whose fleet hull share falls under its stance's threshold (aggressive 20%, patrol 50%, evasive and raid 80%, blockade 30%) takes the **emergency jump**: a straight 3-day jump to the nearest own system by map distance, with no route, so nothing meets it in flight; each ship has a 10% chance to fail and be destroyed (`07 D46`). A fleet's doctrine retreat share raises the side's threshold (`07 D72`).
 - **Shields** regenerate 10% a day out of combat.
 
-Each ship and the starbase shoot from a stream derived from (seed, unit, tick) against the start-of-tick state, hits applied in (target, shooter, slot) order (`02`). The resolver fires every one of a unit's 16 slots (`07 D72`).
+Each ship and the starbase shoot from a stream derived from (seed, unit, tick) against the start-of-tick state, hits applied in (target, shooter, slot) order (`02`). The resolver fires every one of a unit's 16 slots (`07 D72`), its spinals first (CW3b). A battle ends after 67 days, or after 7 days in which nobody is hit, as the engine's 10 minutes and 60 seconds do (CW6).
 
-**Calibration coefficients** (`hulls.json` `rules.resolver`). C2 set seven coefficients (`07 D68`): damage, evasion, disengage (the scaled threshold capped at 0.95), size, the jump's loss chance, focus, and a **closing term**: a ship whose weapons cannot yet reach the day's band takes damage × `(100 / speed)^closing`, so small fast hulls spend fewer exchanges under fire while they close. H1 added per-class and per-lineage dealt and taken (`07 D72`). CW1 retuned them (`07 D298`, CW1 as built): the resolver vector is `[0.925, 0.768, 1.3171, 0, 0.387, 1.1232, 4.9401]`, with the size term `c3` fixed at 0; class dealt / taken is frigate 0.9767 / 1.5304, destroyer 0.6097 / 1.1683, cruiser 0.8736 / 0.936, capital 1.7383 / 1.3312, super-capital 2.4817 / 1.1056. The lineage factors were held at their content values (`tools calibrate --tune --hold-lineages`). H1's values (damage 1.454, evasion 1.148, disengage 1.35, size 0.002, focus 0.457, closing 4.0) no longer apply.
+**Calibration coefficients** (`hulls.json` `rules.resolver`). C2 set seven coefficients (`07 D68`): damage, evasion, disengage (the scaled threshold capped at 0.95), size, the jump's loss chance, focus, and a **closing term**: a ship whose weapons cannot yet reach the day's band takes damage × `(100 / speed)^closing`, so small fast hulls spend fewer exchanges under fire while they close. H1 added per-class and per-lineage dealt and taken (`07 D72`). CW1, CW7, CW8 and HB1 retuned them. The vector is now `[0.830, 0.121, 1.108, 0, 0.387, 1.581, 4.419]`, with the size term `c3` fixed at 0 since CW1. Class dealt / taken is frigate 1.4946 / 1.3804, destroyer 1.2092 / 1.02, cruiser 0.9685 / 0.936, capital 1.6398 / 0.9005, super-capital 3.198 / 1.3464; the lineage pairs are on [ships-and-fleets.md](Design-Ships-and-fleets), and an automata capital has its own taken, 1.1364 (CW8).
 
-**Repair.** `01 §10.3`'s closing line gives hull and armour repair at shipyards 5% a day or 2% at a friendly starbase. `01 §10.4`'s size table (`07 D39`, later) sets repair per starbase size, 1.5% to 5% a day, paid in alloys; that table is the current rule. Repair tenders mend 1% a day outside docks (`07 D72`).
+**Repair.** `01 §10.4`'s size table (`07 D39`) sets repair per starbase size, 1.5% to 5% a day, paid in alloys. Repair tenders mend 1% a day outside docks (`07 D72`).
 
 ### The tactical engine
 
@@ -89,7 +89,7 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
   - **Piloting:** fly the flagship (move, aim, fire groups, shields). Only frigates and destroyers can be piloted.
   - **Command:** select and order squadrons from a radial menu or one-key orders, with pause. Orders: attack (an enemy squadron), escort, hold (a point), flank (left or right of the enemy's centre) and retreat; `Auto` follows the officer's personality (`07 D65`). Squadrons form automatically by side and hull class, 10 ships each.
   - **Larger flagships are commanded, not piloted.** A cruiser, capital or super-capital flagship takes orders like any other ship, with the Command skills applying (`11 §3`, `07 D66`).
-- **The flagship** is the largest hull of the player's lead fleet (its first in order of battle), "until M12's persona brings its own" (`07 D66`).
+- **The flagship** is the largest hull of the player's lead fleet, its first in order of battle (`07 D66`; `sim::tactical`). The persona's own ship is not picked for it.
 - **The end** (`07 D65`, `D67`). A side with nothing on the field and nothing to come is out. At 10 minutes, or after 60 s without a hit, the side with the smaller hull share on the field withdraws (the enemy on a tie). A side whose ships on the field average under 20% of their hull withdraws its free squadrons, in small and large actions alike.
 - **Smoothness** (`11 §3`): one-key orders, no command-point cost, instant retreat by the nearest edge, camera follow and free camera, every ship's hull, armour, capacitor and order readable at a glance.
 
@@ -107,8 +107,8 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
 | Englobe | 1.05 | 1.05 | 0.8 |
 
 - **Aggregate fire.** Every ship's due weapon fires at a ship of its squadron's target (rotating through the target's ships) within range and within the squadron's heading arc. Every family uses the beam formula, with no projectiles in flight; point defence subtracts from a missile's chance, as in the resolver. Hull, armour sectors and capacitor stay per ship, so losses are whole ships (`07 D67`).
-- **Command,** Total War-style: select squadrons (click, Shift-click), right-click an enemy to attack it or the ground to move there (a hold), Z / X / C / V for the formations, R retreat, Q free, Space pause (`07 D67`). The persona's flagship is present and its skills apply (`11 §4`).
-- **The drop-in.** With the tier-3 computing tech **Battlespace Command** (after Predictive Analytics), D at the pointer takes the squadrons within 1,500 units of it, nearest first, while each side stays within 100 ships, and opens a small action on them on its own field, with terrain and every ship's state. The large battle steps it once per step; its squadrons keep their places, frozen and untargetable. Piloting, flight and orders go to it while it runs. When it ends, or on B, its ships' state folds back. All of it is in the one input log (`07 D67`). The elite Tactics skill is the second route to the drop-in (`11 §4`).
+- **Command,** Total War-style: select squadrons (click, Shift-click), right-click an enemy to attack it or the ground to move there (a hold), Z / X / C / V for the formations, R retreat, Space pause (`07 D67`). The persona's skills apply to the personal fleet (`11 §4`).
+- **The drop-in.** With the tier-3 computing tech **Battlespace Command** (after Predictive Analytics), D at the pointer takes the squadrons within 1,500 units of it, nearest first, while each side stays within 100 ships, and opens a small action on them on its own field, with terrain and every ship's state. The large battle steps it once per step; its squadrons keep their places, frozen and untargetable. Piloting, flight and orders go to it while it runs. When it ends, or on B, its ships' state folds back. All of it is in the one input log (`07 D67`). The tech is the only way to it: `11 §4`'s second route, the elite Tactics skill, is not built.
 
 ### Play, watch, simulate
 
@@ -130,10 +130,9 @@ The harness (`tools calibrate`) runs matched setups through both engines (`07 D6
 
 - 20 matchups (C2's twelve: corvette and destroyer mirrors, swarms against capitals, mixed fleets, the player's fleet against the first AI empire's; plus eight across the catalogue: every lineage, carriers, super-capitals), 500 seeds each, in open space for the tactical runs.
 - The win share is the side that holds the field; each side's loss share is ships destroyed or lost in the jump over ships at the start, counting strategic ships only (fighters are not resolver units).
-- **Bounds.** `11 §2` set ±5 points of win rate and ±10% of loss share. C2 reached 7.6 / 24.9 on twelve matchups (`07 D68`). H1, with the refit catalogue, reached 25.8 / 25.2 on twenty, where the search plateaued; the worst win-rate gap is the 20-corvette swarm against 4 destroyers and 2 cruisers (27% wins on the engine, 0% in the resolver). The owner's call (2026-11-13) was **accept and hold**: `tools calibrate` and `tools bench` enforce 26 / 26 (`CAL_BOUNDS`) (`07 D72`).
-- **After CW1** (2026-11-30): 15.0 / 21.8 points over the 20 matchups and the three stations × 500 seeds. The carrier matchup (Pyreholt and Glintcrown against two cruisers) is carried out of the bounds to CW2's fleet screen, since the resolver's fighters never die (`07 D298`, CW1 as built).
-- **After H2b** (2026-12-01): four capital-plus-complement matchups join, 24 rows in all, worst 18.0 / 22.6 within 26 / 26. A mixed complement row is carried at a 28.7-point win gap (`07 D288 §11`). On 2026-12-01 a separate merge pinned the calibration's battlefield outside both sides' supply, after main's galaxy had put it inside one side's supply and moved the resolver column to 22.3 / 31.5 (`07 D288 §12`).
-- `CAL_BOUNDS` stays at 26 / 26 through CW1 to CW5 (`docs/24 §10`). CW6 aims for ±5 / ±10 (below).
+- **Bounds.** `11 §2` set ±5 points of win rate and ±10% of loss share. C2 reached 7.6 / 24.9 on twelve matchups (`07 D68`) and H1 25.8 / 25.2 on twenty; the owner's call (2026-11-13) was **accept and hold** at 26 / 26 (`07 D72`). That stood through CW1 to CW7.
+- **Now 23 / 22** (`CAL_BOUNDS`, CW8, the owner's call of 2026-12-15). CW6 gave the matchups fleets fitted by weapon class and tier, the resolver the engine's stall rule, and siege guns their own row; CW7 gave it range closing and the armour facings of big hulls; CW8 an automata capital's own taken. `tools calibrate` and `tools bench` enforce it over 42 rows, 39 fleet matchups and 3 stations.
+- **Four rows are carried** outside the bounds (`carried` in `crates/tools/src/main.rs`; GitHub issue 1): 20, a battleship and six against 14 corvettes (1.4 points of win rate over); 31, two Glintcrowns and a Pyreholt against cruisers and destroyers; 34, an Eldermonarch against a battleship and a cruiser; and 41, the size-6 station (0.2 over). CW9 (a rule for which side sets the band) and CW10 (the Lumen capacitor) both failed to move row 31, and it is parked.
 
 ### Escorts in battle (H2b)
 
@@ -141,20 +140,22 @@ Built 2026-12-01 (`07 D288 §11`). A carrier, a cruiser or larger with frigates 
 
 ### The combat rework (`docs/24`)
 
-The owner asked to see combat's numbers beside the reference games (Stellaris 4.x, Starsector 0.98) and made four calls on 2026-11-28 (`07 D297`). She then took all thirteen recommendations of the scope's calls the same day (`07 D298`, `docs/24 §9`). The rework runs on track C after D290, in seven milestones (`docs/24 §8.1`, about 6.5k lines plus content):
+The owner asked to see combat's numbers beside the reference games (Stellaris 4.x, Starsector 0.98) and made four calls on 2026-11-28 (`07 D297`). She then took all thirteen recommendations of the scope's calls the same day (`07 D298`, `docs/24 §9`). The rework ran on track C after D290:
 
-| Milestone | Contents | State as of 2026-12-02 |
+| Milestone | Contents | State as of 2026-12-21 |
 |---|---|---|
-| CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | built, merged 2026-11-28 |
-| CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | built, merged 2026-11-30 |
-| H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a, H2b, H2c merged 2026-11-30 to 2026-12-01; H2d and H2e not built |
-| CW2 | Statuses and synergy | built 2026-12-02 (save v61) |
-| CW3 | The 125-weapon roster, the spinal mount | not built |
-| CW4 | The tech curve | not built |
-| CW5 | Doctrine, refits and the persona's weapon skills | not built |
-| CW6 | Recalibration | not built |
-
-Sources for the states: `00-status.md` (CW0, CW1, H2a to H2c merges), `git log main`, `docs/daily/2026-12-01.md` (CW2 started).
+| CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | merged 2026-11-28 |
+| CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | merged 2026-11-30 |
+| H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a to H2c merged 2026-11-30 to 2026-12-01; H2d and H2e-1 2026-12-17; H2e-2's panels parked |
+| CW2 | Statuses and synergy | merged 2026-12-02 (save 61) |
+| CW3 | The weapon roster's file, tiers 1 and 2, the spinal mount, auto-design by role | merged 2026-12-04 (save 67) |
+| CW4 | Weapons of tiers 3 to 7 and the tech curve | merged 2026-12-04 |
+| CW5a | Refits in place | merged 2026-12-05 (save 75) |
+| CW5b | The AI fits against the designs it has met | **not merged**: gated on 2026-12-07, it failed one line of its test (AI planning 3.28% dearer against 3%); the owner chose to trim it and test again, which has not happened |
+| CW5c | The persona's weapon skills | merged 2026-12-08 |
+| CW6, CW7 | Recalibration; range closing and the armour facings of big hulls | merged 2026-12-15 |
+| CW8 | An automata capital's own row; bounds tightened to 23 / 22 | merged 2026-12-15 |
+| CW9, CW10 | Two tries at row 31 | failed their tests, not in |
 
 ### Damage types and armour by hit size (CW1, built)
 
@@ -170,29 +171,28 @@ Built 2026-11-30 (`07 D298`, CW1 as built). The rules are in the resolver's "Dam
 - An optional `pierce` (at most 0.4, on about one weapon in ten) lets part of a hit pass shields (`07 D298` call 1).
 - Armour takes `max(Da² / (Da + Aeff), 0.15 × Da)`, with `Aeff = max(A_local, 0.05 × rating)` (`07 D297` call 2, `D298` call 2). Small guns fade against heavy plate; big guns punch through.
 - One hit function, `tactics::Rules::hit`, serves both engines (`docs/24 §10`).
-- The 12 existing weapons were typed (the missile family explosive) and re-statted to the tier 1 to 2 bases, for example laser 20, torpedo 180, mass accelerator 324, particle lance 259.
-- Precursor harmonic weapons will count as kinetic against shields and energy against armour (`07 D298` call 9); they arrive with CW3.
+- Precursor harmonic weapons are dual: half of each hit is kinetic and half energy (`07 D298` call 9).
 
 ### Statuses and synergy (CW2)
 
-Built on 2026-12-02 (`07 D298`, CW2 as built; `docs/24 §4.4`, `§8.1`), in both engines; no weapon in the content applies the new ones until CW3's roster, so a test mod carries them. Weapons apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses combine and stack, with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. CW2 also added the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the query-channel breakdown of a weapon's expected damage. It added `Ships::status` (4 bytes a ship, save v61).
+Merged on 2026-12-02 (`07 D298`, CW2 as built; `docs/24 §4.4`), in both engines. Weapons apply eight statuses: Overloaded, Ionised, Breached, Marked, Burning, Suppressed, Corroded and Pinned. Statuses combine and stack (up to three), with a ×1.6 cap on synergy and a counter for each. They live only inside a battle. Of the 121 weapons, 42 apply one and 54 hit harder against a target carrying one. CW2 also added the resolver's phase order (strippers fire first), damage over time, flak and arc delivery, a fleet screen against fighters and the breakdown of a weapon's expected damage.
 
-### The 125-weapon roster (CW3, designed)
+### The weapon roster (CW3 and CW4)
 
-Designed and not built as of 2026-12-02 (`07 D297` call 4, `D298` calls 6, 7 and 10, 2026-11-28; `docs/24 §4`). Weapons will move to a new `weapons.json` with 125 weapons over tiers 1 to 7 (15 / 18 / 19 / 19 / 19 / 18 / 17 by tier), 14 of them fighter wings. They fall into seventeen classes:
+Merged 2026-12-04 (`07 D297` call 4, `D298` calls 6, 7 and 10; `docs/24 §4`). `weapons.json` holds 121 weapons over tiers 1 to 7 (14 / 15 / 17 / 17 / 17 / 20 / 21 by tier), and the 14 fighter wings are components of `hulls.json`. The owner's figure was 125 with the wings counted in; the build has 135. Seven are known at the start and 97 open with ordinary techs; 17 (the harmonic and nanite weapons and ten rift weapons, marked `salvage` or `capture` in the file) open with techs that have to be found rather than chosen.
 
-| Group | Classes |
+| Damage type | Classes (weapons) |
 |---|---|
-| Kinetic | ballistic, rail, ion |
-| Energy | beam, plasma, disruptor, arc, phase (Veil) |
-| Explosive | missile, torpedo, flak, siege, nanite (Automata) |
-| Other | fighter wing (by wing), point defence (kinetic or energy), spinal (by weapon), harmonic (Precursor, dual) |
+| Kinetic | ballistic (13), rail (9), ion (7), most point defence (6 of 8), most spinals (7 of 10) |
+| Energy | beam (11), plasma (9), disruptor (5), arc (4), phase (5, Veil), 2 point defence, 1 spinal |
+| Explosive | missile (13), torpedo (10), flak (6), siege (4), nanite (3, Automata), 2 spinals |
+| Dual | harmonic (4, Precursor) |
 
-A new spinal mount, one on every capital and one or two on every super-capital, takes the spinal class: a fixed forward weapon with a 10° arc (`docs/24 §4.2`). The siege class deals ×2 against starbases and feeds bombardment. CW3 changes component indices, so it bumps the save; old designs are refitted by auto-design (`docs/24 §8.2`).
+The spinal mount, one on every capital and one or two on every super-capital, takes the spinal class: a fixed forward weapon with a 10° arc (`docs/24 §4.2`). The siege class deals ×2 against starbases and is what bombards a colony ([ground-combat.md](Design-Ground-combat)).
 
-### The escalating tech curve (CW4, designed)
+### The escalating tech curve (CW4)
 
-Designed and not built as of 2026-12-02 (`07 D297` call 3, `D298` calls 3 and 4, 2026-11-28; `docs/24 §3`). The owner's words: "Tier 1 can beat Tier 2 fairly often, Tier 5 would need an overwhelming numbers advantage to beat Tier 6." The targets, at equal numbers and hull budget, measured in both engines:
+Merged 2026-12-04 (`07 D297` call 3, `D298` calls 3 and 4; `docs/24 §3`). The owner's words: "Tier 1 can beat Tier 2 fairly often, Tier 5 would need an overwhelming numbers advantage to beat Tier 6." The targets, at equal numbers and hull budget:
 
 | Step | The higher tier wins |
 |---|---|
@@ -203,15 +203,13 @@ Designed and not built as of 2026-12-02 (`07 D297` call 3, `D298` calls 3 and 4,
 | 5 → 6 | ≥ 97%; the lower tier needs about 2.5–3× the numbers to win half the time |
 | 6 → 7 | ≥ 97%, a little gentler in numbers than 5 → 6 |
 
-The starting quality ladder is q = 1.08 / 1.15 / 1.25 / 1.40 / 1.70 / 1.60, to be tuned by `tools tiers`. Weapons will carry offence, so new guns need a refit; the `ship.armour`, `ship.hull` and `ship.shields` tech keys will carry durability at once; damage, accuracy and evasion keys stay small (call CW-4).
+Weapons carry offence, so new guns need a refit. Their damage follows `tierScale` in `hulls.json`, tuned with `tools tiers`: 1 / 1.002 / 1.008 / 1.082 / 1.199 / 3.297 / 4.12 for tiers 1 to 7. Durability comes at once from the techs' `ship.armour`, `ship.hull` and `ship.shields` rows; the damage, accuracy and evasion rows stay small (call CW-4).
 
-### Doctrine, refits and the persona (CW5, designed)
+### Doctrine, refits and the persona (CW5)
 
-Designed and not built as of 2026-12-02 (`07 D298` calls 5 and 11, 2026-11-28; `docs/24 §5`). Designs will upgrade in place at the next dock for the difference in cost, with a toggle per design; the player and the AI keep their own manual designs. The AI will fit by personality packages and counter-fit on its planning day. The persona gains type mastery on Gunnery, deeper stacking on Tactics and four weapon talents, held to `07 D295`'s 55% / 70%.
-
-### Recalibration (CW6, designed)
-
-Designed and not built as of 2026-12-02 (`07 D298` call 12, 2026-11-28; `docs/24 §6`). CW6 adds 10 matchups and retunes the coefficients, aiming for `11 §2`'s ±5 / ±10 with the structural terms CW1 put in (the class armour spread, the day capacitor, the side-level withdrawal, `c3` at 0). It enforces whatever it reaches if tighter than 26 / 26, and goes back to the owner if ±5 / ±10 is not met.
+- **Refits in place (CW5a).** A ship on a replaced design refits when its fleet stops at an own yard, with a switch on each design's card; see [ships-and-fleets.md](Design-Ships-and-fleets). The player and the AI keep their own manual designs.
+- **AI fits.** Each personality has its own mix of weapon classes (`ai.json`, CW3c), against a default enemy for the era. Fitting against what it has met is CW5b, not merged.
+- **The persona (CW5c).** Gunnery rank 3 gives type mastery and Tactics rank 3 faster stacking; four talents touch weapons: Breaker's Eye, Point Discipline, Torpedo Run and Gun Captain of the Line. The persona's edge in even duels is held to `07 D295`'s 55% / 70%; the test of 2026-12-05 read 52 / 51% fresh, 59 / 60% mid and 72 / 74% late (resolver and engine).
 
 ### Starbases in battle
 
@@ -225,10 +223,11 @@ A battle is won by the side whose ships remain when it ends. War score gives +2 
 
 | Effect | State | Source |
 |---|---|---|
-| Tactics: squad damage +5 / 10 / 15% | built, applied as readiness | `01 §19.2`, `07 D134` |
+| Tactics and Gunnery: damage, +0.5, +1 and +2.5% (Tactics) or +1.5% (Gunnery) as each rank comes; rank 3 adds stacking or mastery | built, in both engines | `persona.json` (`persona.damage`), `docs/24 §5.5` |
 | Officers on the personal fleet: +2% fleet damage per officer skill | built | `07 D140` |
-| The persona's Piloting and Command rows fold into each ship's `damage_mul` and `speed_mul` | hook from C1 (1 until M12) | `07 D65` |
-| Gunnery, Helm flagship rows | rows with no reader | `07 D134` |
+| Helm: evasion +0.5, +1 and +3%, speed +1, +2 and +6% as each rank comes | built, in both engines | `persona.json`, `persona::helm_factors` |
+| Four weapon talents | built (CW5c) | `docs/24 §5.5` |
+| Boarding: capture of disabled hulls | a row with no reader | `persona.json` (`persona.capture`) |
 
 ### Battle reports and playback
 
@@ -250,7 +249,17 @@ Measured values from `05 C2`, `05 H1` and `07 D298` (CW1's bench, which also mea
 
 ### Presentation
 
-Ships draw as G2's lit Blender sprites, with the class arrowhead below 18 px on screen (`05 G2`). The owner's presentation call keeps high-detail 2D in battles beside a 3D map (`07 D231`; see [presentation-and-ui.md](Design-Presentation-and-ui)).
+Battles are drawn in 3D: BS1 to BS5 merged 2026-12-15, which replaced `07 D231`'s flat battles. Ships are lit models of six size classes in three styles each (`docs/31`), with a part on every armed mount, the owner's livery, and three levels of detail by size on screen; a class arrowhead stands in below 18 px. Shots, shield flashes, deaths and debris are drawn as they happen. The battle screen (VX, 2026-12-16) shows ours in blue and theirs in red (a setting), a plate with hull and shield bars over each squadron, and a card for the picked ship. See [presentation-and-ui.md](Design-Presentation-and-ui).
+
+**Keys** (`crates/ui/src/battle.rs`):
+
+| Mode | Keys |
+|---|---|
+| Both | Space pauses, Tab switches between piloting and command (frigates and destroyers can be piloted), B leaves a drop-in, speed 0.25× to 4× |
+| Piloting | W / S thrust, A / D strafe, the mouse aims, left button fires the small, medium and large guns, 4 held fires the spinal, right button works the shields, F the ship's system |
+| Command | H hold, A attack the nearest, E escort, F / G flank, R retreat, Q free, Shift+R everyone retreats; right-click an enemy attacks it, a friend escorts it |
+| Large action | right-click moves, Z / X / C / V formations, D drops in at the pointer |
+| Camera | chase, orbit (middle drag), and a director while watching (V takes it or gives it back) |
 
 ### RTS and TB
 
@@ -269,7 +278,7 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 | Conceding | Auto-resolve restarts from the opening state; simulate runs at once, no progress bar | 2026-11-13 | `07 D66` |
 | Large threshold and drop-in | Large past 300 a side; drop-in by Battlespace Command, 1,500 units, ≤ 100 a side | 2026-11-13 | `07 D67` |
 | Withdrawal | A side averaging under 20% hull withdraws its free squadrons | 2026-11-13 | `07 D67` |
-| Calibration | Replaced ±5 / ±10 (`11 §2`) and C2's 8 / 25 (`07 D68`) with H1's reached 26 / 26, the owner's "accept and hold" | 2026-11-13 | `07 D72` |
+| Calibration | Replaced ±5 / ±10 (`11 §2`) and C2's 8 / 25 (`07 D68`) with H1's reached 26 / 26, the owner's "accept and hold"; tightened to 23 / 22 after CW8 | 2026-11-13; 2026-12-15 | `07 D72`; `00-status.md` |
 | Emergency jump | A straight 3-day jump to the nearest own system, 10% loss per ship | 2026-11-12 | `07 D46` |
 | Starbase capture | At hull 0 to an empire at war with the owner, only after the last armed defender falls | 2026-11-14, 2026-11-16 | `07 D113`, `D149` |
 | Duels | None (the owner chose C over a flagship duel in the tactical engine) | 2026-11-21 | `DESIGN.md`, `07 D219` |
@@ -279,23 +288,19 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 
 ## Not yet built or still open
 
-- **The combat rework, CW4 to CW6** (the tech curve, refits and doctrine, recalibration): designed (`07 D297`, `D298`, `docs/24`), CW4 built (CW4a and CW4b merged on 2026-12-04, CW4b's probes designing from tier-2-and-below parts per the owner's question 34, A); CW5 and CW6 not built as of 2026-12-04.
-- **The resolver's structural terms.** `07 D72` left the full ±5 / ±10 calibration waiting for a structural term that no milestone carried. CW1 built the side-level withdrawal, the day capacitor and the measured class spread (`07 D298`), and CW6 is the milestone that aims for ±5 / ±10 (call CW-12). It is not built.
-- **Carried calibration rows.** CW3c's three calibrate matchups and CW4a's two carry to CW6 with the resolver's band model (the owner, 2026-12-03 and question 28, A). The firstwatch row (firstwatch + oldcrown v cogcathedral + 2 gearmantis, 31.3 points against 26) is carried to CW6. The Pyreholt carrier row and H2b's mixed complement row came inside the bounds with CW2 and are checked again (`07 D298`).
+- **CW5b, the AI's counter-fitting.** Written and gated, not merged; it waits for a cheaper version and a new test (above).
+- **The full calibration.** ±5 / ±10 is not met, four rows are carried, and no more work on row 31 is planned (DESIGN change log, 2026-12-16).
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
-- **The elite Tactics drop-in.** `07 D67` says "elite Tactics joins with M12"; the M12a record (`07 D134`) lists Tactics only as squad damage, and no source read records the drop-in through elite Tactics as built.
-- **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; no source read records the tactical flagship changing to the persona's ship.
-- **Captures and officer XP from battles.** `07 D66` left ship captures to M12's Boarding and officer XP to M11's leaders; Boarding's keys have no reader (`07 D134`), and no source read records officer XP from tactical battles.
-- **Debris salvage.** Debris is recorded per system; its salvage by a construction ship is not built (`05 M8`).
+- **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
+- **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
+- **Captures.** `07 D66` left ship captures to M12's Boarding, whose row has no reader.
+- **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 
 ## Discrepancies noted
 
 - **Range bands in large actions.** The owner's answer to D5 (`07`, top, 2026-11-13): "Large fleet actions use A's range bands and stances inside C2's squadron simulation, which is kept." `07 D67` (C2 as built, 2026-11-13): "Every ship's due weapon fires at a ship of its squadron's target ... within range and within the squadron's heading arc. Every family uses the beam formula". `07 D67` and `05 C2` do not mention range bands or stances in the large action, so whether the built large action follows the D5 answer is not stated.
-- **The TB battle prompt.** `11 §2`: in TB a battle "resolves inside the turn with a prompt". `07 D66`: "The driver runs no tick while the battle waits, in RTS and in a TB turn alike; the result applies on the next tick, also inside a TB turn." `07 D94` (cited in the tracker) has auto end turn wait on a waiting battle. The two may describe the same behaviour, but `11 §2` was not updated to the as-built wording.
-
-- **The tracker's Combat row.** `docs/DESIGN.md` (Pillars, "Combat") reads "the D297 rework scoped and decided ... to build on track C after D290", while `00-status.md` records CW0 merged on 2026-11-28 and CW1 on 2026-11-30. The row predates those merges.
-- **The Line station's battery type.** `docs/24 §4` gives the Line station section an explosive L weapon; `07 D298` (CW1 as built) arms it with a mass accelerator and a particle lance, since no explosive L shell exists until CW3's siege class. Recorded there as a deviation carried to CW3.
+- **The TB battle prompt.** `11 §2`: in TB a battle "resolves inside the turn with a prompt". `07 D66`: "The driver runs no tick while the battle waits, in RTS and in a TB turn alike; the result applies on the next tick, also inside a TB turn." `07 D94` has auto end turn wait on a waiting battle. The two may describe the same behaviour.
 
 ## Sources
 
@@ -306,10 +311,9 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - 07 Decisions: D5 (the owner's answers of 2026-11-13 at the top), D46, D48, D57, D65, D66, D67, D68, D69, D72, D93, D112, D113, D134, D140, D149, D219, D231, D262, D284, D288, D295, D297, D298
 - 24 The combat rework: §1 types, §2 armour, §3 tech curve, §4 roster and synergy, §5 fitting and the persona, §6 recalibration, §8 milestones, §9 the owner's calls, §10 the spec session's calls
 - 05 Milestones: M8, C1, C2, H1, H2, G2
-- 00 Status (pass 21; the CW0, CW1, H2a, H2b, H2c merges)
-- Daily summary 2026-12-01 (CW2 started)
+- 00 Status (pass 21; the merges of CW0 to CW8, H2, HB1, BS and VX)
 - DESIGN.md (pillar "Combat"; open questions; autonomous calls of 2026-11-21)
-- `data/content/hulls.json` (`tactics`, `rules.resolver`)
+- `data/content/hulls.json` (`tactics`, `rules.resolver`), `data/content/weapons.json`, `data/content/persona.json`
 
 ## Related pages
 

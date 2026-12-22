@@ -39,7 +39,7 @@ flowchart LR
 - **`view`**, **`ui`**, **`render`** and **`app`** present the snapshot with egui and a `wgpu` renderer (WebGL2 where the browser has no WebGPU).
 - **`tools`** is the headless runner: determinism hashes, benches against the CPU budget lines, replay, balance runs and the gate.
 
-The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`. `CLAUDE.md` says eight; the difference is `tactics`, and correcting it is open with the owner (DESIGN.md, open questions).
+The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`.
 
 ## Where the truth for each thing lives
 

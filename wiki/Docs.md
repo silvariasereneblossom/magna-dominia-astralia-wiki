@@ -31,7 +31,7 @@ The [doc map](Map) lists every section heading of these documents. The [decision
 | 00-status.md | The pass log: what was delivered and verified, in order | Record | [Status at a glance](Status) |
 | 01-game-design.md | Every game system: rules, formulas, numbers | **Authority** for rules, unless a later `07` decision overrides it | [The game design in one page](Game-design), every page under [design](Design-Index) |
 | 02-architecture.md | The simulation core, data model, tick order, determinism, saves, rendering | **Authority** | [Architecture and performance](Design-Architecture-and-performance) |
-| 03-tech-stack-tooling.md | The Rust stack, every tool, CI, distribution | **Authority**; its distribution section predates `07 D9` | [Testing and benchmarking](Engineering-Testing-and-benchmarking) |
+| 03-tech-stack-tooling.md | The Rust stack, every tool, CI, distribution | **Authority** | [Testing and benchmarking](Engineering-Testing-and-benchmarking) |
 | 04-blockers-risks.md | Technical blockers and risks with mitigations | Record | [Architecture and performance](Design-Architecture-and-performance) |
 | 05-milestones.md | Every milestone with its acceptance boxes | **Authority** for what a milestone must prove | [Roadmap and status](Design-Roadmap-and-status) |
 | 06-data-schemas.md | The shapes of the JSON content | **Authority** | [Modding and data](Design-Modding-and-data) |

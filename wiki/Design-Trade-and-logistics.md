@@ -1,8 +1,8 @@
 # Trade and logistics
 
-**Status:** built, as of 2026-12-02. The network, dispatcher and piracy shipped in M5 and were moved onto the hyperspace grid in M8c; physical logistics in M8b; trade fleets, subsidies and embargo, the Galactic Exchange and smuggling in M17a–d (merged 2026-11-22 to 2026-11-23); lock trade in M19a (merged 2026-11-23). P-DELIV, piracy at scale (`07 D291`), merged 2026-11-26; the dispatch rework PERF-D merged in two parts on 2026-11-27; the Hyperspace Lock's energy draw (`07 D277` O3) merged 2026-11-28; the war-time route refresh merged 2026-11-30.
+**Status:** built, as of 2026-12-21. The network, dispatcher and piracy shipped in M5 and were moved onto the hyperspace grid in M8c; physical logistics in M8b; trade fleets, subsidies and embargo, the Galactic Exchange and smuggling in M17a–d (merged 2026-11-22 to 2026-11-23); lock trade in M19a (merged 2026-11-23). P-DELIV, piracy at scale (`07 D291`), merged 2026-11-26; the dispatch rework PERF-D merged in two parts on 2026-11-27; the Hyperspace Lock's energy draw (`07 D277` O3) merged 2026-11-28; the war-time route refresh merged 2026-11-30; PERF-2, which made the dispatcher cheaper with the same results, merged 2026-12-07.
 
-Goods move between markets only by shipment. Every empire runs a hub-and-spoke trade network over the hyperspace grid, and a daily dispatcher ships surplus to deficit along it, paying freight, transit days and losses to piracy, under each market's accessibility and import cap. Nothing teleports: a construction draws only from its own system, so a remote starbase upgrade waits for its alloys to arrive. On top of the abstract network sit commercial pacts with tariffs, physical trade convoys, subsidies and embargoes, a neutral Galactic Exchange, smuggling, and gateway shortcuts. Trade is drawn on the map, so the player sees where goods flow, where pirates feed and where a blockade has cut a route.
+Goods move between markets only by shipment. Every empire runs a hub-and-spoke trade network over the hyperspace grid, and a daily dispatcher ships surplus to deficit along it, paying freight, transit days and losses to piracy, under each market's accessibility and import cap. Nothing teleports: a construction draws only from its own system, so a remote starbase upgrade waits for its alloys to arrive. On top of the abstract network sit commercial pacts with tariffs, physical trade convoys, subsidies and embargoes, a neutral Galactic Exchange, smuggling, and gateway shortcuts. Amounts here are the sim's units; the screens show goods and credits × 100,000 (`07 D313`). Everything on this page runs in real days at every game length (`07 D322`). Trade is drawn on the map, so the player sees where goods flow, where pirates feed and where a blockade has cut a route.
 
 ## How it works
 
@@ -10,25 +10,25 @@ Goods move between markets only by shipment. Every empire runs a hub-and-spoke t
 
 The owner's redesign of 2026-11-08 (`07 D39`, built in M8b): resources never transmit magically through the empire but physically go place to place; resource flows to bases are managed, with self-sufficiency rewarded. It replaced every "nearest own market by hops" draw.
 
-- **Local sourcing.** Every construction (a starbase's founding or upgrade, a ship in a yard, a station, a habitat) draws its daily bill only from the markets of its own system. The bill is posted as construction demand on the system's starbase market, and the trade solver imports what the system lacks like any other demand: with freight, transit days and piracy exposure. In-system markets ship to the starbase market in 1 day. A stalled construction shows "waiting for alloys". An order is refused only where the system has no own starbase (`01 §10.4`).
+- **Local sourcing.** Every construction (a starbase's founding or upgrade, a ship in a yard, a station, a habitat) draws its daily bill only from the markets of its own system. The bill is posted as construction demand on the system's starbase market, and the trade solver imports what the system lacks like any other demand: with freight, transit days and piracy exposure. In-system markets ship to the starbase market in 1 day. A stalled construction names what it waits for. An order is refused only where the system has no own starbase (`01 §10.4`).
 - **The construction ship carries nothing:** its bill is demand at the site's starbase market (`07 D39`, the spec session's call).
 - **Colony ships** can only be built in the same system as a starbase with enough local resources (`07 D39`).
 - **Fuel and alloys reach a starbase only by shipment;** docked fleets repair in alloys and refuel from that market (`01 §10.2`).
 - **Energy crosses systems only as charged cells** (`docs/14 §2`); see [Economy and resources](Design-Economy-and-resources).
 - **Cargo is physical.** A raiding fleet with no cargo space takes nothing (`07 D39`); a deep outpost's output fills a 500-unit hold that a freighter must collect (`01 §2.1`).
-- **Self-sufficiency** (`07 D39` option A, the owner's call): imports pay only the network's freight, transit time and piracy exposure, and a starbase supplied from its own system gains a bonus. Each starbase keeps a rolling 90-day count of its upkeep and construction commodities (alloys, parts, fuel, food, goods) that came from its own system against those imported. With local share `r`, it gains `25% × clamp((r − 0.5) / 0.25, 0, 1)` to build and upgrade speed, battery damage and hull, and the same share off its upkeep: nothing at half or less, the full bonus from 75% local (`01 §10.4`).
+- **Self-sufficiency** (`07 D39` option A, the owner's call): imports pay only the network's freight, transit time and piracy exposure, and a starbase supplied from its own system gains a bonus. Each starbase keeps a rolling 90-day count of its upkeep and construction commodities (alloys, components, fuel, food, goods) that came from its own system against those imported. With local share `r`, it gains `25% × clamp((r − 0.5) / 0.25, 0, 1)` to build and upgrade speed, battery damage and hull, and the same share off its upkeep: nothing at half or less, the full bonus from 75% local (`01 §10.4`).
 
 ### The network: hubs, fields, spokes and legs
 
 From `01 §8.1`, on the hyperspace grid of `07 D43` (there are no hyperlanes):
 
-- **Hubs.** Every empire has at least one hub (the capital by default). A hub is designated for 50 influence and needs a starbase of size 2 or more in the system. The AI designates a second hub at a market past 30 route days, or past 15 once eight colonies lie outside the home system and only the capital is a hub, upgrading that starbase first if only its size blocks it (`07 D55`). The player gets a suggestion when a spoke exceeds 30 route days (`01 §17`).
+- **Hubs.** Every empire has at least one hub (the capital by default). A further hub is designated for 50 influence, from Era II, and needs an own starbase of size 2 or more in the system (`trade::hub_ok`). The AI designates a second hub at a market past 30 route days, or past 15 once eight colonies lie outside the home system and only the capital is a hub, upgrading that starbase first if only its size blocks it (`07 D55`). The player gets no prompt; the planet's Market tab says when a market can be a hub and shows its days to one (`01 §17`).
 - **Fields.** Each hub keeps a Dijkstra search of route days from its cell over the month's hyperspace grid at freighter speed 100, through its empire's corridors, stopped once its targets (its empire's market systems, its hubs and its pact partners' hubs) are settled. Each hub is recomputed on its own day of the month, chosen when it becomes a hub as the day with the fewest hubs (earliest on a tie) and saved (`07 D268`), so every field is at most a month old. A corridor built, drifted or broken, or an ownership change, recomputes the fields concerned (`07 D46`).
 - **Spokes and hub pairs.** Each market links to its nearest hub by route days, walked back along that hub's field (a spoke). Hubs link to each other (hub pairs) along the same fields. Commercial pacts link each party's hubs to the other's. Spokes, hub pairs and pact routes are the network's **legs**; each keeps the piracy regions it crosses with its days in each, the systems it passes (for blockades) and its corridor share.
 - **A shipment route** is source spoke → source hub → hub pair → destination hub → destination spoke. A shipment arrives route days + 1 after dispatch; the inbound ring holds 64 days (`07 D46`).
 - **In-system shipments** take 1 day, cost `amount × 0.125` freight, cross no region and are never blockaded from outside. Markets in a system that holds a hub are 0 days from it. A shipment that leaves a system adds 2.5 freight-days for each in-system end. The longest route is 60 days; longer routes are split at the hub (`07 D46`).
 - **Corridors** give freight at half cost on a route's corridor share and +0.2 piracy security (`01 §2.1`).
-- **The Mass Driver** is a structure the trade network reads: a linked pair's route days are scaled (`07 D78`, as summarised in `07 D283`). Megastructures are on [Megastructures](Design-Megastructures).
+- **The Mass Driver and the Conveyor** shorten routes: a linked pair of Mass Drivers cuts the days between them to a quarter (`07 D78`, `D283`), and a Conveyor cuts a route between two own markets in its radius to a tenth. Megastructures are on [Megastructures](Design-Megastructures).
 
 ### Freight capacity
 
@@ -58,17 +58,17 @@ Before `07 D291` the security row ran from 0.15 at size 1 to 0.70 at size 8.
 Each market has an accessibility factor (Starsector's), from `01 §8.2` with the gentler curve of `07 D193`:
 
 ```
-accessibility = clamp(0.3 + 0.7 × (1 − daysToHub / 80) − 0.5 × maxPiracyOnSpoke + modifiers, 0.1, 1.2)
+accessibility = clamp(clamp(0.3 + 0.7 × (1 − daysToHub / 80) − 0.5 × maxPiracyOnSpoke, 0.1, 1.2) + modifiers, 0, 1)
 ```
 
-`daysToHub` is the market's route days to its hub; `maxPiracyOnSpoke` is the worst region level on its spoke, its own region included. Imports into a market are capped at **`accessibility × 2 × demand` per day**, and the cap counts **landed** tonnage: the dispatcher ships up to the cap ÷ the route's landed share, so a lossy route still lands its cap and pirates take more of the larger shipment (`07 D272`, the owner's call of 2026-11-20). A market with accessibility under 0.5 can therefore land at most `accessibility × 2` of its demand however much freight there is; that structural case is what the food buffer below covers (`07 D274`).
+`daysToHub` is the market's route days to its hub; `maxPiracyOnSpoke` is the worst region level on its spoke, its own region included. The modifiers are `market.accessibility` from techs, institutions and the Skyhook. The factor never passes 1. Imports into a market are capped at **`accessibility × 2 × demand` per day** (15% more with the Free Ports institution), and the cap counts **landed** tonnage: the dispatcher ships up to the cap ÷ the route's landed share, so a lossy route still lands its cap and pirates take more of the larger shipment (`07 D272`, the owner's call of 2026-11-20). A market with accessibility under 0.5 can therefore land at most `accessibility × 2` of its demand however much freight there is; that structural case is what the food buffer below covers (`07 D274`).
 
 ### The daily dispatcher
 
 Per empire, then cross-empire, each tick after production (`01 §8.3`, with `07 D164`, `D236`, `D265`, `D272`; content `economy.json` `trade`):
 
 1. **Positions.** Only markets below target or above 1.5 × target are considered. A market reorders once it is 20% under target (`trade.band` 0.20, raised from 0.10 by `07 D291` B, the spec session's call), so it refills in one lot about every 18 days. For each market and commodity: target = the policy target (default 90 × daily demand); position = stock + Σ inbound + 30 × (potential production − demand); deficit = max(0, target − position); surplus = min(stock, max(0, position − 0.5 × target)), keeping a half-target reserve and never promising unproduced goods.
-2. **Push (extraction colonies).** A market with zero demand for a commodity and more than 10 in stock ships the excess to the nearest same-empire market that demands it (its hub if the hub demands it), without waiting for a deficit there. This is how a mining dome's ore reaches the homeworld every day.
+2. **Push (extraction colonies).** A market with zero demand for a commodity and more than 10 in stock ships the excess to a market of its own system that demands it, else to its hub if the hub demands it, without waiting for a deficit there and outside the import cap. A starbase's market neither pushes nor is pushed to. This is how a mining dome's ore reaches the homeworld every day.
 3. **Order.** Deficits are sorted by price ÷ base price, most stressed first (subsidised markets first, see below).
 4. **Candidates.** Each deficit takes up to k = 6 candidate surplus markets reachable in the network, ordered by cost per unit landed:
    ```
@@ -100,7 +100,7 @@ Any market trades credits for goods with an off-map spot market at the **local**
 - **Cross-empire trade needs a commercial pact.** Empire A's deficits draw on B's surpluses in step 6. A's ledger pays B's ledger at dispatch, at the source price times the ratio of the two empires' price indices (`π_A / π_B`, `07 D57`).
 - **Tariffs** (MVP, `01 §8.3` step 5): A's trade policy sets the tariff t (free 0, protectionist 20%). It adds `3 × t` to the candidate cost and caps A's imports from B at (1 − t) × the accessibility cap. There is no tariff cash flow; tariffs act only through the solver.
 - **Domestic sources first** (`07 D236`, the owner's call of 2026-11-17, T1 and T2 both): a pact source is a candidate only when A's own candidates cannot cover the deficit, and it ranks after them; A's pact imports over 30 days stay under `pactImportShare` (25%) of A's 30-day income. An empire with no income imports nothing over a pact.
-- **AI pacts** (`07 D242`): an AI proposes Commerce only from year 25, and only when it and the partner each hold 2 trade hubs and meet the budget's reserve. This replaced `07 D116`'s "AIs propose no commercial pacts to each other". Diplomacy itself is on [Diplomacy and war](Design-Diplomacy-and-war).
+- **AI pacts** (`07 D242`): an AI proposes Commerce only from year 25 (year 37 of a Normal game: the year takes the pace, `07 D322`), and only when it and the partner each hold 2 trade hubs and meet the budget's reserve. This replaced `07 D116`'s "AIs propose no commercial pacts to each other". Diplomacy itself is on [Diplomacy and war](Design-Diplomacy-and-war).
 
 ### Trade value
 
@@ -148,7 +148,7 @@ The owner's calls of 2026-11-21 (`07 D275`), built and merged 2026-11-22:
 - **Cross-empire** unloading pays as the dispatcher's pact flows do (source price × the indices' ratio, no tariff cash); no pact, no route.
 - **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its lead hull's alloys. Premiums and payouts book on the ships expense row.
 - **Automation.** An idle freighter with automation on takes a route from its capital's market to an own market in another system that cannot land its demand (`07 D274`'s test). The AI builds up to two freighters (`ai.caps.tradeFleets`) while it has capped markets.
-- **Hull.** The MVP Freighter carries 150 cargo (`01 §10.1`).
+- **Hulls.** The Freighter carries 150; the small and large freighters carry 60 and 400 (`hulls.json`).
 
 ### Subsidies and embargo (M17b)
 
@@ -162,8 +162,9 @@ Built 2026-11-22 (`07 D275` calls 5 A and 6 A, `01 §8.7`):
 Built and merged 2026-11-23 (`07 D275` call 3 A; the spec session's call to trade it as a pseudo pact partner, 2026-11-22):
 
 - **Where.** A neutral market of the unowned row at the unclaimed system nearest the centroid of the first three pact-holding empires' capitals, founded on the third empire's first commercial pact (or monthly when absent, for older saves). No one owns it; there is no Exchange treasury.
-- **Members** are empires with any commercial pact. In step 6, after a member's own pact sources, one Exchange candidate is tried per deficit: the member buys from the Exchange's stock at index × 1.05 × its price index, within the pact-import share. Each member's market offering most sells surplus into it at index × 0.95 while it is under target (one sale per member and commodity a day).
+- **Members** are empires with any commercial pact. In step 6, after a member's own pact sources, one Exchange candidate is tried per deficit: the member buys from the Exchange's stock at index × 1.05 × its price index, within the pact-import share. Each member's market offering most sells surplus into it at index × 0.95 × its price index while it is under target (one sale per member and commodity a day).
 - **Index and target.** Monthly, per commodity, the index is the members' demand-weighted median price (base price while no member demands it); the target is 90 days (`trade.exchangeDays`) of the members' median market demand.
+- **Embargoes leave it alone:** its stock is pooled, not any one empire's, and the Exchange's code reads no embargo. An empire left with no commercial pact stops being a member.
 - **Freight is real.** Shipments run over a lossy leg from the member's hub field to the Exchange's cell, losing cargo to piracy like any. The pillar is a physical economy, so lossy freight is the point (the spec session's call, 2026-11-22). The 5% fee each way is money destroyed (buys) and created (sales). Exchange tonnage counts toward economic victory's cross-empire tonnage.
 
 ### Smuggling (M17d)
@@ -171,7 +172,7 @@ Built and merged 2026-11-23 (`07 D275` call 3 A; the spec session's call to trad
 Built and merged 2026-11-23 (`07 D275` call 4 B):
 
 - **Contraband.** A sixth stock policy, `ban`, per market: its target is 0 and no legal import reaches it (dispatcher, push and food buffer). Its black-market price is the market price, at most twice base, read at sale.
-- **Detection.** A market's empire catches a smuggler where it patrols the system, at 0.3 less 0.25 per Smuggling rank. A catch seizes the cargo into that market, fines 50 and adds to the region's detected smuggling, which fades over 360 days.
+- **Detection.** A market's empire catches a smuggler where it patrols the system, with a chance of 0.3, cut by a quarter for each Smuggling rank. A catch seizes the cargo into that market, fines 50 (50 plain credits for a lone Trader, 50 at faction scale for a company or a ruler, `07 D313`) and adds to the region's detected smuggling, which fades over 360 days.
 - **The persona.** With its transponder off it may trade where outlaw and sell contraband at the black-market price, untaxed; Smuggling grows by such trades. A catch also costs reputation.
 - **AI smugglers** (the owner chose B, AI empires too): on its planning day an AI runs up to two smuggling routes into the nearest rival market (rivalry or war) that bans a good one of its markets makes in surplus, when the margin beats the catch risk. It takes an idle freighter first, else one off a legal route. A caught AI smuggler costs −15 opinion for a year and a year's cooldown; the rival's patrol choice weighs detected smuggling beside piracy.
 
@@ -179,9 +180,9 @@ Built and merged 2026-11-23 (`07 D275` call 4 B):
 
 The owner's call of 2026-11-23 (`07 D283` call 1 A: a route shortcut, as the Mass Driver's), merged the same day. An empire's own hub pair jumps when both hubs' systems hold a Hyperspace Lock it may use (its own, or an open-borders partner's, as fleets use them) and the jump is quicker than the flown route. The jump's leg takes the gateway's days, crosses no piracy region, loses nothing, has no corridor share, and is closed by a blockade at either gate. Freight is paid on the shorter days only. It is derived at route time, with no field rebuild when a gate is built or falls. Pact routes and the Exchange's legs still fly (their hub pairs are two empires').
 
-**Energy** (`07 D277` O3, the `D292` rider; merged 2026-11-28): a Lock is shut, for fleets and trade, while its starbase market holds no energy. A fleet's crossing needs 20 energy a unit of its hull size at that market and debits it (`07 D277 §23`). The sources read do not say that a trade jump draws energy.
+**Energy** (`07 D277` O3, the `D292` rider; merged 2026-11-28): a Lock is shut, for fleets and trade, while its starbase market holds no energy. A fleet's crossing needs 20 energy a unit of its hull size at that market and debits it (`07 D277 §23`). A trade jump draws none; it needs only a Lock that is not shut.
 
-**The AI.** M19c (`07 D283` call 5 A, merged 2026-11-23) made T2's great-works advisor rank works by the personality's need after the Kardashev gate, with gates among the works it ranks under the economy weight, so an AI may order a Hyperspace Lock (`07 D283`, M19c build record). M19's other phases moved out: the ascension paths (M19b) go to a later milestone and terraforming (M19d) to TF1 (`05` M19 row, `07 D283`). The sources read do not say how often an AI builds a Hyperspace Lock.
+**The AI.** M19c (`07 D283` call 5 A, merged 2026-11-23) made T2's great-works advisor rank works by the personality's need after the Kardashev gate, with gates among the works it ranks under the economy weight, so an AI may order a Hyperspace Lock (`07 D283`, M19c build record). M19's other phases moved out: the ascension paths (M19b) go to a later milestone and terraforming (M19d) to TF1 (`05` M19 row, `07 D283`).
 
 ### Map visualisation
 
@@ -220,19 +221,15 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 - **AI patrols against refused routes** (R2 of `07 D265`) are kept as a later design option.
 - **Narrowing each field's pact targets** (S2 of `07 D267`) would change pact routes and is not built.
 - **The dispatcher's cost.** PERF-D (merged 2026-11-27) brought the Medium year-150 tick back to `07 D291`'s line of 6.77 µs a colony, not to the owner's original 5.09 µs or a web build at 300 ticks/s (`07 D300`). An event-driven wake for cells that shipped nothing (at most about 6% of the tick) was measured and not built (`07 D291`). A walk cut proposed by track M ("C2 at this scale", `07 D274`) is not built either.
-- **PERF-2** (`07 D300`, the owner's call of 2026-11-28) will come once the systems are final. Its first listed lever is trade dispatch driven by change instead of re-planned daily, with piracy losses applied by region. It is designed and not built.
+- **PERF-2 and PERF-2b** (`07 D300`) merged on 2026-12-07 with an exact dispatcher shortcut: the daily tick at year 150 fell from 3,909 to 3,320 µs, under its line, with the same results. The larger lever, trade dispatch driven by change instead of re-planned daily, is not built.
 - **Hub food forwarding** and a **perishable stock target** are not built; long-spoke food stays a probe for the MVP (`07 D194`, `D195`).
-- **The 1.0 Freighter** (cargo 200) is listed in `01 §10.1`.
+- **The war-storm stress row** (a Huge total war) runs about 64 ms a day, over its budget (issue 2, `CHANGELOG.md` 0.3.1).
+- **Small craft and ports for a lone trader** (SC3) and **trader contracts** (SC4) are not built (27 The scale of money).
 - **Owner review still open:** the M5 calls (`07 D34`) and the M8c calls (`07 D46`) stay on DESIGN's open list.
 
 ## Discrepancies noted
 
-- **Do embargoes close Exchange trade?** `07 D275` call 6 A reads "also closes the target's Exchange trade with the embargoing empire and any route between them". The M17c build record in `07 D275` and the DESIGN autonomous-calls row (2026-11-23) say "embargoes leave Exchange trade alone, since its stock is pooled" (alternative listed: "embargoes closing the target's Exchange trade"). `docs/00-status.md`'s M17c merge line says "embargoes close it between the parties". Which is current is not clear from the sources; this page does not state either as the rule.
-- **Where the Exchange stands.** `01 §7.7` says "at the unclaimed system nearest the first three's capitals"; `07 D275` call 3 A and the M17c build say "the unclaimed system nearest the centroid of the first three pact-linked empires' capitals". This page follows the build record.
-- **Piracy loss weight in `01 §8.3`.** `01 §8.3` step 3 writes the landed share with 0.02, but step 4 still writes the losses as "lose min(1, 0.1 × p × d)". `01 §8.5` gives `0.02 × level` per day (`07 D291`), and `data/content/economy.json` has `"lossMul": 0.02`. This page uses 0.02.
-- **Trade fleets, subsidies and the Exchange labelled 1.0.** `01 §8.6` and `§8.7` are headed "(1.0)", `01 §7.7` says "1.0 adds a Galactic Exchange", `01 §17` lists "Trade fleets (1.0)" and `01 §10.1` says empires build the Freighter "for the 1.0 trade fleets". `docs/00-status.md` records M17a–d merged on 2026-11-22 and 2026-11-23. This page treats them as built.
-- **Hyperlanes in the spec.** `SPEC.md` pillar 2 says goods "travel along hyperlanes"; `07 D43` replaced hyperlanes with hyperspace (DESIGN: "No hyperlanes").
-- **The import cap's wording in `01 §8.2`.** It reads "Imports into a market are capped at `accessibility × 2 × demand` per day", without `07 D272`'s rule that the cap counts landed tonnage. This page states D272's rule as current.
+None open. Those listed here before were settled against the code and `01` on 2026-12-21.
 
 ## Sources
 
@@ -254,7 +251,7 @@ The trade layer is part of MVP and is the pillar "trade is visible" (`01 §8.8`)
 - 01 §10.6 Raid stance and cargo
 - 01 §17 Automation defaults
 - 05 Milestones (M5, M8b, M8c, the 1.0 table: M17, M19)
-- 07 Decisions: `D39`, `D43`, `D46`, `D55`, `D57`, `D78`, `D116`, `D164`, `D165`, `D174`, `D193`–`D195`, `D235`, `D236`, `D242`, `D265`, `D267`, `D268`, `D272`, `D274`, `D275`, `D277` (O3), `D283`, `D288` (§8), `D291`, `D292`, `D300`
+- 07 Decisions: `D39`, `D43`, `D46`, `D55`, `D57`, `D78`, `D116`, `D164`, `D165`, `D174`, `D193`–`D195`, `D235`, `D236`, `D242`, `D265`, `D267`, `D268`, `D272`, `D274`, `D275`, `D277` (O3), `D283`, `D288` (§8), `D291`, `D292`, `D300`, `D313`, `D315`, `D322`
 - 14 The resource model
 - 00 Status (merge records, 2026-11-21 to 2026-11-30)
 - 08 CPU budget §1 (the D291 lines)

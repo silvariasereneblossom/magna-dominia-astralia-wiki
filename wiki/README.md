@@ -42,16 +42,16 @@ A comment under a page's title says when the page was last checked against the c
 <!-- checked 2026-12-21 18:13 | paths: crates/sim/src/pops.rs data/content/jobs.json | counts: jobs.json:jobs=31 techs.json:techs[tier=3]=74 save=94 -->
 ```
 
-- **paths** are files or folders, separated by spaces. List what would make the page untrue, not everything it mentions.
+- **paths** are files or folders, separated by spaces. List what would make the page untrue, not everything it mentions. Leave out files that change with every merge, such as `CHANGELOG.md` and `docs/00-status.md`.
 - **counts** are `file:key=number` for a list under `data/content/`, with an optional `[field=value]`; `file:=number` for a file that is itself a list; and `save` and `version` for the save version and the game's.
 
 ```
 python .github/scripts/docs_check.py [page ...]
 ```
 
-The script prints each page whose paths have commits that the page's last check doesn't include, each count that no longer matches the content, and each page with no check line. It reports only: it changes nothing, and no gate runs it. After checking a page, correct it and set the line's date and time. A page changed in the same branch as its code needs only the new date.
+The script prints each page whose paths have commits that the page's last check doesn't include, each count that no longer matches the content, each page with no check line, and each numbered document that has no row in [the document index](Docs). It reports only: it changes nothing, and no gate runs it. After checking a page, correct it and set the line's date and time. A page changed in the same branch as its code needs only the new date.
 
-Records have no check line: research notes, judges, session logs, past entries of `docs/07` and `docs/00-status.md`, and the owner's own prose.
+Records have no check line: research notes, judges, session logs, past entries of `docs/07` and `docs/00-status.md`, and the owner's own prose. `docs/DESIGN.md` has none either: every merge edits it.
 
 ## Keeping it current
 

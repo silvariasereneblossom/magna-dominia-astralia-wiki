@@ -1,12 +1,12 @@
 # Performance: goals, decisions and caveats
 
-**Status:** current as of 2026-12-02 (main at `a7c6b758`). Figures are host bench rows quoted from `00-status`, `07` and the `DESIGN.md` change log, each with its date; none was re-measured for this page. A second performance pass (PERF-2, `07 D300`) is decided and not started.
+**Status:** current as of 2026-12-21. Figures are test-host rows quoted from `00-status`, `07`, the `DESIGN.md` change log and the GitHub issues, each with its date; none was re-measured for this page. The second performance pass (PERF-2, `07 D300`) merged on 2026-12-07. Two rows are over their lines and tracked: the war storm's worst day (issue 2, line since moved to 75 ms) and the AI plan (issue 3).
 
 CPU cost is the project's first engineering constraint (`SPEC.md`, `08`). This page states what the goals are, where the measurements stand against them, which design decisions produced the measurements, which attempts did not pay, and how far the comparison with the reference games can be trusted. The full budget table and the engine's structure are on [Architecture and performance](Design-Architecture-and-performance); how the numbers are produced is on [Testing and benchmarking](Engineering-Testing-and-benchmarking).
 
 ## Goals
 
-The governing statement is `08`'s opening: the game must stay cheap on the CPU at every point of a 300-year game on a Huge galaxy, "in a way that Stellaris and older RimWorld-style tick loops do not". Four goals follow from it.
+The governing statement is `08`'s opening: the game must stay cheap on the CPU at every point of a game on a Huge galaxy, "in a way that Stellaris and older RimWorld-style tick loops do not". Four goals follow from it.
 
 | Goal | Line | Source |
 |---|---|---|
@@ -26,24 +26,27 @@ The reference machine is the test host: a virtual machine with 8 logical cores o
 
 | Row | Goal or line | Latest recorded | Record |
 |---|---|---|---|
-| Medium year 150, daily tick | 300 µs as designed; 5.09 µs a colony from 2026-11-20; 6.77 µs a colony from 2026-11-26 (`07 D291`) | 2026-11-24: 5.10 µs a colony (1,766 µs on 288 colonies at calibration 1.20). 2026-11-28: 6.79 µs a colony against the 6.77 line. 2026-12-01: 3,549.9 µs on 386 colonies against a 3,274 µs line, 9.2 against 8.05 µs a colony, accepted as world size | `00-status`; `07 D300`; `DESIGN.md` change log, 2026-12-01 (D282) |
-| Medium year 150, speed-5 throughput | ≥ 1,500 ticks/s as designed; 143,600 ticks × colonies a second from 2026-11-26 | 622 ticks/s (2026-11-23); 366 ticks/s against 363 (2026-11-28); 318 against 323 (2026-11-29, D290b) | `00-status`; `07 D300`; `07 D290` |
+| Medium year 150, daily tick | 300 µs as designed; 6.77 µs a colony since 2026-11-26 (`07 D291`) | 2026-12-07, with PERF-2: 3,319.6 µs, under its line; main without it read 3,908.7 µs in the same session (−15%). Before: 5.10 µs a colony on 2026-11-24, 6.79 on 2026-11-28, 9.2 on 2026-12-01 (against 8.05 at that run's calibration) | `00-status`; `07 D300` |
+| Medium year 150, speed-5 throughput | ≥ 1,500 ticks/s as designed; 143,600 ticks × colonies a second from 2026-11-26 | 622 ticks/s (2026-11-23); 366 ticks/s against 363 (2026-11-28); 318 against 323 (2026-11-29, D290b); 296 (2026-12-07, PERF-2) | `00-status`; `07 D300`; `07 D290` |
 | Web throughput on that world | ≥ 300 ticks/s; 228 ticks/s from 2026-11-26 as a deliberate debt (`07 D291`) | 349 to 412 ticks/s (2026-11-24, before D291); 196 ticks/s (2026-11-28, R1 on WebGL2); 298 ticks/s (2026-11-28, `07 D300`); 270 ticks/s (2026-11-29, D290b) | `00-status`; `08 §1`; `07 D290`, `D300` |
-| AI plan, heaviest empire | ≤ 1 ms budget; 250 µs × calibration CI tripwire, judged on the median of three passes since 2026-11-29 | 218 µs max against 300 (2026-11-28); 177.6 µs p50 / 203.1 µs max against 301, slowest single plan 416.9 µs (2026-12-01, H2c's re-run on main `659e419c`) | `07 D300`; `DESIGN.md` change log, 2026-12-01 |
+| AI plan, dearest empire | ≤ 1 ms budget; 250 µs × calibration line, judged since 2026-12-03 on the empire's average over a year of planning days (`07 D308`) | **Over:** 401.5 µs against 291 (2026-12-17); 422.6 µs with the carrier rework, H2d. Before: 218 µs max (2026-11-28), 203.1 µs max (2026-12-01), both on the older measure | GitHub issue 3; `07 D300`; `DESIGN.md` change log |
 | Trade dispatcher | steady 195 µs line; worst case 441 µs line | 133.2 µs; 76.8 µs (2026-11-23); steady 154.0 µs against 238 (2026-11-29, D290b) | `00-status`; `07 D290` |
-| Huge year 300, design scale | ≤ 3 s a year | 3.14 s a year at 746 colonies, accepted by the owner's "profile first, then accept" (2026-11-24) | `DESIGN.md` change log, 2026-11-24 |
-| Huge year 300, worst day | ≤ 12 ms; 9.7 ms accepted baseline | 12.81 ms, open (track P, P-PROF4; 2026-11-24) | `00-status`, 2026-11-24 |
+| Huge year 300, design scale | ≤ 3 s a year | **Over:** 3.70 s at speed 5 on 1,457 colonies and 6,934 ships, on the second test host (2026-12-08); 4.30 s on 2026-12-05 and 2.98 s on 2026-11-28. An earlier 3.14 s at 746 colonies was accepted by the owner's "profile first, then accept" (2026-11-24) | `DESIGN.md` change log, 2026-11-24, 2026-12-05 and 2026-12-08 |
+| Huge year 300, worst day | ≤ 12 ms; 9.7 ms accepted baseline (2026-11-22) | **Over:** 16.80 ms (2026-12-08); 16.86 ms (2026-12-05); 10.06 ms (2026-11-28) | `DESIGN.md` change log |
 | Huge year 275 with the endgame crisis and D290's navies (seed 1 census) | 15 s guard | 4.65 s a year over years 250–275, worst tick 13.35 ms (2026-11-28, `501db67`); about 4.7 s a year (2026-11-28, `07 D300`); after D290b's fuel burns, 5.57 s a year over years 250–275 and a 19.09 ms worst tick (2026-11-29) | `07 D290`, `D300` |
 | Huge AI-only stress run (≈ 3,000 colonies) | tracked, not a gate | 6.09 s a year, 23.4 ms worst tick (2026-11-18) | `07 D239` |
-| War storm on Huge year 300 | 15 s a year; 12 ms worst tick | 12.34 s a year at about 10% of systems contested; on a 2,400-colony world at 30% contested, about 15.3 s a year and a 75–80 ms worst tick (2026-11-21); 10.36 s a year with escorts in the resolver (2026-12-01, H2c's re-run) | `07 D262`, `00-status`; `DESIGN.md` change log, 2026-11-21 and 2026-12-01 |
+| War storm on Huge year 300 | 15 s a year; worst day 75 ms since 2026-12-17 (the owner; 12 ms before) | 14.25 s a year, worst day 60.7 ms (combat 33.9, dispatch 12.2), median day 37.6 ms, on 12,103 ships in 948 fleets (the test host, 2026-12-17); 13.69 s with H2d. On the second test host: 7.29 s and 36.90 ms (2026-12-08). Earlier: 12.34 s at about 10% of systems contested; about 15.3 s and 75–80 ms at 30% (2026-11-21) | GitHub issue 2; `07 D262`; `DESIGN.md` change log |
+| Idle, paused, 60 seconds | under 50 ms of CPU | **Over:** 141 to 1,375 ms on screen on 2026-12-08, before the idle fixes merged that evening (`d6db66f4`); no later reading was found. No frame is drawn | `DESIGN.md` change log |
+| Speed 3 at Medium year 150 | ≤ 3% of a core | **Over:** 7.6 to 13.4% on `main` (2026-12-08, before the same fixes) | `DESIGN.md` change log |
 
 Read plainly:
 
-- **The Medium tick is about ten times its original 300 µs budget** (as of 2026-12-01). The world it measures is also larger than the one the budget assumed: `08 §6` planned ≈ 180 colonies on Medium at year 300, and the bench world held 386 at year 150 on 2026-12-01. Cost per colony was near 5 µs until 2026-11-24; `07 D291`'s piracy fix of 2026-11-26 let about twice the freight land and raised it to about 6.8 µs, and the line was moved to match as a deliberate debt.
-- **The original throughput goal of 1,500 ticks/s is not met.** At 366 ticks/s (2026-11-28) a Medium game year (360 ticks) takes about 1 s at full speed.
-- **The web floor is held at 228 ticks/s, under the 300 target,** until PERF-2 wins the dispatch cost back (`07 D291`, `D300`).
-- **Huge at the design scale sits 5% over its 3 s line and is accepted there; the worst day is over its 12 ms budget and open.**
-- **The stress ceiling is not yet asserted.** The 1.0 stress profile belongs to M23. The nearest runs sit at or just over 15 s a year, with worst ticks several times the 12 ms budget.
+- **The Medium tick is about eleven times its original 300 µs budget** (3,319.6 µs on 2026-12-07) and under the line that replaced it. The world it measures is also larger than the one the budget assumed: `08 §6` planned ≈ 180 colonies on Medium at year 300, and the bench world holds about 400 at year 150. `07 D291`'s piracy fix of 2026-11-26 let about twice the freight land, and the line was moved to match as a deliberate debt.
+- **The original throughput goal of 1,500 ticks/s is not met.** At 296 ticks/s (2026-12-07) a Medium game year (360 ticks) takes about 1.2 s at full speed.
+- **The web floor is held at 228 ticks/s, under the 300 target.** PERF-2 did not win the rest of the dispatch cost back (`07 D291`, `D300`).
+- **Huge is over both its lines:** 3.70 s a year against 3, and a 16.80 ms worst day against 12, on a world above the design scale's top (1,457 colonies against 1,000).
+- **The war storm is inside its lines:** 14.25 s against 15 for the year, and 60.7 ms against 75 for the worst day. No gate runs it.
+- **Idle and speed-3 CPU were over their lines when last measured** (2026-12-08). The idle cost rose with the move to `wgpu`.
 
 ## Design decisions that produced the numbers
 
@@ -78,11 +81,12 @@ Read plainly:
 | The AI's producer sites bounded at 64 a plan (food free), the rest deferred to the next plan | the AI-plan row from about 922 to 169 µs, eight-seed balance passing (2026-11-27) | `DESIGN.md` change log, 2026-11-27; `07 D264` |
 | The endgame crisis adds a wave's ships with one refleet a fleet, not one a ship | the director's month 2,486.7 → 179.1 µs against a 240 µs line, same outcomes (2026-11-28) | `07 D290` |
 | The AI-plan row judged on the median of three passes; one constructions pass in `navy_bills`; fewer refused office tries | most of the row's drop is the three-pass median; empire 5's slowest plan stayed about 270 µs (2026-11-29) | `00-status`, 2026-11-29 |
+| PERF-2: an exact shortcut in the dispatcher and batched joins in `add_ships` | exact (the world hash is unchanged); the Medium tick 3,908.7 → 3,319.6 µs, the crisis director's month 250.8 → 129.7 µs (2026-12-07) | `00-status`; `DESIGN.md` change log |
 | H2b: escorts in a carrier's clamps counted as represented ships, not stored ones | 78% fewer stored ships in a big war (2026-12-01) | `docs/daily/2026-12-01.md`; `07 D288 §11` |
 
 ### The navy scale-up and its cost (`07 D290`)
 
-The owner asked on 2026-11-25 for "hundreds of capital ships per empire at late game" (`07 D290`). The plan estimated +0.3–0.8 s on the peaceful Huge year for idle navies. The final census on Huge seed 1 (`501db67`, 2026-11-28) read an Era IV capital median of 89, 4.65 s a year over years 250–275 and a 13.35 ms worst tick, below main's 5.32 s and 22.48 ms on the same host. The `-Bench` of 2026-11-28 put the navy planner's share of an AI plan at 29.3 µs p50 / 41.1 µs max. D290b's fuel burns (`07 D299`, 2026-11-29) made fuel a hauled commodity: the dispatcher's time over the year-end year rose from 1,003 to 1,889 ms, and the Huge year 250–275 rose from 5.02 to 5.57 s. That cost is recorded as a PERF-2 item, not fixed in D290b.
+The owner asked on 2026-11-25 for "hundreds of capital ships per empire at late game" (`07 D290`). The plan estimated +0.3–0.8 s on the peaceful Huge year for idle navies. The final census on Huge seed 1 (`501db67`, 2026-11-28) read an Era IV capital median of 89, 4.65 s a year over years 250–275 and a 13.35 ms worst tick, below main's 5.32 s and 22.48 ms on the same host. The `-Bench` of 2026-11-28 put the navy planner's share of an AI plan at 29.3 µs p50 / 41.1 µs max. D290b's fuel burns (`07 D299`, 2026-11-29) made fuel a hauled commodity: the dispatcher's time over the year-end year rose from 1,003 to 1,889 ms, and the Huge year 250–275 rose from 5.02 to 5.57 s. That cost was left to PERF-2, not fixed in D290b.
 
 ### Attempts that did not pay
 
@@ -95,32 +99,34 @@ These are recorded so they are not tried again without new evidence.
 | Production and markets per colony through `sim::par` | exact, but a Huge year went from 4.16 to 4.47 s at six threads; reverted | `07 D261` |
 | A parallel pass for the war storm | combat is not a candidate; none found | `07 D262` |
 | Trade-dispatch cut C7 | saved nothing | `07 D276` |
+| PERF-2b's steps B and C in the dispatcher | B was exact but slower; C saved under 20 µs; both dropped (2026-12-07) | `DESIGN.md` change log |
 | Snapping and lazy settling | dropped from P1's scope by the owner | `07 D51` |
 
 `sim::par` stays in the tree with no caller, and the simulation runs on one thread.
 
 ### How the lines moved
 
-The bench lines are not the original budgets. Since P1 a row's 1× line is the single-thread median of three host runs plus 10%, and CI fails at 2× (`07 D51`). The Medium year-150 line went from 300 µs through 882, 986, 1,145, 1,345, 1,546 and 1,505 µs as systems were added (`08 §1`). The Huge target went from under 2 s a year (`08 §2`, `§6`) to 3 s and 12 ms (`07 D234`), then to "judged at the design scale" (`07 D239`). On 2026-11-20 the year-150 pair was restated per colony: 5.09 µs a colony and 193,000 ticks × colonies a second (M-BASE, `07 D57`). On 2026-11-26 the owner moved them to 6.77 µs a colony and 143,600, and the wasm floor from 300 to 228 ticks/s, to merge `07 D291`'s piracy fix and win the cost back later (`08 §1`). Each change was an owner call or a recorded decision; the record of what was given up is in those decisions.
+The bench lines are not the original budgets. Since P1 a row's 1× line is the single-thread median of three host runs plus 10%, and the bench fails at 2× (`07 D51`). The Medium year-150 line went from 300 µs through 882, 986, 1,145, 1,345, 1,546 and 1,505 µs as systems were added (`08 §1`). The Huge target went from under 2 s a year (`08 §2`, `§6`) to 3 s and 12 ms (`07 D234`), then to "judged at the design scale" (`07 D239`). On 2026-11-20 the year-150 pair was restated per colony: 5.09 µs a colony and 193,000 ticks × colonies a second (M-BASE, `07 D57`). On 2026-11-26 the owner moved them to 6.77 µs a colony and 143,600, and the wasm floor from 300 to 228 ticks/s, to merge `07 D291`'s piracy fix and win the cost back later (`08 §1`). Each change was an owner call or a recorded decision; the record of what was given up is in those decisions.
 
 ### PERF-2 (`07 D300`)
 
-PERF-2 is designed and not started as of 2026-12-02. The owner decided on 2026-11-28 that a second performance pass waits until the systems are final, at least after D290b, and widened it to a code-shortening pass (`07 D300`). It has two halves:
+The owner decided on 2026-11-28 on a second performance pass, widened to a code-shortening pass (`07 D300`). The performance half merged on 2026-12-07 (`eaacab6a`), with the results in the tables above.
 
-1. **Performance.** A fresh per-span profile on the host (Medium year 150; Huge year 275 with the endgame and D290's navies). The likely levers named are trade dispatch driven by change instead of re-planned daily, piracy losses applied by region, the AI's heavy plans spread across the month, and Huge late-game fleet movement and supply. Targets: under 5.09 µs a colony, wasm ≥ 300 ticks/s, and a Huge year-275 year well under the 15 s guard. Threads through `sim::par` (`07 D240`) are held in reserve, since they cut wall time, not CPU.
-2. **Code shortening.** A whole-workspace pass for duplicated logic, dead paths and one-call-site abstractions, keeping every behaviour, determinism, moddability and extension points, with lines of code reported by crate.
-
-Items already carried to it include D290b's fuel hauling, the Huge route plan's search cost on `07 D305`'s map, and the M9 daily-tick misses that several merges accepted (`DESIGN.md` change log, 2026-11-29 to 2026-12-01).
+- **Kept:** the dispatcher shortcut, the batched joins, and a bench fix so the crisis rows are timed on a world with spare table rows. The changes are hash-identical.
+- **Changed in the bench:** the row "daily tick with all 8 AIs planning" became the worst real day, since the schedule never puts two of 30 or fewer AIs on one day (the owner, 2026-12-04). The eight plans' combined cost is still printed.
+- **Decided:** the year-150 line stays per colony, not per market or route (2026-12-07).
+- **Not reached:** the original targets, under 5.09 µs a colony, wasm ≥ 300 ticks/s, and Huge under its lines. Threads through `sim::par` were not used.
+- **Not done, as far as any record shows:** the code-shortening half, a whole-workspace pass for duplicated logic, dead paths and one-call-site abstractions.
 
 ## Caveats compared to reference games
 
-`08 §2` sets the project against two measured figures from Stellaris's developers: on a Huge galaxy, version 3.14 needed 30.52 s per game year at the start and 44.63 s later, and 4.3 started at 11.54 s per year (Dev Diary #410, 2026-02-05; `docs/research/2026-11-01-rust-ecosystem.md §13`). Against the accepted 3.14 s a year, that is roughly 3.7 times faster than Stellaris 4.3's opening and 10 to 14 times faster than 3.14. The comparison is indicative only, for the reasons below.
+`08 §2` sets the project against two measured figures from Stellaris's developers: on a Huge galaxy, version 3.14 needed 30.52 s per game year at the start and 44.63 s later, and 4.3 started at 11.54 s per year (Dev Diary #410, 2026-02-05; `docs/research/2026-11-01-rust-ecosystem.md §13`). Against the 3.14 s a year accepted on 2026-11-24, that is roughly 3.7 times faster than Stellaris 4.3's opening and 10 to 14 times faster than 3.14; against the 3.70 s of 2026-12-08, about 3.1 times and 8 to 12 times. The comparison is indicative only, for the reasons below.
 
 1. **Different hardware.** The Stellaris figures come from Paradox's test machine, an Intel i9-14900K with 32 GB and an RTX 3060 (Dev Diary #410, found by the owner 2026-11-30). The project's figures come from one VM on a Ryzen 5 5500, roughly 1.5× slower single-threaded (an estimate, about 1.4–1.7×), so the multipliers above understate the project's lead. Scaled by that estimate, the worst war storm (42.5 ms measured) comes to about 27 ms against 4.3's 32.1 ms opening. No run compares both games on one machine.
 2. **A headless row against a running game.** The Huge row is `tools huge`: the simulation alone, with no renderer or UI. The research note does not record how the Stellaris figures were taken. The project's own in-app rows (the smoke run at speed 5) exist only for the Medium world.
 3. **Opposite ends of the game.** The Stellaris 4.3 figure is its opening year; the project's row is year 300. That favours the project, but the two late games do not hold the same things.
-4. **Less military load in the measured world.** `08 §2` cites over 24,000 ships in late Stellaris saves. The design-scale row is an AI-only game, and AI-only runs "divert little to military" (`07 D239`). When fleets and battles are forced, cost rises steeply: about 12 to 15 s a year, with worst ticks of 75–80 ms.
-5. **Less content.** The project is at its MVP. Each system added so far raised the tick (300 µs to 3,549.9 µs at Medium on 2026-12-01, on a larger world), and Stellaris's developers note that better AI "tends to consume" performance gains (Dev Diary #385). The gap will narrow as content lands; the stress profile is the test of how much.
+4. **Less military load in the measured world.** `08 §2` cites over 24,000 ships in late Stellaris saves. The design-scale row is an AI-only game, and AI-only runs "divert little to military" (`07 D239`). When fleets and battles are forced, cost rises steeply: about 14 s a year, with a worst day of 60.7 ms (2026-12-17).
+5. **Less content.** The project is younger. Each system added so far raised the tick (300 µs as planned to 3,319.6 µs at Medium on 2026-12-07, on a larger world), and Stellaris's developers note that better AI "tends to consume" performance gains (Dev Diary #385). The gap will narrow as content lands; the stress profile is the test of how much.
 6. **The "heavily modded Stellaris" ceiling rests on an assumption.** `08 §6` takes a heavily modded game as 4–5 times vanilla's entity work. That ratio is not measured.
 7. **Speed bought with granularity.** Pops are fractional cohorts, not individuals; pop growth and jobs run on a per-colony stagger; the trade solve considers at most 6 sources per deficit. These are design choices that a per-pop simulation does not make, so the two games do not compute the same thing.
 8. **One thread.** The simulation uses a single core and, on current evidence, gains nothing from more. A game that threads its tick may close the gap on machines with many cores.
@@ -130,12 +136,10 @@ Items already carried to it include D290b's fuel hauling, the Huge route plan's 
 
 ## Discrepancies noted
 
-- **The Huge target inside `08`.** `08 §2` says "under 2 s per year"; `08 §6` says "≥ 500 ticks/s, i.e. under 1 s per game year" and, in the stress paragraph, "Huge y300 ≤ 2 s per year"; `07 D234` and `D239` set 3 s and 12 ms. `08` has not been folded.
-- **Design-scale colony counts.** `08 §6` gives ≈ 450 colonies for Huge at year 300; `07 D239` judges the row at ≈ 450–1,000; the row is held at about 750.
+- **Design-scale colony counts.** `08 §6` gives ≈ 450 colonies for Huge at year 300; `07 D239` judges the row at ≈ 450–1,000; the latest reading's world held 1,457.
 - **Ship counts at Huge.** `08 §2` gives "≈ 10,000 ships at year 300" as the Huge reference, while the `08 §6` table gives ≈ 800 fleets and the stress profile ≈ 40,000 ships.
-- **The worst-day line.** The owner's accepted baseline is a 9.7 ms worst day; the budget is ≤ 12 ms; the latest reading is 12.81 ms. `00-status` measures it against 9.7 and does not say whether the 12 ms budget is the gate.
+- **The worst-day line.** The owner accepted a 9.7 ms worst day as the baseline on 2026-11-22; the budget is ≤ 12 ms; the latest reading is 16.80 ms. No record says what is to be done about it.
 - **The current Medium line.** `08 §1`'s last table states the line per colony (6.77 µs, `07 D291`); `00-status` quotes absolute lines such as 3,008 µs (2026-11-29) and 3,274 µs (2026-12-01), which are that rate times the bench world's colonies and the run's calibration. The constant `Y150_US_PER_COLONY` in `crates/tools/src/main.rs` is the authority.
-- **The `08 §1` table row for speed-5 throughput** still reads "≥ 1,500 ticks/s" natively, while the enforced floor is 143,600 ticks × colonies a second (`08 §1`'s D291 table).
 
 ## Sources
 
@@ -143,7 +147,7 @@ Items already carried to it include D290b's fuel hauling, the Huge route plan's 
 - 08 CPU budget: budgets, measurement, scaling targets
 - 02 Architecture
 - 07 Decisions: `D51`, `D55`, `D57`, `D234`, `D239`, `D240`, `D261`, `D262`, `D263`, `D264`, `D276`, `D288`, `D290`, `D291`, `D299`, `D300`
-- 00 Status (merge records of 2026-11-22 to 2026-12-01)
+- 00 Status (merge records of 2026-11-22 to 2026-12-17)
 - Daily summary 2026-12-01
 - DESIGN tracker (change log)
 - Research: Rust ecosystem, §13

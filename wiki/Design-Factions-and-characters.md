@@ -1,6 +1,6 @@
 # Factions and characters
 
-**Status:** built, as of 2026-12-02. The persona's character and personal fleet (M12a), service, people and legacy (M12b), the Employee modes (M16), the four faction slices FC1–FC4, the persona as force multiplier (M12c phase 2, merged 2026-11-28) and the persona origins (M15d, merged 2026-12-01, all twelve placeholders) are merged. The ethics rename (M15a, 2026-11-29), drift (M15b, 2026-11-30) and civics (M15c, 2026-11-30) are merged too and are described on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path in the simulation (OR1, 2026-12-21, save 92) are merged. The life path's screens (OR3) and story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -8,7 +8,7 @@ The player is a **persona**: one character with a personal fleet who can trade, 
 
 ### The persona: frameworks and kits
 
-One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, `D44`, `D218`). Modes are kits and UI emphasis, not separate rule sets.
+One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, `D44`, `D218`). Modes are kits and UI emphasis, not separate rule sets. While the persona leads a free company with no colony, the rail hides Empire, Research, Diplomacy and Leaders (`07 D133`).
 
 | Framework | Kits | The persona is | Commands allowed |
 |---|---|---|---|
@@ -16,14 +16,14 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 | Independent | Trader, Mercenary, Settler; pirate as a path | a captain under a one-row free company with no colonies and a personal purse | own fleets and holdings, market trades, contracts |
 | Employee | Commander, Leader, Scientist | a post in an AI-run empire 0 (`AI_RUN`) | the post's own fleet, colony or ship, and `Captain` acts; empire-wide orders are refused with `NotYourPost` |
 
-**Start.** Persona games pre-run the galaxy AI-only for 10 years (about 3,650 ticks, deterministic, behind a progress bar; 0.61 s on the host bench against a 3 s line) so the home empire has FTL and neighbours; Empire mode starts at year 0.
+**Start.** Persona games pre-run the galaxy AI-only for 10 years of a 300-year game, stretched with the game's length (15 years at Normal's 450; deterministic, behind a progress bar), so the home empire has FTL and neighbours; Empire mode starts at year 0.
 
 | Kit | Starting state |
 |---|---|
-| Trader | 2,000 credits and one Freighter (civilian hull, 120 alloys, cargo 150) |
+| Trader | 2,000 plain credits and one Freighter (civilian hull, 120 alloys, cargo 150) |
 | Mercenary | 1,000 credits and 2 corvettes |
 | Settler | 1,000 credits, one colony ship with its cargo, one corvette (`07 D44`) |
-| Commander | Ensign in an AI-run empire 0, with a corvette (`07 D218`) |
+| Commander | Ensign in an AI-run empire 0, with 2 corvettes (`persona.json` `kits`) |
 | Leader | governor of one colony of an AI-run empire 0 |
 | Scientist | captain of a new science ship at the capital (`07 D218`, the owner's call 1) |
 
@@ -38,12 +38,10 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 |---|---|
 | Bounty (a pirate fleet in sensor cover) | 300 + its power |
 | Escort (a spoke with piracy > 0.3) | 200 + 2 per route day |
-| Delivery (a market short within 180 days) | the bonus above |
-| Survey (an unsurveyed system within 8 cells) | 150 |
-| Blockade / Raid / Defend (at war) | 800 / 1,000 plus loot / 1,200 |
+| Delivery (a market short within 180 days; 60 days of its demand) | the bonus above |
 
-Taking one needs reputation ≥ 0 with the issuer, war contracts ≥ 30. Completion is detected from events the sim already emits; deadlines sit on the timer heap. An expired contract costs −5 reputation.
-- **Reputation** per empire runs −100..100, drifting 1 per 30 days toward 0: +5 per contract, +20 per war contract, −20 for raiding a colony, −50 for attacking a fleet. At ≤ −30 the persona is an **outlaw** there (patrols engage, no docking); at ≥ 30 **trusted** (shipyard access, contracts, −5% prices); at ≥ 60 **favoured** (holdings in their space, a letter of marque).
+Each stays open 180 days. Taking one needs reputation ≥ 0 with the issuer. Completion is detected from events the sim already emits; deadlines sit on the timer heap. A contract taken and left to expire costs −5 reputation. Survey and war contracts were cut (`07 D133`).
+- **Reputation** per empire runs −100..100, drifting 1 per 30 days toward 0: +5 per contract, +1 a month in a post, −8 for a demand and −4 for a threat to a fleet in real space, −15 for smuggling caught, −20 for a betrayal, −30 for an operation exposed. At ≤ −30 the persona is an **outlaw** there (patrols engage, no docking); at ≥ 30 **trusted** (shipyard access, gear, commissions, −5% prices); at ≥ 60 **favoured** (holdings in their space).
 - **Holdings** are persona-owned starbase rows; built: 90 days to build, a 500-unit Warehouse, a Trade Post without tariff, raids on undefended holdings. Leasing, the other modules and the tier-3 upgrade are not built (`07 D133`).
 
 ### The personal fleet (M12a, `01 §19.1`, `07 D44`)
@@ -51,9 +49,9 @@ Taking one needs reputation ≥ 0 with the issuer, war contracts ≥ 30. Complet
 - **The persona always has a personal fleet,** in every framework; in Empire mode it is the ruler's own fleet, formed by the two starting corvettes. Its size is capped at `4 + renown / 50` ships.
 - **Per-ship fitting**, for its ships only: weapon groups, hull mods, one officer per ship, d-mods (lasting damage on salvaged or badly repaired hulls), and s-mods (hull mods built in by a story point at no slot cost). Navies use designs, so per-ship state stays bounded.
 - **Templates:** a fitted ship can be saved as a template, which becomes an empire design without its officer, d-mods and s-mods.
-- **Attention:** `5 + ruler skill + traditions` colonies. Each ungoverned colony beyond attention costs −2 stability on every ungoverned colony and +2 administrative capacity used. A colony under a governor does not count. The player is never forced to delegate.
-- **Physical presence:** at a colony without a governor, changing its designation, issuing a planetary decree, starting a megastructure or terraforming, founding its starbase or upgrading it past size 4, and resolving its situations and crises need the personal fleet in orbit. A governed colony's governor does these remotely.
-- **Colonisation needs a world:** a persona's empire with no colony cannot order colony ships or found starbases. The first world comes from a tier-3 holding upgraded into a size-1 starbase colony (300 alloys, 40 parts, 75 influence, 180 days), from conquest or purchase, or from the Settler kit.
+- **Attention:** `5 + Governance rank + institution trees opened (at most 3)` colonies (`07 D282`). Each ungoverned colony beyond attention costs −2 stability on every ungoverned colony and +2 administrative capacity used. A colony under a governor does not count. The player is never forced to delegate.
+- **Physical presence:** at a colony without a governor, changing its designation, starting a megastructure or terraforming, founding its starbase or upgrading it past size 4, and resolving its situations need the personal fleet in the system. A governed colony's governor does these remotely.
+- **Colonisation needs a world:** a persona's empire with no colony cannot order colony ships or found starbases. The first world comes from the Settler kit, from conquest, or with a fief or a throne.
 
 ### The character (M12a, `01 §19.2`, `07 D47`)
 
@@ -63,32 +61,34 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 
 | Aptitude | Skill | Grows by | Rank effects (1 / 2 / 3; elite adds the last clause) |
 |---|---|---|---|
-| Command | Tactics | battles the personal fleet fights | squad damage +0.5 / 1 / 2.5%; empire admirals' XP +10 / 20 / 30%; elite: readiness counts +10 in combat |
-| Command | Logistics | days in hyperspace | squad fuel −10 / 20 / 30%; empire supply range +1 / 2 / 3 cells; elite: no attrition at fringe depth |
-| Command | Coordination | battles with ≥ 3 ships | officer slots +1 / 2 / 3; empire fleet capacity +2 / 4 / 6; elite: no over-capacity upkeep on the personal fleet |
-| Command | Inspiration | victories | readiness recovery +25 / 50 / 75%; empire army strength +5 / 10 / 15%; elite: companions' loyalty never below 30 |
-| Piloting | Gunnery | flagship damage dealt | squad damage +0.5 / 1 / 1.5%; elite: first volley ignores shields |
-| Piloting | Helm | combat ticks on the flagship | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6%; elite: always disengages |
-| Piloting | Damage Control | hull repaired | repair +25 / 50 / 75%; a d-mod removed for 50 / 35 / 20 alloys; elite: survives one lethal hit per battle |
-| Piloting | Boarding | derelicts and stashes claimed | capture after victory 5 / 10 / 15%; salvaged hulls one fewer d-mod; elite: automata caches boarded without a fight |
-| Administration | Governance | days running ungoverned colonies | attention +1 / 2 / 3; stability +2 / 4 / 6 where the persona runs; elite: presence operations remote within 4 cells |
-| Administration | Industry | constructions completed | build speed +5 / 10 / 15%; starbase upgrade cost −5 / 10 / 15%; elite: full self-sufficiency bonus at 65% local |
-| Administration | Bureaucracy | decrees and edicts issued | administrative capacity +10 / 20 / 30; edict cost −10 / 20 / 30%; elite: one extra edict slot |
-| Administration | Planning | colonies and starbases founded | colony ship cost −10 / 20 / 30%; new colonies grow +10 / 20 / 30% for 5 years; elite: founds with 2 pops |
-| Trade & Intrigue | Haggling | units traded | spread −1 / 2 / 3 points; tariffs −10 / 20 / 30%; elite: buy cap 0.3 × stock |
-| Trade & Intrigue | Rhetoric | deals, contracts, conversations | AI opinion of the persona +2 / 4 / 5; relation gains +10 / 20 / 30%; elite: one deal a year at score ≥ −20 |
-| Trade & Intrigue | Smuggling | trades where outlaw or transponder off | sensor profile −1 / 2 / 3 cells; raiding reputation loss −25 / 50 / 75%; elite: outlaw markets still trade |
-| Trade & Intrigue | Espionage | intel gathered | intel radius +2 / 4 / 6 cells; exact foreign fleet power from rank 2; elite: foreign planning-day intent visible |
-| Exploration | Navigation | cells crossed at fringe depth or deeper | deep attrition −20 / 40 / 60%; storm damage −20 / 40 / 60%; elite: `cautious` routes cost no extra days |
-| Exploration | Survey | surveys and deep surveys | detection radius +1 / 2 / 3 cells; `DeepSurvey` 15 / 10 / 5 days; elite: deep sites show their kind |
-| Exploration | Salvage | stashes and derelicts looted | loot +25 / 50 / 75%; derelict recovery +10 / 20 / 30%; elite: caches also yield research |
-| Exploration | Research | caches, anomalies, precursor sites | empire research +3 / 6 / 9% while ruler or minister; elite: precursor tech cost −25% |
+| Command | Tactics | a battle the personal fleet fights, 20 XP | squad damage +0.5 / 1 / 2.5%; elite: a weapon status the fleet lands has a 30% chance of one more stack |
+| Command | Logistics | nothing yet | hyperspace fuel burn −10 / 20 / 30% |
+| Command | Coordination | a battle with ≥ 3 ships, 20 XP | empire fleet capacity +2 / 4 / 6 |
+| Command | Inspiration | a victory, 25 XP | empire army strength +5 / 10 / 15%; elite: companions' loyalty never falls below 30 |
+| Piloting | Gunnery | a victory, 25 XP | squad damage +0.5 / 1 / 1.5%; elite: +0.03 on the damage multiplier against the layer a weapon type is strong on (`docs/24 §5.5`) |
+| Piloting | Helm | nothing yet | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6% |
+| Piloting | Damage Control | a refit of a personal ship, 30 XP | the personal fleet's repair +25 / 50 / 75% |
+| Piloting | Boarding | nothing yet | capture +5 / 10 / 15%, which nothing reads yet |
+| Administration | Governance | 3 XP a month for each ungoverned colony; 30 for any assignment met | attention +1 / 2 / 3 (§19.1); at a governor post's colony, stability +2 / 4 / 6 |
+| Administration | Industry | nothing yet | empire build speed +5 / 10 / 15% |
+| Administration | Bureaucracy | nothing yet | administrative capacity +10 / 20 / 30; civil upkeep per pop −5 / 10 / 15% |
+| Administration | Planning | nothing yet | pop growth +5 / 10 / 15%; the pops a colony ship takes −5 / 10 / 15% |
+| Trade & Intrigue | Haggling | the value the persona trades (1 XP per 20 plain credits, at most 15 a trade) | the buy and sell spread −1 / 2 / 3 points; tariffs paid −10 / 20 / 30%; elite: buy caps raised from 0.2 to 0.3 × stock |
+| Trade & Intrigue | Rhetoric | a contract completed, 50 XP | AI opinion of the persona +2 / 4 / 5; personal relation gains +10 / 20 / 30% |
+| Trade & Intrigue | Smuggling | trades with the transponder off where outlaw or banned, as Haggling | sensor profile −1 / 2 / 3 cells; the chance of being caught falls with rank |
+| Trade & Intrigue | Espionage | operations, 50 XP, half if exposed | ranks open the operations and show plots earlier (`07 D219`); intel radius +2 / 4 / 6 cells, which nothing reads yet |
+| Exploration | Navigation | nothing yet | hyperspace incidents −10 / 20 / 30%; deep attrition −20 / 40 / 60%, which nothing reads yet |
+| Exploration | Survey | nothing yet | the personal fleet's sensor radius +1 / 2 / 3 cells |
+| Exploration | Salvage | a cache resolved, 40 XP | loot +25 / 50 / 75%, which nothing reads yet |
+| Exploration | Research | a cache resolved, 40 XP | empire research +3 / 6 / 9% in each field |
 
-Espionage also trains from FC4's operations, and Smuggling from M17d's smuggling (`07 D219`, `00-status`). The Tactics, Gunnery, Helm and Rhetoric values are M12c's retuned ones (`01 §19.2`, `persona.json` `skills`); see the force-multiplier subsection below.
+Eight skills have no activity that trains them; their ranks come from points, from the life path's practice and from a people's traits. Track C scopes the skills that nothing reads (the owner, 2026-12-21).
 
-**Story points** come one per level and one per 5 caches resolved. Uses: personal (make a skill elite; recruit a companion or notable who would refuse; survive a death roll once), squad (an s-mod; recover a ship lost in battle; evade one rolled deep encounter), empire (an event option's best outcome; +20 stability on one colony for a year; one AI deal at score ≥ −20; a construction 50% sooner).
+The effects and the XP above are what content and code hold; `01 §19.2` lists the effects that were designed and are not built. Damage, evasion and speed are M12c's retuned values (see the force-multiplier subsection below).
 
-**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%) (`01 §19.2`, `persona.json`).
+**Story points** come one per level and one per 5 caches resolved. Built uses: make a skill elite; recruit a companion, or deal with a notable, above the persona's renown; build in an s-mod; +20 stability on one colony for a year; halve a construction's remaining time. Designed and not built: surviving a death roll, recovering a lost ship, evading an encounter, an event option's best outcome, an AI deal at score ≥ −20.
+
+**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%). They cost 400 to 1,500 plain credits where the persona is trusted. Nothing reads capture or loot yet, so the boarding kit and the salvage tools do nothing.
 
 ### The persona as force multiplier (M12c, `07 D295`)
 
@@ -101,45 +101,66 @@ Track M's probe found that the persona's combat skills had acted on empire-wide 
 | Talents | four picks, one at each of levels 5, 10, 15 and 20, from twelve talents (three offered a level) |
 | Late edge | at late level a light economy and diplomacy edge of +8% output and +15 AI opinion |
 
-M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`).
+M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`). After CW5c the personal fleet wins 59.0% and 60.3% at mid level and 72.3% and 74.3% late (its judge, 2026-12-08).
 
-**Talents** (`01 §19.2`, `persona.json` `talents`), modifier rows on the persona's empire, shown in the captain screen with their stacks:
+**Talents** (`01 §19.2`, `persona.json` `talents`; the war column replaced by CW5c, `docs/24 §5.5`), modifier rows on the persona's empire, shown in the captain screen with their stacks:
 
 | Level | War | Economy | Diplomacy |
 |---|---|---|---|
-| 5 | Line Breaker: squad damage +0.5% | Steward: job output +2% | Envoy: AI opinion +2 |
-| 10 | Iron Discipline: squad evasion +0.5% | Quartermaster: build speed +5% | Patron: relation gains +10% |
-| 15 | Vanguard: army strength +5%, squad speed +3% | Magnate: job output +3% | Statesman: AI opinion +3 |
-| 20 | Admiral of the Line: squad damage +1.5% | Sovereign: job output +3% | Peacemaker: AI opinion +3 |
+| 5 | Breaker's Eye: weapon statuses' chance +4% | Steward: job output +2% | Envoy: AI opinion +2 |
+| 10 | Point Discipline: squad point defence +5% | Quartermaster: build speed +5% | Patron: relation gains +10% |
+| 15 | Torpedo Run: explosive hits on overloaded targets +5%, squad speed +3% | Magnate: job output +3% | Statesman: AI opinion +3 |
+| 20 | Gun Captain of the Line: the flagship's largest weapon +5% damage | Sovereign: job output +3% | Peacemaker: AI opinion +3 |
 
 A successor loses the picks and picks again as its levels allow (`01 §19.2`).
 
-**The seven `ship.*` keys galaxy-wide** (track M, 2026-11-28, the spec session's call): `ship.*.damage`, `ship.accuracy`, `ship.evasion`, `ship.speed`, `ship.shields`, `ship.armour` and `ship.hull` are read by both engines for every empire, from 46 techs (52 rows), Martial Code, the Soldiers row and six +5% traits. With both empires' factors at 1 the persona duels are exactly phase 2's; at empire 0's opening factors they read mid 53.5% and 56.3%, late 66% and 70.3% (`07 D295`). Weapon skills and talents added by the combat rework stay inside these targets (`07 D298`).
+**The seven `ship.*` keys galaxy-wide** (track M, 2026-11-28, the spec session's call): `ship.*.damage`, `ship.accuracy`, `ship.evasion`, `ship.speed`, `ship.shields`, `ship.armour` and `ship.hull` are read by both engines for every empire, from 46 techs (52 rows), Martial Code, the Soldiers row and six +5% traits. With both empires' factors at 1 the persona duels are exactly phase 2's; at empire 0's opening factors they read mid 53.5% and 56.3%, late 66% and 70.3% (`07 D295`). The combat rework's weapon skills and talents were tuned toward these targets (`07 D298`, CW5c).
+
+### The character creator (CC1 to CC4)
+
+The persona has a live 3D body, made in New Game and changed later from Captain, Self. Seven tabs: Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
+
+### The life path (`docs/34`, the owner's calls of 2026-12-21)
+
+A persona's past is picked in four steps: birth, upbringing, career and turning point, 26 choices in all. The simulation is built (OR1, save 92); New Game has no screen for it until OR3 merges.
+
+- **What each step decides:** birth, where home is; upbringing, who the persona knows; career, the kit; the turning point, what is unsettled when play begins.
+- **What a choice gives:** a skill, practice, gear, credits, renown, a companion, a contact, a rival, reputation or a debt. Every path is worth 12 points on one price list, which datacheck enforces.
+- **Home:** at the end of the pre-run every port is scored from the picks. The best is taken, and two others are offered for 30 days (`Captain::Home`).
+- **Ties:** a contact's relation settles at 30 and a rival's at −30, where any other fades to 0. A debt is paid monthly, or at once (`Captain::Repay`); after three missed payments the creditor becomes the rival.
+- **Age:** the persona is 30 when play begins, whatever the pre-run took.
+- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to replace the four birthrights.
+
+### The persona's people and birthrights (SP1d, `07 D285 §6`)
+
+The persona belongs to its empire's people, to any other people in the galaxy, or to one made for it alone (see [Civilisations and species](Design-Civilisations-and-species)). Its lifespan and its traits' skill XP come from that people. New Game also offers two of four placeholder birthrights: Highborn (AI opinion +2), Spacer-Born (squad speed +3%), Hardy Constitution (+5 years) and Renowned Line (renown gain +5%). They leave new games with OR3 (`docs/34 §8`).
 
 ### Persona origins (M15d, `07 D301` call 4)
+
+These twelve are what New Game still offers. The life path takes their place when OR3 merges; the content stays for saves that use them.
 
 The owner called for about 12 persona origins on 2026-11-29, each a start template, a story event chain and a modifier (`07 D301` call 4). M15d built them (track M, merged 2026-12-01, save v57). In code they are "backgrounds"; the UI calls them "Origin".
 
 - **All 12 are placeholders** (`placeholder: true` in `persona.json` `backgrounds`): their names, effects and stories are the owner's to rename and write. Each row sets credits, gear, skills raised to a rank (1–3), modifier rows and its story's first event (`07 D301`).
-- **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Void-born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
+- **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Ship-Born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
 - **Stories:** two placeholder events each (`origin_<id>`, `origin_<id>_2` in `events/people.json`). The first offers unity or credits and fires the second, a small reward, a year later.
 - **Start:** the first event fires 30 days after the player takes the persona: day 30 in the Empire framework, 30 days after the pre-run for a kit. The modifier rows carry the source `PERSONA` and show in every breakdown.
 - **The picker:** `Query::Origins` lists the backgrounds; track U added the Origin row to the New game screen on 2026-12-01, and the old Standard/Sol row was renamed Start (`docs/23 §8`).
 
-**Renown** grows with victories (+power / 100), contracts (+5), discoveries (+10 a cache) and titles. It gates the personal fleet's size, which companions will join, and the offers below.
+**Renown** grows with victories (+power / 100), contracts (+5) and discoveries (+10 a cache). It gates the personal fleet's size, which companions will join, and the offers below.
 
 ### Paths to power (M12b, FC3, M16)
 
 | Path | Rule |
 |---|---|
-| Own colony | a holding grown into one, the Settler kit, or conquest |
+| Own colony | the Settler kit or conquest; a holding grown into one is not built (`07 D133`) |
 | Commission | at reputation ≥ 30, paid `50 + 0.5 × renown` credits a month from the employer's ledger; the employer's enemies become the persona's; ends below 30, when the employer holds no colony, or by command (`07 D138`) |
 | Vassal fief | at renown ≥ 300 and reputation ≥ 50, the empire grants its least-populated starbase system (never the capital); its colonies become the persona's under the liege's guarantee; 10% of the persona's 30-day income a month; independence by revolt (a war), buy-out (1,000 influence) or the liege holding no colony (`07 D138`) |
-| Posts | in an empire that accepts foreigners (`empire.foreigners` ≥ 1: democratic +1, open immigration +1, closed −1): governor (+2 stability per Governance rank), admiral (+2 fleet capacity per Coordination rank), minister (+3% research per Research rank), councillor (oligarchies); each with a reputation and renown threshold and a salary; +1 reputation a month while held (`07 D139`). Minister and admiral posts need the coalition's consent (support-weighted coalition approval ≥ 40, `07 D217`) |
+| Posts | in an empire that accepts foreigners (`empire.foreigners` ≥ 1: democratic +1, the Open Harbour civic +1, open immigration +1, closed −1): governor (+2 stability per Governance rank), admiral (+2 fleet capacity per Coordination rank), minister (+3% research per Research rank), councillor (oligarchies); each with a reputation and renown threshold and a salary; +1 reputation a month while held (`07 D139`). Minister and admiral posts need the coalition's consent (support-weighted coalition approval ≥ 40, `07 D217`) |
 | Elections | every 5 years; score `renown + 5 × reputation + credits / 100`, won at 800. Inside a party, the score becomes a personal vote `min(score / 800, 1) × 0.5` added to the party's campaign term (`07 D217`) |
 | The throne | the empire's colonies pass to the persona's empire, its fleets are rebuilt on copies of their designs, its leaders join (the ruler leaves), its treasury moves across, its wars end in white peace (`07 D139`) |
 
-FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of the persona's credits once per war of the liege, in place of `01 §19.2`'s "joining a campaign with the personal fleet" (DESIGN, FC2 calls).
+FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of the persona's credits once per war of the liege, in place of the first design's "joining a campaign with the personal fleet" (DESIGN, FC2 calls).
 
 ### The Employee framework (M16, `07 D218`)
 
@@ -156,11 +177,11 @@ FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of 
 - **Relations** with foreign leaders met, at most 200 rows, drifting 1 a month toward 0; +5 per completed contract (the issuer's ruler), +1 per 20 credits of a gift (at most 25 a gift), multiplied by Rhetoric. The ruler's relation × 0.25 is an opinion term of its empire toward the persona's (`07 D142`). **Contacts** are notables at relation ≥ 30; their empire's contracts pay +20% and are listed first (`07 D216`).
 - **Trainable hires:** a leader hired by the persona's empire picks one of its class's two traits at hire; the **academy** at a persona starbase of size ≥ 3 adds a chosen trait in 90 days for 100 credits × level (`07 D143`).
 - **Marriage:** to a romanceable companion at loyalty ≥ 70, or (FC2) to an unmarried notable at relation ≥ 50 with a dowry paid into the notable's purse. A wedding gives +10 relation with every living member of the spouse's family, once. A child comes every 5–10 years while the spouse lives and comes of age at 16 as a leader with one inherited trait and a class chosen by the player (`07 D141`, `D216`).
-- **Legacy:** the persona is mortal by default (an immortal new-game setting exists), starting at 30 with a lifespan rolled in 70–90 years. On death, Cloning (society tier 3) continues as a clone aged 25 with 75% of each skill's XP, once per 50 years; otherwise the designated heir (a child, companion or leader) continues with the fleet, holdings and fiefs, half the renown and a third of each skill's XP; elite ranks bought with story points are lost. Life Extension (society tier 2) adds 30 years (`07 D144`).
+- **Legacy:** the persona is mortal by default (an immortal new-game setting exists), starting at 30 with a lifespan rolled in 110–130 years, moved by its people's difference from 120. Life Extension (society tier 2) adds 30 years, and five later techs 75 more (GM-L, merged 2026-12-14). On death, Cloning (society tier 3) continues as a clone aged 25 with 75% of each skill's XP, once per 50 years; otherwise the designated heir (a child, companion or leader) continues with the fleet, holdings and fiefs, half the renown and a third of each skill's XP; elite ranks bought with story points are lost (`07 D144`).
 
 ### Leaders (M11, `01 §9.7`, `07 D85`, `D86`)
 
-Classes: Ruler, Governor, Scientist, Admiral, Expedition Leader, Officer (M12b) and Magnate (FC2); General is 1.0. A pool of 3 candidates per class per empire, levels 1–3, aged 25–45, lifespans 70–90, refreshed yearly. Hire 50 × level credits; upkeep 2 × the hiring level a month (levels gained by use cost nothing), +10% each beyond the cap of 6. XP 1 a day while assigned; level L → L+1 at 360 × L. Old age from 60 with a yearly 2% chance of an early death. Traits are modifier rows that follow the leader's post (for example Governor Educator `pop.skill_gain` +25%, Administrator +3 stability). A death fires an event whose `successor` option hires the best candidate into the post. AI empires never hire leaders; generated unpaid notables fill their heir and council seats up to 8 (cap 12) (DESIGN, FC2 calls).
+Classes: Ruler, Governor, Scientist, Admiral, Expedition Leader, Officer (M12b) and Magnate (FC2). There is no General. A pool of 3 candidates per class per empire, levels 1–3, aged 25–45, lifespans 110–130, refreshed yearly. Hire 50 × level credits; upkeep 2 × the hiring level a month (levels gained by use cost nothing), +10% each beyond the cap of 6. XP 1 a day while assigned; level L → L+1 at 360 × L. Old age from 100 with a yearly 2% chance of an early death. A leader's people, techs and genes move both ages. **A ruler can be cloned** (GM-L, `leader.cloning` from Immortality Protocols): the clone is 25 with 75% of the XP, once per 50 years an empire; an assassinated ruler is not. Traits are modifier rows that follow the leader's post (for example Governor Educator `pop.skill_gain` +25%, Administrator +3 stability). A death fires an event whose `successor` option hires the best candidate into the post. AI empires never hire leaders; generated unpaid notables fill their heir and council seats up to 8 (cap 12) (DESIGN, FC2 calls).
 
 ### Macro layer: parties, blocs and classes (FC1, `01 §9.4`, `07 D214`)
 
@@ -177,7 +198,7 @@ FC1 replaced M15's faction sketch. Numbers live in `government.json` `politics`.
 | Oligarchic | strata 0.25 / 1 / 4 × (1 + wealth per pop / 100) | every 10 years | 0.75 | 1.0 |
 | Autocratic | strata 0 / 0.25 / 1, plus members' clout (FC2) | none | 1.0 | 0.75 |
 
-- **Demands.** Each party has 4–5 demands, predicates over policies, edicts and empire stats; its base's first demand weighs 2. Class demands touch rents and returns: owners want taxation ≤ Standard, no Levy for 10 years, free trade; wage-earners want living standard ≥ Standard, unemployment < 5%, the Levy used or taxation ≥ High.
+- **Demands.** Each party has its base's demands (2 to 5) and its pole's (2 or 3), less any on the same policy: predicates over policies, edicts and empire stats. Its base's first demand weighs 2. Demands on automation and robots count only once the empire holds machines. Class demands touch rents and returns: owners want taxation ≤ Standard, no Levy for 10 years, free trade; wage-earners want living standard ≥ Standard, unemployment < 5%, the Levy used or taxation ≥ High.
 - **Approval** moves a quarter of the way each month toward `20 + 60 × demands met`, +10 in the coalition, −15 suppressed, +5 promoted, plus the leader terms below.
 - **Effects.** Members' happiness ± (approval − 50) / 5. Influence `3 × support × max(0, approval − 50) / 50` per 30 days.
 - **Elections:** vote share `support × (0.8 + approval / 250) × (1 + campaign) × leader charisma`; the largest parties form a coalition of half the vote. Each coalition party's core demand is a **mandate**: +5 approval and +25 influence if met at term end, −10 if missed. The persona stays head of state; the coalition's largest party's leader becomes **chancellor** (+2 clout).
@@ -206,7 +227,7 @@ FC1 replaced M15's faction sketch. Numbers live in `government.json` `politics`.
 | Oligarchic | party forced into the coalition, −10 stability for a year | the council deposes the ruler when ≥ 3 councillors are members or rivals of the ruler; otherwise secession |
 | Autocratic | Planetary Unrest on the party's majority colonies | a coup that succeeds when aligned admirals command ≥ 50% of fleet power; otherwise civil war |
 
-- **Secession and civil war:** a rebel empire takes one of 8 reserved rebel rows (beyond the cap, a 10-year autonomy modifier: −50% of tax to the parent, +10 stability). Colonies transfer one a day; fleets of party admirals under 30 loyalty are rebuilt for the rebels. The war's goals are **reunify** and **independence**. A war of independence with no change for 3 years ends in the rebels' white peace. A rising never takes the parent's capital. Against the persona, a coup or deposition becomes a civil war unless the removal setting applies; the persona's personal fleet is always loyal.
+- **Secession and civil war:** a rebel empire takes one of 8 reserved rebel rows (beyond the cap, a 10-year autonomy modifier: +10 stability, market accessibility −0.2). Colonies transfer one a day; fleets of party admirals under 30 loyalty are rebuilt for the rebels. The war's goals are **reunify** and **independence**. A war of independence with no change for 3 years ends in the rebels' white peace. A rising never takes the parent's capital. Against the persona, a coup or deposition becomes a civil war unless the removal setting applies; the persona's personal fleet is always loyal.
 - **Succession wars** (AI autocracies): the heir takes the throne, and a claimant (family, or a rival of the heir) with clout ≥ the heir's may press a claim as a civil war.
 - **War-hawk weight:** `hawk = Σ coalition vote share × pole sign × 0.25`, × 0.5 / 1 / 1.5 by authority (Militarist +1, Pacifist −1). The AI declares war at power ratio `war / (1 + hawk)`. Brakes: every non-Militarist party loses 1 approval per 10 war exhaustion; a mostly Pacifist democratic coalition offers white peace at exhaustion 50.
 
@@ -258,24 +279,24 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 | Fanatic parties | Left to 1.x (no effect specified) | 2026-11-20 | `07 D217` call 7 |
 | Persona mortality | Mortal by default, with an immortal setting (replaces `01 §19`'s "exempt from the yearly death roll by default") | 2026-11-13 | `07 D47`, `D144` |
 | Persona as force multiplier | About 55% wins at mid level and 70% late at equal tech; combat skills, gear and implants on the persona's own fleet only; four talent picks at levels 5, 10, 15 and 20; +8% output and +15 opinion late | 2026-11-28 | `07 D295` |
-| Persona's hero brigade | Built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
-| Persona origins | About 12, each a start template, a story event chain and a modifier | 2026-11-29 | `07 D301` call 4 |
+| Persona's hero brigade | To be built with GR3 of the 3D ground work: strength from skills, gear and boons, present on its hex, a death roll saved by a story point; companions lead brigades as heroes | 2026-11-28 | `07 D294` G3D-7 |
+| Persona origins | About 12, each a start template, a story event chain and a modifier (to be replaced by the life path) | 2026-11-29 | `07 D301` call 4 |
+| The life path | Four steps in the character creator; the career sets the kit; the game picks the home and offers two others; birthrights give way to persona traits | 2026-12-21 | `docs/34 §8` |
+| Longer lives | Leaders and personas roll 110–130 years; old age from 100; rulers can be cloned | 2026-12-09, built 12-14 | `docs/DESIGN.md`, GM-L |
 | Starting government | New players, Sol starts included, default to Democratic with Meritocracy and Parliamentary System (was Autocratic with Martial Code); Parliamentary System holds the player to democracy, so leaving it takes about 400 influence and 10 years; the empire creator starts under any authority | 2026-12-05 | `07 D36` (amended), the owner |
 
 ## Not yet built or still open
 
 - **Fanatic parties** are left to 1.x.
-- **The origins' content:** all twelve backgrounds, their names, effects and story events are placeholders until the owner writes them (`07 D301`). The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
+- **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
+- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). Track C scopes them (`docs/DESIGN.md`, 2026-12-21 18:12).
+- **The genome of the persona** (`07 D286`, GM3).
+- The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.
 - **Not built inside the shipped slices:** holdings leasing, other modules and the tier-3 holding upgrade (`07 D133`); the persona's own brigade with a death roll (`07 D145`; decided for GR3 by `07 D294` G3D-7, see [Ground exploration in 3D](Design-Ground-exploration)); lending a house guard by a favour; replacing a destroyed guard (`07 D219` calls 24–25); a defection test (`07 D219`).
-- **The persona's species and birthright traits** wait for SP1 (`07 D230`); the origins were built in M15d (above).
-- **Stale text to fold:** `01 §19` still says the persona "is exempt from the yearly death roll by default" and lists employee kits as commander and leader with the Scientist inside the Leader kit; `01 §9.5` still gives election intervals of 10 and 20 years; `docs/19` still describes duels and the draft blocs (Labour, Industry, Commerce, Rentiers, Intelligentsia), superseded by `07 D241` and `D219`.
 
 ## Discrepancies noted
 
-- **The Commander kit's ships.** `01 §19` Start: "Commander (1.0) an Admiral at level 1 with 2 corvettes and 20 credits per 30 days salary". `07 D218` Builds: "The persona starts in it at Ensign with a corvette (Commander)". The salary matches (20 a month, `07 D218` call 8); the number of corvettes does not, and the build record does not restate it.
-- **The gear list.** `01 §19.2`'s Equipment paragraph names ten items (four implants, three kits, three regalia) while calling them "Twelve MVP items"; `persona.json` `gear` has twelve, adding salvage tools (kit) and the merchant charter (regalia).
-- **What trains three skills.** `01 §19.2` says Gunnery grows by "damage dealt by the flagship", Helm by "combat ticks on the flagship" and Rhetoric by "deals, contracts and conversations"; `persona.json` `skills` says "battles the personal fleet wins", "combat days of the personal fleet" and "contracts completed". This page's table follows `01`.
 - **M12c's late economy and opinion edge.** The phase 2 merge record gives late output +8.7% and opinion +15.8 (`00-status`, 2026-11-28); `07 D295`'s re-measure after the `ship.*` wiring gives +7.2% and +12.5 (medians of 8) and calls the difference seed noise, since the wiring does not touch the economy.
 
 ## Sources
@@ -286,7 +307,9 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - 05 M12a, M12b and the 1.0 table
 - 07 decisions: `D31`, `D44`, `D47`, `D85`, `D86`, `D130`–`D145`, `D214`, `D216`, `D217`, `D218`, `D219`, `D241`, `D271`, `D294`, `D295`, `D298`, `D301`
 - 23 The UI/UX pass (§8, the Origin picker)
-- `data/content/persona.json` (`skills`, `gear`, `talents`, `backgrounds`)
+- 34 Origins: the life path and the empire origins
+- 24 The combat rework (§5.5, the persona's weapon skills)
+- `data/content/persona.json` (`kits`, `skills`, `gear`, `talents`, `backgrounds`, `birthrights`, `path`, `legacy`), `government.json` (`politics`), `narrative.json` (leaders, notables)
 - DESIGN.md (FC2–FC4 autonomous calls, change log)
 - 00-status.md (merge records for M12b, FC1–FC4, M16)
 

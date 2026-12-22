@@ -1,78 +1,78 @@
 # Precursors and the Expanse
 
-**Status:** in progress, as of 2026-12-05. The precursor powers (`07 D280`, 2026-11-22) and the Expanse (`07 D281`, 2026-11-22 and 23) are decided; PR1 (the Recusants as an empire behind their seal, at peace until a line is crossed) and PR2 (the Automata as a power, with pressure, raids and the First Foundry) merged on 2026-12-05 (`50697389`); PR3 to PR9 and X1 to X5 are not built. Pieces they stand on are built: the precursor chain (M11, 2026-11-14), the four restore-only works and the Ascendant state (`D277` O5, merged 2026-11-29), and M20's crisis version of the sealed remnant (M20c, merged 2026-11-26).
+**Status:** in progress, as of 2026-12-21. The three precursor powers, the codex and the Threshold victory (`07 D280`) are built: PR1 and PR2 (2026-12-05), PR6a (2026-12-07), PR3 and PR4a (2026-12-08), PR6b and PR4b (2026-12-09) and PR7a, the AI (2026-12-15). Not built: PR7b, PR8 (the Otherworlders) and the Expanse (`07 D281`, X1 to X5).
 
-This page covers the game's endgame story structure. Three precursor powers stand between an Ascendant empire and the Ascendancy victory: the Concord remnant, the Automata and the Elder work. Opening the Elder work's last stage, the door, is the victory. Beside them sit two threats that are not precursor powers: the Otherworlders, an endgame crisis whose defeat decides which ending the victory gets, and the Expanse, a psionic realm whose beings can break into an empire that leans on psionic energy. The story behind all of it is the owner's, kept in the lore bible (`docs/21`).
+This page covers the game's endgame story structure. Three precursor powers stand between an Ascendant empire and the Threshold victory: the Recusants (the Concord remnant), the Automata and the Crossing (the Elder work). Opening the Crossing's last stage, the Threshold (the door), is the victory. Beside them sit two threats that are not precursor powers: the Otherworlders, an endgame crisis whose defeat decides which ending the victory gets, and the Expanse, a psionic realm whose beings can break into an empire that leans on psionic energy. The story behind all of it is the owner's, kept in the lore bible (`docs/21`).
 
 ## How it works
 
 ### Names
 
-Every name in `07 D280` is a placeholder (the owner, `D280 §10` call 10), and content ids are neutral (`waygate`, `lighthouse`, `foundry`, `foundry_core`, `elder_work`), so a later name changes strings only (`D280 §12`). In `07 D281`, only the Expanse, the Psionic Singularity and Psionic Calibration are the owner's names; "the Manifestation" is a label made from her verb (`D281 §1`). The lore bible's names section records further names the owner chose on 2026-11-23 (`docs/21 §11`); this page uses the rules' names, as `D280` and `D281` do.
+`07 D280`'s rules use placeholder names. The owner's final names (`docs/21 §11`, 2026-11-23) are what the game shows: **the Recusants** for the remnant, **the Crossing** for the Elder work with its stages the Source, the Stillness, the Record and **the Threshold** (the door), and **the First Foundry** for the Automata's core. Content ids stay neutral (`concord_waygate`, `concord_lighthouse`, `automata_foundry`, `foundry_core`, `elder_work`). In `07 D281`, only the Expanse, the Psionic Singularity and Psionic Calibration are the owner's names; "the Manifestation" is a label made from her verb (`D281 §1`). This page uses the owner's names, with the rules' names where a decision is quoted.
 
 ### The three precursor powers
 
 | Power | On the map | Acts | Defeated when |
 |---|---|---|---|
-| The Concord remnant | a sealed domain in the abyss, placed at generation | wakes when its seal is broken, any empire reaches Type II, Lux Separatio is fired, or by `01 §12.3`'s clock (galactic Era IV, 10% a year) | its seat falls (the capital system captured or razed), or it is made a subject |
-| The Automata | today's encounters and guards, with a core (a master Foundry) in the abyss | passive until the deep is settled, then raids that grow with what has been built there | the core is destroyed or captured |
-| The Elder work | one Grandia-scale ruin in the abyss; it defends itself | never leaves its site; a stronger guard at each stage | its last stage, the door, is opened |
+| The Recusants | a sealed domain of 3 to 5 systems, placed at generation farthest from every home | wake when their seal is broken, any empire reaches Type II, Lux Separatio is fired, or by the clock (galactic Era IV, 10% a year) | their seat falls, or they are made a subject |
+| The Automata | today's encounters and guards, with the First Foundry in the abyss | passive until the deep is settled, then raids that grow with what has been built there | the First Foundry is destroyed or captured |
+| The Crossing | one Grandia-scale ruin in the abyss, in every galaxy; it defends itself | never leaves its site; a stronger guard at each stage | its last stage, the Threshold, is opened |
 
 (`07 D280 §1`–`§4`.) The Elders and the old Concord are dead and count only as history.
 
 **Defeat is a fact of the world.** Once any empire, AI included, defeats the remnant or the Automata, that power is defeated for every empire (`D280 §1`).
 
-**The remnant awake** wants to be left alone. It fights whoever crosses one of three lines: restoring an Elder work stage, firing Lux Separatio, or breaking its seal or entering its domain. Otherwise it can be talked to, traded with and allied with against the Otherworlders. This replaced `01 §12.3`'s "demands tribute" (`D280 §14`).
+**The Recusants awake** want to be left alone (built in PR1b). They fight whoever crosses one of three lines: restoring a stage of the Crossing, firing Lux Separatio, or breaking their seal or entering their domain. Otherwise they can be talked to and traded with (`D280 §14`). They join no federation and no one else's wars. How they wake and fight is on [Events and crises](Design-Events-and-crises).
 
-**The Automata's trail.** Each lesser Foundry taken gives a clue, and the clues reveal the core's cell. A captured core is a fifth restore-only work, the great yard for Automata-lineage hulls (`D280 §3`). In the lore, the Automata carried out the Severance and still enforce it, which is why building into the deep draws them (`D280 §14`).
+**The Automata's trail.** Each lesser Foundry taken gives a clue, and the clues reveal the First Foundry's cell. Captured, it is a fifth restore-only work, the great yard for Automata-lineage hulls (`D280 §3`). In the lore, the Automata carried out the Severance and still enforce it, which is why building into the deep draws them (`D280 §14`).
 
-### The Elder work's four stages
+### The Crossing's four stages (built, PR3)
 
 | Stage | It is | In play (`07 D280 §4`) |
 |---|---|---|
-| 1 | a source of energy | energy on the scale of two Star Lattice stages, landed at a market at its own cell |
-| 2 | an engine over hyperspace | over a very large radius the deep and the abyss calm, and storms and currents obey its holder |
-| 3 | an archive | large insight across the precursor tech chain and the tier 6–7 techs; the Elder piece of the Severance's truth |
-| 4 | the door | a large research, energy and resource investment, and the victory |
+| 1, the Source | a source of energy | 130,000 energy a month, landed at a market at its own cell |
+| 2, the Stillness | an engine over hyperspace | within 20 cells the deep and the abyss calm, and currents favour its holder |
+| 3, the Record | an archive | insight in the precursor techs and tier 6–7 techs; the Elder piece of the Severance's truth |
+| 4, the Threshold | the door | the project below, and the victory |
 
-Each stage has its own guard, each stronger than the last. Stages 1 to 3 are open to any empire that holds the work and beats the guards. An unfinished Elder work never counts among the five Grandia works that make an empire Ascendant (`D280 §4`).
+Each stage has its own guard, each 1.5 × the last, and each of the three restorations costs 10,000 alloys, 1,500 components and 150 exotic matter over 900 days (300-year base). Stages 1 to 3 are open to any empire that holds the work and beats the guards. The guards and the stage effects are placeholder numbers. An unfinished Crossing never counts among the five Grandia works that make an empire Ascendant (`D280 §4`).
 
-### The door and the Ascendancy victory
+### The Threshold and the victory (built, PR4a and PR4b)
 
-An empire may open the door only while all five conditions hold (`07 D280 §5`):
+An empire may open the Threshold only while all five conditions hold (`07 D280 §5`; `score::door`):
 
 1. it is Ascendant (Type III and five finished Grandia works, `D277 §11`);
-2. the remnant is defeated;
+2. the Recusants are defeated;
 3. the Automata are defeated;
-4. every other civilisation that reached Ascendancy is defeated;
-5. it holds the Elder work with stages 1 to 3 restored.
+4. every other civilisation that reached Ascendancy is beaten: gone, a subject, without a finished Grandia work, or surrendered in a war;
+5. it holds the Crossing with stages 1 to 3 restored.
 
-Opening the door defeats the Elder work and wins the game. The victory check stays off until all three powers are built (`D280 §5`, `§9`). The session's starting values (to review) make the door a project of 1,800 days that pauses whenever a condition stops holding (`D280 §11`).
+`OpenThreshold` starts the project from the works panel, one in the galaxy at a time. It takes 450,000 research in a research slot, 1,800 days (both 300-year base, paced by the game's length) and a bill of 40,000 alloys, 5,000 components and 500 exotic matter, and raises energy use by pops while it runs. It pauses while a condition fails, checked each month. Finished, it wins the game as "Through the Threshold", victory kind 3 ([AI and victory](Design-Ai-and-victory)). Its numbers and its closing text are placeholders (`megastructures.json` `threshold`).
 
-**Lux Separatio** is the rediscovery of the weapon used in the Severance. Its tech (`galactic_denial`) joins the precursor chain. Fired while the remnant sleeps, it wakes it; fired while it is awake, it is an act of war (`D280 §6`).
+**Lux Separatio** is the rediscovery of the weapon used in the Severance. Its tech (`galactic_denial`) needs six precursor clues. Fired while the Recusants sleep, it wakes them; fired while they are awake, it is an act of war (`D280 §6`).
 
-### The Otherworlders and the two endings
+### The Otherworlders and the two endings (PR8, not built)
 
-The Otherworlders are `01 §12.3`'s Extradimensional Incursion, given a name and a cause: the door exists to escape them. They are a crisis, not a precursor power, so the door's five conditions do not ask for their defeat (`07 D280 §14`).
+The Otherworlders are `01 §12.3`'s Extradimensional Incursion, given a name and a cause: the door exists to escape them. Today the Incursion is a portal crisis with no tie to the Crossing. The rules below are the design. They are a crisis, not a precursor power, so the door's five conditions do not ask for their defeat (`07 D280 §14`).
 
 - Whether they exist in a given galaxy is set at generation or by a game setting.
-- When they exist, each restored Elder work stage brings a stronger incursion near it, starting the door brings the full invasion for as long as the door takes (the door's project is a siege), and the ordinary crisis year (default 200) brings them if nobody has touched the Elder work.
+- When they exist, each restored Elder work stage brings a stronger incursion near it, starting the door brings the full invasion for as long as the door takes (the door's project is a siege), and the ordinary crisis year (200 in a 300-year game) brings them if nobody has touched the Elder work.
 - A modified Lux Separatio defeats them outright. An empire in high standing with the remnant can win its consent to that one firing, once.
 - **The two endings:** if the Otherworlders are defeated outright, or never came, the door stays open permanently; if not, it shuts behind the winner. Each ending has its own closing text, which is the owner's.
 
-### How the story is found
+### How the story is found (built, PR6a and PR6b)
 
 The story runs in three threads, one for each power. A thread's fragments are also its clue trail (`07 D280 §8`):
 
 | Thread | Carried by | Ends at |
 |---|---|---|
 | Concord | the six precursor sites, beacon wrecks, Waygates, Lighthouses | the sealed domain |
-| Automata | caches, derelicts, the lesser Foundries | the core |
-| Elder | Magna and Grandia ruins, abyss anomalies | the Elder work |
+| Automata | caches, derelicts, the lesser Foundries | the First Foundry |
+| Elder | Magna and Grandia ruins, abyss anomalies | the Crossing |
 
-The cause of the Severance is one piece from each power, found at the three end sites. Each power's account is partial, so only an empire that has faced all three can put the truth together. It all sits on `docs/17`'s codex and site machinery (`D280 §8`).
+The codex holds 48 fragments, found at 13 kinds of site. Each end site unlocks its whole set: the Recusants' seat as a dig, the First Foundry on its defeat, the Crossing at its third stage. The Severance's entry is told from whichever of the three end pieces an empire holds. Each power's account is partial, so only an empire that has faced all three can put the truth together. The fragment texts are the kept drafts of `docs/21`, with plain words where a bracket stood (`docs/21 §11`).
 
-### The Expanse
+### The Expanse (X1 to X5, not built)
 
 The Expanse is a third realm with beings of its own, separate from the Otherworlders' mirrored universe (`07 D281`, replacing `D280 §7` and `§15`).
 
@@ -101,24 +101,26 @@ The step sets the ceiling; the share of it an empire gets follows its psionic en
 
 ### Build phases
 
-| Phase | Builds | Est. Rust LOC |
+| Phase | Builds | State on 2026-12-21 |
 |---|---|---|
-| PR1 The remnant | the sealed domain, `BreakSeal`, the wake triggers, the remnant as an NPC empire, the seat's fall, the defeat latch | 900 |
-| PR2 The Automata as a power | pressure and raids, the core, Foundry clues, the fifth restore-only work | 700 |
-| PR3 The Elder work | four stages with guards, the stage effects, the door as a project | 650 |
-| PR4 The door and the victory | the five conditions, the end screen, the victory check, Lux Separatio's wake and act of war | 250 |
-| PR5 The Singularity's situation | replaced by X1–X5 | — |
-| PR6 The threads | a thread on every fragment and site, the end-site fragments, the Severance's codex entry | 250 |
-| PR7 The AI | defence, the seal, the core hunt, the Elder work, the door | 300 |
-| PR8 The Otherworlders | the setting, stage and door triggers, the siege, the modified weapon, the consent, the two endings | 650 |
-| PR9 The Expanse | replaced by X1–X5 | — |
-| X1 The pool and the meter | `psionics.json`, the pool, the seven uses, utilization, steps, withdrawal, brown-out, the three projects | 700 |
-| X2 Weaponry | the psionic weapon family and brigade kind | 350 |
-| X3 Wards and expeditions | wards, the yearly roll with its floor, expeditions, calling through | 400 |
-| X4 The Manifestation | the faction, breach, waves, the capital's fall, the closing and the still point | 800 |
-| X5 AI, UI and tools | the AI, the Expanse screen, map marks, notices, bench and `datacheck` rules | 550 |
+| PR1 The Recusants | the sealed domain, `BreakSeal`, the wake triggers, the empire row, the three lines, the seat's fall | built, 2026-12-05 (`50697389`) |
+| PR2 The Automata as a power | pressure and raids, the First Foundry, Foundry clues, the fifth restore-only work | built, 2026-12-05 (`50697389`) |
+| PR3 The Crossing | four stages with guards, the stage effects, `OpenThreshold` | built, 2026-12-08 (`ce789a72`, save 81) |
+| PR4 The Threshold and the victory | PR4a: the five conditions, the victory, the end card. PR4b: the project | built, 2026-12-08 (`ce789a72`) and 2026-12-09 (`bd0fae10`) |
+| PR5 The Singularity's situation | replaced by X1–X5 | dropped |
+| PR6 The threads | PR6a: the site registry and codex. PR6b: 48 fragments, the end sites, the Severance's entry | built, 2026-12-07 (`e8879ec2`) and 2026-12-09 (`d1e30bb3`) |
+| PR7 The AI | PR7a: raids answered, the First Foundry hunted, and once Ascendant the Crossing, the seal and the Threshold | PR7a built, 2026-12-15 (`758172ff`); PR7b not built |
+| PR8 The Otherworlders | the setting, stage and door triggers, the siege, the modified weapon, the consent, the two endings | not built |
+| PR9 The Expanse | replaced by X1–X5 | dropped |
+| X1 The pool and the meter | `psionics.json`, the pool, the seven uses, utilization, steps, withdrawal, brown-out, the three projects | not built |
+| X2 Weaponry | the psionic weapon family and brigade kind | not built |
+| X3 Wards and expeditions | wards, the yearly roll with its floor, expeditions, calling through | not built |
+| X4 The Manifestation | the faction, breach, waves, the capital's fall, the closing and the still point | not built |
+| X5 AI, UI and tools | the AI, the Expanse screen, map marks, notices, bench and `datacheck` rules | not built |
 
-(`07 D280 §9`, `§14`, `§15`; `07 D281 §14`.) With X1–X5 in place of PR5 and PR9, the total is about 6,500 lines (`D281 §17`). On 2026-12-01 the spec session split PR1 against M20c's built remnant: about 250 of its 900 lines exist, leaving PR1a (about 200: the abyss domain, `BreakSeal`, the Type II and Lux Separatio wakes, the lines recorded) and PR1b (about 450: the remnant as a real NPC empire at peace until a line is crossed), placed after `D308` on track P (DESIGN change log, 2026-12-01).
+(`07 D280 §9`, `§14`, `§15`; `07 D281 §14`.) PR8 is estimated at about 650 lines of Rust and X1 to X5 at about 2,800.
+
+**The precursor AI (PR7a).** An AI crosses none of the Recusants' lines until it is Ascendant. Idle fleets answer raids on its deep holdings at 1.2 × the raid's power, and attack the First Foundry's guard at 1.5 × its power once the Foundry is found (`ai.json` `precursor`). Once Ascendant it clears the Crossing's guards and restores it, wakes the Recusants at their seat, and opens the Threshold when it may.
 
 ### The lore bible (`docs/21`)
 
@@ -138,23 +140,23 @@ The step sets the ceiling; the share of it an empire gets follows its psionic en
 **The outline, in brief** (`docs/21 §2`): the Elders built the door to escape the Otherworlders. Long after, the Concord, a galaxy-spanning polity, broke apart in civil war, and the Otherworlders invaded it. A last alliance reached for the door; a minority who warned against it sealed themselves away (the remnant). The roads were cut in the Severance, which the Automata carried out and still enforce. Close to a million years later, the present peoples include descendants of stranded Concord members, and humanity, which arose alone.
 
 **Still the owner's to write:**
-- `D280 §12`: who the Elders and the Concord were; the Severance and its three accounts; the door and what lies past it; the remnant's voice; every name; every fragment of the codex.
+- `D280 §12`: what lies past the door; the Recusants' voice; the Threshold's closing text; and a pass over the codex, whose kept drafts are in the game with plain words where a bracket stood (`docs/21 §11`).
 - `D281 §15`: the names of the Manifestation, the seven uses, the Conclave and Adepts, the wards, the projects, the still point, the beings, the weapons and the brigade; the text of the projects, the expedition stages and the Manifestation; passage 3.11's line about "the Singularity".
 - DESIGN.md's open questions: the rest of the lore and the names, the session's starting values (`D280 §11`, `D281 §12`), five readings of her words (`D281 §13`), a species or origin head start and whether an AI may call the Manifestation through (`D281 §16`).
 
-### What is built (as of 2026-12-02)
+### What is built (as of 2026-12-21)
 
 | Piece | Status | Source |
 |---|---|---|
 | The precursor chain (six sites, six clues, a home system) | built in M11, 2026-11-14 | `07 D85`, `00-status` |
 | Automata encounters, deep caches, Precursor and Automata hull lineages | built before `D280` | `07 D280` "What exists" |
-| Four restore-only works: Concord Waygate, Concord Lighthouse and Automata Foundry restorable; the Elder work a reserved row, never placed | built in `D277` O5, merged 2026-11-29 | `07 D277 §26`, DESIGN 2026-11-29 (O5-g) |
-| The Ascendant state, its column and notices, with no victory code | built in O5, merged 2026-11-29 | DESIGN 2026-11-29 (O5-l) |
+| Five restore-only works: Concord Waygate, Concord Lighthouse, Automata Foundry (`D277` O5, 2026-11-29), the First Foundry (PR2) and the Crossing (PR3) | built; the last two stand once in every galaxy | `megastructures.json` |
+| The Ascendant state, its column and notices | built in O5, 2026-11-29; read by the Threshold since PR4a | `score.rs` |
 | The Psionic Singularity as a work, and in the Grandia ruin pool | O4a merged 2026-11-28; ruin pool 2026-11-29 | `00-status` |
-| A sealed system and a waking remnant, as M20's crisis | M20c, merged 2026-11-26 | `07 D287`, [Events and crises](Design-Events-and-crises) |
-| The Extradimensional Incursion as a generic endgame crisis | M20d-1, merged 2026-11-28 | `07 D287` |
+| The three powers, the codex, the Threshold victory and the precursor AI | built in PR1 to PR4, PR6 and PR7a (above) | `00-status` |
+| The Extradimensional Incursion as an endgame crisis | M20d-1, 2026-11-28; reworked in IN1c and IN1f, 2026-12-17 | `07 D287`, [Events and crises](Design-Events-and-crises) |
 | `psionic_theory`, `memetic_engineering`, `planetary_consciousness` as ordinary techs | in `techs.json` | `data/content/techs.json` |
-| PR1–PR8, X1–X5, the door, the victory check, the Otherworlders' rules, the psionic pool | not built | DESIGN pillars rows |
+| The Otherworlders' rules, the two endings, the psionic pool | not built | PR8, X1–X5 |
 
 `D280`, `docs/21` and `D281` reached main as docs on 2026-11-30 (`ae7f6fbb`, `f5422be3`; daily 2026-11-30).
 
@@ -172,24 +174,22 @@ The step sets the ceiling; the share of it an empire gets follows its psionic en
 | The remnant awake | Left alone unless one of three lines is crossed | 2026-11-22 | `07 D280 §14` |
 | The Expanse | A pool, seven uses, a five-step meter, wards, expeditions and the Manifestation | 2026-11-22 and 23 | `07 D281` |
 | Names | The Grandia work keeps "Psionic Singularity"; the event is the Manifestation | 2026-11-23 | `07 D281 §1` |
-| PR1 split | PR1a and PR1b against M20c's built remnant, after `D308` on track P | 2026-12-01 | DESIGN change log |
+| PR1 split | PR1a and PR1b against M20c's built remnant | 2026-12-01 | DESIGN change log |
+| The precursor AI | Crosses no line until it is Ascendant | 2026-12-15 | `00-status` (PR7a) |
 
 ## Not yet built or still open
 
-- Every phase: PR1 to PR4, PR6 to PR8, X1 to X5. None is placed among the milestones in `05` as of 2026-12-02, except PR1's placement after `D308` on track P.
-- The Ascendancy victory: no victory code exists (O5-l); it waits for PR4.
+- PR7b, PR8 and X1 to X5. None is on `main` or placed among the milestones in `05` as of 2026-12-21.
+- The Threshold's numbers and closing text, the Crossing's guards and stage effects, the domain's size and the seal's 90 days are placeholders (`_ph` in the content).
 - Open in `D280 §13` and `§15`: whether the remnant ever expands; whether an AI may break the seal early; what lies past the door; the chance of the Otherworlders existing; every number in `§11`.
 - Open in `D281 §16`: an origin head start; rites and covenants; whether a second Manifestation strengthens the first; every number in `§12`.
-- `01 §14`'s Ascension victory beside Ascendancy (`D277`'s open line, restated in `D280 §13` and `D281 §16`).
+- `01 §14`'s Ascension victory beside the Threshold (`D277`'s open line, restated in `D280 §13` and `D281 §16`).
 - The lore and names listed above.
 
 ## Discrepancies noted
 
-- **The remnant's behaviour.** `07 D280 §14` has the awake remnant ask nothing unless a line is crossed. M20c, as built (`07 D287`, 2026-11-26), demands tribute of every empire with a colony within 30 cells and attacks refusers, and wakes on a 10% yearly roll from Era IV or when any engaging fleet enters, not on Type II or Lux Separatio. `01 §12.3` still says "demands tribute". The DESIGN row of 2026-12-01 plans PR1b to bring the build to `D280 §14`.
-- **The remnant's size.** `D280 §2` gives it "a few systems" (three at Medium, `§11`); M20c built one sealed system.
-- **The Incursion.** `D280 §14` makes the Otherworlders the Extradimensional Incursion; M20d-1 built the Incursion as a generic portal crisis on Automata hulls, and `01 §12.3` describes it without the Otherworlders.
-- **Who places the Elder work.** `D280 §9` puts the Elder work in PR3; DESIGN's O5-g row (2026-11-29) and [Megastructures](Design-Megastructures) say PR4 places it.
-- **Names.** `D280` and DESIGN.md call every precursor name a placeholder; `docs/21 §11` (2026-11-23) lists a set of names as the owner's and final.
+- **The Incursion.** `D280 §14` makes the Otherworlders the Extradimensional Incursion; the game and `01 §12.3` have a portal crisis on Automata hulls until PR8 is built.
+- **The Crossing's name in the game.** Its name string is still "The Elder Work", and its description says no ruin of it lies in the galaxy yet, which has been untrue since PR3 (`strings/en.json` `structure.elder_work`).
 
 ## Sources
 
@@ -198,7 +198,7 @@ The step sets the ceiling; the share of it an empire gets follows its psionic en
 - 17 Civilisations, discovery and terraforming (§3.4, call 11)
 - 01 §12.3 Crises, 01 §9.8 Megastructures and ascension
 - DESIGN.md (pillars "Precursor powers and the endgame" and "The Expanse and psionics"; open questions; change log of 2026-11-29 and 2026-12-01)
-- 00 Status (O4a, O5, M20c, M20d-1 merges)
+- 00 Status (O4a, O5, M20c, M20d-1, PR1 to PR7a merges)
 - Daily summary 2026-11-30
 - `data/content/techs.json`, `data/content/megastructures.json`
 

@@ -1,8 +1,8 @@
 # Architecture and performance
 
-**Status:** built, as of 2026-12-02. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); the save stands at version 59 since H2c (2026-12-01). PERF-2 and a code-shortening pass (`07 D300`) are planned for after the systems are final.
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 94. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
 
-The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game uses no CPU. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
+The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
 ## How it works
 
@@ -20,19 +20,19 @@ From `02 §1`:
 
 ### Crates
 
-The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crates/lint-fixture` (a crate that must fail clippy, linted separately in CI). Checked on 2026-12-02 (`crates/` holds the same ten folders as on 2026-11-23), the workspace has **nine member crates**:
+The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crates/lint-fixture` (a crate that must fail clippy; only the GitHub workflow, now switched off, linted it). The workspace has **nine member crates**:
 
 | Crate | Depends on | Must not depend on | Contents |
 |---|---|---|---|
-| `sim` | `data` | `std::time`, I/O, `rand`, any UI or graphics crate; threads outside `sim::par` | world, tables, systems, commands, event engine, trade dispatcher, combat, galaxy generation, serialize, hash |
-| `ai` | `sim`, `data` | UI, graphics | advisors, planners, personalities; emits commands |
+| `sim` | `data`, `view`, `tactics` | `std::time`, I/O, `rand`, any UI or graphics crate; threads outside `sim::par` | world, tables, systems, commands, event engine, trade dispatcher, combat, galaxy generation, serialize, hash |
+| `ai` | `sim`, `data`, `view` | UI, graphics | advisors, planners, personalities; emits commands |
 | `tactics` | `serde`, `schemars`, `postcard`, `libm` | every game crate, `std::time`, threads, I/O | the tactical battle engine: a battle as a pure function of setup, seed and input log (added in C1) |
-| `data` | `serde`, `schemars` | `sim` | content JSON, schema types, registry loader and interning, derived tables |
-| `view` | `data` | `sim` internals | the `SimView` snapshot layout, the `Command` and `TickEvent` enums, the `table!` macro, the hash and the UI-visible tables |
-| `render` | `wgpu` and `egui-wgpu` (since R1, 2026-11-28), `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport, the HDR, bloom and 3D mesh passes of R1 |
-| `ui` | `egui`, `view`, `render` | `sim` | screens, store, tooltips, hex surface widget |
-| `app` | all | none | the `eframe` shell (native and web), sim thread and web stepper, saves, settings, PWA assets |
-| `tools` | `sim`, `ai`, `data` | graphics | headless runner, `bench`, `datacheck`, `det`, `replay`, balance, sprites, smoke |
+| `data` | `tactics`, `serde`, `schemars` | `sim` | content JSON, schema types, registry loader and interning, derived tables |
+| `view` | `data`, `tactics` | `sim` internals | the `SimView` snapshot layout, the `Command` and `TickEvent` enums, the `table!` macro, the hash and the UI-visible tables |
+| `render` | `wgpu` and `egui-wgpu` (since R1, 2026-11-28), `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport, the HDR, bloom and 3D mesh passes of R1, the sky and the 3D characters |
+| `ui` | `egui`, `view`, `data`, `tactics`, `render`, `kira` | `sim` | screens, store, tooltips, the colony's hex board, the battle and flight views, audio |
+| `app` | all but `tools` | none | the `eframe` shell (native and web), sim thread and web stepper, saves, settings, PWA assets |
+| `tools` | all but `app` | none | headless runner, `bench`, `datacheck`, `det`, `gate`, `replay`, balance, arena, sprites, smoke; it links `ui` and `render` for the checks and rows that need them |
 
 Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_types` and `disallowed_methods` in `sim` and `ai` (`02 §2`). `sim`, `ai`, `view` and `data` are `#![forbid(unsafe_code)]` (`02 §6.1`).
 
@@ -40,20 +40,20 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 
 **World and tables.** `World` holds the seed, the tick (tick 0 is day 1 of year 1), immutable settings, the RNG streams and every table (`02 §3.1`). Tables are declared with the `table!` macro, which expands to struct-of-arrays columns with an `alive` bit vector, a generation per slot and a free list. Ids are `#[repr(transparent)]` newtypes over `u16` or `u32`; `Id::NONE` is `u16::MAX`. Writes set the table's dirty bit. Parent and child access (ships of a fleet, cohorts of a colony) uses a CSR index rebuilt lazily when the child table is dirty (`02 §3.2`). Since P2, registry-backed columns (commodities, jobs, districts, strata, policies) are `Row` columns as wide as the content's counts, not the caps (`07 D50`).
 
-**Step.** Each tick applies pending and external commands, runs the daily list, runs the AI planning day for the empire whose day it is, runs the yearly list every 360 ticks, advances the 30-day rings and drains events (`02 §3.3`). The daily list is 27 systems in a fixed order, from `commands`, `timers` and `fleet_movement` through the economy (`jobs`, `production`, `trade_dispatch`, `markets`, `shortages`, `ledger`, `pop_growth`, `happiness`) to `stats` and `cleanup` (`02 §3.4`). "Month" has no simulation meaning: the UI reads 30-day rolling sums, and a turn-based turn is 30 daily steps.
+**Step.** Each tick runs the AI planning day for the empire whose day it is (its commands apply on the next tick), applies pending and external commands, runs the daily list, runs the yearly list every 360 ticks, advances the 30-day rings and drains events (`02 §3.3`). The daily list is 28 systems in a fixed order, from `commands`, `timers` and `fleet_movement` through the economy (`jobs`, `production`, `trade_dispatch`, `markets`, `shortages`, `ledger`, `pop_growth`, `happiness`) to `stats` and `cleanup` (`02 §3.4`). "Month" has no simulation meaning: the UI reads 30-day rolling sums, and a turn-based turn is 30 daily steps.
 
 **Due-work structures** (`02 §3.5`):
 
 | Structure | What it holds | Effect |
 |---|---|---|
-| Timer heap | `BinaryHeap<Reverse<(tick, TimerId)>>`, `TimerId` packing a kind and an id; constructions, arrivals, event timeouts, expeditions, governor re-evaluations, leader deaths, corridor drift | daily cost proportional to events due; cancellation is lazy through a `timer_gen` column |
+| Timer heap | `BinaryHeap<Reverse<(tick, TimerId)>>`, `TimerId` packing a kind and an id; 26 kinds (`TimerKind`, `crates/sim/src/due.rs`), among them constructions, arrivals, event timeouts, expeditions, governor re-evaluations, leader deaths and corridor drift | daily cost proportional to events due; cancellation is lazy through a `timer_gen` column |
 | Flag sets | `in_transit`, `surveying`, `threatened`, `contested`, `sensor_dirty`, `invaded`, `jobs_dirty`, `shortage`, `below_target`, `above_target` and others | systems iterate only flagged items, in id order |
-| Incremental aggregates | colony housing, jobs, amenities, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality |
+| Incremental aggregates | colony housing, jobs, Quality of Life, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality |
 | Rolling rings | 30-slot rings per series, slot-major with a running sum; market inbound rings of 64 slots | every 30-day figure is an O(1) read; the daily clear is one contiguous pass |
 
 **Commands.** `Command` and `TickEvent` live in `view`, so `sim`, `ai`, `ui` and the replay file share one definition, serialised with `postcard` (`02 §3.7`). Every command applies at a tick boundary, so real time and turn-based behave alike. Invalid commands produce a rejection event.
 
-**Snapshots.** `SimView` holds `Arc`s of the same tables the sim holds, grouped by change rate; panels compare `Arc` pointers to skip work. Publishes are rate-limited to 20 Hz. The web build reads the live columns with no copy (`02 §7.3`).
+**Snapshots.** `SimView` holds `Arc`s of the same tables the sim holds, grouped by change rate; panels compare `Arc` pointers to skip work. Publishes are limited to 20 a second at most and come about every two ticks (`02 §7.1`). The web build publishes the same way, from the same `Driver` (`02 §7.3`).
 
 **Modifiers.** A modifier is `(scope, key, value, op, source, expires)`. The effective value is `base × Π(1 + mul) + Σ add`, held in a cache refolded only for dirty keys. Sources are kept so every tooltip shows the full stack (`02 §5`, `07 D36`).
 
@@ -65,12 +65,12 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 
 | Platform | Model |
 |---|---|
-| Native | Two threads. The sim thread owns `World`, runs the time controller and publishes a snapshot at most every 50 ms and only when something changed. The UI thread renders and sends commands over a channel. The sim thread parks when paused, so a paused game uses 0% CPU (`02 §7.1`). |
+| Native | Two threads. The sim thread owns `World`, runs the time controller and publishes a snapshot only when something changed, every two ticks but never faster than 50 ms or slower than 500 ms. The UI thread renders and sends commands over a channel. The sim thread parks when paused, so a paused game steps nothing (`02 §7.1`). The UI's own idle cost is under "Idle cost" below. |
 | Web (wasm32) | One thread. Each frame the stepper runs ticks until the speed target is met or 8 ms is spent; a 1 Hz hidden-tab timer runs with 200 ms; a Web Lock avoids Chrome's Energy Saver freeze. Web Workers with shared memory are not used (`02 §7.2`, `§8`). |
 
 Both clocks are one `Driver` (`crates/app/src/driver.rs`). Player commands in both modes go through `pending_commands` at `World.tick`, so they are saved while paused and revocable until the next tick (`02 §8`).
 
-**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). The heaviest plan has grown since: H2c's post-merge row on main (2026-12-01) reads 177.6 µs p50 and 203.1 µs max (`00-status`).
+**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). Plans have grown since: the dearest empire's average plan read 401.5 µs on 2026-12-17 against a line of 291 (GitHub issue 3).
 
 ### The renderer (R1)
 
@@ -92,9 +92,9 @@ The history, in order:
 1. Through M8c, an optional native `parallel` feature ran some loops on `rayon`.
 2. P1 removed `rayon`, the `parallel` feature and `tools-par`: a `rayon` region cost 35–180 µs against the economy's 10–50 µs regions. A spin pool with a throttle was built, measured (4–5 ms spikes when a worker was descheduled on the loaded host) and dropped. The economy runs on one thread (`07 D51`).
 3. On 2026-11-18 the owner asked for core offloading as a capability that changes speed only, never results (`07 D239`), and approved track P's scope (`07 D169`, `D240`).
-4. `sim::par` merged on 2026-11-18 (P-par-0): a map over items whose results the caller applies in item order, `rayon` on native only. `det` hashes the goldens alike on pools of 1, 2, 3 and 8 threads, through `tools --threads N` and `--min-items N`, and the test `threads_change_nothing` (`00-status`). The module is 38 lines (`crates/sim/src/par.rs`, unchanged since 2026-11-18).
+4. `sim::par` merged on 2026-11-18 (P-par-0): a map over items whose results the caller applies in item order, `rayon` on native only. `det` hashes the goldens alike on pools of 1, 2, 3 and 8 threads, through `tools --threads N` and `--min-items N`, and the test `threads_change_nothing` (`00-status`). The module is `crates/sim/src/par.rs`.
 5. Phase 1 (production and markets per colony) was exact but slower at Huge (a year 4.16 → 4.47 s at six threads), so it was reverted and the work stops there (`07 D261`, `00-status`). The war-storm bench found no worthwhile parallel pass either (`00-status`, P-WS).
-6. As of 2026-12-02 the only references to `sim::par` outside the module are in `tools`, the app's smoke test and the det test, which set the pool; no simulation system calls it (checked by search of `crates/`). `07 D300` (2026-11-28) holds threads through `sim::par` in reserve for PERF-2, "since they cut wall time, not CPU".
+6. As of 2026-12-21 the only references to `sim::par` outside the module are in `tools`, the app's smoke test and the det test, which set the pool; no simulation system calls it (checked by search of `crates/`). `07 D300` (2026-11-28) held threads through `sim::par` in reserve for PERF-2, "since they cut wall time, not CPU"; PERF-2 did not use them.
 
 The rules that keep results identical (`07 D169`): fixed partitions by id range; per-item writes only, with no atomics or shared accumulators; sums in the serial order; creation and removal applied serially in id order; no RNG in a parallel body.
 
@@ -108,7 +108,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | save version 13 at P2's foundation; 38, 39 and 40 across the 2026-11-23 merges (T1, M17d, T2's first slice); 59 as of 2026-12-01 (H2c's `Ships::refit`, after D307's v56, M15d's v57 and D282's v58 the same day) | `07 D50`, `00-status` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -136,14 +136,14 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 | Large-action step, 2,000 ships, 30 Hz | ≤ 1.5 ms | ≤ 4 ms |
 | Ground battle day (91 hexes, 20 brigades) | ≤ 25 µs | none |
 | Flight view frame data | ≤ 0.3 ms | none |
-| Empty shell resident memory | ≤ 100 MB in `08 §1`; raised to ≤ 128 MB working set for R1's `wgpu` shell (DESIGN, 2026-11-28) | none |
+| Empty shell resident memory | ≤ 128 MB working set, raised from 100 MB for R1's `wgpu` shell (DESIGN, 2026-11-28) | none |
 | Resident memory, Huge year 300 | ≤ 150 MB | ≤ 250 MB |
 | Save, Huge | ≤ 300 ms | ≤ 1 s |
 | Cold start to main menu | ≤ 1 s | ≤ 3 s after download |
 
 The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
-**Re-baselined bench lines.** Since P1, the economy row, the full tick and M9's year-150 rows take as their 1× line the single-thread median of three host runs plus 10% (the throughput floor: the median over 1.1). CI fails at 2× (below half for throughput). Host background load is accepted and judged on medians (`07 D51`). The lines recorded in `08 §1`, at calibration 1.0:
+**Re-baselined bench lines.** Since P1, the economy row, the full tick and M9's year-150 rows take as their 1× line the single-thread median of three host runs plus 10% (the throughput floor: the median over 1.1). CI fails at 2× (below half for throughput) when the workflow runs; the bench tool applies the same rule on the host. Host background load is accepted and judged on medians (`07 D51`). The lines recorded in `08 §1`, at calibration 1.0:
 
 | Row | Original line | Lines since (decision) |
 |---|---|---|
@@ -157,7 +157,11 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
 Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
 
-The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The tripwire reads about 294–315 µs at the calibrations of late November and early December (`00-status`).
+The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The row has been over its line since the systems of December: 401.5 µs against 291 on 2026-12-17, and 422.6 µs with the carrier rework (H2d) in (GitHub issue 3).
+
+### Idle cost
+
+A paused, idle game steps nothing and draws no frame (the test `app::frames`). Its CPU line, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 
@@ -166,13 +170,17 @@ The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on
 - Step 3, pooling (merged 2026-11-27, a `sim-change`): freight from another hub is pooled by hub and drawn from that hub's cheapest spoke first; 11–12% less a ship call. Bench9 read 6.68 µs a colony against the 6.77 line (`00-status`). See [Trade and logistics](Design-Trade-and-logistics).
 - Result: PERF-D reached the `D291` line, not the original 5.09 µs a colony or wasm ≥ 300 (`07 D300`). The owner treated it as done on 2026-11-27 (DESIGN change log).
 
-**PERF-2 and code shortening** (`07 D300`, the owner's call of 2026-11-28) is designed and not built. It will wait until the systems are final, at least after D290b. It has two halves:
-1. **Performance:** a fresh per-span profile on the host (Medium year 150, Huge year 275 with the endgame and D290's navies). The likely levers are trade dispatch driven by change instead of re-planned daily, piracy losses applied by region, the AI's heavy plans spread across the month, and Huge late-game fleet movement and supply. Targets: the original lines (under 5.09 µs a colony, wasm ≥ 300) and a Huge year-275 year well under the guard. Threads through `sim::par` are held in reserve.
-2. **Code shortening:** a whole-workspace pass for duplicated logic, dead paths and one-call-site abstractions, keeping every behaviour, det (goldens unchanged unless a change is called out), moddability and extension points, with LOC reported by crate.
+**PERF-2** (`07 D300`, the owner's call of 2026-11-28) merged on 2026-12-07 (`eaacab6a`). What it did:
+- An exact shortcut in the trade dispatcher (steps 1 and 2b-A) and batched joins when ships are added. The world hash did not change.
+- The year-150 daily tick fell from 3,908.7 to 3,319.6 µs, 15% down and under its line, at 296 ticks a second. The crisis director's month fell from 250.8 to 129.7 µs.
+- Two further dispatcher steps were tried and dropped: one was exact but slower, the other saved under 20 µs.
+- The year-150 line stays per colony (`DESIGN` change log, 2026-12-07).
 
-Rows carried to PERF-2 as of 2026-12-02 include empire 5's slowest AI plan (about 270 µs against 300, 2026-11-29) and the Huge route-plan search cost under `07 D305`'s longer routes (2026-11-30) (DESIGN). Where performance stood when the call was made (main 1898ee5, 2026-11-28): the Medium y150 tick 6.79 µs a colony, speed 5 at 366 ticks/s, the AI plan max 218 µs against 300, wasm y150 298 ticks/s against 228, and Huge y275 with the endgame live about 4.7 s a year against the 15 s guard (`07 D300`).
+It did not reach the original lines (5.09 µs a colony, wasm at 300 ticks/s). `07 D300`'s other half, a whole-workspace pass to shorten the code, has no record of being done.
 
-**Huge.** `07 D239` judges the Huge target at the design scale (≈ 450–1,000 colonies at year 300); the AI-only run of about 3,000 colonies is a tracked stress benchmark, not a gate. On 2026-11-22 the owner accepted the design-scale baseline of about 3.0 s a year and a 9.7 ms worst day (731 colonies) after a bisect and a profile found no cut worth 0.2 s a year or 1.5 ms (`05 M14`). The web line is measured at 409 ticks/s against 300 (`05 M14`).
+**Huge.** The latest reading is over the line: 3.70 s a year and a 16.80 ms worst tick at speed 5 on the second test host, on a world of 1,457 colonies and 6,934 ships (2026-12-08). `07 D239` judges the Huge target at the design scale (≈ 450–1,000 colonies at year 300); the AI-only run of about 3,000 colonies is a tracked stress benchmark, not a gate. On 2026-11-22 the owner accepted the design-scale baseline of about 3.0 s a year and a 9.7 ms worst day (731 colonies) after a bisect and a profile found no cut worth 0.2 s a year or 1.5 ms (`05 M14`). The web line was measured at 409 ticks/s against 300 then (`05 M14`).
+
+**The war storm.** The stress run forces wars on a Huge year-300 world. On 2026-12-17 it took 14.25 s for the year against the 15 s ceiling, with a worst day of 60.7 ms (combat 33.9 of it) and a median day of 37.6 ms, on 12,103 ships. The owner set the worst day's line at 75 ms that day (GitHub issue 2).
 
 **Scaling targets** (`08 §6`): Medium 400 systems, 8 AIs, daily tick ≤ 0.3 ms, AI plan ≤ 1 ms; Large 700 systems, 16 AIs, ≤ 0.6 ms, ≤ 1.5 ms; Huge 1,000 systems, 24 AIs, ≤ 1.0 ms, ≤ 2 ms. "If a milestone misses a budget by more than 2× after algorithmic work, the fix is an algorithm, an incremental update or a stagger, never a smaller galaxy." The stress profile for the 1.0 bench is Huge, 24 empires, ≈ 1,200 colonies, ≈ 6,000 cohorts, ≈ 40,000 ships in ≈ 2,500 fleets, 20 commodities and 600 events, at ≤ 15 s a game year (`08 §6`).
 
@@ -195,18 +203,19 @@ Banned (`08 §4`, `CLAUDE.md`):
 
 ### Benches and the remote gate
 
-**The gate** (`CLAUDE.md`, `05`): `cargo fmt --all --check`, `clippy -D warnings`, `tools datacheck`, `nextest`, `tools det`, `cargo build --release` and `trunk build --release`, wrapped as `tools gate`.
+**The gate** is `tools gate`, ten steps: format, clippy, `datacheck`, the example mod's check, shaders, models, `nextest`, the workspace build, `det` and the web build. The web build may be skipped when a branch changes only docs, tools or tests.
 
-**The remote gate.** Tests and benches run on the test host, not the dev box (`07 D32`). `scripts/gate-remote.ps1` mirrors the working tree with robocopy, runs `tools gate` there over WinRM and streams the log to `target/gate-remote.log`. Only that log claims a criterion or supplies a bench row.
+**The remote gate.** Tests and benches run on the two test hosts, not the dev box: plain gates on the second test host, benches on the test host (`07 D32`, `CLAUDE.md`). `scripts/gate-remote.ps1` mirrors the working tree with robocopy, runs `tools gate` there over WinRM and streams the log to `target/gate-remote.log`. Only that log claims a criterion or supplies a bench row.
 
 | Switch | Effect |
 |---|---|
 | `-Bench` | also runs `tools bench`, then `tools smoke` (native and web) and `tools balance`, failing on a smoke failure or an expansion box (`07 D86`, `D170`) |
-| `-Track <name>` | mirrors into a folder on the host, so concurrent tracks gate apart; at most two gates at once; a bench holds a host-wide mutex so its timings stay clean (script header) |
+| `-Track <name>` | mirrors into a folder on the host, so concurrent tracks gate apart. One build runs per host at a time, held by a host-wide mutex |
+| `-Quick` | the checks, tests and `det` only; never a merge gate |
 
 Files whose content changed are written with the host's clock so cargo cannot reuse a stale artifact (`07 D107`). `scripts/host-run.ps1` runs ad-hoc host jobs under the same mutex.
 
-**Measurement** (`08 §5`): `tools bench` runs the reference seeds after a calibration loop and prints every row against its 1× line, failing at 2×; `tools huge` measures Huge year 300 (`--colonies N` caps colonies for the design-scale row, `07 D263`); `tools bench --stress` runs the war storm on a cached Huge year-300 world (`07 D262`); criterion micro-benchmarks; Tracy and puffin profiling behind features; an idle test asserting under 50 ms of CPU over 60 paused seconds. GPU rows come from `space-sim --gpu-bench` and are not part of CI enforcement (`08 §1`).
+**Measurement** (`08 §5`): `tools bench` runs the reference seeds after a calibration loop and prints every row against its 1× line, failing at 2×; `tools huge` measures Huge year 300 (`--colonies N` caps colonies for the design-scale row, `07 D263`); `tools bench --stress` runs the war storm on a cached Huge year-300 world (`07 D262`); one criterion bench (`crates/sim/benches/step.rs`); Tracy behind the `profiling` feature and puffin on F12; an idle test, run by hand, of the CPU over 60 paused seconds. GPU rows come from `space-sim --gpu-bench` and no gate enforces them (`08 §1`).
 
 ## Key decisions
 
@@ -227,27 +236,21 @@ Files whose content changed are written with the host's clock so cargo cannot re
 | D291's CPU lines | Merge the piracy fix with new year-150 lines (6.77 µs a colony, 143,600 ticks × colonies, wasm 228 ticks/s) as a deliberate debt; win it back in PERF-D | 2026-11-26 | `07 D291`, `08 §1` |
 | Track U and R1 | The UI/UX pass moved ahead of the MVP on track U, starting with A1 and R1 (`wgpu` replaces `glow`) | 2026-11-28 | `07 D296` |
 | R1's costs accepted | The shell line raised to ≤ 128 MB working set; the GTX 1060's frame line stays at 1440p; `wgpu`'s automatic backend pick | 2026-11-28 | DESIGN, `07 D231` |
-| PERF-2 | A second performance pass plus a code-shortening pass, after the systems are final (at least after D290b), aimed at the original lines | 2026-11-28 | `07 D300` |
-| AI-plan row | The max read as the median of three passes | 2026-11-29 | DESIGN (track M) |
+| PERF-2 | A second performance pass plus a code-shortening pass, after the systems are final (at least after D290b), aimed at the original lines | 2026-11-28; merged 2026-12-07, the code-shortening pass not done | `07 D300` |
+| AI-plan row | The max read as the median of three passes; since 2026-12-03 the dearest empire's average over a year of planning days | 2026-11-29, 2026-12-03 | DESIGN (track M), `07 D308` |
+| War storm's worst day | A line of 75 ms, the year still 15 s | 2026-12-17 | GitHub issue 2 |
+| Texture memory | Low and browser 512 MB, Standard 1 GB, High 2 GB, Very High as high as it can go | 2026-12-21 | `DESIGN` change log |
 
 ## Not yet built or still open
 
-- **PERF-2 and the code-shortening pass** (`07 D300`) are not started as of 2026-12-02; they wait until the systems are final. The original year-150 line (5.09 µs a colony) and the web build at 300 ticks/s are not met.
+- **The code-shortening pass** (`07 D300`) has no record of being done.
+- **Rows over their lines:** the AI plan (issue 3), Huge at year 300, idle CPU and speed-3 CPU. The original year-150 line (5.09 µs a colony) and the web build at 300 ticks/s are not met.
 - **The Cores setting** (`07 D240`) is not built; it waits for a parallel pass that pays (`07 D261`). No simulation system calls `sim::par`.
 - **Further parallel phases** (jobs, growth and happiness; the migration refreshes; per-empire dispatch) are scoped in `07 D169` and not built.
 - **Threaded web build:** out of scope; it would need COOP/COEP, `SharedArrayBuffer` and a nightly `-Zbuild-std` build (`07 D169`).
 - **The stress profile assertion** at ≤ 15 s per year is M23's (`08 §6`).
-- **CI matrix:** the Linux, macOS and wasm32 determinism runs in CI were recorded as not verified in the early milestones, pending the owner's push (`00-status` passes 9–17); later status entries do not say whether they now run.
+- **Other platforms' determinism:** the GitHub workflow that compared Linux, macOS and wasm32 has been switched off since 2026-11-17 (`03 §8`), so only Windows is checked.
 - **Multiplayer:** lockstep multiplayer is post-1.0 (`SPEC.md §4`).
-- **Owner review:** the tracker lists "Whether `CLAUDE.md` should say nine crates (`tactics` added)" as an open question (`DESIGN.md`).
-
-## Discrepancies noted
-
-- **Crate count.** `CLAUDE.md` says "Rust workspace, eight crates (`docs/02 §2`)", and `02 §2` says "Eight crates keep incremental compile times short", while the table in `02 §2` lists nine crates including `tactics`. The workspace `Cargo.toml` (`members = ["crates/*"]`, excluding `crates/lint-fixture`) has nine members: `ai`, `app`, `data`, `render`, `sim`, `tactics`, `tools`, `ui`, `view`. `03 §12`'s workspace layout lists eight crate folders and omits `tactics`. The tracker keeps this as an open question for the owner.
-- **Which saves load.** `07 D49` and `D50` say "Old saves: A. Pruned until 1.0 (the previous version only)". Later records describe a range: T1's merge has "save v38 (a v28–v37 save loads)" (`05 T`, `07 D278`), and `docs/release/0.2.0-notes.md` says "this build loads saves back to 0.1.0's". No decision found that widened the rule.
-- **The shell memory line.** `08 §1`'s table still gives the empty shell "≤ 100 MB", while DESIGN (2026-11-28) records R1's line raised to ≤ 128 MB working set and `03 §3` describes the owner accepting the shell cost. This page gives both.
-- **The renderer in `02 §1`.** Principle 7 of `02 §1` still names `glow` among the crates that "remove real work", while `02 §11.1`, `03 §3` and `crates/render/Cargo.toml` record `glow` removed by R1 (2026-11-28).
-- **Determinism tests and `parallel`.** `02 §6.3` and `§14` still say determinism tests run "with and without the `parallel` feature", and `03 §6` says `tools det` runs "with and without `parallel`", while `02 §6.4` (P1 note) and `07 D51` say the feature is removed and `07 D240` describes det across thread counts through `sim::par`.
 
 ## Sources
 
