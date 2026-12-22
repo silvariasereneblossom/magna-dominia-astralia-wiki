@@ -13,7 +13,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | Time and modes | built | A daily tick, in real time or in turns, over one deterministic sim. Five game lengths from 200 to 800 years, Normal (450) the default; progress and costs stretch, action stays real (`07 D322`) | Nothing | [Time and modes](Design-Time-and-modes) |
 | Galaxy and hyperspace | built | A hyperspace grid with weather, corridors, warp and Gateways, no lanes (`07 D43`); deep space; a measured Milky Way for Sol starts (`07 D305`) | Nothing | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
 | Star types | built | 22 kinds of star from real figures, planets placed by starlight, star events, Sagittarius A* (ST0 to ST3, ST5, GC); the night sky of each system as a physical star field (SP1, SP2) | A catalogue sky for Sol (SP3), held | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
-| Starts and origins | in progress | The standard start and the Sol start; Lore and Sandbox galaxies; in the sim, the persona's life path (OR1) and eight empire origins (OR4, OR5) | The screens to pick them (OR3, on a track), the story events, persona traits, origins for AI empires (OR6) (`docs/34`) | [Starts and exploration](Design-Starts-and-exploration) |
+| Starts and origins | in progress | The standard start and the Sol start; Lore and Sandbox galaxies; the persona's life path (OR1) and eight empire origins (OR4, OR5) with the screens to pick them (OR3) | The story events, persona traits, origins for AI empires (OR6) (`docs/34`) | [Starts and exploration](Design-Starts-and-exploration) |
 | Colonies and surfaces | in progress | Hex surfaces on a 3D board with relief and district models; domes, habitats, starbase colonies; job priorities; replace and upgrade (`07 D319`); terraforming's measures, projects, tab and AI (TF1a to TF1c2) | TF1d (`07 D283`); the board's lighting | [Colonies and surfaces](Design-Colonies-and-surfaces) |
 | Pops and Quality of Life | built | Cohorts, jobs, happiness, migration, taxation; Quality of Life in place of amenities (`07 D317`) | Nothing | [Pops and society](Design-Pops-and-society) |
 | Robots and synthetics | built | Two machine strata, four rights grades (`07 D289`) | The Synthetic path's projects | [Pops and society](Design-Pops-and-society) |
@@ -32,13 +32,13 @@ This page gives each system's state in a few lines. The system's own page has th
 | Character | in progress | The persona, a personal fleet, skills, companions, heirs, employee modes; the live 3D creator with hair, skin, marks, 22 garments that fit over each other, cybernetics and gear (CC1 to CC4b) | Textures for people and clothes (TX3); idles and expression (CC5) | [Factions and characters](Design-Factions-and-characters) |
 | Politics and factions | built | Parties, blocs, notables, civil wars, intrigue (FC1 to FC4) | Nothing | [Factions and characters](Design-Factions-and-characters) |
 | Diplomacy and war | in progress | Treaties, wars, pacts, vassals, federations; a war's consequences shown before it is declared | Federation laws (M18d) and intel levels (M18e) | [Diplomacy and war](Design-Diplomacy-and-war) |
-| Events and the tutorial | in progress | Discovery, hyperspace, archaeology, intrigue and first-contact events (EV0 to EV4); a briefing and guided first goals (TU1) | Guided first steps (TU2) and the plain prose pass, both on tracks | [Events and crises](Design-Events-and-crises) |
+| Events and the tutorial | in progress | Discovery, hyperspace, archaeology, intrigue and first-contact events (EV0 to EV4); a briefing and first goals (TU1); guided first steps in faction mode (TU2) | The persona kits' guided steps, which wait for track ST's persona gaps; the plain prose pass, on a track | [Events and crises](Design-Events-and-crises) |
 | Crises | built | The marauders with a mid-game return, the Recusants, the Incursion as a war with salvage and truces, the Ravening, the Machine Uprising (`07 D287`) | Nothing recorded beyond the precursor phases | [Events and crises](Design-Events-and-crises) |
 | Precursor powers | in progress | The Recusants, the Automata, the site registry and codex, the precursor threads, the Crossing and the Threshold victory, the powers' AI (PR1 to PR4, PR6, PR7a) (`07 D280`) | PR7b, and PR8, the Otherworlders | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | The Expanse and psionics | designed | Nothing merged | X1 to X5 (`07 D281`) | [Precursors and the Expanse](Design-Precursors-and-the-expanse) |
 | AI empires | in progress | AI empires under the player's rules; a strength arena and a probe suite (AS0, RB0); the sparring bot | The strength programme AS1 to AS5 and competence-first difficulty (`docs/25`); the plan's time is over its line (issue 3) | [AI and victory](Design-Ai-and-victory) |
 | Flight view | in progress | Hyperspace flown in 3D (HS1); real space inside a system with its acts (RS1 to RS3) | The later phases, O1 to O3 and RS4 (`docs/23 §4`) | [Flight view](Design-Flight-view) |
-| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1) | The origin screens and the build panel's tidy-up | [Presentation and UI](Design-Presentation-and-ui) |
+| Interface | in progress | The Astrolabe look on every console, one kit of controls, one voice for figures and dates, windows down to 800 points wide, the living main menu (MB1), the origin and life path screens (OR3), the starbase's build list in groups, the ship designer's larger view | The fleet cards | [Presentation and UI](Design-Presentation-and-ui) |
 | Graphics | in progress | A `wgpu` renderer with HDR and bloom; 3D ships, battles, hyperspace and colonies; living stars; planets with relief, clouds, town lights and rings (PD1, 2026-12-21) | The backdrop (PD2), and the texture work TX0 to TX3 with new memory budgets | [Presentation and UI](Design-Presentation-and-ui) |
 | Sound | built | A 32-track soundtrack by mood, a music player, a main menu theme | The opening movie, later | [Presentation and UI](Design-Presentation-and-ui) |
 | Ground exploration in 3D | designed | Nothing built | GR0 to GR3 (`07 D294`), after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
@@ -53,10 +53,10 @@ The work in hand on 2026-12-21. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers. Then the origins' later phases |
-| U | OR3, the origin and life path screens; then the build panel |
+| U | The fleet order cards |
 | AN | PD2, the sky and the shores: new shores for worlds with a sea, and livelier background stars, both approved; timing on the graphics host |
-| EV | TU2, guided first steps, at its gate; then the plain rewrite of technology and event text |
-| CC | TX3, people: hair and skin, a third round against photographs and how the large engines draw them; clothes wait for it |
+| EV | The plain rewrite of technology and event text; then the persona kits' guided steps |
+| CC | TX3, people: hair, faces and skin, round five as test pictures against photographs; the better light goes into the game first; blinking and expressions are being planned |
 | RS | TX0, the texture system: the packing tool and reader (P1) are merged; next the game loading packs, then shipping them with the installer |
 | C | SP2, the next specialist ships (the Scrapcrane and the Voyagehall), not started |
 | SP | The names of the five core peoples |

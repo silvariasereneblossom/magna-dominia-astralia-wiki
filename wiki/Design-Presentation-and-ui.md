@@ -74,6 +74,9 @@ Web GPU rows are not measured (`08 §1`).
   - **Fallback:** where no track can play (no folder, a failed fetch), the procedural synthesis (`ui::audio::Synth`) plays the mood as before, one log line is written a session, and a track is tried again every 30 s, never a frame at a time (test `missing_soundtrack_folder`). The three era beds are gone (-759 KB).
   - **Credits:** every credit line on the credits screen and in `assets/audio/CREDITS.md`; the music player shows the track and artist, with Previous, Play or Pause, Next and the list, in the pause menu and in Settings during a game, never on the main menu (the owner, 2026-12-21); a picked track plays to its end whatever the mood.
   - **RTS and TB** alike; pause does not stop the music, and an idle paused game wakes once per track change.
+- **New Game and Your Story (OR3, owner 2026-12-21, `docs/34 §7.5`):** New Game opens on its mode, *Empire* (with an origin for the civilisation) or *Persona* (with the life path in one line and its story). A persona's game shows the Your Story card on its first day, with the home's score line by line, the people the path brought and two other homes; the pause menu opens it again.
+- **The ship designer's larger view (owner 2026-12-21):** a click on the ship, or its key, opens it over the whole console, to turn, zoom to 2× and move, with its livery along the foot (`docs/23 §8`).
+- **The starbase's build list (owner 2026-12-21):** four bars in place of about 80 unexplained keys ([Starbases](Design-Starbases), `docs/23 §8`). In a window under 900 points tall the colony list folds to its head while a starbase of yours is selected; a click on the head opens or folds it at any size.
 - **Music direction (owner, 2026-11-17, 2026-12-03):** by mood, leaning orchestral, as a full Stellaris-like soundtrack with RimWorld-style war and peace selection (`07 D238`).
 
 ### The egui UI
@@ -99,7 +102,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Markets | commodities × markets matrix: stock, inbound, price, 30-day trend; flows; shortages; freight utilisation | M5 |
 | Research | three rooms: Research (the tree, the Kardashev header, the slots, goals, search and filters), Institutions, Genetics | T4 (2026-11-24), VS4 |
 | Institutions | the policy trees and the laurels, a room of Research; it replaced the Traditions screen (`07 D282`) | M7, then `D282` |
-| Ship designer | the hull as a 3D model, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
+| Ship designer | the hull as a 3D model with a larger view, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
 | Fleet manager | fleets, composition, stance, orders, upgrade, fuel, readiness, supply | M8 |
 | Diplomacy | empires, opinion breakdown, treaties, claims, war status | M10 |
 | Log | events waiting for an answer, the news with filters, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
@@ -111,6 +114,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
+| Tutorial | a three-page briefing and first goals for every kit; faction mode also has guided first steps, a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are not built | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)
@@ -162,13 +166,13 @@ The spec session's designs for learnability (`docs/23 §3`), the layers (`§5`) 
 | Detail | the modifier-stack breakdown, nested tooltips that can be pinned, codex links (on hover or with Alt) |
 | Mastery | the dense table, the planner, overrides and automation rules (one click) |
 
-**Not built** (milestone UL, `docs/23 §3.2` and `§3.3`): the "why?" answers through reason codes in the monthly AI plan and a *Why?* link, the advisor (`advisor.json`), codex pages for terms, the command palette (Ctrl+K), and the guided first hour (U3). **Built:** the tutorial (TU1, 2026-12-08), a short briefing and a list of first goals for each start, which can be skipped and shown again from the menu; price and build previews before an order; and the story's codex on the Empire console.
+**Not built** (milestone UL, `docs/23 §3.2` and `§3.3`): the "why?" answers through reason codes in the monthly AI plan and a *Why?* link, the advisor (`advisor.json`), codex pages for terms, the command palette (Ctrl+K), and the guided first hour (U3). **Built:** the tutorial (TU1, 2026-12-08), a short briefing and a list of first goals for each start, which can be skipped and shown again from the menu; in faction mode, 19 guided steps on the real controls before those goals (TU2); price and build previews before an order; and the story's codex on the Empire console.
 
 **Hyperspace to real space** (milestone RS; built, RS1 to RS3b, 2026-12-04 to 2026-12-07; `docs/23 §4`). The flight view continues from hyperspace into the system: a skippable emergence of 1.2 s with no loading screen, then the system in 3D at a compressed scale, flown with F1's controls, and a departure back into hyperspace (the Jump key, or the system's edge). Other fleets are placed by a pure function, `view::realspace::pos`, evaluated only for fleets in the persona's system; the sim never moves them in space. The persona's fleet has a saved in-system position set by `PilotTo`. The interactions (hail, dock, follow, attack, scan, salvage, visit) are all commands, the same in RTS, TB and replays. Ambient freighters drawn from real shipments are not built, nor is RS4, a fuller news trigger for Hail. See [Flight view](Design-Flight-view).
 
 **Layers as lenses on one world** (`docs/23 §5`). Five layers (Individual, Fleet, Colony, Faction, Empire) each choose a HUD room and a camera target on one continuous camera; the world never swaps out. A five-segment astrolabe ring sits at the top left, with keys F1–F5 natively and 6–0 on the web (rebindable); `Esc` goes up a layer. The selection carries between layers, and each layer keeps its last screen. R2 built the ring and the carried selection over the existing screens on 2026-11-29; the Faction layer still uses Leaders and Diplomacy, as no politics room is built (`docs/23 §5`).
 
-**The character creator** (milestone CC; the humanoid is built, the rest designed; `docs/23 §7`). Built by 2026-12-21: body and face sliders with presets, skin tone and marks, hair, 22 garments in three layers that fit over each other at every body shape, cybernetics and the worn gear, name and pronouns, and a share code. Still to come: the species plans, expression, voice, live portraits and generated characters. The design: One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
+**The character creator** (milestone CC; the humanoid is built, the rest designed; `docs/23 §7`). Built by 2026-12-21: body and face sliders with presets, skin tone and marks, hair, 22 garments in three layers that fit over each other at every body shape, cybernetics and the worn gear, name and pronouns, a share code, and a persona's life path on a Past tab (`docs/34 §4`), chosen one step at a time before the game and read only in it. Still to come: the species plans, expression, voice, live portraits and generated characters. The design: One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
 
 **Track U's milestone order as planned on 2026-11-28** (`docs/23 §8`, ≈ 16.5k lines plus assets): A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3. UF was placed after R2 by `07 D304`. `docs/22`'s ground milestones GR0–GR3 follow R2 in the queue, with GR3 after CC so the ground heroes reuse the creator's rig (see [Ground exploration in 3D](Design-Ground-exploration)). In fact RS and CC became tracks of their own, and U2 began on 2026-12-03, after R3b; `docs/23`'s status table says what each phase has built.
 
@@ -254,6 +258,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | HS1 to HS3 | hyperspace in 3D (track HS) | 2026-12-04, 12-08 |
 | U2b and the look pass | the remaining consoles, the type scale, names from the strings, the control skin, the screens' reworks (UG1 to VK2) | 2026-12-04 to 12-07 |
 | TU1 | the tutorial (track EV) | 2026-12-08 |
+| TU2 | faction mode's guided first steps (track EV) | 2026-12-21 |
 | CC1 to CC4 | the character creator (track CC) | 2026-12-08 to 12-15 |
 | AN1 to AN5, HX1 | turning worlds, live and odd stars, real star colours, the living sky; the colony's hexes in 3D (track AN) | 2026-12-09 |
 | VR1 to VP1 | the picture-slot cards, one kit for controls, one voice for words and figures | 2026-12-09 |
@@ -323,7 +328,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 ## Not yet built or still open
 
 - **Game feel:** UF4 (Blender backdrops and illustrated event windows) and UF5 (a UI sound kit).
-- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals.
+- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).

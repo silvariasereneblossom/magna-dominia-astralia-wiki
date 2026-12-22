@@ -1,6 +1,6 @@
 # Factions and characters
 
-**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path in the simulation (OR1, 2026-12-21, save 92) are merged. The life path's screens (OR3) and story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path with its screens (OR1 and OR3, 2026-12-21, save 92) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -31,7 +31,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 ### Trading, contracts and reputation (M12a)
 
-- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale.
+- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card trades a lot, ten lots or as much as fits, and says how much may still be bought this month (TU2). Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale.
 - **Contracts** are generated on the issuer's planning day, at most 6 open per empire:
 
 | Contract | Pays |
@@ -118,26 +118,26 @@ A successor loses the picks and picks again as its levels allow (`01 §19.2`).
 
 ### The character creator (CC1 to CC4)
 
-The persona has a live 3D body, made in New Game and changed later from Captain, Self. Seven tabs: Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
+The persona has a live 3D body, made in New Game and changed later from Captain, Self. Eight tabs: Past, Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
 
 ### The life path (`docs/34`, the owner's calls of 2026-12-21)
 
-A persona's past is picked in four steps: birth, upbringing, career and turning point, 26 choices in all. The simulation is built (OR1, save 92); New Game has no screen for it until OR3 merges.
+A persona's past is picked in four steps: birth, upbringing, career and turning point, 26 choices in all. The simulation is OR1 (save 92) and the screens OR3: New Game's *Persona* mode, the creator's Past tab, and the Your Story card on the first day of play, which the pause menu opens again.
 
 - **What each step decides:** birth, where home is; upbringing, who the persona knows; career, the kit; the turning point, what is unsettled when play begins.
 - **What a choice gives:** a skill, practice, gear, credits, renown, a companion, a contact, a rival, reputation or a debt. Every path is worth 12 points on one price list, which datacheck enforces.
 - **Home:** at the end of the pre-run every port is scored from the picks. The best is taken, and two others are offered for 30 days (`Captain::Home`).
 - **Ties:** a contact's relation settles at 30 and a rival's at −30, where any other fades to 0. A debt is paid monthly, or at once (`Captain::Repay`); after three missed payments the creditor becomes the rival.
 - **Age:** the persona is 30 when play begins, whatever the pre-run took.
-- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to replace the four birthrights.
+- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to take the place of the four birthrights.
 
 ### The persona's people and birthrights (SP1d, `07 D285 §6`)
 
-The persona belongs to its empire's people, to any other people in the galaxy, or to one made for it alone (see [Civilisations and species](Design-Civilisations-and-species)). Its lifespan and its traits' skill XP come from that people. New Game also offers two of four placeholder birthrights: Highborn (AI opinion +2), Spacer-Born (squad speed +3%), Hardy Constitution (+5 years) and Renowned Line (renown gain +5%). They leave new games with OR3 (`docs/34 §8`).
+The persona belongs to its empire's people, to any other people in the galaxy, or to one made for it alone (see [Civilisations and species](Design-Civilisations-and-species)). Its lifespan and its traits' skill XP come from that people. The four placeholder birthrights left new games with OR3 (`docs/34 §8`) and stay in the games that began with them: Highborn (AI opinion +2), Spacer-Born (squad speed +3%), Hardy Constitution (+5 years) and Renowned Line (renown gain +5%).
 
-### Persona origins (M15d, `07 D301` call 4)
+### Persona origins (M15d, `07 D301` call 4; retired from new games by the life path)
 
-These twelve are what New Game still offers. The life path takes their place when OR3 merges; the content stays for saves that use them.
+The life path took their place in new games with OR3; the content stays for the saves that use them.
 
 The owner called for about 12 persona origins on 2026-11-29, each a start template, a story event chain and a modifier (`07 D301` call 4). M15d built them (track M, merged 2026-12-01, save v57). In code they are "backgrounds"; the UI calls them "Origin".
 
@@ -145,7 +145,7 @@ The owner called for about 12 persona origins on 2026-11-29, each a start templa
 - **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Ship-Born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
 - **Stories:** two placeholder events each (`origin_<id>`, `origin_<id>_2` in `events/people.json`). The first offers unity or credits and fires the second, a small reward, a year later.
 - **Start:** the first event fires 30 days after the player takes the persona: day 30 in the Empire framework, 30 days after the pre-run for a kit. The modifier rows carry the source `PERSONA` and show in every breakdown.
-- **The picker:** `Query::Origins` lists the backgrounds; track U added the Origin row to the New game screen on 2026-12-01, and the old Standard/Sol row was renamed Start (`docs/23 §8`).
+- **The picker** (`Query::Origins`, an Origin row on New Game from 2026-12-01) left with OR3; the Standard/Sol row keeps the name Start.
 
 **Renown** grows with victories (+power / 100), contracts (+5) and discoveries (+10 a cache). It gates the personal fleet's size, which companions will join, and the offers below.
 
@@ -166,7 +166,7 @@ FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of 
 
 - **Ranks by favour:** 0 / 100 / 300 / 700 / 1,500 / 3,000 favour gives Ensign, Lieutenant, Captain, Commodore, Admiral, High Command. For the Commander and Scientist they cap the fleet at 2 / 4 / 8 / 16 / 32 / all ships. For the Leader they set the post: Governor, then governor of 2 / 4 / 8 colonies (standing in for a sector governor, since no sector system exists), Minister, Ruler. The Scientist holds the Minister post at Admiral.
 - **Favour:** an assignment +20 to +60 on completion, −30 on failure, −10 per 30 days ignored; × 1.5 when it serves a governing coalition's mandate and × 0.5 against one; promotion speed × (1 + patron relation / 200) within ±50%. No other decay (call 3). `Query::Favour` gives the breakdown. The same ranks apply to a commission in a foreign empire.
-- **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate.
+- **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate. The Service card names each one's system, building, technology or site (TU2).
 - Empire 0 plans on the first day of the month with no AI planner. The persona has its own purse under `AI_RUN`, paid a salary (the post's, or 20 a month for a Commander or Scientist).
 - **The removal setting** (off by default; `docs/19` call 4): a coup or deposition against the persona succeeds as against an AI ruler. The persona is demoted with chance `(r + 100) / 200`, clamped to [0, 1], where `r` is its mean relation with empire 0's posted notables before the coup; demoted means Commodore (Commander) or Minister (Leader); otherwise it is exiled as a Mercenary inside empire 0's row. The setting never applies to an empire the persona founded; the Empire kit's starting empire does not count as founded (`07 D217` call 3).
 
@@ -288,7 +288,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 ## Not yet built or still open
 
 - **Fanatic parties** are left to 1.x.
-- **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
+- **The life path's story events** (`docs/34`, OR2) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
 - **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.

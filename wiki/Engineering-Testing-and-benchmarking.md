@@ -8,7 +8,7 @@ Every claim that a milestone works, and every performance figure, comes from an 
 
 - **Tests and benches run on the host, not on the development PC** (the owner's rule, 2026-11-02; `07 D32`; `CLAUDE.md`). A local `cargo gate` is only a smoke check.
 - **Only the remote log claims a criterion or supplies a bench row** (`CLAUDE.md`). The log is `target/gate-remote.log`.
-- **A smoke check on the development PC runs through `scripts/devpc-run.ps1`:** hidden, on a few cores, with a memory cap (the owner, 2026-12-05).
+- **A smoke check on the development PC runs through `scripts/devpc-run.ps1`:** hidden, on a few cores, with a memory cap (the owner, 2026-12-05), and silent (the owner, 2026-12-22): a run with `--shots`, `--smoke`, `--measure` or `--load` never makes a sound, and neither does any game started with `MDA_MUTE` set, which the script does. A game started by hand for a test on that PC needs `MDA_MUTE=1`.
 - **No track merges an expansion regression** (`07 D86`): a `-Bench` run fails if the smoke run or a judged balance box fails.
 - **Golden hashes change only in a `sim-change:` commit** (`02 §6.3`), and the merge record lists the new hashes.
 
@@ -29,7 +29,7 @@ Every claim that a milestone works, and every performance figure, comes from an 
 
 ### Tests
 
-Integration tests live in `crates/sim/tests/`, one file per area (`economy`, `colony`, `military`, `diplomacy`, `hyper`, `starbase`, `politics`, `rebels`, `tactical`, `det`, `loadstep` and others), with more in `crates/app/tests/` (`engine`, `frames`, `idle`). Market invariants are `proptest` properties, with their saved failing cases in `economy.proptest-regressions` (`02 §14`). The idle test opens a window and is run by hand; it asks for under 50 ms of CPU over 60 paused seconds, which the `wgpu` build misses (`08 §5`, [Performance](Engineering-Performance)). The parity test runs 360 real-time ticks against 12 turns and requires the same hash (`02 §14`).
+Integration tests live in `crates/sim/tests/`, one file per area (`economy`, `colony`, `military`, `diplomacy`, `hyper`, `starbase`, `politics`, `rebels`, `tactical`, `det`, `loadstep` and others), with more in `crates/app/tests/` (`engine`, `frames`, `guide`, `idle`). `guide` plays faction mode's guided first steps through the window's own input, pressing only what the guide marks (`docs/35 §8`). Market invariants are `proptest` properties, with their saved failing cases in `economy.proptest-regressions` (`02 §14`). The idle test opens a window and is run by hand; it asks for under 50 ms of CPU over 60 paused seconds, which the `wgpu` build misses (`08 §5`, [Performance](Engineering-Performance)). The parity test runs 360 real-time ticks against 12 turns and requires the same hash (`02 §14`).
 
 ### Determinism (`tools det`)
 

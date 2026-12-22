@@ -133,7 +133,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
 | MB1 | The living main menu | built 2026-12-21 |
-| OR3, the build panel | The origin and life path screens; the build panel in groups | in progress on track U |
+| The build panel | The starbase's build list in four groups | built 2026-12-21 |
+| The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
@@ -176,8 +177,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | GC2 | Partisans in conquered colonies (`07 D323`) | built 2026-12-16 (save 88) |
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
-| EV0–EV4, TU1 | Events, archaeology, first-contact encounters; the briefing and first goals | built 2026-12-05 to 2026-12-15; TU2, guided first steps, in progress |
-| OR1, OR4, OR5 | The persona's life path in the sim; eight empire origins (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR3's screens in progress, OR2 and OR6 designed |
+| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
+| OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | X1–X5 | The Expanse and psionics (`07 D281`) | designed |
 | AS1–AS5 | The AI strength programme after its arena (`docs/25`, `07 D302`, `D303`) | designed |

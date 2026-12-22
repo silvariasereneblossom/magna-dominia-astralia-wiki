@@ -610,13 +610,13 @@ The standard sanity line holds on the Sol start unchanged (`economy::sol_opening
 
 ### Origins and galaxy modes
 
-The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation. Neither is on a screen yet (OR3).
+The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation, and New Game picks them (OR3, `docs/34 §7.5`).
 
 **Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. Until New Game has its picker every game starts from the first, and AI empires don't take origins yet (OR6).
 
 **The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all.
 
-**The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) are what New Game still offers, under Origin: None or a background, with its description and effects. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path is to replace them. See [Factions and characters](Design-Factions-and-characters).
+**The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
 **Lore and Sandbox galaxies** (`07 D285`, SP1a, merged 2026-12-04). A Lore galaxy, the default, seats the five core peoples and Humanity, with Humanity at Sol. A Sandbox galaxy has none of the five. See [Civilisations and species](Design-Civilisations-and-species).
 
@@ -711,7 +711,7 @@ No tech widens an empire's sensor range: the techs with a sensor bonus lengthen 
 
 ## Not yet built or still open
 
-- The origins' screens (OR3): New Game's empire-origin picker and the life path in the character creator. AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins, and birthrights leaving new games (`docs/34`).
+- AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
 - The five core peoples' names and texts are placeholders until the owner writes them (`07 D285`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
@@ -1682,7 +1682,7 @@ A trade hub needs an own starbase of size 2 or more (`07 D40`). The opening's ho
 
 - Every construction (a starbase's founding or upgrade, a ship in a yard, a station, a habitat) draws its daily bill only from the markets of its own system. The order needs an own starbase in the system, so stations and habitats in unclaimed systems are gone.
 - The bill is posted as construction demand on the system's starbase market, at least its daily draw (`07 D40`), so the trade solver imports what the system lacks like any other demand, with freight, transit days and piracy exposure. In-system markets ship to the starbase market in 1 day.
-- Progress each day is limited by what is in stock; a stalled construction shows "waiting for alloys" (the commodity with the smallest share). The order is accepted without the materials present.
+- Progress each day is limited by what is in stock; a construction whose market is short reads its share built and what it still needs, such as "42% Built, Needs 7.10M More Alloys" (the commodity it is shortest of, in days of its own use). It gives days left only while its market holds the rest of the bill (TU2). The order is accepted without the materials present.
 - Construction is never carried by the construction ship. The ledger (credits, influence, unity, research) stays an empire number; only commodities are physical.
 - Stations deliver their output to the system's starbase market, which offers it on to the system's colonies by in-system shipment.
 - **The starbase market is the system's depot** (`07 D40`): it offers its stock above its own reserve, takes no push and pushes nothing; what reaches it is pulled to the deficits by need.
@@ -1735,7 +1735,8 @@ The owner's calls of 2026-11-23 moved starbases toward Starsector's stations (`0
 - **The Belt Redoubt.** The great work keeps adding its battery weapons to the core, since its batteries are a structure, not the size table's (DESIGN, ST1's autonomous call 2). See [Megastructures](Design-Megastructures).
 - **AI.** `ai::stations` makes one order a plan, with nothing of its own in flight, at its largest starbases: the tier their size allows, else a section on the first empty mount, in the lineage most of its warships are, weapon and defence by turns, within the month's margin (`07 D284`).
 - **Save.** v43. `starbase::migrate` gives an older save's starbases the tier their size allows and Line weapon sections for the batteries their size had, up to its mounts. New games' starbases get the tier of their founding size, so the home Station opens at tier 1 with no sections and `01 §3`'s opening keeps its numbers (`07 D284`).
-- **UI.** The starbase panel has a station line (mounts with lineage, role and hull; the core's share), a commander dropdown, and buttons for the next tier and for each section on the first empty mount. Upkeep includes the sections (`07 D284`).
+- **UI.** The starbase panel has a station line (mounts with lineage, role and hull; the core's share), and a commander dropdown. Upkeep includes the sections (`07 D284`). The next tier and the sections for a free mount are on the build list under Station.
+- **The build list (2026-12-21, the owner: "Yes, build it"):** under the starbase's name, size, yard and free slots stand four bars: Civilian Ships, Warships (by class), Station and Great Works (by scale), each with how many can be built. An entry has a line on what it is for, its cost, its days and its key, and says when the market here is short of a material. What can't be built yet folds behind one "Not Yet" line and says what it needs. The rules are the sim's own (`build::starbase_ok`), in both time modes.
 - **Tuning.** The target was that each tier's calibration fleet wins 40–70% and loses at least 30% of its hulls when it wins (DESIGN, 2026-11-24). Over 500 seeds (win rate tactical / resolver; the fleet's losses in its wins):
 
 | Station | Matchup fleet | Win | Losses in wins |
@@ -2096,7 +2097,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 
 - **Local sourcing** (`07 D39`): every construction (a starbase's founding or upgrade, a ship in a yard, a station, a habitat) draws its daily bill only from the markets of its own system. The bill is posted as construction demand on the system's starbase market and the trade solver imports what the system lacks. An order needs an own starbase in the system. The rule is described with the rest of physical logistics on [Trade and logistics](Design-Trade-and-logistics).
 - **Construction slots** per system: `max(3, 2 + local alloys per 30 days / 10)`, up to 6 (`07 D58`; content `governor.slots` = [2, 10, 6, 3]). Builds past the slots wait unstarted, draw nothing and post no demand; started builds keep their slots (`07 D55`).
-- **The start rule** (`07 D100`): a build starts drawing only once its market holds 30 days of its daily draw of each bill commodity (`market.gatherDays` 30), or the whole bill if smaller. Until then it waits unstarted, posting demand so imports come; the UI shows "waiting for stock: Alloys 12/30 days". This applies to player builds too; there is no force-start.
+- **The start rule** (`07 D100`): a build starts drawing only once its market holds 30 days of its daily draw of each bill commodity (`market.gatherDays` 30), or the whole bill if smaller. Until then it waits unstarted, posting demand so imports come; its row reads "Not Started, Waiting for Alloys, 12 of 30 Days in Stock". This applies to player builds too; there is no force-start.
 - **Draw order.** Manufacturing holds back each market's next daily construction draw, so builds rank ahead of job inputs; builds draw in a daily rotation, and a build stalled on a missing commodity yields its slot (`07 D57`).
 - **Bills carry credits** where content says so (`07 D102`): the mining district costs 10 alloys and 100 credits, since a mine billed in the ore it makes deadlocked ore-short markets.
 - **Stuck builds are cancelled** (`07 D264`): a district, building, ship or upgrade that has started drawing and made no progress for over 360 days (`budget.cancelAfter`) is cancelled by the AI for its own builds, and by the governor for the builds it ordered. The slot and hex are freed and nothing drawn is refunded (no cancel refund exists). The player's own orders are never cancelled.
@@ -2626,7 +2627,7 @@ Military hulls by class and lineage (display names from `data/content/strings/en
 
 Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfly, Needlejack, Pikebolt (Line); Whipsting, Emberbee, Burrfly, Slagmaw (Forge); Sparkmoth, Glowmite, Thornseed, Lumenwisp (Lumen); Wraithlet (Veil); Eldermote (Precursor); Cogspark (Automata).
 
-Support and civilian hulls (16): Wayfinder (science), Masonwright (construction), Seedbearer (colony), Cartling / Haulwright / Bulkmaw (freighters S / M / L), Fuelwick / Brimfull / Wellspring (tankers S / M / L), Marshaldeck (transport), Voyagehall (liner), Scrapcrane (salvage rig), Pathreader (survey ship), Towline (tug), Mendhold (repair tender), Provender (supply tender). The freighters S and L, the three tankers, the liner, salvage rig, survey ship, tug and both tenders are new in H1 (`07 D71`).
+Support and civilian hulls (16): Wayfinder (science), Masonwright (construction), Seedbearer (colony), Cartling / Haulwright / Bulkmaw (freighters S / M / L), Fuelwick / Brimfull / Wellspring (tankers S / M / L), Marshaldeck (transport), Voyagehall (liner), Scrapcrane (salvage rig), Pathreader (survey ship), Towline (tug), Mendhold (repair tender), Provender (supply tender). The freighters S and L, the three tankers, the liner, salvage rig, survey ship, tug and both tenders are new in H1 (`07 D71`). Voyagehall and Scrapcrane have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
 **Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85%; two hulls are outside it, down from 35 (`00-status.md`).
 
@@ -2688,7 +2689,7 @@ Ship systems are data: 32 systems over 8 kinds, one per hull, shared across hull
 
 ### Designer and auto-design
 
-A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). The player may make designs in the ship designer (`05 H1`).
+A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). The player may make designs in the ship designer (`05 H1`), whose larger view shows the ship over the whole console (2026-12-21).
 
 **In-place refits** (CW5a, merged 2026-12-05, save 75; `docs/24 §5.4`). A design names its successor. A ship on a replaced design refits where its fleet stops at an own yard: a construction that takes a yard slot, a fifth of the hull's build days and the share of its bill its changed slots take. The owner of a design can turn this off on its card (`DesignUpgrade`). On loading a version-14 save every design is refitted by auto-design from what its empire knows (`07 D69`).
 
@@ -4173,7 +4174,7 @@ None open on 2026-12-21.
 
 # Civilisations and species
 
-**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six placeholder core peoples counting Humanity (SP1a, 2026-12-04, save 70), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), the origins' screens (OR3) and AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
+**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six placeholder core peoples counting Humanity (SP1a, 2026-12-04, save 70), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
 
 This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples' names, worlds and histories are placeholders for the owner to write.
 
@@ -4266,8 +4267,8 @@ M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
 
 Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which replaces `07 D230` call 2, "persona origins, not planet origins".
 
-- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game has no picker until OR3 merges, so every game starts from the first; AI empires take none until OR6. See [Starts and exploration](Design-Starts-and-exploration).
-- **The persona's** is a life path of four steps (OR1, merged 2026-12-21, save 92), also without its screen. New Game still offers the twelve placeholder backgrounds of M15d. See [Factions and characters](Design-Factions-and-characters).
+- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game's *Your Empire* card picks it (OR3); AI empires take none until OR6. See [Starts and exploration](Design-Starts-and-exploration).
+- **The persona's** is a life path of four steps (OR1, save 92), made on the character creator's Past tab (OR3). It took the place of the twelve placeholder backgrounds of M15d in new games. See [Factions and characters](Design-Factions-and-characters).
 
 ### The peoples (SP1)
 
@@ -4285,7 +4286,7 @@ The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. T
 - **The species creator** (call 5, "the full set"): free-text names, a generic portrait set (one of them humanoid), a generic ship set, a home world type that sets the climate, traits on the point budget, and a lifespan through traits (a base of 120 years moved by Long-lived and Fleeting; 80 in the design). There are four portraits and four ship sets. A created people is saved as a file the player can keep and share; a saved people marked to appear is used by the AI. The generator builds the AI's peoples from the same parts in one seeded draw (`07 D285 §3`).
 - **Lore and Sandbox galaxies** (call 2), a choice at new game. A Lore galaxy seats all six authored peoples, so its lowest AI count is five when the player plays an authored people and six otherwise. A Sandbox seats none of the five, with a switch for the story: with it, the Concord's ruins and the Ascendancy victory stay and the heirs' thread ends with the line lost; without it, precursor ruins are generic content and the story victories are off (`07 D285 §4`).
 - **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`). Built in SP1a, and the tokens in PR6b.
-- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona (Intelligent: Research XP +10%), and two of four placeholder birthrights are picked on top (`07 D285 §6`). Built in SP1d. The birthrights leave new games when OR3 merges.
+- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona (Intelligent: Research XP +10%), built in SP1d (`07 D285 §6`). The birthrights left new games with OR3's life path (`docs/34 §8`); persona traits are to take their place.
 - **Genemodding** (call 12): a core people can be gene-modded in play like any other; a clade of it still counts as that people for the lore (`07 D285 §7`; see genemodding below).
 
 | Phase | Contents | State |
@@ -4393,7 +4394,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 - **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples, their names, worlds and histories, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
-- **Origins:** the screens (OR3), the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
+- **Origins:** the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.
 - **DX1:** salvage sites with a condition, layered digs beyond archaeology, and planet condition ratings. **PX1:** all of it.
 - **Genemodding:** GM2 to GM4 (`07 D286`); see [Pops and society](Design-Pops-and-society#genemodding).
@@ -4435,7 +4436,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 # Factions and characters
 
-**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path in the simulation (OR1, 2026-12-21, save 92) are merged. The life path's screens (OR3) and story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15) and the life path with its screens (OR1 and OR3, 2026-12-21, save 92) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -4466,7 +4467,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 ### Trading, contracts and reputation (M12a)
 
-- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale.
+- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card trades a lot, ten lots or as much as fits, and says how much may still be bought this month (TU2). Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale.
 - **Contracts** are generated on the issuer's planning day, at most 6 open per empire:
 
 | Contract | Pays |
@@ -4553,26 +4554,26 @@ A successor loses the picks and picks again as its levels allow (`01 §19.2`).
 
 ### The character creator (CC1 to CC4)
 
-The persona has a live 3D body, made in New Game and changed later from Captain, Self. Seven tabs: Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
+The persona has a live 3D body, made in New Game and changed later from Captain, Self. Eight tabs: Past, Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
 
 ### The life path (`docs/34`, the owner's calls of 2026-12-21)
 
-A persona's past is picked in four steps: birth, upbringing, career and turning point, 26 choices in all. The simulation is built (OR1, save 92); New Game has no screen for it until OR3 merges.
+A persona's past is picked in four steps: birth, upbringing, career and turning point, 26 choices in all. The simulation is OR1 (save 92) and the screens OR3: New Game's *Persona* mode, the creator's Past tab, and the Your Story card on the first day of play, which the pause menu opens again.
 
 - **What each step decides:** birth, where home is; upbringing, who the persona knows; career, the kit; the turning point, what is unsettled when play begins.
 - **What a choice gives:** a skill, practice, gear, credits, renown, a companion, a contact, a rival, reputation or a debt. Every path is worth 12 points on one price list, which datacheck enforces.
 - **Home:** at the end of the pre-run every port is scored from the picks. The best is taken, and two others are offered for 30 days (`Captain::Home`).
 - **Ties:** a contact's relation settles at 30 and a rival's at −30, where any other fades to 0. A debt is paid monthly, or at once (`Captain::Repay`); after three missed payments the creditor becomes the rival.
 - **Age:** the persona is 30 when play begins, whatever the pre-run took.
-- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to replace the four birthrights.
+- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to take the place of the four birthrights.
 
 ### The persona's people and birthrights (SP1d, `07 D285 §6`)
 
-The persona belongs to its empire's people, to any other people in the galaxy, or to one made for it alone (see [Civilisations and species](Design-Civilisations-and-species)). Its lifespan and its traits' skill XP come from that people. New Game also offers two of four placeholder birthrights: Highborn (AI opinion +2), Spacer-Born (squad speed +3%), Hardy Constitution (+5 years) and Renowned Line (renown gain +5%). They leave new games with OR3 (`docs/34 §8`).
+The persona belongs to its empire's people, to any other people in the galaxy, or to one made for it alone (see [Civilisations and species](Design-Civilisations-and-species)). Its lifespan and its traits' skill XP come from that people. The four placeholder birthrights left new games with OR3 (`docs/34 §8`) and stay in the games that began with them: Highborn (AI opinion +2), Spacer-Born (squad speed +3%), Hardy Constitution (+5 years) and Renowned Line (renown gain +5%).
 
-### Persona origins (M15d, `07 D301` call 4)
+### Persona origins (M15d, `07 D301` call 4; retired from new games by the life path)
 
-These twelve are what New Game still offers. The life path takes their place when OR3 merges; the content stays for saves that use them.
+The life path took their place in new games with OR3; the content stays for the saves that use them.
 
 The owner called for about 12 persona origins on 2026-11-29, each a start template, a story event chain and a modifier (`07 D301` call 4). M15d built them (track M, merged 2026-12-01, save v57). In code they are "backgrounds"; the UI calls them "Origin".
 
@@ -4580,7 +4581,7 @@ The owner called for about 12 persona origins on 2026-11-29, each a start templa
 - **The twelve:** Concord Archivist (society research +5%, Research 1), Exiled Heir (influence +0.5, the Signet, Rhetoric 1), War Veteran (persona damage +5%, Tactics 1), Smuggler's Child (persona tariff −5%, Smuggling 1), Frontier Born (pop growth +5%, Planning 1), Guild Factor (trade value +5%, the Trader's Ledger, Haggling 1), Ship-Born (hyperspace burn −5%, Navigation 1), Precursor Heir (anomaly chance +10%, Salvage 1), Academy Graduate (skill gain +5%, Coordination 1), Cult Survivor (stability +1, Inspiration 1), Corporate Scion (1,500 credits, build speed +3%, Industry 1), Lost Colonist (survey speed +10%, the Survey Rig, Survey 1).
 - **Stories:** two placeholder events each (`origin_<id>`, `origin_<id>_2` in `events/people.json`). The first offers unity or credits and fires the second, a small reward, a year later.
 - **Start:** the first event fires 30 days after the player takes the persona: day 30 in the Empire framework, 30 days after the pre-run for a kit. The modifier rows carry the source `PERSONA` and show in every breakdown.
-- **The picker:** `Query::Origins` lists the backgrounds; track U added the Origin row to the New game screen on 2026-12-01, and the old Standard/Sol row was renamed Start (`docs/23 §8`).
+- **The picker** (`Query::Origins`, an Origin row on New Game from 2026-12-01) left with OR3; the Standard/Sol row keeps the name Start.
 
 **Renown** grows with victories (+power / 100), contracts (+5) and discoveries (+10 a cache). It gates the personal fleet's size, which companions will join, and the offers below.
 
@@ -4601,7 +4602,7 @@ FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of 
 
 - **Ranks by favour:** 0 / 100 / 300 / 700 / 1,500 / 3,000 favour gives Ensign, Lieutenant, Captain, Commodore, Admiral, High Command. For the Commander and Scientist they cap the fleet at 2 / 4 / 8 / 16 / 32 / all ships. For the Leader they set the post: Governor, then governor of 2 / 4 / 8 colonies (standing in for a sector governor, since no sector system exists), Minister, Ruler. The Scientist holds the Minister post at Admiral.
 - **Favour:** an assignment +20 to +60 on completion, −30 on failure, −10 per 30 days ignored; × 1.5 when it serves a governing coalition's mandate and × 0.5 against one; promotion speed × (1 + patron relation / 200) within ±50%. No other decay (call 3). `Query::Favour` gives the breakdown. The same ranks apply to a commission in a foreign empire.
-- **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate.
+- **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate. The Service card names each one's system, building, technology or site (TU2).
 - Empire 0 plans on the first day of the month with no AI planner. The persona has its own purse under `AI_RUN`, paid a salary (the post's, or 20 a month for a Commander or Scientist).
 - **The removal setting** (off by default; `docs/19` call 4): a coup or deposition against the persona succeeds as against an AI ruler. The persona is demoted with chance `(r + 100) / 200`, clamped to [0, 1], where `r` is its mean relation with empire 0's posted notables before the coup; demoted means Commodore (Commander) or Minister (Leader); otherwise it is exiled as a Mercenary inside empire 0's row. The setting never applies to an empire the persona founded; the Empire kit's starting empire does not count as founded (`07 D217` call 3).
 
@@ -4723,7 +4724,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 ## Not yet built or still open
 
 - **Fanatic parties** are left to 1.x.
-- **The life path's story events and screens** (`docs/34`, OR2 and OR3) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
+- **The life path's story events** (`docs/34`, OR2) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
 - **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
@@ -6339,6 +6340,9 @@ Web GPU rows are not measured (`08 §1`).
   - **Fallback:** where no track can play (no folder, a failed fetch), the procedural synthesis (`ui::audio::Synth`) plays the mood as before, one log line is written a session, and a track is tried again every 30 s, never a frame at a time (test `missing_soundtrack_folder`). The three era beds are gone (-759 KB).
   - **Credits:** every credit line on the credits screen and in `assets/audio/CREDITS.md`; the music player shows the track and artist, with Previous, Play or Pause, Next and the list, in the pause menu and in Settings during a game, never on the main menu (the owner, 2026-12-21); a picked track plays to its end whatever the mood.
   - **RTS and TB** alike; pause does not stop the music, and an idle paused game wakes once per track change.
+- **New Game and Your Story (OR3, owner 2026-12-21, `docs/34 §7.5`):** New Game opens on its mode, *Empire* (with an origin for the civilisation) or *Persona* (with the life path in one line and its story). A persona's game shows the Your Story card on its first day, with the home's score line by line, the people the path brought and two other homes; the pause menu opens it again.
+- **The ship designer's larger view (owner 2026-12-21):** a click on the ship, or its key, opens it over the whole console, to turn, zoom to 2× and move, with its livery along the foot (`docs/23 §8`).
+- **The starbase's build list (owner 2026-12-21):** four bars in place of about 80 unexplained keys ([Starbases](Design-Starbases), `docs/23 §8`). In a window under 900 points tall the colony list folds to its head while a starbase of yours is selected; a click on the head opens or folds it at any size.
 - **Music direction (owner, 2026-11-17, 2026-12-03):** by mood, leaning orchestral, as a full Stellaris-like soundtrack with RimWorld-style war and peace selection (`07 D238`).
 
 ### The egui UI
@@ -6364,7 +6368,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Markets | commodities × markets matrix: stock, inbound, price, 30-day trend; flows; shortages; freight utilisation | M5 |
 | Research | three rooms: Research (the tree, the Kardashev header, the slots, goals, search and filters), Institutions, Genetics | T4 (2026-11-24), VS4 |
 | Institutions | the policy trees and the laurels, a room of Research; it replaced the Traditions screen (`07 D282`) | M7, then `D282` |
-| Ship designer | the hull as a 3D model, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
+| Ship designer | the hull as a 3D model with a larger view, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
 | Fleet manager | fleets, composition, stance, orders, upgrade, fuel, readiness, supply | M8 |
 | Diplomacy | empires, opinion breakdown, treaties, claims, war status | M10 |
 | Log | events waiting for an answer, the news with filters, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
@@ -6376,6 +6380,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
+| Tutorial | a three-page briefing and first goals for every kit; faction mode also has guided first steps, a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are not built | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)
@@ -6427,13 +6432,13 @@ The spec session's designs for learnability (`docs/23 §3`), the layers (`§5`) 
 | Detail | the modifier-stack breakdown, nested tooltips that can be pinned, codex links (on hover or with Alt) |
 | Mastery | the dense table, the planner, overrides and automation rules (one click) |
 
-**Not built** (milestone UL, `docs/23 §3.2` and `§3.3`): the "why?" answers through reason codes in the monthly AI plan and a *Why?* link, the advisor (`advisor.json`), codex pages for terms, the command palette (Ctrl+K), and the guided first hour (U3). **Built:** the tutorial (TU1, 2026-12-08), a short briefing and a list of first goals for each start, which can be skipped and shown again from the menu; price and build previews before an order; and the story's codex on the Empire console.
+**Not built** (milestone UL, `docs/23 §3.2` and `§3.3`): the "why?" answers through reason codes in the monthly AI plan and a *Why?* link, the advisor (`advisor.json`), codex pages for terms, the command palette (Ctrl+K), and the guided first hour (U3). **Built:** the tutorial (TU1, 2026-12-08), a short briefing and a list of first goals for each start, which can be skipped and shown again from the menu; in faction mode, 19 guided steps on the real controls before those goals (TU2); price and build previews before an order; and the story's codex on the Empire console.
 
 **Hyperspace to real space** (milestone RS; built, RS1 to RS3b, 2026-12-04 to 2026-12-07; `docs/23 §4`). The flight view continues from hyperspace into the system: a skippable emergence of 1.2 s with no loading screen, then the system in 3D at a compressed scale, flown with F1's controls, and a departure back into hyperspace (the Jump key, or the system's edge). Other fleets are placed by a pure function, `view::realspace::pos`, evaluated only for fleets in the persona's system; the sim never moves them in space. The persona's fleet has a saved in-system position set by `PilotTo`. The interactions (hail, dock, follow, attack, scan, salvage, visit) are all commands, the same in RTS, TB and replays. Ambient freighters drawn from real shipments are not built, nor is RS4, a fuller news trigger for Hail. See [Flight view](Design-Flight-view).
 
 **Layers as lenses on one world** (`docs/23 §5`). Five layers (Individual, Fleet, Colony, Faction, Empire) each choose a HUD room and a camera target on one continuous camera; the world never swaps out. A five-segment astrolabe ring sits at the top left, with keys F1–F5 natively and 6–0 on the web (rebindable); `Esc` goes up a layer. The selection carries between layers, and each layer keeps its last screen. R2 built the ring and the carried selection over the existing screens on 2026-11-29; the Faction layer still uses Leaders and Diplomacy, as no politics room is built (`docs/23 §5`).
 
-**The character creator** (milestone CC; the humanoid is built, the rest designed; `docs/23 §7`). Built by 2026-12-21: body and face sliders with presets, skin tone and marks, hair, 22 garments in three layers that fit over each other at every body shape, cybernetics and the worn gear, name and pronouns, and a share code. Still to come: the species plans, expression, voice, live portraits and generated characters. The design: One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
+**The character creator** (milestone CC; the humanoid is built, the rest designed; `docs/23 §7`). Built by 2026-12-21: body and face sliders with presets, skin tone and marks, hair, 22 garments in three layers that fit over each other at every body shape, cybernetics and the worn gear, name and pronouns, a share code, and a persona's life path on a Past tab (`docs/34 §4`), chosen one step at a time before the game and read only in it. Still to come: the species plans, expression, voice, live portraits and generated characters. The design: One skinned base mesh per body plan, for humans and the seven core species, with face and body morphs (about 40 face sliders), skin, hair and crests, paint, cybernetics, three attire layers, M12a's gear shown live, an expression idle, barks with a pitch control, and free pronouns. No option is locked to a gender. Portraits render live from the same character and hold still while paused and idle. Companions, leaders and generated characters come from the same system. Human bases come from MakeHuman's CC0 assets, approved by the owner on 2026-11-30 (`07 D304`).
 
 **Track U's milestone order as planned on 2026-11-28** (`docs/23 §8`, ≈ 16.5k lines plus assets): A1 with R1 → U1 → R2 → UF → UL → RS → R3 → CC → U2 → U3. UF was placed after R2 by `07 D304`. `docs/22`'s ground milestones GR0–GR3 follow R2 in the queue, with GR3 after CC so the ground heroes reuse the creator's rig (see [Ground exploration in 3D](Design-Ground-exploration)). In fact RS and CC became tracks of their own, and U2 began on 2026-12-03, after R3b; `docs/23`'s status table says what each phase has built.
 
@@ -6519,6 +6524,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | HS1 to HS3 | hyperspace in 3D (track HS) | 2026-12-04, 12-08 |
 | U2b and the look pass | the remaining consoles, the type scale, names from the strings, the control skin, the screens' reworks (UG1 to VK2) | 2026-12-04 to 12-07 |
 | TU1 | the tutorial (track EV) | 2026-12-08 |
+| TU2 | faction mode's guided first steps (track EV) | 2026-12-21 |
 | CC1 to CC4 | the character creator (track CC) | 2026-12-08 to 12-15 |
 | AN1 to AN5, HX1 | turning worlds, live and odd stars, real star colours, the living sky; the colony's hexes in 3D (track AN) | 2026-12-09 |
 | VR1 to VP1 | the picture-slot cards, one kit for controls, one voice for words and figures | 2026-12-09 |
@@ -6588,7 +6594,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 ## Not yet built or still open
 
 - **Game feel:** UF4 (Blender backdrops and illustrated event windows) and UF5 (a UI sound kit).
-- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals.
+- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).
@@ -6943,7 +6949,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
 | MB1 | The living main menu | built 2026-12-21 |
-| OR3, the build panel | The origin and life path screens; the build panel in groups | in progress on track U |
+| The build panel | The starbase's build list in four groups | built 2026-12-21 |
+| The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
@@ -6986,8 +6993,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | GC2 | Partisans in conquered colonies (`07 D323`) | built 2026-12-16 (save 88) |
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
-| EV0–EV4, TU1 | Events, archaeology, first-contact encounters; the briefing and first goals | built 2026-12-05 to 2026-12-15; TU2, guided first steps, in progress |
-| OR1, OR4, OR5 | The persona's life path in the sim; eight empire origins (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR3's screens in progress, OR2 and OR6 designed |
+| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
+| OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | X1–X5 | The Expanse and psionics (`07 D281`) | designed |
 | AS1–AS5 | The AI strength programme after its arena (`docs/25`, `07 D302`, `D303`) | designed |

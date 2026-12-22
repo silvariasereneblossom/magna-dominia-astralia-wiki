@@ -109,13 +109,13 @@ The standard sanity line holds on the Sol start unchanged (`economy::sol_opening
 
 ### Origins and galaxy modes
 
-The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation. Neither is on a screen yet (OR3).
+The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation, and New Game picks them (OR3, `docs/34 §7.5`).
 
 **Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. Until New Game has its picker every game starts from the first, and AI empires don't take origins yet (OR6).
 
 **The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all.
 
-**The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) are what New Game still offers, under Origin: None or a background, with its description and effects. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path is to replace them. See [Factions and characters](Design-Factions-and-characters).
+**The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
 **Lore and Sandbox galaxies** (`07 D285`, SP1a, merged 2026-12-04). A Lore galaxy, the default, seats the five core peoples and Humanity, with Humanity at Sol. A Sandbox galaxy has none of the five. See [Civilisations and species](Design-Civilisations-and-species).
 
@@ -210,7 +210,7 @@ No tech widens an empire's sensor range: the techs with a sensor bonus lengthen 
 
 ## Not yet built or still open
 
-- The origins' screens (OR3): New Game's empire-origin picker and the life path in the character creator. AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins, and birthrights leaving new games (`docs/34`).
+- AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
 - The five core peoples' names and texts are placeholders until the owner writes them (`07 D285`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
