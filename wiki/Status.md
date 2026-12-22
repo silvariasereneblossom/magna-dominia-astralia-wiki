@@ -53,7 +53,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The persona gaps: survey charts for the Settler, ports that sell fuel and repairs, an Assign key for hired officers, in testing. Then the origins' later phases |
-| U | The player's order to build a beacon road, which no screen has today; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
+| U | Ways into hyperspace from the map and from a starbase, waiting for their checks; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | Hyperspace's look: the medium, the openings, storms and streams (`docs/42`, on a branch). PD2, the sky and the shores, waits for its gate; then the glow of the galaxy's core |
 | EV | The plain rewrite of technology and event text, approved and waiting for its gate; event rows that open in the Log, and a Log kept in saves; then the persona kits' guided steps |
 | CC | TX3, people: the creator's better light waits for its gate; the new heads are approved and the rest are being built, with an eye colour setting; then face presets and finer face options (the owner, 2026-12-22); blinking and expressions are being planned |
