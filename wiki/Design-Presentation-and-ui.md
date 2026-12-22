@@ -370,6 +370,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 
 ## Related pages
 
+- [Art and graphics techniques](Engineering-Art-and-graphics-techniques)
 - [Overview](Overview)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Modding and data](Design-Modding-and-data)

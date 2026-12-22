@@ -155,6 +155,7 @@ The owner decided on 2026-11-28 on a second performance pass, widened to a code-
 ## Related pages
 
 - [Testing and benchmarking](Engineering-Testing-and-benchmarking)
+- [Art and graphics techniques](Engineering-Art-and-graphics-techniques)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Roadmap and status](Design-Roadmap-and-status)
 - [Pops and society](Design-Pops-and-society)

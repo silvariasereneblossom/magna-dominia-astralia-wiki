@@ -31,6 +31,7 @@
   - [Presentation and UI](Design-Presentation-and-ui)
   - [Ground exploration in 3D](Design-Ground-exploration)
   - [Roadmap and status](Design-Roadmap-and-status)
+- [Art and graphics techniques](Engineering-Art-and-graphics-techniques)
 - [Performance: goals, decisions and caveats](Engineering-Performance)
 - [Testing and benchmarking](Engineering-Testing-and-benchmarking)
 - [Decision index](Decisions-Index)

@@ -46,6 +46,7 @@ What the game is meant to be and how it fits together.
 - [Architecture and performance](Design-Architecture-and-performance) · [Modding and data](Design-Modding-and-data)
 - [Performance: goals, decisions and caveats](Engineering-Performance)
 - [Testing and benchmarking](Engineering-Testing-and-benchmarking)
+- [Art and graphics techniques](Engineering-Art-and-graphics-techniques): how the ships, people, cities, stars, hyperspace, films and music are made, what each costs, and what was dropped
 - Known faults
 - Tracks and hosts: how the tracks, the gate and the test hosts work
 

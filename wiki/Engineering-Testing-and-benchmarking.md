@@ -171,6 +171,7 @@ A track gates its own branch with `-Track <name>`: a plain gate for correctness 
 
 ## Related pages
 
+- [Art and graphics techniques](Engineering-Art-and-graphics-techniques)
 - [Performance: goals, decisions and caveats](Engineering-Performance)
 - [Architecture and performance](Design-Architecture-and-performance)
 - [Roadmap and status](Design-Roadmap-and-status)

@@ -17,7 +17,7 @@ This is the living wiki for **Magna Dominia Astralia**. It lives in the repo (`d
 | `docs.md` | Every document of the project, its role and the wiki page that covers it |
 | `visuals.md` | Every diagram and a selection of screenshots |
 | `img/` | The charts, as SVG. Generated |
-| `engineering/` | How the project is measured, tested and run: performance, testing and benchmarking, tracks and hosts |
+| `engineering/` | How the project is measured, tested, drawn and run: performance, testing and benchmarking, art and graphics techniques, tracks and hosts |
 | `map.md` | The section map of the project's documents (`jeverifier wiki map`). Generated |
 | `context-map.md` | What a session reads, in what order. Internal only |
 | `sessions/` | `index.md` plus one log per session (Protocol 5). Internal only |
@@ -62,6 +62,7 @@ Records have no check line: research notes, judges, session logs, past entries o
 | A milestone merges | The page under `design/` (its status line and "Not yet built" list), `status.md`, and the status table on `home.md` |
 | Code or content changes a rule or a number | The numbered document with the rule, the page under `design/`, `docs/06` for a schema, `docs/08` for a budget, and `CHANGELOG.md` |
 | The tech tree or the great works change | Rerun `python .github/scripts/wiki_charts.py` |
+| An art, graphics or sound technique is added, changed, measured or dropped, or merges | Its section and its row in [Art and graphics techniques](Engineering-Art-and-graphics-techniques): the state, the cost with its card and date, and what was dropped and why. **The track does this in the branch that changes the technique** |
 | A document is added under `docs/` | A row in `docs.md`; rerun `jeverifier wiki map` for `map.md` |
 | A fault is found, or fixed | A row in `known-faults.md`: added with its file and line, or removed in the same branch as the fix |
 | A page is added | A link from `home.md`, and from `design/index.md` if it is a system page |

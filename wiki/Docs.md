@@ -74,7 +74,8 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 37-prose-style.md | How the game's events and descriptions are written: the rules, with examples | the owner's ask of 2026-12-21 | Accepted in part ("Plain first", rule 11); she reviews the rest in play | [Events and crises](Design-Events-and-crises) |
 | 39-texture-system.md | Large textures: budgets, master images, packing, loading | the owner's calls of 2026-12-21 (`DESIGN`) | In progress (P1, the packing tool, built) | [Architecture and performance](Design-Architecture-and-performance) |
 | 40-specialist-ships.md | Jobs for the Voyagehall, Scrapcrane, Pathreader and Towline, cradles, utility fleets, and the persona effects nothing reads | `07 D324` | In progress (SP1 built: Towline, Pathreader) | [Ships and fleets](Design-Ships-and-fleets) |
-| 41-world-in-3d.md | What in the world is still drawn flat, how its 3D models get made, the order, and the whole-frame speed line | – | Plan, nothing built | [Presentation and UI](Design-Presentation-and-ui) |
+| 41-world-in-3d.md | What in the world is still drawn flat, how its 3D models get made, the order, and the whole-frame speed line | – | Plan; the first step, warships as models in the system view, is built | [Presentation and UI](Design-Presentation-and-ui) |
+| 42-hyperspace.md | Hyperspace as a place of its own: its look, scale and pace, the settled rules, and the steps | the owner's calls of 2026-12-22 (`DESIGN`) | In progress: the scene is in the game, no new rule is built | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
 
 ## The design tracker
 
