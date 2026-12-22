@@ -56,7 +56,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | U | Ways into hyperspace from the map and from a starbase, next to merge now that hyperspace is in; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | The sky, the shores and the softer glow of the galaxy's core, with the Milky Way's gold kept, approved and waiting for one gate together; then hyperspace's storms and streams (`docs/42`) |
 | EV | Event rows that open in the Log, and a Log kept in saves; story events; a happiness fault; the persona kits' guided steps. The rewritten events and the dig fixes are merged |
-| CC | TX3, people: the creator's better light waits for its gate; the new heads are approved and the rest are being built, with an eye colour setting; then face presets and finer face options (the owner, 2026-12-22); blinking and expressions are being planned |
+| CC | TX3, people: the new heads and the creator's better light are approved and wait for one gate together; then face presets and finer face options (the owner, 2026-12-22), with an eye colour setting; blinking and expressions are being planned |
 | RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples, waiting for their gate; the five great works round a star, approved in grey and going to paint (`docs/41`, on a branch) |
@@ -67,7 +67,6 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 ## Waiting on the owner
 
 **Coming to her for a look**
-- Three saved faces, old beside new.
 - Whether the credits say that 18 warship shapes began as Meshy models.
 - The sixteen persona traits drafted in `docs/34 §10`.
 - A film of hyperspace at its slower pace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
