@@ -71,6 +71,7 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 33-game-length.md | One pace per game length | `07 D322` | Built (GP0 to GP6) | [Time and modes](Design-Time-and-modes) |
 | 34-origins.md | A life path for the persona, a founding story for the empire | the owner's calls of 2026-12-21 | In progress (OR1, OR4, OR5 built) | [Starts and exploration](Design-Starts-and-exploration) |
 | 35-guided-first-steps.md | Guided first steps: the game points at its real controls one at a time | the owner's calls of 2026-12-21 | In progress (faction mode built; the persona kits are drafts) | [Presentation and UI](Design-Presentation-and-ui) |
+| 37-prose-style.md | How the game's events and descriptions are written: the rules, with examples | the owner's ask of 2026-12-21 | Accepted in part ("Plain first", rule 11); she reviews the rest in play | [Events and crises](Design-Events-and-crises) |
 | 39-texture-system.md | Large textures: budgets, master images, packing, loading | the owner's calls of 2026-12-21 (`DESIGN`) | In progress (P1, the packing tool, built) | [Architecture and performance](Design-Architecture-and-performance) |
 | 40-specialist-ships.md | Jobs for the Voyagehall, Scrapcrane, Pathreader and Towline, cradles, utility fleets, and the persona effects nothing reads | `07 D324` | In progress (SP1 built: Towline, Pathreader) | [Ships and fleets](Design-Ships-and-fleets) |
 
