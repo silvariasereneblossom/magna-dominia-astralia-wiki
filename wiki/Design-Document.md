@@ -5831,7 +5831,7 @@ M0 measured both backends and chose `glow` (`07 D19`, `03 §3`). R1 (track U, me
 
 The GPU rows and the look are on [Presentation and UI](Design-Presentation-and-ui).
 
-**Large textures (TX0, `docs/39`).** As of 2026-12-21 the packing half is built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. The game does not read them yet. It will load only the sizes the screen can show, off the main thread, within a budget per preset: 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High.
+**Large textures (TX0, `docs/39`).** As of 2026-12-22 the packing, the renderer's half and loading one ship by need are built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. No model uses them yet. The game loads only the sizes the screen can show, off the main thread and each into card memory of its own, within a budget per preset: 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High.
 
 ### Multi-core (`sim::par`)
 

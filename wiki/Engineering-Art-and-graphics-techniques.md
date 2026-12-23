@@ -31,7 +31,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Meshy bases](#meshy-bases-for-the-hulls) | In `main` | part of the battle figure |
 | [Ship colours and fine plating](#ship-colours-and-fine-plating) | In `main` | not measured alone |
 | [Painted hulls](#painted-hulls) | On a branch, not in the game | up to about 0.1 ms more than today's hulls |
-| [Texture packing and loading](#texture-packing-and-loading) | Packing in `main`; loading on a branch; the rest planned | 0.1 to 0.34 s to load one ship, without stopping the game |
+| [Texture packing and loading](#texture-packing-and-loading) | Packing and loading in `main`; the rest planned | 0.1 to 0.34 s to load one ship, without stopping the game |
 | [Ships and stations as sprites](#ships-and-stations-as-sprites) | In `main` | 0.075 ms for 2,000 ships at 1080p (older renderer) |
 | [Stations and great works in 3D](#stations-and-great-works-in-3d) | Planned; some models on a branch | not measured |
 | [The body](#the-body) | In `main` | full figure, dressed: 2.69 ms, target 2.0 |
@@ -121,11 +121,11 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 ### Texture packing and loading
 
-**The packing tool is in `main`. Loading is on a branch (`track-rs-tx0-p3-main`). The rest is planned.** No texture has gone through it into the game yet.
+**The packing tool is in `main`, and so is loading since 2026-12-23. The rest is planned.** No texture has gone through it into the game yet.
 
 - **For:** large, sharp textures without filling the card's memory.
 - **How it works:** `tools textures` turns the painter's PNG files into a compressed form the card reads directly, at one byte a pixel instead of four. Each file holds every smaller size too, smallest first, so the game reads only as far as the size it needs. On the branch, a background thread loads the size that fits how large a ship is on screen. Until it arrives, the ship wears the small textures in its own model file.
-- **Where:** `crates/tools/src/textures.rs` and `crates/render/src/texture.rs` in `main`. The loader is `crates/render/src/pack.rs` on the branch.
+- **Where:** `crates/tools/src/textures.rs` and `crates/render/src/texture.rs`. The loader is `crates/render/src/pack.rs`, with the textures' own graphics memory in `own.rs`.
 - **Memory limits:** Low and the browser 512 MB, Standard 1 GB, High 2 GB. A fourth preset, Very High, is planned.
 - **Cost:** loading the cruiser on the GTX 1060, 2026-12-22: 0.30 to 0.34 seconds at 4096 (65 MB) and about 0.1 at 2048 (17 MB). The longest frame while it loads was 7.8 ms.
 - **Dropped:** two simpler ways of copying textures to the card. Each held up frames for 30 to 52 ms.
