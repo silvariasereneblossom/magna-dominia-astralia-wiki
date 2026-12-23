@@ -34,7 +34,7 @@ There is no setting for pirates.
 ### Generation algorithm
 
 1. **Density mask** from the shape: spiral arms by a logarithmic spiral, 0.08 + 0.06 r of an arm period wide with a 0.03 floor between arms (`07 D305`); elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs; the Milky Way for a Sol start (below).
-2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up 45–90 units (2–4 cells) apart.
+2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up about 20–45 units (1–2 cells) apart at Medium.
 3. **Hyperspace clouds:** 6–12 cloud discs of radius 2–6 cells and 0.6–1.8 extra drag at the centre, rolled after empire placement (step 9) and moved off any home system, so no empire starts blind (`07 D46`).
 4. **Stars** by weight, from 22 classes in `stars.json`. One of them, `supermassive`, is never rolled: it is Sagittarius A* at the centre of the Milky Way (`docs/30`). The curated weights:
 
@@ -88,7 +88,7 @@ Hyperspace is a coarse grid over the galaxy's bounding box (`07 D43`, corrected 
 | Medium | 45 | 69 × 69 |
 | Huge | 71 | 95 × 95 |
 
-Cells are `d_min / 2` (22.5 units at Medium). The 12-cell margin on every side holds the outer depth bands. Each cell stores byte columns:
+Cells are `0.45 × sqrt(1,000,000 / N)` units wide (22.5 at Medium). The 12-cell margin on every side holds the outer depth bands. Each cell stores byte columns:
 
 | Column | Range | Changes |
 |---|---|---|
@@ -108,7 +108,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 
 ### Travel
 
-- **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 45–90 units apart are about 5–9 days at speed 100 in calm space (`01 §10.2`).
+- **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 20–45 units apart are about 2–5 days at speed 100 in calm space (`01 §10.2`).
 - **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
 - **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.

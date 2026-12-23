@@ -239,7 +239,7 @@ There is no setting for pirates.
 ### Generation algorithm
 
 1. **Density mask** from the shape: spiral arms by a logarithmic spiral, 0.08 + 0.06 r of an arm period wide with a 0.03 floor between arms (`07 D305`); elliptical by a Gaussian; ring by an annulus; clustered by 6–12 Gaussian blobs; the Milky Way for a Sol start (below).
-2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up 45–90 units (2–4 cells) apart.
+2. **Placement:** Poisson-disc sampling within the mask, minimum separation `d_min = 0.9 × sqrt(area / N)`, the area being the mask's own (its mean density on a 64 × 64 grid, `07 D305`), shrinking by 8% after 2,000 rejections in a row, until N systems (`01 §2`). Neighbouring systems end up about 20–45 units (1–2 cells) apart at Medium.
 3. **Hyperspace clouds:** 6–12 cloud discs of radius 2–6 cells and 0.6–1.8 extra drag at the centre, rolled after empire placement (step 9) and moved off any home system, so no empire starts blind (`07 D46`).
 4. **Stars** by weight, from 22 classes in `stars.json`. One of them, `supermassive`, is never rolled: it is Sagittarius A* at the centre of the Milky Way (`docs/30`). The curated weights:
 
@@ -293,7 +293,7 @@ Hyperspace is a coarse grid over the galaxy's bounding box (`07 D43`, corrected 
 | Medium | 45 | 69 × 69 |
 | Huge | 71 | 95 × 95 |
 
-Cells are `d_min / 2` (22.5 units at Medium). The 12-cell margin on every side holds the outer depth bands. Each cell stores byte columns:
+Cells are `0.45 × sqrt(1,000,000 / N)` units wide (22.5 at Medium). The 12-cell margin on every side holds the outer depth bands. Each cell stores byte columns:
 
 | Column | Range | Changes |
 |---|---|---|
@@ -313,7 +313,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 
 ### Travel
 
-- **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 45–90 units apart are about 5–9 days at speed 100 in calm space (`01 §10.2`).
+- **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 20–45 units apart are about 2–5 days at speed 100 in calm space (`01 §10.2`).
 - **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
 - **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
@@ -627,7 +627,7 @@ The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origi
 
 ### Dawn: the pre-FTL era
 
-- **No hyperspace travel at start.** Fleets move between the bodies of a system but cannot enter hyperspace until the empire knows **Hyperspace Drive** and has completed the **First Jump** special project. The project takes 60 days; it starts as soon as the tech is known and a science ship is at the system edge, by standing order or by an explicit `ScienceResearch` command. Hyperspace is refused empire-wide until it completes. The flight view is greyed out with a reason before FTL (M-QA2, 2026-11-20).
+- **No hyperspace travel at start.** Fleets move between the bodies of a system but cannot enter hyperspace until the empire knows **Hyperspace Drive** and has completed the **First Jump** special project. The project takes 60 days; it starts as soon as the tech is known and a science ship is at the system edge, by standing order or by an explicit `FleetResearch` command. Hyperspace is refused empire-wide until it completes. The flight view is greyed out with a reason before FTL (M-QA2, 2026-11-20).
 - **Hyperspace Drive's place in research.** Since the tech tree rework (`07 D278`, built as T1 on 2026-11-23), there is no research draw: Hyperspace Drive is every new empire's first research goal, and it carries an explicit cost of 150 so that the First Jump stays at about two years. Measured at 300 years, the median AI jumps at about day 380 (`07 D314`) and the player's empire on its governors at about day 320 (`docs/34 §7.3`).
 - **In-system movement.** Within a system a fleet is at a body, at the starbase or at the edge; moving between two of these takes `1 + |orbit_a − orbit_b|` days (the edge is orbit 8; moons share their parent's orbit; the starbase sits at the homeworld's orbit) and uses no fuel.
 - **Telescopes.** Systems within 4 cells are sensed from day 1 (star class, large bodies), so the player sees the neighbouring systems before they can reach them.
@@ -906,7 +906,7 @@ Techs carry `hyper.sensor` and `hyper.incident` rows too, such as Long-Range Sca
 The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes on inside a system, Starsector-style. The design and the as-built notes are in `docs/23 §4`.
 
 - **The flow.** When the persona's fleet arrives, a short emergence (Escape or Space skips it, *Reduced motion* makes it a plain fade, no loading screen) opens the system in 3D at the system view's scale, and the persona's fleet flies on. Flying to the edge or pressing *Jump* (J) returns to hyperspace. Without a persona fleet, arrival works as before.
-- **The arrival rift** (the owner, 2026-12-04; HS3). The opening torn in hyperspace's field shows the arrival system's own star, growing as it widens. View only, alike in RTS and TB. The field peeling back around it is HS4; until then it fades.
+- **The arrival rift** (the owner, 2026-12-04; HS3). A ragged tear with a pale blue rim opens over hyperspace and widens for 1.2 seconds until the system fills the view. It opens on the arrival system's star, or in the middle of the view, with the star drawn there, when the star is out of sight. Hyperspace stays drawn outside the tear while the view's names and marks fade. With *Reduced motion* it is a 0.1-second fade. View only, alike in RTS and TB.
 - **Flying.** A click or WASD sets a target (`PilotTo`), right-click stops, F frees the camera or puts it back on the fleet. The fleet moves toward its target each day at a fixed speed. Only the persona's fleet holds a position in a system (saved since save 68).
 - **Other fleets** stand where a pure function puts them, `realspace::pos(seed, fleet id, day, anchor)`: parked fleets orbit their anchor, arriving and leaving fleets glide between the edge and the anchor, patrols loop. The simulation does not move them, and works the positions out only for the persona's system, on its day step. They are drawn as 3D hulls. A hostile fleet whose sensors reach the persona at a day boundary moves to intercept.
 - **What the persona can do.** A click on a fleet, a world or the starbase opens a card. Each act needs the persona's fleet in range (`exploration.json` `realSpace`, in orbits):
@@ -1465,7 +1465,7 @@ every job output × vitality; I × vitality
 
 - Standard reproduces the opening ledger exactly: the homeworld's `0.25 × (80 + 77.2) = 39.3` is trade value 20 plus pop tax 19.3.
 - **Commerce policy** sets what the state's `G` share becomes: Credits (default), Mercantile (0.75 credits + 0.25 unity), Innovation (0.75 credits + 0.25 research). The `I` share is always credits.
-- **Private wealth** is spent on private construction on zoned hexes ([Colonies and surfaces](Design-Colonies-and-surfaces#placement-adjacency-and-service-07-d29)), paying each day's draw and any credits in the bill. The **Levy** edict seizes 50% of every colony's wealth for 100 influence and −10 happiness empire-wide for a year. Conquest destroys half of a colony's wealth.
+- **Private wealth** is spent on private construction on zoned hexes ([Colonies and surfaces](Design-Colonies-and-surfaces#placement-adjacency-and-service-07-d29)), paying each day's draw and any credits in the bill. The **Levy** edict seizes 50% of every colony's wealth for 100 influence and −10 happiness empire-wide for a year. Conquest leaves a colony's wealth as it is (the designed loss of half is not built).
 - **Tolerance** (`tax.tolerance`): Fiscal Administration (society tier 1, +0.03), Automated Audit (tier 3, +0.04), the Corporate Charter civic (+0.05, trade value +5%), the institution Fair Levies (+0.05). With all four, Punitive settles at vitality 0.82 instead of 0.65. Several later techs add 0.01 to 0.05 each, and an agitated owners class takes 0.05 or 0.10 away.
 - Worked cases: Punitive from day 1 gives 2.4× revenue at first (91 against 38 per 30 days), vitality 0.82 after 3 years and 0.68 after 10. Low from day 1 gives revenue 15, vitality 1.15 after 10 years and private construction at 2.3× the Standard pace.
 - **Wealth classes** (FC1, DESIGN 2026-11-18): a colony's private wealth is held 5 / 25 / 70% by workers, specialists and rulers, at a 5% return a month against wages of 2 / 4 / 6 a pop; this sorts cohorts into owners or wage-earners for party politics.
@@ -2097,7 +2097,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 - **Crew wages** (`07 D320`, `docs/32`, built 2026-12-13): 0.0001 credits a head per 30 days aboard, half that for the reserve ashore, and 1.5 times for heads hired on contract. They are booked on the ships row. The docking overflow and the hull maintenance bonuses do not change them. They run in real time at every game length.
 - **The lone Trader** pays no ship or companion upkeep until SC3 is built (`07 D313`).
 - **Influence:** +3 base, +0.5 per administrator, +1 per rivalry (`narrative.json` `rivalryInfluence`), and up to +3 from parties by support and approval; spent on claims, edicts, reforms, diplomacy and hub designation; hard cap 1,000.
-- **Unity:** from bureaucrats, administrators, entertainers and monuments; spent on institutions (`07 D282`; traditions until 2026-12-01) and laurels.
+- **Unity:** from bureaucrats, administrators, entertainers, the Mercantile commerce policy, eras, events, and finished great works under Monument Keepers; spent on institutions (`07 D282`; traditions until 2026-12-01) and laurels.
 - **Research:** one pool (`07 D314` RR1, merged 2026-12-03), from researchers, the capital bonus, research stations and events, shared between the paid research slots. A bonus to a field acts on the slot that studies it.
 - **Administrative capacity:** base 30 plus bureaucrats, offices and tech. `sprawl = colonies × 2 + systems × 0.5 + pops × 0.1 + districts × 0.2`. Each 1% of sprawl over the cap adds 1% to tech and institution costs and 0.5% to all upkeep.
 - **Civil upkeep** (`07 D273`, the owner's call of 2026-11-21, built): each day an empire pays `pops × u(n) ÷ 30` credits (machines aside), where `u(n) = popUpkeep × max(0, n − colonyFree) × empire.popUpkeep`, with `popUpkeep` 0.01 credits a pop a month, `colonyFree` 10, and `n` the planetary colony count (starbases aside). It is booked on the sprawl row and not surcharged by sprawl. Wide costs more than tall. The founding gate that goes with it is on [Colonies and surfaces](Design-Colonies-and-surfaces); the statecraft techs, the Ringworld, the Matrioshka Brain, the `centralizer` ruler trait and the persona's administration skills reduce both.
@@ -3015,7 +3015,7 @@ One combat tick per day per contested system or cell (`01 §10.3`):
 - **Shields in battle** are the engine's capacitor counted in days: 3× the design's shields; a day that opens at a quarter full or more draws 36%, a day under it recharges 72%; a hit that empties it drops the shields for the rest of the day.
 - **Side withdrawal:** as in the engine, every fleet of a side whose ships fall under 20% of their hull withdraws that day.
 - **Destruction.** A ship at 0 hull is destroyed; 30% of its alloys stay as debris in the system. A Raider, which costs nobody anything, counts as 40 alloys (`wreck`, SP1). The persona's fleet salvages it in real space (RS3b, 2026-12-07; [flight-view.md](Design-Flight-view)); construction ships collecting it is not built.
-- **Disengagement.** A side whose fleet hull share falls under its stance's threshold (aggressive 20%, patrol 50%, evasive and raid 80%, blockade 30%) takes the **emergency jump**: a straight 3-day jump to the nearest own system by map distance, with no route, so nothing meets it in flight; each ship has a 10% chance to fail and be destroyed (`07 D46`). A fleet's doctrine retreat share raises the side's threshold (`07 D72`).
+- **Disengagement.** A side whose fleet hull share falls under its stance's threshold (aggressive 20%, patrol 50%, evasive and raid 80%, blockade 30%) takes the **emergency jump**: a straight 3-day jump to the nearest own system by map distance, with no route, so nothing meets it in flight; each ship has about a 4% chance to fail and be destroyed (`07 D46`'s 10% × the calibration's 0.387). A fleet's doctrine retreat share raises the side's threshold (`07 D72`).
 - **Shields** regenerate 10% a day out of combat.
 
 Each ship and the starbase shoot from a stream derived from (seed, unit, tick) against the start-of-tick state, hits applied in (target, shooter, slot) order (`02`). The resolver fires every one of a unit's 16 slots (`07 D72`), its spinals first (CW3b). A battle ends after 67 days, or after 7 days in which nobody is hit, as the engine's 10 minutes and 60 seconds do (CW6).
@@ -6972,11 +6972,13 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
 | MB1 | The living main menu | built 2026-12-21 |
-| The build panel | The starbase's build list in four groups | built 2026-12-21 |
-| The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
-| The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
+| The build panel | The starbase's build list in four groups | built, 2026-12-22 |
+| The fleet order cards | A card a fleet under the selected place, its main orders first | built, 2026-12-22 |
+| The larger ship view | The designer's ship over the whole console, with zoom | built, 2026-12-22 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
+| Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
+| 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):
@@ -7020,6 +7022,10 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
 | OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
+| Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |
+| The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
+| Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |
+| Persona traits | Sixteen, up to three a persona (`docs/34 §10`) | built 2026-12-22 |
 | X1–X5 | The Expanse and psionics (`07 D281`) | designed |
 | AS1–AS5 | The AI strength programme after its arena (`docs/25`, `07 D302`, `D303`) | designed |
 | GR0–GR3 | Ground exploration in 3D (`docs/22`, `07 D294`) | designed; after release (the owner, 2026-12-04) |

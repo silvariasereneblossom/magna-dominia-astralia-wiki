@@ -133,11 +133,13 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | CC4b | Clothes that fit over each other at every body shape | built 2026-12-21 |
 | Sound | A 32-track soundtrack and a music player (2026-12-18); the main menu theme (2026-12-21) | built |
 | MB1 | The living main menu | built 2026-12-21 |
-| The build panel | The starbase's build list in four groups | built 2026-12-21 |
-| The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
-| The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
+| The build panel | The starbase's build list in four groups | built, 2026-12-22 |
+| The fleet order cards | A card a fleet under the selected place, its main orders first | built, 2026-12-22 |
+| The larger ship view | The designer's ship over the whole console, with zoom | built, 2026-12-22 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
+| Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
+| 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):
@@ -181,6 +183,10 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
 | OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
+| Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |
+| The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
+| Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |
+| Persona traits | Sixteen, up to three a persona (`docs/34 §10`) | built 2026-12-22 |
 | X1–X5 | The Expanse and psionics (`07 D281`) | designed |
 | AS1–AS5 | The AI strength programme after its arena (`docs/25`, `07 D302`, `D303`) | designed |
 | GR0–GR3 | Ground exploration in 3D (`docs/22`, `07 D294`) | designed; after release (the owner, 2026-12-04) |
