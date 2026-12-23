@@ -112,6 +112,7 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 2026-11-20-energy-price-and-rare-metals.md | The energy price and rare metals | The economy balance pass |
 | 2026-11-29-game-feel-ui.md, references | Why the interface read as a program, and what makes one read as a game | `07 D304` |
 | 2026-12-04-soundtrack.md, loop candidates | A full soundtrack with peace and war pools: 32 candidate tracks, sizes, web options, playback design | `07 D238` |
+| 2026-12-23-free-exploration.md | What a trip off the roads meets today, measured, and a proposal to make it risky but rewarding | `42 §7`; with the owner |
 
 ## Outside the repository
 
