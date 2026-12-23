@@ -1,6 +1,6 @@
 # Art and graphics techniques
 
-**Status:** current as of 2026-12-22, 18:06 ET. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
+**Status:** current as of 2026-12-23, 00:14 ET for people, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
 
 How the game's pictures and sound are made: what each technique is for, how it works, where its code is, what it costs, and what was tried and dropped. It is written for someone new to the project. The rules and full detail stay in the numbered documents, which each section links to. Some of those documents, or their newest versions, are so far only on a branch, and the section says so.
 
@@ -34,11 +34,11 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Texture packing and loading](#texture-packing-and-loading) | Packing in `main`; loading on a branch; the rest planned | 0.1 to 0.34 s to load one ship, without stopping the game |
 | [Ships and stations as sprites](#ships-and-stations-as-sprites) | In `main` | 0.075 ms for 2,000 ships at 1080p (older renderer) |
 | [Stations and great works in 3D](#stations-and-great-works-in-3d) | Planned; some models on a branch | not measured |
-| [The body](#the-body) | In `main`; a finer head on a branch | full figure, dressed: 1.14 ms |
-| [Skin](#skin) | In `main`; a rebuilt one on a branch | branch: face close up 5.18 ms, target 3.0 |
-| [Hair](#hair) | In `main`; rebuilt styles on a branch | figure with long hair 0.98 ms; branch 2.01 ms |
+| [The body](#the-body) | In `main` | full figure, dressed: 2.69 ms, target 2.0 |
+| [Skin](#skin) | In `main` | face close up 5.18 ms, target 3.0 |
+| [Hair](#hair) | In `main` | figure with hair 2.01 ms, target 1.06 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
-| [Portrait light](#portrait-light) | On a branch | in the branch's face figure |
+| [Portrait light](#portrait-light) | In `main` | in the face figure |
 | [The colony board](#the-colony-board) | In `main` | 0.52 ms |
 | [Ground textures](#ground-textures) | Planned; a sample approved | sample 1.85 to 2.36 ms, target 2.0 |
 | [Towns, mines and farms](#towns-mines-and-farms) | In `main` | 0.61 to 0.65 ms, 1.38 at full zoom |
@@ -157,26 +157,26 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 ### The body
 
-**In `main`.** A finer head is on a branch (`track-cc-head`), and 25 more face sliders are a trial on `track-cc-faces`.
+**In `main`, with the finer head since 2026-12-23.** 25 more face sliders are a trial on `track-cc-faces`.
 
 - **For:** one body that every look is made from.
 - **How it works:** a script takes the base mesh, skeleton and shape changes that MakeHuman released into the public domain (CC0). It simplifies the mesh and stores 71 shape changes, each a list of how far every point moves. The creator's 37 sliders blend them. The blending happens on the processor, and only when something changes.
 - **Where:** `assets/blender/character_export.py`, `crates/render/src/character.rs`, `crates/ui/src/creator.rs`, `assets/characters/`.
-- **Cost:** drawing the dressed figure, GTX 1060, 1440p, 2026-12-21: 1.135 ms, with a limit of 2.0. Moving a slider with full dress: 0.53 ms of processor time on the development PC, with a limit of 6.
-- **On the branch:** the head has far more triangles (34,000), with sculpted eyelids and lips and new eyes. It changes the face of every saved character once, which the owner accepted.
+- **Cost:** drawing the dressed figure, GTX 1060, 1440p, 2026-12-22, busy host: 2.69 ms, over its target of 2.0 (1.135 ms with the first head, 2026-12-21). Moving a slider with full dress: 0.53 ms of processor time on the development PC, with a limit of 6.
+- **The head:** it has far more triangles (34,000) than the first one, with sculpted eyelids and lips and new eyes. It changes the face of every saved character once, which the owner accepted.
 - **Limits:** there is one human body and no other species yet. The figure stands still. Movement is planned.
 - **Not to be used:** CharMorph, a similar Blender tool, is for reading about only. Its licences would carry over to the game's models, so none of its code, meshes or data may come in.
 - **More:** 23 UX pass §7.
 
 ### Skin
 
-**A simple skin is in `main`. A rebuilt one is on `track-cc-head`.**
+**In `main`, rebuilt on 2026-12-23.**
 
 - **For:** believable skin in every tone.
-- **How it works in `main`:** the texture is nearly white. The game multiplies it by a colour worked out from two sliders, how much melanin and how much flush. Blue light is darkened first and red last, as in real skin. Pores come from generated noise, with no photographs.
-- **On the branch:** a separate script makes sharper maps with pores, lip creases and redness where skin is thin. Red light reaches a little further into shadow, there are two layers of shine, and deep skin gets a broader, warmer highlight. The tones were checked against a published archive of measured skin colours, and nothing from the archive is shipped.
-- **Where:** `skin_lit` in `crates/render/src/shaders/pbr.wgsl`, `skin` in `data/content/bodyplans.json`, and on the branch `assets/blender/skin_maps.py`.
-- **Cost of the branch's head, skin, hair and light together:** GTX 1060, 1440p, 2026-12-22, with other programs running on the host. All three targets are missed today.
+- **How it works:** the texture is nearly white. The game multiplies it by a colour worked out from two sliders, how much melanin and how much flush. Blue light is darkened first and red last, as in real skin. Pores come from generated noise, with no photographs.
+- **The maps and the light in the skin:** a separate script makes the maps, with pores, lip creases and redness where skin is thin. Red light reaches a little further into shadow, there are two layers of shine, and deep skin gets a broader, warmer highlight. The tones were checked against a published archive of measured skin colours, and nothing from the archive is shipped.
+- **Where:** `skin_lit` in `crates/render/src/shaders/pbr.wgsl`, `skin` in `data/content/bodyplans.json`, and `assets/blender/skin_maps.py`.
+- **Cost of the head, skin, hair and light together:** GTX 1060, 1440p, 2026-12-22, with other programs running on the host. All three targets are missed today.
 
   | View | Standard | Target |
   |---|---|---|
@@ -184,19 +184,19 @@ The character creator draws one human figure, live. All of its art comes from tw
   | Whole figure, dressed | 2.69 ms | 2.0 |
   | Figure with hair | 2.01 ms | 1.06 |
 
-- **Dropped:** a low roughness that left a grey sheen on deep skin. On the branch, relief, shine and blotches were cut to two thirds after the owner found them too strong.
+- **Dropped:** a low roughness that left a grey sheen on deep skin. Relief, shine and blotches were cut to two thirds after the owner found them too strong.
 
 ### Hair
 
-**Ten styles are in `main`. The same ten, rebuilt, are on `track-cc-head`.**
+**Ten styles are in `main`, rebuilt on 2026-12-23.**
 
 - **For:** hair that follows any head shape and any colour.
-- **How it works in `main`:** flat ribbons with strands painted on them ("cards") lie over thin shells shaped like the scalp. Every point of the hair is tied to the three nearest points of the head, so it moves with the sliders. Pixels at the edge are kept or dropped in a fine pattern, which looks soft without real transparency.
-- **On the branch:** thinner cards are grouped into locks that grow from the crown. The bob, the waves and the long style are dropped into place by a simulation. Hair is drawn in two passes, a solid middle and then a soft edge.
+- **How it works:** flat ribbons with strands painted on them ("cards") lie over thin shells shaped like the scalp. Every point of the hair is tied to the three nearest points of the head, so it moves with the sliders. Pixels at the edge are kept or dropped in a fine pattern, which looks soft without real transparency.
+- **Locks:** thin cards are grouped into locks that grow from the crown. The bob, the waves and the long style are dropped into place by a simulation. Hair is drawn in two passes, a solid middle and then a soft edge.
 - **Where:** `strand`, `shell` and `STYLES` in `assets/blender/character_export.py`, and `pbr_fs_hair` in `pbr.wgsl`.
-- **Cost:** the figure with long hair, GTX 1060, 1440p: 0.982 ms in `main` (2026-12-21) and 2.01 ms on the branch.
+- **Cost:** the figure with long hair, GTX 1060, 1440p: 2.01 ms (2026-12-22, busy host), against 0.982 for the first styles (2026-12-21).
 - **Dropped:** a grey sheen that washed out dark hair, a brim on the afro, fringes cut dead straight, and the first rebuilt sample, which the owner found "too glossy, blocky and untextured".
-- **Limits:** in `main` some styles leave part of the scalp bare above the ear. The branch fixes that. Its hair file is 11 MB against 1, with a lighter one for Low and the browser.
+- **Limits:** the hair file is 11 MB against 1 for the first styles, with a lighter one for Low and the browser.
 
 ### Clothes and how they fit
 
@@ -212,12 +212,12 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 ### Portrait light
 
-**On a branch (`track-cc-light`, also in `track-cc-head`).**
+**In `main` since 2026-12-23.**
 
-- **For:** lighting a person like a portrait. `main` uses one sun and an even light from the sky and ground.
+- **For:** lighting a person like a portrait. Everything else uses one sun and an even light from the sky and ground.
 - **How it works:** a warm main light, a weak cool one opposite and a rim from behind, all turning with the camera. The main light casts a shadow. Deeper skin gets a brighter light, and highlights flatten out gently instead of turning pure white.
-- **Where:** `Camera::figure` in `crates/render/src/backend.rs` and `shadow_map` in `backend_wgpu.rs`, on the branch.
-- **Cost:** GTX 1060, 1440p, 2026-12-22, busy host: 1.194 ms for the dressed figure against 0.835 for `main` in the same sitting. A close face took 1.667 ms.
+- **Where:** `Camera::figure` in `crates/render/src/backend.rs` and `shadow_map` in `backend_wgpu.rs`.
+- **Cost:** GTX 1060, 1440p, 2026-12-22, busy host: 1.194 ms for the dressed figure against 0.835 without it in the same sitting, on the first head. A close face took 1.667 ms.
 - **Dropped:** a shadow read 16 times for each pixel, which missed every time limit. Skin now reads it six times.
 - **Limits:** Low and the browser get the light without the shadow.
 

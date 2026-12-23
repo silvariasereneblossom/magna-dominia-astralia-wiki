@@ -4568,7 +4568,7 @@ A successor loses the picks and picks again as its levels allow (`01 §19.2`).
 
 ### The character creator (CC1 to CC4)
 
-The persona has a live 3D body, made in New Game and changed later from Captain, Self. Eight tabs: Past, Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
+The persona has a live 3D body, made in New Game and changed later from Captain, Self. Eight tabs: Past, Body, Face, Skin, Hair, Attire, Cybernetics, Identity. There are presets, a share code, and Randomise with a lock for each group. Attire holds 22 garments; Cybernetics holds 8 parts in 3 slots; worn gear shows on the body. The figure stands in a portrait's light, its exposure set for the look's own skin tone; Low and the browser leave out the shadow, and wear a lighter cut of the hair and smaller skin maps (512 px for 2048). Since 2026-12-22 every character has a finer head, corrected skin and hair made of locks, saved ones included (the owner's one-time exception; docs/23 §7), and an eye colour of seven. The look is 128 bytes in the save and has no effect on the rules ([Presentation and UI](Design-Presentation-and-ui)).
 
 ### The life path (`docs/34`, the owner's calls of 2026-12-21)
 
@@ -6323,7 +6323,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 
 **Presets.** Low, Standard and High (`10 §2`, `00-status` G1). The animation clock advances at 30 frames a second only while the map shows and the game runs. High animates throughout (the corona); Standard animates in the system view and during a jump's glint, and its galaxy map moves only when it is redrawn anyway; Low never animates (`07 D87`). A Very High preset is planned and not built.
 
-**Asset budget.** The first line, ≤ 3 MB for the download, held through G4 (2.22 MB, `07 D88`) and no longer holds. `07 D231` #8 set ≤ 25 MB for the web's first download, with larger files streamed and cached. On 2026-12-21 the folders hold: soundtrack 113 MB (streamed on the web), models 28 MB, the web's lighter hulls 21 MB, characters 8 MB, sprites 2 MB (`03 §10`). Only the 2× sprite atlases ship, and the UI box-filters lower sizes at load (`07 D84`).
+**Asset budget.** The first line, ≤ 3 MB for the download, held through G4 (2.22 MB, `07 D88`) and no longer holds. `07 D231` #8 set ≤ 25 MB for the web's first download, with larger files streamed and cached. On 2026-12-21 the folders hold: soundtrack 113 MB (streamed on the web), models 28 MB, the web's lighter hulls 21 MB, characters 34 MB since TX3 (2026-12-22; the browser fetches 14 MB of them, after the front menu shows), sprites 2 MB (`03 §10`). Only the 2× sprite atlases ship, and the UI box-filters lower sizes at load (`07 D84`).
 
 **GPU budgets** (`10 §3`, `08 §1`), measured on the host's GTX 1060 3 GB through the game's own `--gpu-bench`. The first figures are G1 to G4's, under `glow`; from R1 on they are for the whole frame with bloom, under `wgpu`. `08 §1` has every row:
 
