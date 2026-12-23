@@ -68,7 +68,7 @@ Military hulls by class and lineage (display names from `data/content/strings/en
 
 Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfly, Needlejack, Pikebolt (Line); Whipsting, Emberbee, Burrfly, Slagmaw (Forge); Sparkmoth, Glowmite, Thornseed, Lumenwisp (Lumen); Wraithlet (Veil); Eldermote (Precursor); Cogspark (Automata).
 
-Support and civilian hulls (16): Wayfinder (science), Masonwright (construction), Seedbearer (colony), Cartling / Haulwright / Bulkmaw (freighters S / M / L), Fuelwick / Brimfull / Wellspring (tankers S / M / L), Marshaldeck (transport), Voyagehall (liner), Scrapcrane (salvage rig), Pathreader (survey ship), Towline (tug), Mendhold (repair tender), Provender (supply tender). The freighters S and L, the three tankers, the liner, salvage rig, survey ship, tug and both tenders are new in H1 (`07 D71`). Voyagehall and Scrapcrane have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
+Support and civilian hulls (16): Science Ship, Construction Ship, Colony Ship, Light Freighter, Freighter, Heavy Freighter, Light Tanker, Tanker, Heavy Tanker, Troop Transport, Passenger Liner, Salvage Ship, Explorer, Tug, Repair Ship and Supply Ship. They carry plain job names since 2026-12-22 (the owner: "Plain job names"; `docs/DESIGN.md` has the names they had before). The light and heavy freighters, the three tankers, the liner, salvage ship, explorer, tug, repair ship and supply ship are new in H1 (`07 D71`). The Passenger Liner and the Salvage Ship have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
 **Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls, and `tools calibrate` and the bench row check that band; two hulls are outside it, down from 35 (`00-status.md`).
 
@@ -207,14 +207,14 @@ Support ships sail in the support group and draw stock loaded at a docked market
 
 | Ship | Effect (`07 D72`) |
 |---|---|
-| Tankers S / M / L | add 40 / 100 / 250 to the fleet's tank |
-| Repair tender | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
-| Supply tender | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
+| Light Tanker / Tanker / Heavy Tanker | add 40 / 100 / 250 to the fleet's tank |
+| Repair Ship | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
+| Supply Ship | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
 
-| Towline (tug) | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
-| Pathreader (survey ship) | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
+| Tug | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
+| Explorer | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
 
-The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Voyagehall and the Scrapcrane have no job yet; `docs/40` scopes them.
+The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Passenger Liner and the Salvage Ship have no job yet; `docs/40` scopes them.
 
 **The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
 
@@ -264,7 +264,7 @@ The final census (seed 1, 275 years) put Era IV capitals at a median 156 at y275
 
 ### Supply and readiness
 
-A fleet is **in supply** within the supply range of a friendly starbase whose market holds fuel (range by starbase size, 1–6 jumps of 2 cells each), or anywhere with a stocked supply tender (`01 §10.2`, `§10.4`, `07 D72`).
+A fleet is **in supply** within the supply range of a friendly starbase whose market holds fuel (range by starbase size, 1–6 jumps of 2 cells each), or anywhere with a stocked Supply Ship (`01 §10.2`, `§10.4`, `07 D72`).
 
 | State | Effect (`01 §10.2`) |
 |---|---|

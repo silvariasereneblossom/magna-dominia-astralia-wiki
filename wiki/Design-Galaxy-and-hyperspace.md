@@ -109,7 +109,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 ### Travel
 
 - **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 45–90 units apart are about 5–9 days at speed 100 in calm space (`01 §10.2`).
-- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Towline's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
+- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
 - **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
 - **Settled, never stepped.** The route's cells, entry days, arrival day, fuel and storm damage are computed at departure, stored in a shared route arena (a CSR column, no per-fleet `Vec`) and applied by settling on the route's events. A fleet in transit does no work on the ticks between them.
@@ -218,13 +218,13 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 | Stash | a derelict destroyer at half hull (20%), a load of 50–200 into the hold (30%), or 200–800 credits |
 | Rich resource field | a deposit of amount 6–10 of ore, gas, rare ore, research or exotic matter, mined by a deep outpost |
 
-- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only a Pathreader, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
+- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only an Explorer, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
 - **Deep outposts:** `BuildOutpost` loads the bill (120 alloys, 10 components) at the own starbase market where the construction ship stands when ordered. The ship flies to the found field and builds for 90 days. The hold fills at 6 per deposit unit per 30 days, up to 500, and a freighter standing at the outpost loads what fits and unloads where it docks. A Pharos in reach ships the hold itself. Nothing teleports (`07 D39`). A research field reports to the ledger like a research station.
 - **Ruins:** megastructure ruins sit at 6% of systems, 80% of them in cells of depth 6 or more; deep ruins are claimed by beating automata (`07 D78`, `D79`; see [megastructures.md](Design-Megastructures)).
 
 ### The map layer
 
-The hyperspace layer is one texel per cell (clouds violet, storms amber, corridors cyan, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). The chosen starbase's roads carry their state on the map, as a solid ice-blue line where they stand and dashed while building or faded. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
+The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
 
 ## Key decisions
 

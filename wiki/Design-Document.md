@@ -314,7 +314,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 ### Travel
 
 - **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 45–90 units apart are about 5–9 days at speed 100 in calm space (`01 §10.2`).
-- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Towline's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
+- **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
 - **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
 - **Settled, never stepped.** The route's cells, entry days, arrival day, fuel and storm damage are computed at departure, stored in a shared route arena (a CSR column, no per-fleet `Vec`) and applied by settling on the route's events. A fleet in transit does no work on the ticks between them.
@@ -423,13 +423,13 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 | Stash | a derelict destroyer at half hull (20%), a load of 50–200 into the hold (30%), or 200–800 credits |
 | Rich resource field | a deposit of amount 6–10 of ore, gas, rare ore, research or exotic matter, mined by a deep outpost |
 
-- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only a Pathreader, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
+- **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only an Explorer, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
 - **Deep outposts:** `BuildOutpost` loads the bill (120 alloys, 10 components) at the own starbase market where the construction ship stands when ordered. The ship flies to the found field and builds for 90 days. The hold fills at 6 per deposit unit per 30 days, up to 500, and a freighter standing at the outpost loads what fits and unloads where it docks. A Pharos in reach ships the hold itself. Nothing teleports (`07 D39`). A research field reports to the ledger like a research station.
 - **Ruins:** megastructure ruins sit at 6% of systems, 80% of them in cells of depth 6 or more; deep ruins are claimed by beating automata (`07 D78`, `D79`; see [megastructures.md](Design-Megastructures)).
 
 ### The map layer
 
-The hyperspace layer is one texel per cell (clouds violet, storms amber, corridors cyan, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). The chosen starbase's roads carry their state on the map, as a solid ice-blue line where they stand and dashed while building or faded. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
+The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
 
 ## Key decisions
 
@@ -660,8 +660,8 @@ Fog never reveals fleets outside sensor range. There are no levels of intel on f
 
 | Source | Range (jumps) |
 |---|---|
-| A fleet | its best ship's: most hulls 1; a cruiser, battleship, science ship or Pathreader 2 |
-| A Pathreader in the fleet | +1 |
+| A fleet | its best ship's: most hulls 1; a cruiser, battleship, science ship or Explorer 2 |
+| An Explorer in the fleet | +1 |
 | Starbase | by size, 1–5 |
 | Sensor Suite; Pathwright Array | +1; +2 |
 | Source in a nebula | −2, minimum 0 (own system only) |
@@ -827,7 +827,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
   `p = min(base × (1 + 2 × storm + 0.5 × (drag − 1) + 0.25 × max(d − 2, 0)) × (1 − 0.5 × corridor), cap)`
 
-  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. A Pathreader in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside the persona's own share (below).
+  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. An Explorer in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside the persona's own share (below).
 - **When it is rolled:** like encounters, a pure function of `(seed, cell, day)`, found when the route is planned. `hyper::next_event` schedules `EV_INCIDENT` on the heap, with no polling. Firing it does not change the route.
 - **Who:** every empire's fleets under the same rules; the AI takes each event's default option. Pirates and deep factions roll none.
 
@@ -835,7 +835,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
 Piloted travel covers the fleet the player flies in the view. There are no incident dice; what happens comes from what is there, and flying well is how trouble is avoided (the owner's call, 2026-11-14).
 
-- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`. A Pathreader takes the damage to 0.7, not the fuel (SP1).
+- **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`. An Explorer takes the damage to 0.7, not the fuel (SP1).
 - **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
   - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
@@ -916,7 +916,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | Follow | — | keeps the course on that fleet until it leaves |
 | Attack | 1 | opens the battle at once |
 | Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
-| Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and a Pathreader's reach (SP1) | the fleet's hulls and cargo |
+| Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and an Explorer's reach (SP1) | the fleet's hulls and cargo |
 | Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
 | Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |
 | Visit | 0.5 | opens the system's derelict or signal |
@@ -2640,7 +2640,7 @@ Military hulls by class and lineage (display names from `data/content/strings/en
 
 Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfly, Needlejack, Pikebolt (Line); Whipsting, Emberbee, Burrfly, Slagmaw (Forge); Sparkmoth, Glowmite, Thornseed, Lumenwisp (Lumen); Wraithlet (Veil); Eldermote (Precursor); Cogspark (Automata).
 
-Support and civilian hulls (16): Wayfinder (science), Masonwright (construction), Seedbearer (colony), Cartling / Haulwright / Bulkmaw (freighters S / M / L), Fuelwick / Brimfull / Wellspring (tankers S / M / L), Marshaldeck (transport), Voyagehall (liner), Scrapcrane (salvage rig), Pathreader (survey ship), Towline (tug), Mendhold (repair tender), Provender (supply tender). The freighters S and L, the three tankers, the liner, salvage rig, survey ship, tug and both tenders are new in H1 (`07 D71`). Voyagehall and Scrapcrane have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
+Support and civilian hulls (16): Science Ship, Construction Ship, Colony Ship, Light Freighter, Freighter, Heavy Freighter, Light Tanker, Tanker, Heavy Tanker, Troop Transport, Passenger Liner, Salvage Ship, Explorer, Tug, Repair Ship and Supply Ship. They carry plain job names since 2026-12-22 (the owner: "Plain job names"; `docs/DESIGN.md` has the names they had before). The light and heavy freighters, the three tankers, the liner, salvage ship, explorer, tug, repair ship and supply ship are new in H1 (`07 D71`). The Passenger Liner and the Salvage Ship have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
 **Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls, and `tools calibrate` and the bench row check that band; two hulls are outside it, down from 35 (`00-status.md`).
 
@@ -2779,14 +2779,14 @@ Support ships sail in the support group and draw stock loaded at a docked market
 
 | Ship | Effect (`07 D72`) |
 |---|---|
-| Tankers S / M / L | add 40 / 100 / 250 to the fleet's tank |
-| Repair tender | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
-| Supply tender | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
+| Light Tanker / Tanker / Heavy Tanker | add 40 / 100 / 250 to the fleet's tank |
+| Repair Ship | holds 200 stock (alloys); mends 1% of hull a day outside a dock, drawing alloys at the starbase repair rate |
+| Supply Ship | holds 200 stock (goods); keeps the fleet in supply anywhere, drawing 0.1 goods per ship a day, so readiness recovers; with its stock spent the fleet is out of supply |
 
-| Towline (tug) | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
-| Pathreader (survey ship) | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
+| Tug | pulls 8 hull sizes (one capital, two cruisers): the slowest ships go in tow and move at the tug's 90; 3 fuel a jump. Unlocked by Asteroid Tugs |
+| Explorer | the fleet sees 1 jump past its best sensor, takes 0.7 of the deep's wear, readiness loss, storm damage and incidents, and surveys at half a science ship's pace; no anomalies or ruins. Unlocked by Deep Space Telemetry |
 
-The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Voyagehall and the Scrapcrane have no job yet; `docs/40` scopes them.
+The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Passenger Liner and the Salvage Ship have no job yet; `docs/40` scopes them.
 
 **The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
 
@@ -2836,7 +2836,7 @@ The final census (seed 1, 275 years) put Era IV capitals at a median 156 at y275
 
 ### Supply and readiness
 
-A fleet is **in supply** within the supply range of a friendly starbase whose market holds fuel (range by starbase size, 1–6 jumps of 2 cells each), or anywhere with a stocked supply tender (`01 §10.2`, `§10.4`, `07 D72`).
+A fleet is **in supply** within the supply range of a friendly starbase whose market holds fuel (range by starbase size, 1–6 jumps of 2 cells each), or anywhere with a stocked Supply Ship (`01 §10.2`, `§10.4`, `07 D72`).
 
 | State | Effect (`01 §10.2`) |
 |---|---|
@@ -3022,7 +3022,7 @@ Each ship and the starbase shoot from a stream derived from (seed, unit, tick) a
 
 **Calibration coefficients** (`hulls.json` `rules.resolver`). C2 set seven coefficients (`07 D68`): damage, evasion, disengage (the scaled threshold capped at 0.95), size, the jump's loss chance, focus, and a **closing term**: a ship whose weapons cannot yet reach the day's band takes damage × `(100 / speed)^closing`, so small fast hulls spend fewer exchanges under fire while they close. H1 added per-class and per-lineage dealt and taken (`07 D72`). CW1, CW7, CW8 and HB1 retuned them. The vector is now `[0.830, 0.121, 1.108, 0, 0.387, 1.581, 4.419]`, with the size term `c3` fixed at 0 since CW1. Class dealt / taken is frigate 1.4946 / 1.3804, destroyer 1.2092 / 1.02, cruiser 0.9685 / 0.936, capital 1.6398 / 0.9005, super-capital 3.198 / 1.3464; the lineage pairs are on [ships-and-fleets.md](Design-Ships-and-fleets), and an automata capital has its own taken, 1.1364 (CW8).
 
-**Repair.** `01 §10.4`'s size table (`07 D39`) sets repair per starbase size, 1.5% to 5% a day, paid in alloys. Repair tenders mend 1% a day outside docks (`07 D72`).
+**Repair.** `01 §10.4`'s size table (`07 D39`) sets repair per starbase size, 1.5% to 5% a day, paid in alloys. Repair Ships mend 1% a day outside docks (`07 D72`).
 
 ### The tactical engine
 
@@ -3676,7 +3676,7 @@ Colonies change hands by invasion. An empire recruits brigades of data-defined k
 
 ### Recruiting and carrying armies
 
-Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Marshaldeck (see [ships-and-fleets.md](Design-Ships-and-fleets)). Any fleet with a transport in it can board them, whichever ship leads (SP1, 2026-12-21). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
+Brigades are recruited at a colony (`ArmyRecruit` takes a kind) and boarded onto a transport with `ArmyLoad`; `Invade` lands them (`15 §1`, `05 GC1`). A transport carries 4 armies (`01 §10.5`); the catalogue's transport hull is the Troop Transport (see [ships-and-fleets.md](Design-Ships-and-fleets)). Any fleet with a transport in it can board them, whichever ship leads (SP1, 2026-12-21). The player's UI carries ArmyLoad and Invade since M-QA (2026-11-19; before that they were dev-console only) (`DESIGN.md`, autonomous calls 2026-11-19; `00-status.md`). The planet screen has one recruit button per kind (`05 GC1`).
 
 ### Army kinds
 
@@ -6316,12 +6316,12 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Sol | The 15 named major bodies use NASA, JPL and USGS public-domain maps at 512×256 WebP (0.17 MB); close up, twelve have them at 1024×512, four with real heights, and Earth its night lights (1 MB) | `07 D41`, `D83`; PD1 |
 | Hex surface | One egui textured mesh: 12 terrains and 10 features rendered by Blender into one 1024×416 atlas (40 KB lossy WebP); hidden hexes as flat fog. Since HX1 (2026-12-09) the board is drawn in 3D, as lit prisms with relief (HX2a) and district and feature models (HX2b, 2026-12-17). The flat board is what Low and *Reduced Motion* draw, and the player can switch to it | `07 D84`, `docs/23 §8` |
 | Magna Opera Astralia | Builders for the Matrioshka Brain, Dyson Sphere, Ringworld, Sun Dredge and Nicoll-Dyson Lance; drawn around the star, 110 units across | `07 D84` |
-| Motion | Hyperspace storms blend toward next month by the month's fraction; corridors shimmer; fleets trail six days of route in hyperspace and the last quarter of an in-system leg; a jump in or out gets a 1.6 s glint | `07 D87` |
+| Motion | Hyperspace storms blend toward next month by the month's fraction; fleets trail six days of route in hyperspace and the last quarter of an in-system leg; a jump in or out gets a 1.6 s glint | `07 D87` |
 | Battles | In 3D since 2026-12-15 (BS1 to BS5, track HS): lit hull models with three levels of detail, sprites and marks when a ship is under 8 px; chase, orbit and director cameras; weapon effects from `battle_fx.json`; shield hits, break-up and wrecks; point lights by preset (8, 16 or 32). Each side has one colour, blue and red by default (VX, 2026-12-16). C1 drew instanced shapes first | `00-status` (C1, BS), `docs/23 §8` |
 
 **Post-processing.** The G1–G4 look had none: glow was drawn into the sprites and the star shader with additive blending, with no bloom pass and no off-screen framebuffer (`07 D37`, `10 §2`). R1 added HDR targets, bloom and tone mapping (`00-status`, 2026-11-28), as `07 D231` #5 decided. Low has no bloom.
 
-**Presets.** Low, Standard and High (`10 §2`, `00-status` G1). The animation clock advances at 30 frames a second only while the map shows and the game runs. High animates throughout (corona, corridor shimmer); Standard animates in the system view and during a jump's glint, and its galaxy map moves only when it is redrawn anyway; Low never animates (`07 D87`). A Very High preset is planned and not built.
+**Presets.** Low, Standard and High (`10 §2`, `00-status` G1). The animation clock advances at 30 frames a second only while the map shows and the game runs. High animates throughout (the corona); Standard animates in the system view and during a jump's glint, and its galaxy map moves only when it is redrawn anyway; Low never animates (`07 D87`). A Very High preset is planned and not built.
 
 **Asset budget.** The first line, ≤ 3 MB for the download, held through G4 (2.22 MB, `07 D88`) and no longer holds. `07 D231` #8 set ≤ 25 MB for the web's first download, with larger files streamed and cached. On 2026-12-21 the folders hold: soundtrack 113 MB (streamed on the web), models 28 MB, the web's lighter hulls 21 MB, characters 8 MB, sprites 2 MB (`03 §10`). Only the 2× sprite atlases ship, and the UI box-filters lower sizes at load (`07 D84`).
 
@@ -7006,7 +7006,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | RR1, RR2 | One research pool over six slots; knowledge and implementation (`07 D314`, `docs/26`) | built 2026-12-03 and 2026-12-05 (save 73); RR3 designed |
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
 | SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c designed |
-| SP1 (specialist ships) | The Towline tows, the Pathreader scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
+| SP1 (specialist ships) | The Tug tows, the Explorer scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |
 | D319 | Replace and upgrade a building in place | built 2026-12-07 to 2026-12-14 |

@@ -154,8 +154,8 @@ Fog never reveals fleets outside sensor range. There are no levels of intel on f
 
 | Source | Range (jumps) |
 |---|---|
-| A fleet | its best ship's: most hulls 1; a cruiser, battleship, science ship or Pathreader 2 |
-| A Pathreader in the fleet | +1 |
+| A fleet | its best ship's: most hulls 1; a cruiser, battleship, science ship or Explorer 2 |
+| An Explorer in the fleet | +1 |
 | Starbase | by size, 1–5 |
 | Sensor Suite; Pathwright Array | +1; +2 |
 | Source in a nebula | −2, minimum 0 (own system only) |
