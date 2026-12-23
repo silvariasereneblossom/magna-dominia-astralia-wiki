@@ -67,6 +67,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
   - Older browsers allow only 15 values between two stages of a shader. `tools shaders` translates every shader for them and fails if one won't go.
   - A shader mustn't leave a pixel early before its last slope calculation (`dpdx`, `dpdy`, `textureSample`). On an AMD card this made edge pixels flicker, and the NVIDIA cards didn't show it.
   - One heavy effect in a shared shader can slow everything else that uses it. Stars, planets and sky stars have their own for that reason.
+  - Everything drawn has to be copied to the card first. `wgpu` has a fault that makes those copies very slow on some cards with Vulkan (https://github.com/gfx-rs/wgpu/issues/10484), so the game carries its own changed copy of the library that picks the memory, `vendor/gpu-allocator`. It goes when `wgpu` has the fix (03 Tech stack).
 - **More:** 02 Architecture §11, 08 CPU budget §1.
 
 ## Ships
