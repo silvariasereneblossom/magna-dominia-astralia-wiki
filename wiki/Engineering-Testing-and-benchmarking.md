@@ -93,6 +93,8 @@ The test hosts' disks sit in overcommitted storage pools (the spec session's rul
 | at or over the start line | the run waits, checking every minute, for at most 6 hours, then exits 1 |
 | over 88% during a run | the run's process tree is killed (checked about once a minute) |
 
+One point of the first host's storage pool is 3.64 GB. Trim is on in Windows and on the test host's virtual disk, and on 2026-12-23 `C:` held 253.9 GB beside 255.2 GB in the pool. Windows' own retrim of the test host's `C:` fails every time, with "Incorrect function" (0x80070001): from 2026-10-20, where the log begins, to 2026-12-22 23:26 ET. The cause is unknown and nothing was changed; it is on the spec session's list for the owner.
+
 ### Targets
 
 - **the second test host keeps each track's target warm** between runs (the owner's call, 2026-11-28; the second test host's disk is outside the first host's storage pool). Before a gate or a host run there, `scripts/clear-targets.ps1` clears the run's own target when it holds over 60 GB, and, while `C:` has under 25 GB free, the least recently used other track target (a gate's or a host run's, by the newest entry in the folder), never one whose run has a live marker (`docs/03 §6`). It does this although the lighter-load rule says no target clears: it keeps the disk from filling.
