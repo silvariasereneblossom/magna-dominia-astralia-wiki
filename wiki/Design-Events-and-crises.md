@@ -70,9 +70,9 @@ A situation is a progress bar 0–100 with stages at 25, 50, 75 and 100, an **ap
 
 | Situation | Starts when | Approaches (per month) | Outcome |
 |---|---|---|---|
-| Planetary Unrest | stability < 25 for 30 days | ignore +3; concede −6 with +0.05 happiness; suppress −4 for 2 influence a month | stage 50 protests; at 100 a revolt (−0.1 happiness and −5 stability on the colony for a year); at 0 calm (+5 stability for 6 months) |
+| Planetary Unrest | stability < 25 for 30 days | ignore +3; concede −6 with +5 happiness; suppress −4 for 2 influence a month | stage 50 protests; at 100 a revolt (−5 happiness and −5 stability on the colony for a year); at 0 calm (+5 stability for 6 months) |
 | Economic Recession | credits < 0 for 180 days | ride out +2; austerity −5 with −5% job output; stimulus −3 for 3 influence a month | at 100 a crash: −10% job output for a year |
-| Resistance (GC2, 2026-12-16, `07 D323`) | a colony is held by conquest; the scale starts at 30 with a base of +6 | garrison rule 0; amnesty −4 with +0.05 happiness for 2 influence a month; crackdown −7 with −0.05 happiness for 10 credits a month | stage 60 sabotage; at 100 partisans rise; at 0 the resistance ends ([Ground combat](Design-Ground-combat)) |
+| Resistance (GC2, 2026-12-16, `07 D323`) | a colony is held by conquest; the scale starts at 30 with a base of +6 | garrison rule 0; amnesty −4 with +5 happiness for 2 influence a month; crackdown −7 with −5 happiness for 10 credits a month | stage 60 sabotage; at 100 partisans rise; at 0 the resistance ends ([Ground combat](Design-Ground-combat)) |
 | The Land Question | the Old Leases origin; starts at 50 | pay the rent, buy them out or tax the rent | at 0 the leases are bought out; at 100 the rent is taxed |
 | The Long Truce | the Long Truce origin; starts at 50, falls while stability is above 55 | two flags, joint councils or one flag | at 0 the truce is sealed; at 100 up to half the colonies may leave |
 | Pirate Haven | piracy > 0.7 for 360 days | ignore +2; patrols −4 for 15 credits a month; bounties −6 for 2 influence a month | at 100 a lair: +20% piracy growth for two years |
