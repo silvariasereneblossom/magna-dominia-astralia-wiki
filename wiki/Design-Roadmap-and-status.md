@@ -182,8 +182,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | GC2 | Partisans in conquered colonies (`07 D323`) | built 2026-12-16 (save 88) |
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
-| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
-| OR1, OR3 to OR6 | The persona's life path; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 designed, and the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
+| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; the guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps built 2026-12-22 and 23 |
+| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 built 2026-12-22 on `track-ev-story`; the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |

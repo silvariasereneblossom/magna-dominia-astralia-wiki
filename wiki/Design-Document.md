@@ -94,7 +94,7 @@ As built in M13 (`07 D93`, `D94`), with the Pace Month from GP2:
 
 ### Battles and the clock
 
-When a battle is the player's (its empire is in an engaging pair there), the battle waits for the tactical screen. The driver runs no tick while the battle waits, in RTS and inside a TB turn alike; the result applies on the next tick (`07 D66`). Ground battles are the exception: they are daily orders and do not pause the clock (`07 D89`). See [combat.md](Design-Combat) and [ground-combat.md](Design-Ground-combat).
+When a battle is the player's (its empire is in an engaging pair there; while the AI runs that empire, only when the persona's own ship is in the fight), the battle waits for the tactical screen. The driver runs no tick while the battle waits, in RTS and inside a TB turn alike; the result applies on the next tick (`07 D66`). Ground battles are the exception: they are daily orders and do not pause the clock (`07 D89`). See [combat.md](Design-Combat) and [ground-combat.md](Design-Ground-combat).
 
 ### Events and timeouts
 
@@ -619,7 +619,7 @@ The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origi
 
 **Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. New Game's *Your Empire* card picks the player's. With *AI Origins* on (off by default), each AI empire draws one of the three marked `ai`: A Common Beginning, The Harbour State or First to Hear. An empire that heard its neighbours sends its explorers to their homes first (OR6).
 
-**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all. The birth says what kind of place home is, and the game draws one among the good ones (OR6): a better score is more likely, but not certain. The Port means an empire's largest port outside its capital's system, and Ship-Born fits any port, wherever the ship last docked.
+**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all. The birth says what kind of place home is, and the game draws one among the good ones (OR6): a better score is more likely, but not certain. The Port means an empire's largest port outside its capital's system, and Ship-Born fits any port, wherever the ship last docked. They bring 32 events of their own over the first four years (OR2, [Events and crises](Design-Events-and-crises)).
 
 **The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
@@ -916,6 +916,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | Follow | — | keeps the course on that fleet until it leaves |
 | Attack | 1 | opens the battle at once |
 | Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
+| Fly Here | any | sets a course to a world, the starbase, a wreck or a signal while its own act is out of reach |
 | Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and an Explorer's reach (SP1) | the fleet's hulls and cargo |
 | Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
 | Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |
@@ -2986,6 +2987,7 @@ Space battles run on two engines. Every battle the player's empire is in runs on
 | Battle | Engine | Source |
 |---|---|---|
 | The player's empire is in an engaging pair there | the tactical engine; the battle waits (`Battles::tac`) for the player to play, watch, simulate or concede | `07 D48`, `D66` |
+| The AI runs the player's empire (an officer's game, and the years before the post) | the tactical engine only when the persona's own ship is in the fight; otherwise the daily resolver, and the Log reports the battle | the spec session for the owner, 2026-12-23 |
 | The player joins a resolver battle | becomes the player's battle | `07 D66` |
 | Every other battle, and any battle the player concedes to "Auto-resolve" | the daily resolver of `01 §10.3` | `07 D48`, `D66` |
 
@@ -3002,6 +3004,8 @@ Combat starts when two hostile fleets share a system, or meet in hyperspace at t
 | Raid (pirates only) | civilians or weaker fleets |
 | Blockade | anything entering |
 | Evasive, passive | — |
+
+Two fleets that set out from the same cell of open hyperspace, as after a battle there, don't meet in that cell again; they can in a later one. A standing order waits until the battle ends (`01 §2.1`).
 
 A battle in hyperspace is fought at the cell's place, `SystemId(1024 + cell)`, so the resolver, the fleets-in-a-system index and the battle reports work there unchanged (`02`, `07 D46`). A fleet at readiness 0 starts no fight (`05 M8`). Combat runs daily only over the `contested` set, so a tick with no battle spends nothing in combat (`02`, `05 M8`).
 
@@ -4408,7 +4412,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 - **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
-- **Origins:** the story events (OR2), and whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
+- **Origins:** whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.
 - **DX1:** salvage sites with a condition, layered digs beyond archaeology, and planet condition ratings. **PX1:** all of it.
 - **Genemodding:** GM2 to GM4 (`07 D286`); see [Pops and society](Design-Pops-and-society#genemodding).
@@ -4450,7 +4454,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 # Factions and characters
 
-**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15), the life path with its screens (OR1 and OR3, 2026-12-21, save 92), and the three persona gaps (survey charts; fuel, repairs and readiness at foreign ports; an Assign key for hired officers; save 97) are merged. Its story events (OR2) are not. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
+**Status:** built, as of 2026-12-21. The persona's character and personal fleet (M12a, 2026-11-15), service, people and legacy (M12b, 2026-11-16), the four faction slices FC1 to FC4 (2026-11-19 to 11-22), the Employee modes (M16, 2026-11-21), the persona as force multiplier (M12c phase 2, 2026-11-28, with CW5c's weapon skills and talents, 2026-12-08), the twelve placeholder backgrounds (M15d, 2026-12-01), the persona's people (SP1d, 2026-12-05), longer lives and ruler cloning (GM-L, 2026-12-14), the 3D character creator (CC1 to CC4, 2026-12-08 to 12-15), the life path with its screens (OR1 and OR3, 2026-12-21, save 92), and the three persona gaps (survey charts; fuel, repairs and readiness at foreign ports; an Assign key for hired officers; save 97) are merged. Its 32 story events (OR2, 2026-12-22) are built on `track-ev-story` and wait for their gate. The ethics rename, drift and civics (M15a to M15c) are on [Civilisations and species](Design-Civilisations-and-species).
 
 The player is a **persona**: one character with a personal fleet who can trade, fight for hire, serve an AI empire, or rule an empire as deeply as she chooses, delegating as it grows. Around her, every empire has **political parties** built from what its pops believe and how they earn their living, and **named notables** (rulers, heirs, councillors, admirals, governors, magnates) who lead those parties, scheme, marry and rebel. The persona's personal acts (a quest done, a campaign funded, a marriage, an assassination) move macro politics, and party politics in turn decide who holds posts, who goes to war and who secedes.
 
@@ -4481,7 +4485,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 ### Trading, contracts and reputation (M12a)
 
-- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card trades a lot, ten lots or as much as fits, and says how much may still be bought this month (TU2). Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale.
+- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card trades a lot, ten lots or as much as fits, and says how much may still be bought this month (TU2). Prices answer through the market rules within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale; goods bought at the contract's own market while it runs don't count.
 - **Contracts** are generated on the issuer's planning day, at most 6 open per empire:
 
 | Contract | Pays |
@@ -4740,7 +4744,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 ## Not yet built or still open
 
 - **Fanatic parties** are left to 1.x.
-- **The life path's story events** (`docs/34`, OR2). The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
+- **The life path's words.** Its names and prose, its 32 story events among them (OR2, `docs/34 §7.7`), are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
 - **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
@@ -5024,7 +5028,7 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 
 # Events and crises
 
-**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 194 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
+**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 228 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -5037,20 +5041,20 @@ Events are data (`01 §12.1`; schema in `06-data-schemas.md`). Each has:
 | Part | Content |
 |---|---|
 | Trigger | what can fire it; no clock-specific triggers exist |
-| Scope | empire, planet (colony), fleet, leader, system, hex |
+| Scope | empire, planet (colony), fleet, leader, system, hex, persona |
 | Conditions | an expression tree |
 | Timing | mean time to happen (MTTH) in days, or a fixed probability |
 | Text and options | 1–4 options, each with conditions, costs and effects; how the texts are written is `docs/37` (the 159 events of 2026-12-21 were rewritten to it, and the owner's 24 background stories were left to her) |
 
 **Triggers built** (13, `crates/data/src/events.rs`): `on_survey`, `on_project_complete` (M3); `on_hex_survey` (M6); `on_colonize`, `on_tech`, `on_era`, `on_contact`, `on_leader_death`, `on_battle_end` (for each empire side) and `on_daily_mtth` (M7, M11); `on_hyperspace` (F1); `on_conquer` (GC2); `on_fired` for chained events (`07 D85`). No event in the content uses `on_colonize` or `on_battle_end`.
 
-**Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, `star`, `dig`, `bodyClass`, and the `hex.*` stat keys. Stats read from existing state include `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype`, `empire.structures`, `empire.hubs` and `empire.clues`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
+**Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, `star`, `dig`, `bodyClass`, `path` and `tie` (OR2: a choice of the persona's life path, and a person of it who is still there), and the `hex.*` stat keys. Stats read from existing state include `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype`, `empire.structures`, `empire.hubs` and `empire.clues`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
 
-**Effects built:** `ledger`, `purse`, `stock`, `modifier`, `flag`, `event` (start another), `reveal`, `hex`, `situation`, `leader` (xp, trait, loyalty, successor), `clue`, `opinion`, `tech` (progress or a grant), `fleet` (fuel, hull, readiness, survey, ambush), `partisans` and `secede` (GC2 and the Long Truce), `tribute` for the crisis tribute event, and `weighted` (one of several by weight). There is no effect that spawns a fleet, changes ethics or kills a leader. `datacheck` refuses an `opinion` effect outside −10 to +25 (EV4).
+**Effects built:** `ledger`, `purse`, `persona` (OR2: XP, renown, standing, relations, the rivalry and the debt), `stock`, `modifier`, `flag`, `event` (start another), `reveal`, `hex`, `situation`, `leader` (xp, trait, loyalty, successor), `clue`, `opinion`, `tech` (progress or a grant), `fleet` (fuel, hull, readiness, survey, ambush), `partisans` and `secede` (GC2 and the Long Truce), `tribute` for the crisis tribute event, and `weighted` (one of several by weight). There is no effect that spawns a fleet, changes ethics or kills a leader. `datacheck` refuses an `opinion` effect outside −10 to +25 (EV4).
 
 **MTTH.** Rolled daily per scope with `p_day = 1 − 2^(−1 / mtthDays)`. As built, the roll is a seed hash of the event, the scope and the day, so no random stream moves and only a hit evaluates the conditions; MTTH events take empire and colony scopes only (`07 D85`). Since EV0 (2026-12-05) the roll costs O(events) a day.
 
-**Popups and timeouts.** Only events with a real choice interrupt; everything else goes to the notification feed. Hidden events (no popup) drive flavour outcomes. In TB, choices appear in the turn report. In both modes an option's effects apply on the tick after it is chosen, and an unanswered event takes its default option after `timeoutDays` (`01 §12.1`, `§15`). Event options whose conditions fail show greyed with their reason (M-QA2, `00-status`). A button gives credits and goods as the rest of the game shows them (120 internal credits read "12M"); the lone Trader, who is paid in plain credits, sees plain credits. An AI empire answers its events at once (EV0).
+**Popups and timeouts.** Only events with a real choice interrupt; everything else goes to the notification feed. Hidden events (no popup) drive flavour outcomes; each is one line of the Log, and like every event that is over, it opens there to its place (a link to the map), its text and what it changed, a loss and a gain each in its colour (a gamble shows the branch it took). RTS and TB alike; the turn report keeps the line alone. A save keeps the Log's last 60 lines as they were worded that day. In TB, choices appear in the turn report. In both modes an option's effects apply on the tick after it is chosen, and an unanswered event takes its default option after `timeoutDays` (`01 §12.1`, `§15`). Event options whose conditions fail show greyed with their reason (M-QA2, `00-status`). A button gives credits and goods as the rest of the game shows them (120 internal credits read "12M"); the lone Trader, who is paid in plain credits, sees plain credits. An effect that lasts reads with its length ("+5 Stability for 6 Months", or "for Good"), and the button's hover shows where that figure stands now, with its breakdown. An AI empire answers its events at once (EV0).
 
 **Content.** 194 events in `data/content/events/`: 77 in `people.json`, 38 anomaly events, 38 hyperspace events, 27 archaeology events, 12 events of hex features and 2 era events. EV1 to EV4 wrote most of what came after the MVP's 40. `datacheck` refuses an MTTH event without days or with the wrong scope, an `on_fired` event nothing fires, an unknown situation, and missing strings (`05 M11`). The 1.0 plan is 300 events (`05` M22).
 
@@ -5066,9 +5070,13 @@ A body survey rolls an anomaly at p 0.18 (× 1.5 in a system with a research-rel
 - A science ship digs each chapter for `30 × difficulty / (1 + 0.15 × skill)` days (300-year base, paced by the game's length), then rolls `d10 + skill ≥ difficulty` as a seed hash. A failure digs the chapter again with no reward; a success fires its chapter event and opens the next.
 - The last chapter marks the site dug for that empire and pays a relic, tech or event chain (`01 §4.2`).
 - **As built** (`07 D86`): 3 chapters at difficulty 4, so a skill-3 scientist digs 3 × 83 = 249 days in a 300-year game, the roll always passing.
-- **Each site has its own story** (EV2, merged 2026-12-09, `00490b7c`): eight digs (Terraced City, Drowned City, Lost Colony Ship, Last Observatory, War Grave, Fossil Reef, Smuggler's Vault, Cloud Station), each limited to the body classes it fits, and four kinds of ruins found by hex surveys, each with its own chapters. The town, the canals and the barrows need a world people could live on; barren, molten, toxic and frozen worlds have only the crashed lander.
+- **Each site has its own story** (EV2, merged 2026-12-09, `00490b7c`): eight digs (Terraced City, Drowned City, Lost Colony Ship, Last Observatory, War Grave, Fossil Reef, Smuggler's Vault, Cloud Station), each limited to the body classes it fits, and five kinds of ruins found by hex surveys, each with its own chapters. The town, the canals and the barrows need a world people could live on; barren, molten, toxic and frozen worlds have the crashed lander and, since 2026-12-22, a shelter cut into the rock.
 - **A dig keeps its story** once chapter 1 is done, though the world is terraformed or burnt barren before the next. The project's `level` byte holds both: the chapter in the low three bits, the dig's place in `digs` + 1 in the high five (`view::explore::dig`). The high bits are 0 before that and in saves from before 2026-12-22; such a dig is drawn from the world's class as before, and is kept from its next finished chapter.
 - A dug site sets a flag that gates techs such as Xeno-archaeology (`07 D278 §4`).
+
+### The persona's story (built, OR2)
+
+The life path's 26 choices bring 32 events of their own (`events/story.json`, `docs/34 §7.7`). The career's comes a month into play, the upbringing's after a year, the turning point's in years 2 and 4, and news from the persona's birthplace in year 3. They name the people the path gave, and one whose person is gone doesn't come. Fourteen options show only to a persona who made another particular choice. The texts are drafts for the owner.
 
 ### First contact (built, M11 and EV4)
 
@@ -5237,8 +5245,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 - **The `on_tech` content** of `07 D278 §7`, beyond one event.
 - **Situations named for later:** Expedition Mystery and Plague. **Succession Crisis** is named in `01 §12.2` as a situation; FC3 built AI succession wars as civil wars instead (`07 D217`), and no source says whether the situation will still exist.
 - **Fleet, leader and system scopes for MTTH events** (built: empire and colony only).
-- **A second kind of ruins for barren, molten, toxic and frozen worlds.** They have only the crashed lander, which makes it the most common ruin: 1,051 finds to about 650 of each other kind, over 20 games of 100 years (2026-12-22).
-- **1.0 content:** 300 events and 10 situations (`05` M22); 194 and 7 are in.
+- **1.0 content:** 300 events and 10 situations (`05` M22); 228 and 7 are in.
 
 ## Discrepancies noted
 
@@ -5499,7 +5506,7 @@ AI empires play the same game as the player: the same rules, the same command AP
 ### What the AI is (built, `01 §13`)
 
 - **Same rules, same commands.** The AI issues the same `Command`s as the player, including market trades and trade policies; its plan is validated like any player's (`01 §13`, `07 D218` call 9). In Era I every AI exploits its home system (stations, domes, habitats) and researches the Hyperspace Drive before anything interstellar.
-- **Cadence.** Each AI empire runs its planner once every 30 days on its own planning day and a cheap reactive layer every day; its markets, growth and research resolve daily like everyone's. The reactive layer walks only the contested set: an AI's unarmed fleet idle in a contested system leaves for home, and armed fleets fight or disengage by the combat rules (`07 D55`). Each plan is timed against a CPU tripwire of 250 µs × calibration, judged on the dearest empire's mean over 12 real planning days (`07 D308`, `docs/08`; [Architecture and performance](Design-Architecture-and-performance)). It is over that line: 422.6 µs with H2d, against 401.5 µs on main just before it (2026-12-17, issue #3).
+- **Cadence.** Each AI empire runs its planner once every 30 days on its own planning day and a cheap reactive layer every day; its markets, growth and research resolve daily like everyone's. The reactive layer walks only the contested set: an AI's unarmed fleet idle in a contested system leaves for home, one caught in hyperspace makes the emergency jump of any fleet leaving a battle (the persona's own ship stays, since its battle is the player's), and armed fleets fight or disengage by the combat rules (`07 D55`). Each plan is timed against a CPU tripwire of 250 µs × calibration, judged on the dearest empire's mean over 12 real planning days (`07 D308`, `docs/08`; [Architecture and performance](Design-Architecture-and-performance)). It is over that line: 422.6 µs with H2d, against 401.5 µs on main just before it (2026-12-17, issue #3).
 - **No special treatment.** The AI takes the same colony founding gate and civil upkeep as the player, and the same mitigations; only the persona's skills are the player's (the spec session's reading of `07 D273`, DESIGN).
 
 ### Personalities
@@ -6390,7 +6397,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Ship designer | the hull as a 3D model with a larger view, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
 | Fleet manager | fleets, composition, stance, orders, upgrade, fuel, readiness, supply | M8 |
 | Diplomacy | empires, opinion breakdown, treaties, claims, war status | M10 |
-| Log | events waiting for an answer, the news with filters, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
+| Log | events waiting for an answer, the news with filters and events that open to their text, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
 | Leaders | leaders, candidates, notables, situations | M11 (`DESIGN.md`) |
 | Captain (every mode) | tabs Self (skills, talents, gear, appearance), Business (purse, cargo, contracts, holdings, reputation), Service (rank, assignments, posts), People (companions, relations, family) | M12a; rank and assignments M16; the tabs, track U |
 | Battle screen | play, watch, simulate, auto-resolve | C1, C2 |
@@ -6399,7 +6406,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
-| Tutorial | a three-page briefing and first goals for every kit; faction mode also has guided first steps, a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are not built | TU1, TU2 |
+| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)
@@ -6543,7 +6550,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | HS1 to HS3 | hyperspace in 3D (track HS) | 2026-12-04, 12-08 |
 | U2b and the look pass | the remaining consoles, the type scale, names from the strings, the control skin, the screens' reworks (UG1 to VK2) | 2026-12-04 to 12-07 |
 | TU1 | the tutorial (track EV) | 2026-12-08 |
-| TU2 | faction mode's guided first steps (track EV) | 2026-12-21 |
+| TU2 | the guided first steps (track EV): faction mode's, then the persona kits' | 2026-12-21, 2026-12-22 |
 | CC1 to CC4 | the character creator (track CC) | 2026-12-08 to 12-15 |
 | AN1 to AN5, HX1 | turning worlds, live and odd stars, real star colours, the living sky; the colony's hexes in 3D (track AN) | 2026-12-09 |
 | VR1 to VP1 | the picture-slot cards, one kit for controls, one voice for words and figures | 2026-12-09 |
@@ -6616,7 +6623,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 ## Not yet built or still open
 
 - **Game feel:** UF4 (Blender backdrops and illustrated event windows) and UF5 (a UI sound kit).
-- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
+- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 the guided first steps in both modes.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models for civil ships and on the galaxy map (`docs/23 §6`).
@@ -7023,8 +7030,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | GC2 | Partisans in conquered colonies (`07 D323`) | built 2026-12-16 (save 88) |
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
-| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
-| OR1, OR3 to OR6 | The persona's life path; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 designed, and the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
+| EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; the guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps built 2026-12-22 and 23 |
+| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 built 2026-12-22 on `track-ev-story`; the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |

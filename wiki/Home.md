@@ -88,7 +88,7 @@ Checked 2026-12-21. **Built** means merged into `main`; **in progress** means pa
 | Character | In progress | The persona, a personal fleet, skills, companions, heirs, employee modes; a 3D creator |
 | Politics and factions | Built | Parties, notables, civil wars, intrigue |
 | Diplomacy and war | In progress | Treaties, wars, pacts, vassals, federations |
-| Events and the tutorial | In progress | Discovery, archaeology, intrigue and first-contact events; a briefing and first goals; guided first steps in faction mode |
+| Events and the tutorial | In progress | Discovery, archaeology, intrigue and first-contact events; a briefing and first goals; guided first steps in both modes |
 | Crises | Built | Marauders, the Recusants, the Incursion, the Ravening, the Machine Uprising |
 | Precursor powers | In progress | The Recusants, the Automata, the Crossing and the Threshold victory |
 | The Expanse and psionics | Designed | Nothing yet |

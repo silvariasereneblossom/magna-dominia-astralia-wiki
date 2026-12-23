@@ -87,7 +87,7 @@ As built in M13 (`07 D93`, `D94`), with the Pace Month from GP2:
 
 ### Battles and the clock
 
-When a battle is the player's (its empire is in an engaging pair there), the battle waits for the tactical screen. The driver runs no tick while the battle waits, in RTS and inside a TB turn alike; the result applies on the next tick (`07 D66`). Ground battles are the exception: they are daily orders and do not pause the clock (`07 D89`). See [combat.md](Design-Combat) and [ground-combat.md](Design-Ground-combat).
+When a battle is the player's (its empire is in an engaging pair there; while the AI runs that empire, only when the persona's own ship is in the fight), the battle waits for the tactical screen. The driver runs no tick while the battle waits, in RTS and inside a TB turn alike; the result applies on the next tick (`07 D66`). Ground battles are the exception: they are daily orders and do not pause the clock (`07 D89`). See [combat.md](Design-Combat) and [ground-combat.md](Design-Ground-combat).
 
 ### Events and timeouts
 

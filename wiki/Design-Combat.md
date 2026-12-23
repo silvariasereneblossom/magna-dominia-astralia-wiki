@@ -11,6 +11,7 @@ Space battles run on two engines. Every battle the player's empire is in runs on
 | Battle | Engine | Source |
 |---|---|---|
 | The player's empire is in an engaging pair there | the tactical engine; the battle waits (`Battles::tac`) for the player to play, watch, simulate or concede | `07 D48`, `D66` |
+| The AI runs the player's empire (an officer's game, and the years before the post) | the tactical engine only when the persona's own ship is in the fight; otherwise the daily resolver, and the Log reports the battle | the spec session for the owner, 2026-12-23 |
 | The player joins a resolver battle | becomes the player's battle | `07 D66` |
 | Every other battle, and any battle the player concedes to "Auto-resolve" | the daily resolver of `01 §10.3` | `07 D48`, `D66` |
 
@@ -27,6 +28,8 @@ Combat starts when two hostile fleets share a system, or meet in hyperspace at t
 | Raid (pirates only) | civilians or weaker fleets |
 | Blockade | anything entering |
 | Evasive, passive | — |
+
+Two fleets that set out from the same cell of open hyperspace, as after a battle there, don't meet in that cell again; they can in a later one. A standing order waits until the battle ends (`01 §2.1`).
 
 A battle in hyperspace is fought at the cell's place, `SystemId(1024 + cell)`, so the resolver, the fleets-in-a-system index and the battle reports work there unchanged (`02`, `07 D46`). A fleet at readiness 0 starts no fight (`05 M8`). Combat runs daily only over the `contested` set, so a tick with no battle spends nothing in combat (`02`, `05 M8`).
 

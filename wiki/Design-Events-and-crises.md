@@ -1,6 +1,6 @@
 # Events and crises
 
-**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 194 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
+**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 228 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -13,20 +13,20 @@ Events are data (`01 §12.1`; schema in `06-data-schemas.md`). Each has:
 | Part | Content |
 |---|---|
 | Trigger | what can fire it; no clock-specific triggers exist |
-| Scope | empire, planet (colony), fleet, leader, system, hex |
+| Scope | empire, planet (colony), fleet, leader, system, hex, persona |
 | Conditions | an expression tree |
 | Timing | mean time to happen (MTTH) in days, or a fixed probability |
 | Text and options | 1–4 options, each with conditions, costs and effects; how the texts are written is `docs/37` (the 159 events of 2026-12-21 were rewritten to it, and the owner's 24 background stories were left to her) |
 
 **Triggers built** (13, `crates/data/src/events.rs`): `on_survey`, `on_project_complete` (M3); `on_hex_survey` (M6); `on_colonize`, `on_tech`, `on_era`, `on_contact`, `on_leader_death`, `on_battle_end` (for each empire side) and `on_daily_mtth` (M7, M11); `on_hyperspace` (F1); `on_conquer` (GC2); `on_fired` for chained events (`07 D85`). No event in the content uses `on_colonize` or `on_battle_end`.
 
-**Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, `star`, `dig`, `bodyClass`, and the `hex.*` stat keys. Stats read from existing state include `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype`, `empire.structures`, `empire.hubs` and `empire.clues`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
+**Conditions built:** `all`, `any`, `not`, `flag`, `projectKind`, `stat`, `random`, `feature`, `star`, `dig`, `bodyClass`, `path` and `tie` (OR2: a choice of the persona's life path, and a person of it who is still there), and the `hex.*` stat keys. Stats read from existing state include `empire.colonies`, `empire.systems`, `empire.contacts`, `empire.pacts`, `empire.era`, `empire.ktype`, `empire.structures`, `empire.hubs` and `empire.clues`, and `has` for a tradition tree, perk or civic (`07 D278 §4`).
 
-**Effects built:** `ledger`, `purse`, `stock`, `modifier`, `flag`, `event` (start another), `reveal`, `hex`, `situation`, `leader` (xp, trait, loyalty, successor), `clue`, `opinion`, `tech` (progress or a grant), `fleet` (fuel, hull, readiness, survey, ambush), `partisans` and `secede` (GC2 and the Long Truce), `tribute` for the crisis tribute event, and `weighted` (one of several by weight). There is no effect that spawns a fleet, changes ethics or kills a leader. `datacheck` refuses an `opinion` effect outside −10 to +25 (EV4).
+**Effects built:** `ledger`, `purse`, `persona` (OR2: XP, renown, standing, relations, the rivalry and the debt), `stock`, `modifier`, `flag`, `event` (start another), `reveal`, `hex`, `situation`, `leader` (xp, trait, loyalty, successor), `clue`, `opinion`, `tech` (progress or a grant), `fleet` (fuel, hull, readiness, survey, ambush), `partisans` and `secede` (GC2 and the Long Truce), `tribute` for the crisis tribute event, and `weighted` (one of several by weight). There is no effect that spawns a fleet, changes ethics or kills a leader. `datacheck` refuses an `opinion` effect outside −10 to +25 (EV4).
 
 **MTTH.** Rolled daily per scope with `p_day = 1 − 2^(−1 / mtthDays)`. As built, the roll is a seed hash of the event, the scope and the day, so no random stream moves and only a hit evaluates the conditions; MTTH events take empire and colony scopes only (`07 D85`). Since EV0 (2026-12-05) the roll costs O(events) a day.
 
-**Popups and timeouts.** Only events with a real choice interrupt; everything else goes to the notification feed. Hidden events (no popup) drive flavour outcomes. In TB, choices appear in the turn report. In both modes an option's effects apply on the tick after it is chosen, and an unanswered event takes its default option after `timeoutDays` (`01 §12.1`, `§15`). Event options whose conditions fail show greyed with their reason (M-QA2, `00-status`). A button gives credits and goods as the rest of the game shows them (120 internal credits read "12M"); the lone Trader, who is paid in plain credits, sees plain credits. An AI empire answers its events at once (EV0).
+**Popups and timeouts.** Only events with a real choice interrupt; everything else goes to the notification feed. Hidden events (no popup) drive flavour outcomes; each is one line of the Log, and like every event that is over, it opens there to its place (a link to the map), its text and what it changed, a loss and a gain each in its colour (a gamble shows the branch it took). RTS and TB alike; the turn report keeps the line alone. A save keeps the Log's last 60 lines as they were worded that day. In TB, choices appear in the turn report. In both modes an option's effects apply on the tick after it is chosen, and an unanswered event takes its default option after `timeoutDays` (`01 §12.1`, `§15`). Event options whose conditions fail show greyed with their reason (M-QA2, `00-status`). A button gives credits and goods as the rest of the game shows them (120 internal credits read "12M"); the lone Trader, who is paid in plain credits, sees plain credits. An effect that lasts reads with its length ("+5 Stability for 6 Months", or "for Good"), and the button's hover shows where that figure stands now, with its breakdown. An AI empire answers its events at once (EV0).
 
 **Content.** 194 events in `data/content/events/`: 77 in `people.json`, 38 anomaly events, 38 hyperspace events, 27 archaeology events, 12 events of hex features and 2 era events. EV1 to EV4 wrote most of what came after the MVP's 40. `datacheck` refuses an MTTH event without days or with the wrong scope, an `on_fired` event nothing fires, an unknown situation, and missing strings (`05 M11`). The 1.0 plan is 300 events (`05` M22).
 
@@ -42,9 +42,13 @@ A body survey rolls an anomaly at p 0.18 (× 1.5 in a system with a research-rel
 - A science ship digs each chapter for `30 × difficulty / (1 + 0.15 × skill)` days (300-year base, paced by the game's length), then rolls `d10 + skill ≥ difficulty` as a seed hash. A failure digs the chapter again with no reward; a success fires its chapter event and opens the next.
 - The last chapter marks the site dug for that empire and pays a relic, tech or event chain (`01 §4.2`).
 - **As built** (`07 D86`): 3 chapters at difficulty 4, so a skill-3 scientist digs 3 × 83 = 249 days in a 300-year game, the roll always passing.
-- **Each site has its own story** (EV2, merged 2026-12-09, `00490b7c`): eight digs (Terraced City, Drowned City, Lost Colony Ship, Last Observatory, War Grave, Fossil Reef, Smuggler's Vault, Cloud Station), each limited to the body classes it fits, and four kinds of ruins found by hex surveys, each with its own chapters. The town, the canals and the barrows need a world people could live on; barren, molten, toxic and frozen worlds have only the crashed lander.
+- **Each site has its own story** (EV2, merged 2026-12-09, `00490b7c`): eight digs (Terraced City, Drowned City, Lost Colony Ship, Last Observatory, War Grave, Fossil Reef, Smuggler's Vault, Cloud Station), each limited to the body classes it fits, and five kinds of ruins found by hex surveys, each with its own chapters. The town, the canals and the barrows need a world people could live on; barren, molten, toxic and frozen worlds have the crashed lander and, since 2026-12-22, a shelter cut into the rock.
 - **A dig keeps its story** once chapter 1 is done, though the world is terraformed or burnt barren before the next. The project's `level` byte holds both: the chapter in the low three bits, the dig's place in `digs` + 1 in the high five (`view::explore::dig`). The high bits are 0 before that and in saves from before 2026-12-22; such a dig is drawn from the world's class as before, and is kept from its next finished chapter.
 - A dug site sets a flag that gates techs such as Xeno-archaeology (`07 D278 §4`).
+
+### The persona's story (built, OR2)
+
+The life path's 26 choices bring 32 events of their own (`events/story.json`, `docs/34 §7.7`). The career's comes a month into play, the upbringing's after a year, the turning point's in years 2 and 4, and news from the persona's birthplace in year 3. They name the people the path gave, and one whose person is gone doesn't come. Fourteen options show only to a persona who made another particular choice. The texts are drafts for the owner.
 
 ### First contact (built, M11 and EV4)
 
@@ -213,8 +217,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 - **The `on_tech` content** of `07 D278 §7`, beyond one event.
 - **Situations named for later:** Expedition Mystery and Plague. **Succession Crisis** is named in `01 §12.2` as a situation; FC3 built AI succession wars as civil wars instead (`07 D217`), and no source says whether the situation will still exist.
 - **Fleet, leader and system scopes for MTTH events** (built: empire and colony only).
-- **A second kind of ruins for barren, molten, toxic and frozen worlds.** They have only the crashed lander, which makes it the most common ruin: 1,051 finds to about 650 of each other kind, over 20 games of 100 years (2026-12-22).
-- **1.0 content:** 300 events and 10 situations (`05` M22); 194 and 7 are in.
+- **1.0 content:** 300 events and 10 situations (`05` M22); 228 and 7 are in.
 
 ## Discrepancies noted
 

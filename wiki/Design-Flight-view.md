@@ -151,6 +151,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | Follow | — | keeps the course on that fleet until it leaves |
 | Attack | 1 | opens the battle at once |
 | Dock | 0.5 | sets the course on a colony's or the starbase's berth and opens the captain's console on Business |
+| Fly Here | any | sets a course to a world, the starbase, a wreck or a signal while its own act is out of reach |
 | Scan | 2, +1 for each jump the persona's fleet sees: its best ship's sensor, and an Explorer's reach (SP1) | the fleet's hulls and cargo |
 | Hail | 2 | Demand, Bribe or Threaten, each with its credits and odds shown, and the system's last two battles as news |
 | Salvage | 0.5 | takes a region's battle debris into the hold, when it holds 5 t or more |

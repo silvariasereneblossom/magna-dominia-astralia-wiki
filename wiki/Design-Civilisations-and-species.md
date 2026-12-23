@@ -220,7 +220,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 - **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
-- **Origins:** the story events (OR2), and whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
+- **Origins:** whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.
 - **DX1:** salvage sites with a condition, layered digs beyond archaeology, and planet condition ratings. **PX1:** all of it.
 - **Genemodding:** GM2 to GM4 (`07 D286`); see [Pops and society](Design-Pops-and-society#genemodding).

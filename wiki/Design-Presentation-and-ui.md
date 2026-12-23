@@ -106,7 +106,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Ship designer | the hull as a 3D model with a larger view, its slots, stats, auto-design, shape and paint | M8, R3a, R3b |
 | Fleet manager | fleets, composition, stance, orders, upgrade, fuel, readiness, supply | M8 |
 | Diplomacy | empires, opinion breakdown, treaties, claims, war status | M10 |
-| Log | events waiting for an answer, the news with filters, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
+| Log | events waiting for an answer, the news with filters and events that open to their text, projects (anomalies, archaeology, expeditions); situations are on Leaders | M3, M11 |
 | Leaders | leaders, candidates, notables, situations | M11 (`DESIGN.md`) |
 | Captain (every mode) | tabs Self (skills, talents, gear, appearance), Business (purse, cargo, contracts, holdings, reputation), Service (rank, assignments, posts), People (companions, relations, family) | M12a; rank and assignments M16; the tabs, track U |
 | Battle screen | play, watch, simulate, auto-resolve | C1, C2 |
@@ -115,7 +115,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
-| Tutorial | a three-page briefing and first goals for every kit; faction mode also has guided first steps, a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are not built | TU1, TU2 |
+| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)
@@ -259,7 +259,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | HS1 to HS3 | hyperspace in 3D (track HS) | 2026-12-04, 12-08 |
 | U2b and the look pass | the remaining consoles, the type scale, names from the strings, the control skin, the screens' reworks (UG1 to VK2) | 2026-12-04 to 12-07 |
 | TU1 | the tutorial (track EV) | 2026-12-08 |
-| TU2 | faction mode's guided first steps (track EV) | 2026-12-21 |
+| TU2 | the guided first steps (track EV): faction mode's, then the persona kits' | 2026-12-21, 2026-12-22 |
 | CC1 to CC4 | the character creator (track CC) | 2026-12-08 to 12-15 |
 | AN1 to AN5, HX1 | turning worlds, live and odd stars, real star colours, the living sky; the colony's hexes in 3D (track AN) | 2026-12-09 |
 | VR1 to VP1 | the picture-slot cards, one kit for controls, one voice for words and figures | 2026-12-09 |
@@ -332,7 +332,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 ## Not yet built or still open
 
 - **Game feel:** UF4 (Blender backdrops and illustrated event windows) and UF5 (a UI sound kit).
-- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
+- **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 the guided first steps in both modes.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models for civil ships and on the galaxy map (`docs/23 §6`).
