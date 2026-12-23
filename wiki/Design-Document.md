@@ -342,7 +342,7 @@ Corridors are the built structure of hyperspace, trade routes that the player bu
 | Break | a cell below 0.3 breaks (0.2 with Corridor Stabilisation) |
 | Repair | a broken corridor stops charting its cells; `BuildCorridor` on the same pair re-surveys it at the same cost |
 | Effects | speed and storm and drag cover (above), freight at half cost, +0.2 piracy security in the regions it crosses |
-| On screen | "beacon road": the starbase panel lists its roads with their strength, built share or fading, and Build Beacon Road picks the other end on the map, with the route, cost, days and gain before the order (`crates/ui/src/roads.rs`, `Query::Road`; on `track-u-roads`, 2026-12-22) |
+| On screen | "beacon road": the starbase panel lists its roads with their strength, built share or fading, and Build Beacon Road picks the other end on the map, with the route, cost, days and gain before the order (`crates/ui/src/roads.rs`, `Query::Road`; 2026-12-22) |
 | CPU | decay is settled per corridor on its own staggered day of the month by a heap timer; every corridor event recomputes its owner's trade fields |
 
 Megastructures add corridor holding: a Hyperspace Anchor stabilises every corridor within its radius and lowers depth around it, and a Beacon Spire holds nearby corridor cells (`07 D78`; see [megastructures.md](Design-Megastructures)).
@@ -429,7 +429,7 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 
 ### The map layer
 
-The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
+The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid, as a place of its own (`docs/42`), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
 
 ## Key decisions
 
@@ -765,7 +765,7 @@ None.
 
 # Flight view
 
-**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene is on `track-hs-flight` (2026-12-22, not merged) and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
+**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene merged 2026-12-22 and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -891,7 +891,7 @@ In TB a turn plays the days the fleet in view spends in hyperspace, seven second
 
 ### Persona hooks
 
-Three modifier keys, registered by M12a with their sources and read only aboard the persona's fleet (`07 D128`, `D134`, `D137`):
+Three modifier keys, registered by M12a with their sources. The persona's own bonuses count only aboard its fleet; technologies' count for the empire's other fleets too, as the table says (`07 D128`, `D134`, `D137`):
 
 | Key | Persona skill | Effect |
 |---|---|---|
@@ -954,7 +954,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
+- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, and warp streaks. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
 - **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
 - **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
 - RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.
@@ -1053,7 +1053,7 @@ Each hex carries a terrain (plains, hills, mountains, forest, wetland, ocean, de
 
 **The board.** The planet screen draws the hexes in 3D or flat, by a switch. In 3D each hex stands as tall as its terrain (HX1, 2026-12-09), with mountains, hills, volcanoes and trees on top (HX2a, 2026-12-16) and models for the seven districts, ten features and districts under construction (HX2b, 2026-12-17). A colony in the open air wears its own cities, mines and farms (TX2, 2026-12-22; `docs/38 §9`): five sizes, from Landing Camp to Tower-City, by its people, and three ages by its owner's progress, the second from Arcology Design or Type I and the third from Matter Printing or Type II. An age is saved with the colony and never falls, even under a less advanced conqueror. Domes and habitats keep the older models. The player drags to turn it and zooms with the wheel. Low graphics and Reduced Motion keep the flat view. With a tool in hand, the board draws every hex's line, and dims and hatches the hexes the tool can't take (TX2's step 1, 2026-12-22). A district's mark is a small plate at its hex's near edge. It is presentation only.
 
-Its limits are 0.6 ms of GPU time at 1440p on the GTX 1060, measured at 0.52 without the glow (`08 §1`), 200 triangles for a terrain shape and 400 for a model.
+Its limits are 0.6 ms of GPU time at 1440p on the GTX 1060, measured at 0.52 without the glow (`08 §1`), 200 triangles for a terrain shape and 400 for a model. A hex of city, mine or farm may have 500 to 15,000 (2026-12-22); a board with nine city hexes took 0.61 to 0.65 ms, and 1.38 at full zoom, against a line of 2.0 for the new ground.
 
 ### Districts and caps
 
@@ -4239,7 +4239,7 @@ The generic species' own traits are combat traits because economic defaults (Ind
 
 ### The empire (built)
 
-An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). New Game's "Start" is Standard or Sol, and its "Origin" still names the persona's background (see Origins below). Authority, civics and policies are described on [Progression](Design-Progression).
+An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). New Game's "Start" is Standard or Sol, and its "Origin" is the empire's founding story (see Origins below). Authority, civics and policies are described on [Progression](Design-Progression).
 
 ### Ethics (built)
 
@@ -5746,7 +5746,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 97. Two bench rows are over their lines: the war storm's worst day and the AI plan (GitHub issues 2 and 3).
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 98. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -5856,7 +5856,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 97 with the persona gaps. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 98 since 2026-12-22. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -6067,11 +6067,11 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 | References | unknown modifier keys, unknown ids in any reference, duplicate ids fail |
 | Registries | every registry between 1 and its cap; each commodity role on exactly one commodity; one crew job; one `constructions.json` row per construction kind |
 | Starting layout | every starting district on an eligible hex, adjacency 0, every district served |
-| Techs | every tech reachable from tier 0; unreferenced unlocks warn |
-| Economy | a commodity with a consumer but no producer is an error; one with neither warns |
+| Techs | every tech reachable from tier 0 |
+| Economy | a commodity with a consumer but no producer is an error |
 | Events | events without a trigger, options without effects and without `defaultOption`, missing strings fail |
-| Ships | hulls whose slots exceed the auto-design's power budget warn |
-| AI | personality weights outside [0.25, 4] fail |
+| Stars | a star's light far from the rule for its real luminosity warns (the only warning) |
+| AI | exactly five personalities |
 
 ### Registries with caps
 
@@ -6097,11 +6097,11 @@ Table rows are as wide as the content's counts, not the caps: the first build si
 
 **Content that fills engine roles** (`06`, `07 D50`, `D54`):
 
-- a commodity's `role` (`food`, `goods`, `luxury`, `fuel`, `alloy`), each role on exactly one commodity;
+- a commodity's `role` (`food`, `goods`, `luxury`, `fuel`, `alloy`, `energy`, `battery`, `cell`), each role on exactly one commodity;
 - a job's `crew: true` (the one starbase crew job);
 - `strata.json`, lowest stratum first, each `{ id, income, happinessWeight, extraLuxury?, basket }`;
 - `constructions.json`, one row per engine construction kind (`ship`, `station`, `found`, `upgrade`, `district`, `building`, `habitat`, `clear`, `army`, `corridor`, `structure`, `outpost`, `restore`, `tier`, `section`, `implement`, `refit`) with `drawsFrom`, `yardRate`, `yardSlot`, `demandFloor`, `lapsesOnConquest`;
-- each `colonies.json` kind's `role` (`surface`, `domed`, `habitat`, `starbase`), a designation's `home: true`, `economy.json`'s `governor.alloyBuilding`;
+- each `colonies.json` kind's `role` (`surface`, `domed`, `habitat`, `starbase`), a designation's `home: true`, `economy.json`'s `governor.freightBuilding`, `qolBuilding` and `capacity`;
 - `ai.json`'s producer table, warship order and input, admin buildings, idle stance and pact settings, checked by `ai::parse`.
 
 What still names ids in code: the dev staging helpers for the bench and the screenshots, and tests (`07 D54`).
@@ -6164,7 +6164,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 97 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 98 since 2026-12-22. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -6287,7 +6287,7 @@ The 3D ground work's data path is designed and not built (`07 D294`, the owner's
 
 - **Built:** the `wgpu` renderer, the Astrolabe look, the five layers, every console in the new language, live stars and skies, 3D hyperspace and real space, battles in 3D, colonies as 3D hexes, the character creator for the persona, the tutorial, the 32-track soundtrack and the main menu's theme.
 - **Not built:** rendered backdrops and illustrated events (UF4), a UI sound kit (UF5), most of learnability (UL), the scripted first hour (U3), and live portraits. The full list is under "Not yet built or still open".
-- **In work, not on `main`:** nebulae and the backdrop (PD2), textures and their budgets (TX0 to TX3) (`DESIGN.md`).
+- **In work, not on `main`:** nebulae (PD2), painted hulls, the board's new ground and people's new clothes (TX1 to TX3) (`DESIGN.md`).
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look paid for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view), so each frame cost a few texture fetches per pixel. Lit 3D models, bloom and live stars were added on top of it. A paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -6332,13 +6332,13 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Map frame, Huge, all layers, 1080p | ≤ 2 ms / ≤ 4 ms | 0.329 ms p50 (G1); 0.431 ms with G4's weather in the shader; 0.802 ms (R1); 0.994 ms, and 1.350 ms at 1440p, with the living sky (2026-12-15) |
 | System view, 30 bodies and 40 ships, 1080p | ≤ 2 ms / ≤ 4 ms | 0.066 ms (G1); 0.147 ms with G3's lit spheres and sprites; 0.544 ms with PD1 (2026-12-21, the whole frame; main 0.533) |
 | Same at 4K (2 pixels per point) | ≤ 2 ms | map 0.952 ms p50, system 0.213 ms; map 2.965 ms and system 1.977 ms on 2026-12-15. The map is over this line, which was set for a faster card |
-| Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). `08 §1` has no figure since battles became 3D |
+| Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). Since battles became 3D, `08 §1` has a small action only: 12 ships a side, 0.61 and 0.62 ms (2026-12-22) |
 | Texture memory | ≤ 64 MB | 50.5 MB at 1080p, 62.4 MB at 4K (PD1, everything High holds at once) |
 | First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1) |
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
 
-The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The builds that use them (TX0 to TX3) are not on `main`.
+The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, though no art uses it yet; Very High is not in the game.
 
 Web GPU rows are not measured (`08 §1`).
 
@@ -6617,11 +6617,11 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
-- **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).
+- **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models for civil ships and on the galaxy map (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
 - **Flight and hyperspace:** `docs/42`'s rules and the rest of its scene, RS4 and ambient freighters.
 - **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
-- **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
+- **Approved on 2026-12-21, not on `main`:** the painted textures (TX1 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **Web GPU rows** are not measured (`08 §1`).
@@ -6839,7 +6839,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 
 # Roadmap and status
 
-**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 97.
+**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 98.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 
@@ -6975,8 +6975,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The build panel | The starbase's build list in four groups | built 2026-12-21 |
 | The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
 | The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
-| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars built, waiting on their gate, its nebulae designed |
-| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
+| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
+| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):
@@ -7031,7 +7031,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 
 What each track is working on today is on [Status at a glance](Status#tracks). The areas: C has combat, hulls and fleets; T research, game length and the crises; U the interface; AN bodies, stars and the colony board; HS ships and battles in 3D; RS real space and textures; CC the character creator; EV events and the tutorial; ST star types and origins; M and P the economy and the AI's performance; and TF, GM, PR, SP and CR each built the system they are named for. Until 2026-12-03 there were five: P, M, C, T and U.
 
-Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); one build runs per host at a time, under a host-wide mutex that every gate, bench and host-run holds for its whole run (the spec session, 2026-11-29, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). A second host has been in use since 2026-11-25; since 2026-12-02 it takes overflow only, and gates go to the first host by default (`07 D32`). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
+Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); one build runs per host at a time, under a host-wide mutex that every gate, bench and host-run holds for its whole run (the spec session, 2026-11-29, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). A second host has been in use since 2026-11-25; plain gates have gone to it since 2026-12-21, and benches to the first host. Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
 
 ### Releases
 

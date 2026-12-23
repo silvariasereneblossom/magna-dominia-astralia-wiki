@@ -1,6 +1,6 @@
 # Flight view
 
-**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene is on `track-hs-flight` (2026-12-22, not merged) and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
+**Status:** built, as of 2026-12-22. F1 merged 2026-11-15 (save 23), with the persona hooks wired by M12a. The hyperspace view is in 3D (track HS): HS1 merged 2026-12-04, HS2 and HS3 2026-12-08; HS4 and HS5 are dropped for hyperspace as its own place (`docs/42`), whose scene merged 2026-12-22 and is described here. The view goes on into real space inside a system (track RS; `07 D296`, `docs/23 §4`): RS1 (save 68) and RS2 merged 2026-12-04, RS3a and RS3b 2026-12-07; RS4 is not built.
 
 The flight view is a Starsector-style, fleet-centred mode of the galaxy map for interstellar travel, beside the top-down strategic map. The player's fleet sits at the centre of the hyperspace field (weather, currents, corridors, depth) and is steered by commands. Travel has two modes with their own truth: simulated travel, used whenever the view is closed and by every AI fleet, rolls incidents from the conditions of each cell; piloted travel, for the fleet the player flies in the view, rolls no dice and meets what is there: storms it flies into, hostile groups that chase it once sensed, and points of interest it chooses to visit.
 
@@ -126,7 +126,7 @@ In TB a turn plays the days the fleet in view spends in hyperspace, seven second
 
 ### Persona hooks
 
-Three modifier keys, registered by M12a with their sources and read only aboard the persona's fleet (`07 D128`, `D134`, `D137`):
+Three modifier keys, registered by M12a with their sources. The persona's own bonuses count only aboard its fleet; technologies' count for the empire's other fleets too, as the table says (`07 D128`, `D134`, `D137`):
 
 | Key | Persona skill | Effect |
 |---|---|---|
@@ -189,7 +189,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
+- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, and warp streaks. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
 - **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
 - **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
 - RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.

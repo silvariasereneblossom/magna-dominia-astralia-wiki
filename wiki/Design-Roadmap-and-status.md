@@ -1,6 +1,6 @@
 # Roadmap and status
 
-**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 97.
+**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 98.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 
@@ -136,8 +136,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The build panel | The starbase's build list in four groups | built 2026-12-21 |
 | The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
 | The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
-| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars built, waiting on their gate, its nebulae designed |
-| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
+| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
+| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):
@@ -192,7 +192,7 @@ From 2026-11-13 the work runs as concurrent tracks, each an implementer session 
 
 What each track is working on today is on [Status at a glance](Status#tracks). The areas: C has combat, hulls and fleets; T research, game length and the crises; U the interface; AN bodies, stars and the colony board; HS ships and battles in 3D; RS real space and textures; CC the character creator; EV events and the tutorial; ST star types and origins; M and P the economy and the AI's performance; and TF, GM, PR, SP and CR each built the system they are named for. Until 2026-12-03 there were five: P, M, C, T and U.
 
-Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); one build runs per host at a time, under a host-wide mutex that every gate, bench and host-run holds for its whole run (the spec session, 2026-11-29, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). A second host has been in use since 2026-11-25; since 2026-12-02 it takes overflow only, and gates go to the first host by default (`07 D32`). Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
+Rules the tracks share: each track has its own range of decision ids (for example track P's D150–D169, then D260–D279; `07 D169`, `D260`); one build runs per host at a time, under a host-wide mutex that every gate, bench and host-run holds for its whole run (the spec session, 2026-11-29, `scripts/gate-remote.ps1`); `gate-remote -Bench` also runs smoke and balance, so no track merges an expansion regression (`07 D86`). A second host has been in use since 2026-11-25; plain gates have gone to it since 2026-12-21, and benches to the first host. Track T's `-Quick` line for the repository's `CLAUDE.md` waits for the owner, since that file is hers (`DESIGN.md`, 2026-11-29).
 
 ### Releases
 

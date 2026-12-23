@@ -59,7 +59,7 @@ Each hex carries a terrain (plains, hills, mountains, forest, wetland, ocean, de
 
 **The board.** The planet screen draws the hexes in 3D or flat, by a switch. In 3D each hex stands as tall as its terrain (HX1, 2026-12-09), with mountains, hills, volcanoes and trees on top (HX2a, 2026-12-16) and models for the seven districts, ten features and districts under construction (HX2b, 2026-12-17). A colony in the open air wears its own cities, mines and farms (TX2, 2026-12-22; `docs/38 §9`): five sizes, from Landing Camp to Tower-City, by its people, and three ages by its owner's progress, the second from Arcology Design or Type I and the third from Matter Printing or Type II. An age is saved with the colony and never falls, even under a less advanced conqueror. Domes and habitats keep the older models. The player drags to turn it and zooms with the wheel. Low graphics and Reduced Motion keep the flat view. With a tool in hand, the board draws every hex's line, and dims and hatches the hexes the tool can't take (TX2's step 1, 2026-12-22). A district's mark is a small plate at its hex's near edge. It is presentation only.
 
-Its limits are 0.6 ms of GPU time at 1440p on the GTX 1060, measured at 0.52 without the glow (`08 §1`), 200 triangles for a terrain shape and 400 for a model.
+Its limits are 0.6 ms of GPU time at 1440p on the GTX 1060, measured at 0.52 without the glow (`08 §1`), 200 triangles for a terrain shape and 400 for a model. A hex of city, mine or farm may have 500 to 15,000 (2026-12-22); a board with nine city hexes took 0.61 to 0.65 ms, and 1.38 at full zoom, against a line of 2.0 for the new ground.
 
 ### Districts and caps
 

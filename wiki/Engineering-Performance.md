@@ -1,6 +1,6 @@
 # Performance: goals, decisions and caveats
 
-**Status:** current as of 2026-12-21. Figures are test-host rows quoted from `00-status`, `07`, the `DESIGN.md` change log and the GitHub issues, each with its date; none was re-measured for this page. The second performance pass (PERF-2, `07 D300`) merged on 2026-12-07. Two rows are over their lines and tracked: the war storm's worst day (issue 2, line since moved to 75 ms) and the AI plan (issue 3).
+**Status:** current as of 2026-12-21. Figures are test-host rows quoted from `00-status`, `07`, the `DESIGN.md` change log and the GitHub issues, each with its date; none was re-measured for this page. The second performance pass (PERF-2, `07 D300`) merged on 2026-12-07. Over their lines when last measured: the AI plan (issue 3), Huge at year 300, and CPU while idle and at speed 3. The war storm's worst day has been inside its line since 2026-12-17, when the line moved to 75 ms; its issue 2 is still open.
 
 CPU cost is the project's first engineering constraint (`SPEC.md`, `08`). This page states what the goals are, where the measurements stand against them, which design decisions produced the measurements, which attempts did not pay, and how far the comparison with the reference games can be trusted. The full budget table and the engine's structure are on [Architecture and performance](Design-Architecture-and-performance); how the numbers are produced is on [Testing and benchmarking](Engineering-Testing-and-benchmarking).
 

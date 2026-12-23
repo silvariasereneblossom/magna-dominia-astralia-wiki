@@ -4,7 +4,7 @@
 
 - **Built:** the `wgpu` renderer, the Astrolabe look, the five layers, every console in the new language, live stars and skies, 3D hyperspace and real space, battles in 3D, colonies as 3D hexes, the character creator for the persona, the tutorial, the 32-track soundtrack and the main menu's theme.
 - **Not built:** rendered backdrops and illustrated events (UF4), a UI sound kit (UF5), most of learnability (UL), the scripted first hour (U3), and live portraits. The full list is under "Not yet built or still open".
-- **In work, not on `main`:** nebulae and the backdrop (PD2), textures and their budgets (TX0 to TX3) (`DESIGN.md`).
+- **In work, not on `main`:** nebulae (PD2), painted hulls, the board's new ground and people's new clothes (TX1 to TX3) (`DESIGN.md`).
 
 The presentation is everything the player sees and hears: the galaxy and system maps, ships, planets and surfaces, the egui screens, sound and music. The G1–G4 look paid for quality offline or once (Blender-rendered lit sprites, GPU-generated planets baked on first view), so each frame cost a few texture fetches per pixel. Lit 3D models, bloom and live stars were added on top of it. A paused, idle game draws nothing. On 2026-11-16 the owner asked for a more immersive, release-like look in the spirit of the reference games, spending performance headroom (`07 D231`). On 2026-11-28 she moved that pass ahead of the MVP onto its own track U, with the Astrolabe look over the command deck (`07 D296`). On 2026-11-29 she set its game-feel direction, "imagery and material over ornament" (`07 D304`).
 
@@ -49,13 +49,13 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Map frame, Huge, all layers, 1080p | ≤ 2 ms / ≤ 4 ms | 0.329 ms p50 (G1); 0.431 ms with G4's weather in the shader; 0.802 ms (R1); 0.994 ms, and 1.350 ms at 1440p, with the living sky (2026-12-15) |
 | System view, 30 bodies and 40 ships, 1080p | ≤ 2 ms / ≤ 4 ms | 0.066 ms (G1); 0.147 ms with G3's lit spheres and sprites; 0.544 ms with PD1 (2026-12-21, the whole frame; main 0.533) |
 | Same at 4K (2 pixels per point) | ≤ 2 ms | map 0.952 ms p50, system 0.213 ms; map 2.965 ms and system 1.977 ms on 2026-12-15. The map is over this line, which was set for a faster card |
-| Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). `08 §1` has no figure since battles became 3D |
+| Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). Since battles became 3D, `08 §1` has a small action only: 12 ships a side, 0.61 and 0.62 ms (2026-12-22) |
 | Texture memory | ≤ 64 MB | 50.5 MB at 1080p, 62.4 MB at 4K (PD1, everything High holds at once) |
 | First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1) |
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
 
-The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The builds that use them (TX0 to TX3) are not on `main`.
+The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, though no art uses it yet; Very High is not in the game.
 
 Web GPU rows are not measured (`08 §1`).
 
@@ -334,11 +334,11 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 faction mode's first steps.
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
-- **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map and in the system view (`docs/23 §6`).
+- **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models for civil ships and on the galaxy map (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
 - **Flight and hyperspace:** `docs/42`'s rules and the rest of its scene, RS4 and ambient freighters.
 - **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
-- **Approved on 2026-12-21, not on `main`:** textures (TX0 to TX3) and a Very High preset (`DESIGN.md`).
+- **Approved on 2026-12-21, not on `main`:** the painted textures (TX1 to TX3) and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **Web GPU rows** are not measured (`08 §1`).

@@ -75,7 +75,7 @@ Runs go to the test host by default. With `-ComputerName auto`, a plain gate tak
 |---|---|
 | `-ComputerName <host>`, or `auto` | the test host by default; a named host pins the run there; `auto` picks the host as above |
 | `-Bench` | runs on the test host with the `release` profile and adds the bench, smoke and balance runs |
-| `-Quick` | format, clippy, `datacheck`, the other content checks, nextest and `det` only; the log carries a "QUICK gate ... NEVER a merge gate" banner; not allowed with `-Bench` |
+| `-Quick` | format, clippy, `structure`, `datacheck`, the other content checks, nextest and `det` only; the log carries a "QUICK gate ... NEVER a merge gate" banner; not allowed with `-Bench` |
 | `-Track <name>` | mirrors into a folder on the host, so concurrent tracks do not overwrite each other (2026-11-13) |
 
 ### One build per host
@@ -153,11 +153,10 @@ A track gates its own branch with `-Track <name>`: a plain gate for correctness 
 
 ## Discrepancies noted
 
-- **Gate steps.** `CLAUDE.md` lists seven steps; `tools gate` runs ten (the example mod's check, shaders and `tools models` were added).
-- **What `-Quick` runs.** The header of `gate-remote.ps1` says fmt, clippy, datacheck, nextest and det; `tools gate --quick` also runs the example mod's check, `tools shaders` and `tools models`.
+- **Gate steps.** `CLAUDE.md` lists eight steps; `tools gate` runs eleven (the example mod's check, shaders and `tools models` were added).
+- **What `-Quick` runs.** The header of `gate-remote.ps1` says fmt, clippy, structure, datacheck, nextest and det; `tools gate --quick` also runs the example mod's check, `tools shaders` and `tools models`.
 - **The two-gate cap in `host-run.ps1`.** Its header still names it; one build per host replaced the cap on 2026-11-29.
 - **the second test host's role.** `CLAUDE.md` sends plain gates to the second test host. The headers of `gate-remote.ps1` and `host-run.ps1` still call it overflow only (`07 D32`, 2026-12-02), and the scripts default to the test host.
-- **`08 §5`.** It says CI enforces the budgets and that a wasm test measures throughput. The host's bench and smoke runs do both.
 
 ## Sources
 

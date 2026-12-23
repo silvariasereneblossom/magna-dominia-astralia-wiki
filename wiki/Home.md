@@ -71,7 +71,7 @@ Checked 2026-12-21. **Built** means merged into `main`; **in progress** means pa
 | Time and modes | Built | Real time with pause, or turns, over one simulation; five game lengths, 450 years by default |
 | Galaxy and hyperspace | Built | No lanes: a hyperspace with weather, corridors, warp and Gateways; five galaxy shapes and the Milky Way |
 | Star types | Built | 22 kinds of star, planets placed by starlight, Sagittarius A* |
-| Starts and origins | In progress | The standard start and the Sol start; Lore and Sandbox galaxies; eight empire origins and the life path are in the simulation, without screens yet |
+| Starts and origins | In progress | The standard start and the Sol start; Lore and Sandbox galaxies; eight empire origins and the persona's life path, with their screens |
 | Colonies and surfaces | In progress | Districts and buildings on a 3D hex board; domes, habitats; terraforming projects |
 | Pops and society | Built | Cohorts, jobs, happiness, migration, taxation, Quality of Life |
 | Robots and synthetics | Built | Two machine strata and four rights grades |

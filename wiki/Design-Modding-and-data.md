@@ -31,11 +31,11 @@ All game content (commodities, jobs, buildings, techs, hulls, events, AI weights
 | References | unknown modifier keys, unknown ids in any reference, duplicate ids fail |
 | Registries | every registry between 1 and its cap; each commodity role on exactly one commodity; one crew job; one `constructions.json` row per construction kind |
 | Starting layout | every starting district on an eligible hex, adjacency 0, every district served |
-| Techs | every tech reachable from tier 0; unreferenced unlocks warn |
-| Economy | a commodity with a consumer but no producer is an error; one with neither warns |
+| Techs | every tech reachable from tier 0 |
+| Economy | a commodity with a consumer but no producer is an error |
 | Events | events without a trigger, options without effects and without `defaultOption`, missing strings fail |
-| Ships | hulls whose slots exceed the auto-design's power budget warn |
-| AI | personality weights outside [0.25, 4] fail |
+| Stars | a star's light far from the rule for its real luminosity warns (the only warning) |
+| AI | exactly five personalities |
 
 ### Registries with caps
 
@@ -61,11 +61,11 @@ Table rows are as wide as the content's counts, not the caps: the first build si
 
 **Content that fills engine roles** (`06`, `07 D50`, `D54`):
 
-- a commodity's `role` (`food`, `goods`, `luxury`, `fuel`, `alloy`), each role on exactly one commodity;
+- a commodity's `role` (`food`, `goods`, `luxury`, `fuel`, `alloy`, `energy`, `battery`, `cell`), each role on exactly one commodity;
 - a job's `crew: true` (the one starbase crew job);
 - `strata.json`, lowest stratum first, each `{ id, income, happinessWeight, extraLuxury?, basket }`;
 - `constructions.json`, one row per engine construction kind (`ship`, `station`, `found`, `upgrade`, `district`, `building`, `habitat`, `clear`, `army`, `corridor`, `structure`, `outpost`, `restore`, `tier`, `section`, `implement`, `refit`) with `drawsFrom`, `yardRate`, `yardSlot`, `demandFloor`, `lapsesOnConquest`;
-- each `colonies.json` kind's `role` (`surface`, `domed`, `habitat`, `starbase`), a designation's `home: true`, `economy.json`'s `governor.alloyBuilding`;
+- each `colonies.json` kind's `role` (`surface`, `domed`, `habitat`, `starbase`), a designation's `home: true`, `economy.json`'s `governor.freightBuilding`, `qolBuilding` and `capacity`;
 - `ai.json`'s producer table, warship order and input, admin buildings, idle stance and pact settings, checked by `ai::parse`.
 
 What still names ids in code: the dev staging helpers for the bench and the screenshots, and tests (`07 D54`).
@@ -128,7 +128,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 97 on 2026-12-21. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 98 since 2026-12-22. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 

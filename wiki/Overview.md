@@ -49,7 +49,7 @@ The workspace holds nine crates under `crates/` plus the excluded `lint-fixture`
 | What is the current design of a system, in one place | The [design pages](Design-Index) of this wiki, which summarise and cite the rows below |
 | The exact rules and numbers | docs/01-game-design.md |
 | What the owner decided, and when | docs/07-open-decisions.md (D-numbered; a later decision overrides `01` until folded in) |
-| Area designs added after the base spec | `docs/09` to `docs/34`, listed in the [document index](Docs) |
+| Area designs added after the base spec | `docs/09` to `docs/42`, listed in the [document index](Docs) |
 | The state of each pillar and the change log of owner calls | docs/DESIGN.md, the tracker the spec session updates after every call |
 | What is built and verified | docs/00-status.md and docs/05-milestones.md |
 | How the code is built | docs/02-architecture.md, docs/06-data-schemas.md |
@@ -60,7 +60,7 @@ The code, the content files and the gate are the final authority. The wiki descr
 
 ## How work is run
 
-The owner directs and makes design calls. A spec session keeps the documents and verifies and merges the tracks. Implementation runs on concurrent git worktree branches (tracks), each built by Opus agents and gated on the test host before a merge. Cargo, tests and benches do not run on the development PC (`07 D32`). Tracks and hosts describes the workflow.
+The owner directs and makes design calls. A spec session keeps the documents and verifies and merges the tracks. Implementation runs on concurrent git worktree branches (tracks), each built by Opus agents and gated on a test host before a merge. Cargo, tests and benches do not run on the development PC (`07 D32`). Tracks and hosts describes the workflow.
 
 ## Related pages
 

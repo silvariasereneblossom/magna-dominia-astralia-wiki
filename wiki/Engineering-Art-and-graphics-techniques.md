@@ -244,7 +244,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Where:** `assets/blender/tx2/` and `docs/38-ground-textures.md`.
 - **Cost:** the sample's lighter version of 19 hexes, in the game's renderer on the GTX 1060 at 1440p, 2026-12-21: 1.85 ms at the opening view and 2.26 to 2.36 close up. The target is 2.0. Drawing the sun's shadow adds 0.27 to 0.57 ms, depending on its sharpness.
 - **Dropped:** photo scans at their true size (a flat haze from the game's camera), real height surveys (soft, with streaks on steep ground), scanned trees (a brown mass), loose stones (they looked like litter), and hiding repeats by mixing three copies of a texture while drawing (1.6 to 2.1 ms).
-- **Limits:** it waits for a feature of the texture system that isn't built, several same-sized textures in one stack.
+- **Limits:** the texture system can load the sets as one stack since 2026-12-23, but the shader that draws them isn't built.
 
 ### Towns, mines and farms
 

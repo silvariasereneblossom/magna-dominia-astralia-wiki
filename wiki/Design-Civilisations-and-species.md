@@ -52,7 +52,7 @@ The generic species' own traits are combat traits because economic defaults (Ind
 
 ### The empire (built)
 
-An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). New Game's "Start" is Standard or Sol, and its "Origin" still names the persona's background (see Origins below). Authority, civics and policies are described on [Progression](Design-Progression).
+An empire has a name, an adjective, a flag (shape and 2 colours), a species, **ethics** (3 points over the ethic axes; a fanatic pole costs 2 points), an **authority** and **civics** (`01 §3`). New Game's "Start" is Standard or Sol, and its "Origin" is the empire's founding story (see Origins below). Authority, civics and policies are described on [Progression](Design-Progression).
 
 ### Ethics (built)
 

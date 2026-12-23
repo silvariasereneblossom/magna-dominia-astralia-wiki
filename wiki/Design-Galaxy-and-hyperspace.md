@@ -137,7 +137,7 @@ Corridors are the built structure of hyperspace, trade routes that the player bu
 | Break | a cell below 0.3 breaks (0.2 with Corridor Stabilisation) |
 | Repair | a broken corridor stops charting its cells; `BuildCorridor` on the same pair re-surveys it at the same cost |
 | Effects | speed and storm and drag cover (above), freight at half cost, +0.2 piracy security in the regions it crosses |
-| On screen | "beacon road": the starbase panel lists its roads with their strength, built share or fading, and Build Beacon Road picks the other end on the map, with the route, cost, days and gain before the order (`crates/ui/src/roads.rs`, `Query::Road`; on `track-u-roads`, 2026-12-22) |
+| On screen | "beacon road": the starbase panel lists its roads with their strength, built share or fading, and Build Beacon Road picks the other end on the map, with the route, cost, days and gain before the order (`crates/ui/src/roads.rs`, `Query::Road`; 2026-12-22) |
 | CPU | decay is settled per corridor on its own staggered day of the month by a heap timer; every corridor event recomputes its owner's trade fields |
 
 Megastructures add corridor holding: a Hyperspace Anchor stabilises every corridor within its radius and lowers depth around it, and a Beacon Spire holds nearby corridor cells (`07 D78`; see [megastructures.md](Design-Megastructures)).
@@ -224,7 +224,7 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 
 ### The map layer
 
-The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
+The hyperspace layer is one texel per cell (clouds violet, storms amber, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). Every finished beacon road is an ice-blue line from star to star, whoever built it: yours bright, another empire's dim and only where you know both its systems, your own faded ones broken (the owner, 2026-12-22). The chosen starbase's roads also carry their state, dashed while building. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid, as a place of its own (`docs/42`), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
 
 ## Key decisions
 
