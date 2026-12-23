@@ -224,7 +224,7 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 
 ### The map layer
 
-The hyperspace layer is one texel per cell (clouds violet, storms amber, corridors cyan, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). The chosen starbase's roads carry their state on the map, dashed while building or faded. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
+The hyperspace layer is one texel per cell (clouds violet, storms amber, corridors cyan, the deep darker), uploaded when the month or a corridor changes. Routes are drawn as lines from where each fleet is, trade flows along their legs' cells, the piracy haze per region; the system panel shows its cell's drag, storm and beacon road (`07 D46`). The chosen starbase's roads carry their state on the map, as a solid ice-blue line where they stand and dashed while building or faded. G4 blends the storms toward next month in the shader. The flight view draws hyperspace in 3D over the same 2D grid (HS1 to HS3), with a 2D setting; it is described in [flight-view.md](Design-Flight-view).
 
 ## Key decisions
 

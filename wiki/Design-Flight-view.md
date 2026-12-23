@@ -113,7 +113,7 @@ Effects come through the events engine (`07 D124`):
   - The command applies before the day's timers; a piloted fleet's roll already scheduled for today lapses at its event.
   - A fleet let go rolls again from tomorrow, so a toggle never fires a day's roll twice; its next route event is found again and taken if it comes sooner.
   - Because the switch is a command, both modes stay deterministic and a run repeats exactly.
-- **Entering** (as built): the fleet orders' *Flight view* button (also on a fleet in a system, to plot a course out, centred on its system's cell), a double-click on the player's fleet in hyperspace on the map, or F on the map for the persona's fleet. The view is greyed out with a reason before the First Jump (M-QA2, 2026-11-20).
+- **Entering** (as built): the fleet orders' *Flight view* button (also on a fleet in a system, to plot a course out, centred on its system's cell), a double-click on the player's fleet in hyperspace on the map, or F on the map for the persona's fleet; these take the helm. Since 2026-12-22 two ways only look: zooming in on a fleet of the player's in hyperspace past the map's closest step, and *View from Here* on a standing road in a starbase's Beacon Roads, which opens on its first beacon. The view is greyed out with a reason before the First Jump (M-QA2, 2026-11-20).
 - **Subject:** the persona's fleet (its flagship's fleet) is the default subject since M12a; a double-click or the fleet list still flies any fleet of the player's (`07 D128`, `D137`).
 - **Arrival:** the view stays open with the fleet at the system's edge and offers *Open system*.
 - **Battle:** the battle screen opens over the view, and the view returns when it closes.

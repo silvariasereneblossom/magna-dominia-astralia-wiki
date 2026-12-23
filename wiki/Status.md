@@ -53,11 +53,11 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The origins' later phases, now that the persona gaps are merged (`docs/34`) |
-| U | Ways into hyperspace from the map and from a starbase, next to merge now that hyperspace is in; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
+| U | The ways into hyperspace are merged (2026-12-22). Next: beacon roads always ice blue and plain names for civil ships, waiting for their test; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | The sky, the shores and the softer, golden middle of the galaxy are merged (2026-12-22). Now hyperspace's living clouds, storms and streams (`docs/42`), on a branch; then the galaxy map in true 3D |
 | EV | Event rows that open in the Log, and a Log kept in saves; story events; a happiness fault; the persona kits' guided steps. The rewritten events and the dig fixes are merged |
 | CC | TX3, people: the new heads and the creator's better light are approved and wait for one gate together; then 20 starting faces and 50 face sliders, whose screen is being built (approved by the owner, 2026-12-22), with an eye colour setting; then clothes with real shape and shoes, one trial outfit first (the owner, 2026-12-22); blinking and expressions are being planned |
-| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |
+| RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The tankers, survey ships, work ships and the Void Leviathan are painted and approved; freighters are redrawn with armoured holds, and liners as smooth hulls that gain rings later (the owner, 2026-12-22) |
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples are merged (2026-12-22). Next: the five great works round a star, painted, with a sample of the Swarm and the Ringworld lit by their own star (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values. The first set of small faults is merged (2026-12-22): closed borders for exploring ships, sensor technologies for every fleet |
@@ -67,7 +67,6 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 ## Waiting on the owner
 
 **Coming to her for a look**
-- The sixteen persona traits drafted in `docs/34 §10`.
 - A film of the ships' new movement in hyperspace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
 - Each upload of the texture pack needs her yes.
 
