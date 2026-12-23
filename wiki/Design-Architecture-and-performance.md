@@ -48,7 +48,7 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 |---|---|---|
 | Timer heap | `BinaryHeap<Reverse<(tick, TimerId)>>`, `TimerId` packing a kind and an id; 26 kinds (`TimerKind`, `crates/sim/src/due.rs`), among them constructions, arrivals, event timeouts, expeditions, governor re-evaluations, leader deaths and corridor drift | daily cost proportional to events due; cancellation is lazy through a `timer_gen` column |
 | Flag sets | `in_transit`, `surveying`, `threatened`, `contested`, `sensor_dirty`, `invaded`, `jobs_dirty`, `shortage`, `below_target`, `above_target` and others | systems iterate only flagged items, in id order |
-| Incremental aggregates | colony housing, jobs, Quality of Life, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality |
+| Incremental aggregates | colony housing, jobs, Quality of Life, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality. Upkeep totals are kept in steps of 1/1024 credit, so they never drift from a recount (2026-12-23) |
 | Rolling rings | 30-slot rings per series, slot-major with a running sum; market inbound rings of 64 slots | every 30-day figure is an O(1) read; the daily clear is one contiguous pass |
 
 **Commands.** `Command` and `TickEvent` live in `view`, so `sim`, `ai`, `ui` and the replay file share one definition, serialised with `postcard` (`02 §3.7`). Every command applies at a tick boundary, so real time and turn-based behave alike. Invalid commands produce a rejection event.

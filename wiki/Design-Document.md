@@ -2333,6 +2333,7 @@ spend     = amount × (routeDays + 2 × 2.5) × 0.05      // the corridor share 
 - The daily allowance is `capacity / 30`; unused allowance does not carry over. 100 units over 15 route days spends 100.
 - Cross-empire shipments spend the **importer's** freight. Trade fleets add nothing to capacity (their cargo moves physically, `07 D275` call 1).
 - **Utilisation** is the 30-day rolling share of capacity spent. The governor builds a Spaceport at the busiest market when it exceeds 80% (`01 §17`).
+- A starbase that is new, grows or changes hands counts at once (since 2026-12-23; it was from the next day).
 - Starting capacity is 295 per 30 days (base 100, the homeworld's size-2 Station 100, Highport's Spaceport 75, two merchants 20).
 
 Starbase freight and piracy security by size (`01 §10.4`; security from `07 D291`, 2026-11-26, the owner's flatter curve `0.252 × size^1.2`; `data/content/starbases.json`):
@@ -5794,7 +5795,7 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 |---|---|---|
 | Timer heap | `BinaryHeap<Reverse<(tick, TimerId)>>`, `TimerId` packing a kind and an id; 26 kinds (`TimerKind`, `crates/sim/src/due.rs`), among them constructions, arrivals, event timeouts, expeditions, governor re-evaluations, leader deaths and corridor drift | daily cost proportional to events due; cancellation is lazy through a `timer_gen` column |
 | Flag sets | `in_transit`, `surveying`, `threatened`, `contested`, `sensor_dirty`, `invaded`, `jobs_dirty`, `shortage`, `below_target`, `above_target` and others | systems iterate only flagged items, in id order |
-| Incremental aggregates | colony housing, jobs, Quality of Life, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality |
+| Incremental aggregates | colony housing, jobs, Quality of Life, defence; empire sprawl, fleet power, freight capacity | updated on every write path; a debug and `--verify` full recompute asserts equality. Upkeep totals are kept in steps of 1/1024 credit, so they never drift from a recount (2026-12-23) |
 | Rolling rings | 30-slot rings per series, slot-major with a running sum; market inbound rings of 64 slots | every 30-day figure is an O(1) read; the daily clear is one contiguous pass |
 
 **Commands.** `Command` and `TickEvent` live in `view`, so `sim`, `ai`, `ui` and the replay file share one definition, serialised with `postcard` (`02 §3.7`). Every command applies at a tick boundary, so real time and turn-based behave alike. Invalid commands produce a rejection event.
@@ -7025,6 +7026,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
 | OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
+| Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |
 | The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
 | Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |

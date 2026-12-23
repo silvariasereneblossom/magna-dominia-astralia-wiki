@@ -42,6 +42,7 @@ spend     = amount × (routeDays + 2 × 2.5) × 0.05      // the corridor share 
 - The daily allowance is `capacity / 30`; unused allowance does not carry over. 100 units over 15 route days spends 100.
 - Cross-empire shipments spend the **importer's** freight. Trade fleets add nothing to capacity (their cargo moves physically, `07 D275` call 1).
 - **Utilisation** is the 30-day rolling share of capacity spent. The governor builds a Spaceport at the busiest market when it exceeds 80% (`01 §17`).
+- A starbase that is new, grows or changes hands counts at once (since 2026-12-23; it was from the next day).
 - Starting capacity is 295 per 30 days (base 100, the homeworld's size-2 Station 100, Highport's Spaceport 75, two merchants 20).
 
 Starbase freight and piracy security by size (`01 §10.4`; security from `07 D291`, 2026-11-26, the owner's flatter curve `0.252 × size^1.2`; `data/content/starbases.json`):
