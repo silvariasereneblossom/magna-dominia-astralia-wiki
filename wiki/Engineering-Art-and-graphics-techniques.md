@@ -124,10 +124,10 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 **The packing tool is in `main`, and so is loading since 2026-12-23. The rest is planned.** No texture has gone through it into the game yet.
 
 - **For:** large, sharp textures without filling the card's memory.
-- **How it works:** `tools textures` turns the painter's PNG files into a compressed form the card reads directly, at one byte a pixel instead of four. Each file holds every smaller size too, smallest first, so the game reads only as far as the size it needs. On the branch, a background thread loads the size that fits how large a ship is on screen. Until it arrives, the ship wears the small textures in its own model file.
+- **How it works:** `tools textures` turns the painter's PNG files into a compressed form the card reads directly, at one byte a pixel instead of four. Each file holds every smaller size too, smallest first, so the game reads only as far as the size it needs. A background thread loads the size that fits how large a ship is on screen. Until it arrives, the ship wears the small textures in its own model file.
 - **Where:** `crates/tools/src/textures.rs` and `crates/render/src/texture.rs`. The loader is `crates/render/src/pack.rs`, with the textures' own graphics memory in `own.rs`.
 - **Memory limits:** Low and the browser 512 MB, Standard 1 GB, High 2 GB. A fourth preset, Very High, is planned.
-- **Cost:** loading the cruiser on the GTX 1060, 2026-12-22: 0.30 to 0.34 seconds at 4096 (65 MB) and about 0.1 at 2048 (17 MB). The longest frame while it loads was 7.8 ms.
+- **Cost:** loading the cruiser on the GTX 1060, 2026-12-22: 0.30 to 0.34 seconds at 4096 (65 MB) and about 0.1 at 2048 (17 MB). The longest frame while it loads was 7.8 ms in that run, and at most 15.4 ms in a later one the same day (typically 9.4 at 4096).
 - **Dropped:** two simpler ways of copying textures to the card. Each held up frames for 30 to 52 ms.
 - **Limits:** nothing is ever dropped from memory yet, so only one hull may use it. The browser can't load packed files yet.
 - **More:** 39 The texture system. The branch has a newer version of it.
