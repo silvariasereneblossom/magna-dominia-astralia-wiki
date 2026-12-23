@@ -53,7 +53,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | Track | Working on |
 |---|---|
 | ST | The origins' later phases, now that the persona gaps are merged (`docs/34`) |
-| U | The ways into hyperspace, ice-blue beacon roads on the map and plain names for civil ships are merged (2026-12-22). Next: the persona traits page, drawn and waiting for the owner; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
+| U | The ways into hyperspace, ice-blue beacon roads on the map and plain names for civil ships are merged (2026-12-22). Next: the persona traits page, approved as drawn (the owner, 2026-12-22); pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
 | AN | The sky, the shores and the softer, golden middle of the galaxy are merged (2026-12-22). Now hyperspace's living clouds, storms and streams (`docs/42`), on a branch; then the galaxy map in true 3D |
 | EV | Event rows that open in the Log, and a Log kept in saves; story events; a happiness fault; the persona kits' guided steps. The rewritten events and the dig fixes are merged |
 | CC | TX3, people: the new heads and the creator's better light are approved and wait for one gate together; then 20 starting faces and 50 face sliders, whose screen is being built (approved by the owner, 2026-12-22), with an eye colour setting; then clothes with real shape and shoes, one trial outfit first (the owner, 2026-12-22); blinking and expressions are being planned |
