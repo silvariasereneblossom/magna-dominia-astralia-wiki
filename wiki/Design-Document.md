@@ -4579,7 +4579,7 @@ A persona's past is picked in four steps: birth, upbringing, career and turning 
 - **Home:** at the end of the pre-run every port is scored from the picks. The best is taken, and two others are offered for 30 days (`Captain::Home`).
 - **Ties:** a contact's relation settles at 30 and a rival's at −30, where any other fades to 0. A debt is paid monthly, or at once (`Captain::Repay`); after three missed payments the creditor becomes the rival.
 - **Age:** the persona is 30 when play begins, whatever the pre-run took.
-- **Persona traits** are drafted and wait for the owner (`docs/34 §10`). They are to take the place of the four birthrights.
+- **Persona traits** (`docs/34 §10`, approved by the owner 2026-12-22): sixteen, up to three a persona, at most 2 points together (a bad one adds a point to spend), for life. They are picked on the creator's Past tab, or drawn by Random Path. They take the place of the four birthrights.
 
 ### The persona's people and birthrights (SP1d, `07 D285 §6`)
 
@@ -4739,7 +4739,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 ## Not yet built or still open
 
 - **Fanatic parties** are left to 1.x.
-- **The life path's story events** (`docs/34`, OR2) and the persona traits (`docs/34 §10`), which wait for the owner's reading. The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
+- **The life path's story events** (`docs/34`, OR2). The life path's names and prose are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
 - **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
@@ -4760,7 +4760,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 - 23 The UI/UX pass (§8, the Origin picker)
 - 34 Origins: the life path and the empire origins
 - 24 The combat rework (§5.5, the persona's weapon skills)
-- `data/content/persona.json` (`kits`, `skills`, `gear`, `talents`, `backgrounds`, `birthrights`, `path`, `legacy`), `government.json` (`politics`), `narrative.json` (leaders, notables)
+- `data/content/persona.json` (`kits`, `skills`, `gear`, `talents`, `backgrounds`, `birthrights`, `traits`, `path`, `legacy`), `government.json` (`politics`), `narrative.json` (leaders, notables)
 - DESIGN.md (FC2–FC4 autonomous calls, change log)
 - 00-status.md (merge records for M12b, FC1–FC4, M16)
 
@@ -6090,7 +6090,7 @@ The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, s
 | Hulls and stances | 255 |
 | Great works (`megastructures.json`) | 128, doubled from 64 by the owner's call in `07 D277` and built in D277 O1 on 2026-11-27 (`data::structures::STRUCTURES`; the new-game switch per work became a `u128`, which old save headers still decode) |
 | Institution trees | 16, room for mods' trees without a save bump (`Ledgers::inst_held` is `[u16; 16]`; the spec session's call, 2026-12-01) |
-| Persona backgrounds and birthrights | 250 each (M15d, 2026-12-01) |
+| Persona backgrounds, birthrights and traits | 250 each (M15d, 2026-12-01; traits 2026-12-22) |
 | Techs | 512 (`07 D278`) |
 
 Table rows are as wide as the content's counts, not the caps: the first build sized rows to the caps and the economy row rose 13–15% on the host, so a registry-backed column became a `Row<T, W>` whose width is fixed per world (`07 D50`).

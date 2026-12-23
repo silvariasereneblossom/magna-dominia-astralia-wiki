@@ -54,7 +54,7 @@ The hard-coded kinds became data registries (`12 §3`, `07 D50`): commodities, s
 | Hulls and stances | 255 |
 | Great works (`megastructures.json`) | 128, doubled from 64 by the owner's call in `07 D277` and built in D277 O1 on 2026-11-27 (`data::structures::STRUCTURES`; the new-game switch per work became a `u128`, which old save headers still decode) |
 | Institution trees | 16, room for mods' trees without a save bump (`Ledgers::inst_held` is `[u16; 16]`; the spec session's call, 2026-12-01) |
-| Persona backgrounds and birthrights | 250 each (M15d, 2026-12-01) |
+| Persona backgrounds, birthrights and traits | 250 each (M15d, 2026-12-01; traits 2026-12-22) |
 | Techs | 512 (`07 D278`) |
 
 Table rows are as wide as the content's counts, not the caps: the first build sized rows to the caps and the economy row rose 13–15% on the host, so a registry-backed column became a `Row<T, W>` whose width is fixed per world (`07 D50`).
