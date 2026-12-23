@@ -139,7 +139,7 @@ The owner decided on 2026-11-28 on a second performance pass, widened to a code-
 - **Design-scale colony counts.** `08 §6` gives ≈ 450 colonies for Huge at year 300; `07 D239` judges the row at ≈ 450–1,000; the latest reading's world held 1,457.
 - **Ship counts at Huge.** `08 §2` gives "≈ 10,000 ships at year 300" as the Huge reference, while the `08 §6` table gives ≈ 800 fleets and the stress profile ≈ 40,000 ships.
 - **The worst-day line.** The owner accepted a 9.7 ms worst day as the baseline on 2026-11-22; the budget is ≤ 12 ms; the latest reading is 16.80 ms. No record says what is to be done about it.
-- **The current Medium line.** `08 §1`'s last table states the line per colony (6.77 µs, `07 D291`); `00-status` quotes absolute lines such as 3,008 µs (2026-11-29) and 3,274 µs (2026-12-01), which are that rate times the bench world's colonies and the run's calibration. The constant `Y150_US_PER_COLONY` in `crates/tools/src/main.rs` is the authority.
+- **The current Medium line.** `08 §1`'s last table states the line per colony (6.77 µs, `07 D291`); `00-status` quotes absolute lines such as 3,008 µs (2026-11-29) and 3,274 µs (2026-12-01), which are that rate times the bench world's colonies and the run's calibration. The constant `Y150_US_PER_COLONY` in `crates/tools/src/bench.rs` is the authority.
 
 ## Sources
 
