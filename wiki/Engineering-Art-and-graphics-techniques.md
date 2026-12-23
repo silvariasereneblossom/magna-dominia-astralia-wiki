@@ -137,7 +137,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 **In `main`.** A sprite is a flat picture that stands in for a model.
 
-- **For:** things drawn small or in great numbers: fleets on the galaxy map, stations, civil ships, distant ships in battle, and all ships in the system view on Low and in the browser.
+- **For:** things drawn small or in great numbers: fleets on the galaxy map, stations, distant ships in battle, and all ships in the system view on Low and in the browser.
 - **How it works:** Blender renders each design from above three ways: its colour, which way each part faces, and what glows. The game uses the last two to light the flat picture from the nearby star, so it brightens on the correct side and, in a system or a battle, takes that star's colour.
 - **Where:** `assets/blender/sprites.py`, `tools sprites` (`crates/tools/src/sprites.rs`), `crates/ui/src/sprites.rs` and `assets/sprites/`.
 - **Cost:** 2,000 ships at 1080p on the GTX 1060: 0.075 ms, measured on the renderer before this one.
