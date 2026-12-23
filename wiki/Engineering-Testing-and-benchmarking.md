@@ -37,11 +37,12 @@ For each of three golden seeds, `det` runs the world twice, saves and reloads it
 
 ### The gate (`tools gate`)
 
-`tools gate` runs ten steps in order and stops at the first failure: format, clippy, `datacheck`, the example mod's check, shaders, `tools models`, nextest, the workspace build, `det` and the web build. The web build is skipped when every path the branch changes is under `docs/`, `crates/tools/` or a tests folder, or is a `.md` file (the owner, 2026-12-05); the gate prints the skip. `cargo gate` is its alias. It prints each step's wall time as a table at the end, pass or fail (`crates/tools/src/main.rs`).
+`tools gate` runs eleven steps in order and stops at the first failure: format, clippy, `structure` (no new circle of modules, no file over its line cap), `datacheck`, the example mod's check, shaders, `tools models`, nextest, the workspace build, `det` and the web build. The web build is skipped when every path the branch changes is under `docs/`, `crates/tools/` or a tests folder, or is a `.md` file (the owner, 2026-12-05); the gate prints the skip. `cargo gate` is its alias. It prints each step's wall time as a table at the end, pass or fail (`crates/tools/src/main.rs`).
 
 - **Build profiles** (the owner's call, 2026-11-28). A plain gate builds the workspace, `det` and the web build with the `gate` profile: `release` with thin LTO and 16 codegen units (`Cargo.toml`), for which `det` hashes the same as under `release`. With `--release`, which `gate-remote.ps1 -Bench` passes, they keep `release`, so the timed rows and the smoke run reuse that build.
 - **One build.** The workspace is built once and `det` runs from that build's own `tools` binary. `cargo run -p tools` had resolved other features and built `tools` a second time (6m17 plus 4m10 on the second test host; commit `830972cf`).
-- **`--quick`** runs the seven checks (format to nextest) and then `det`, with no app or web build. It prints "NEVER a merge gate" at the start and the end.
+- **Files to split.** Next, as one task once the graphics branches of 2026-12-22 are in: `crates/app/src/shots.rs` (2,458 lines on 2026-12-22, cap 2,550), `crates/app/src/gpu_bench.rs` (2,572, cap 2,900), `crates/render/src/backend_wgpu.rs` (2,233, cap 3,000), `crates/render/src/galaxy.rs` (2,143, cap 2,400) and `crates/ui/src/map.rs` (2,984, cap 3,250). `crates/sim/tests/military.rs` (2,601, cap 2,750) splits at its next big addition. All grew before `tools structure` landed, and their caps leave room only for the branches then in line. `crates/tools/long-files.txt` lists every file over 2,000 lines.
+- **`--quick`** runs the eight checks (format to nextest) and then `det`, with no app or web build. It prints "NEVER a merge gate" at the start and the end.
 
 ## The remote gate
 

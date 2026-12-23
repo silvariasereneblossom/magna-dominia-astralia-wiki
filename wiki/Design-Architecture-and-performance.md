@@ -205,7 +205,7 @@ Banned (`08 §4`, `CLAUDE.md`):
 
 ### Benches and the remote gate
 
-**The gate** is `tools gate`, ten steps: format, clippy, `datacheck`, the example mod's check, shaders, models, `nextest`, the workspace build, `det` and the web build. The web build may be skipped when a branch changes only docs, tools or tests.
+**The gate** is `tools gate`, eleven steps: format, clippy, `structure` (no new circle of modules, no file over its line cap), `datacheck`, the example mod's check, shaders, models, `nextest`, the workspace build, `det` and the web build. The web build may be skipped when a branch changes only docs, tools or tests.
 
 **The remote gate.** Tests and benches run on the two test hosts, not the dev box: plain gates on the second test host, benches on the test host (`07 D32`, `CLAUDE.md`). `scripts/gate-remote.ps1` mirrors the working tree with robocopy, runs `tools gate` there over WinRM and streams the log to `target/gate-remote.log`. Only that log claims a criterion or supplies a bench row.
 
