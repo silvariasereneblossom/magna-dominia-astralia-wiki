@@ -61,14 +61,14 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 | C | Scorched earth for Stellar Denial; debt that wears down readiness; Hyperspace Locks shared by allies; how the player's flagship is chosen. Then SP2, the next specialist ships |
 | SP | The names of the five core peoples are merged (2026-12-22). Next: the five great works round a star, painted, with a sample of the Swarm and the Ringworld lit by their own star (`docs/41`, on a branch) |
 | T | AI empires that build and follow beacon roads (`docs/42`, on a branch); the hyperspace incident bonuses for every fleet, with smaller values. The first set of small faults is merged (2026-12-22): closed borders for exploring ships, sensor technologies for every fleet |
-| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`). The new flight view and the 3D warships in the system view are merged. Next: hyperspace's slower pace, waiting for its gate; the turning starbase; storms and streams |
+| HS | Leads hyperspace as a place of its own (`docs/42`) and the whole world in 3D (`docs/41`). The new flight view and the 3D warships in the system view are merged. Hyperspace's slower pace is merged too (2026-12-22): days pass at a seventh of the usual speed there. Next: ship movement that looks like real spaceflight, from references (the owner, 2026-12-22); the turning starbase; storms and streams |
 | The ground-scope session | TX2, the colony board: the settlements in five sizes and three ages are merged, with the smaller marks and dimmed hexes (2026-12-22). Next: a finer sample picture, then the richer ground on every kind of tile (the owner asked again, 2026-12-22), and grey shapes for 25 buildings; the habitat and three belt rocks are painted and approved; the small station and the other rocks follow |
 
 ## Waiting on the owner
 
 **Coming to her for a look**
 - The sixteen persona traits drafted in `docs/34 §10`.
-- A film of hyperspace at its slower pace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
+- A film of the ships' new movement in hyperspace; painted samples for the rest of the 3D world; a mock-up of the face presets and options.
 - Each upload of the texture pack needs her yes.
 
 **Release**

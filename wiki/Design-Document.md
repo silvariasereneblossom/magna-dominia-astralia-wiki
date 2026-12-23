@@ -67,6 +67,8 @@ AI empires run their heavy planner once every 30 days, staggered across the mont
 
 At the default speed 3 one year takes about 90 s and a Normal game of 450 years about 11.3 h. Player commands apply at the start of the next tick. An event choice applies on the tick after the choice is made.
 
+**In the hyperspace view** (`docs/42 §3.2`, the owner, 2026-12-22: "A seventh") every speed passes days at a seventh of its usual rate while the 3D view is open. Pausing or changing speed there keeps the part of the day still to come, and an order shortens it to a usual day at most. Only the app's driver knows; the simulation's days are the same.
+
 **Crisis pause** (`07 D287` call 3, M20e, merged 2026-11-28). A crisis's start, the fall of one of its seats, portals or hives, and its defeat pause the RTS clock. A stage step only notifies. Before M20e no major event paused the game except the flight view's "Pause on Incident", so this is its own Settings toggle, "Crisis Pause", on by default. TB never pauses for it.
 
 ### The round time control
@@ -79,7 +81,7 @@ A turn runs in four phases:
 
 1. **Planning** (simulation halted). The player issues commands; they are queued, shown as pending, and can be revoked at no cost (the × on each pending row while no tick runs). Pending commands are part of the save.
 2. **End Turn.** The batch is locked and tagged with the tick it applies on, tick 1 of the turn. Movement orders are continuous once issued.
-3. **Resolution.** One `step()` call a day of the turn. Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
+3. **Resolution.** One `step()` call a day of the turn. With the hyperspace view on a fleet, the days that fleet spends in hyperspace play one at a time, seven seconds each, until they end or the player skips (`docs/42 §3.2`). Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
 4. **Turn report.** A window that opens after each turn and is toggled by Report beside End Turn. It holds the choices waiting, a playback scrubber and a digest (below). Event popups that require a choice are presented now, in order; their effects apply on the tick after the choice, which is tick 1 of the next turn.
 
 As built in M13 (`07 D93`, `D94`), with the Pace Month from GP2:
@@ -785,7 +787,7 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 | Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day |
 | Other fleets | those within sensor range, with their routes when visible, and a marker on a scheduled intercept with a sensed hostile |
 | Route marks | each day coloured by danger: whichever is higher of the storm and the encounter odds |
-| Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, with a line to where they are heading |
+| Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, gliding through the day as fleets do, with a line to where they are heading |
 | No spoilers | encounters are pre-rolled from the seed, so the view shows odds and never outcomes; a contact chasing the fleet is shown once it appears |
 
 **The HUD** (as built, `05 F1`): fuel and days left, readiness, hull, the depth band, the storm, today's odds and the arrival. A piloted fleet rolls no incident dice; the simulated odds are shown for comparison. The *Pause on incident* toggle lives in the HUD.
@@ -813,7 +815,7 @@ Held-key steering every tick was rejected because it is non-deterministic under 
 
 ### Time
 
-The view runs on the strategic clock at the game speed the player has set (`07 D122`). There is one world and one clock; opening the view changes nothing. Incident popups pause the clock exactly as other event popups do.
+There is one world and one clock (`07 D122`). While the 3D view is open that clock passes days at a seventh of the usual pace at every speed (the owner, 2026-12-22: "A seventh"; `docs/42 §3.2`); leaving it returns the usual pace. An order shortens the day in hand to a usual one at most, and the fastest speed pulls the view back to its widest. The 2D view keeps the map's pace. Incident popups pause the clock exactly as other event popups do.
 
 ### Simulated travel
 
@@ -885,7 +887,7 @@ Effects come through the events engine (`07 D124`):
 
 ### Turn-based behaviour
 
-In TB a turn resolves its days at once, and the view shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
+In TB a turn plays the days the fleet in view spends in hyperspace, seven seconds each, and resolves the rest at once; Space, Enter or *Skip* runs to the end (`docs/42 §3.2`). The view then shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
 
 ### Persona hooks
 
@@ -935,7 +937,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | A flight view | Top-down in strategic mode, plus a secondary Starsector-style flight view for interstellar travel; travel can also be simulated, with a percentage chance of an encounter or event depending on stellar conditions | 2026-11-13 | `07` D3 (the owner's answers of 2026-11-13) |
 | What the view is | A close, fleet-centred mode of the galaxy map, about 41 × 41 cells (an overlay and a free-flight scene rejected) | 2026-11-14 | `07 D120` |
 | Controls | Click to move, right-click halts, WASD nudges 4 cells, `R` stance, hover plots via `Query::Plot` | 2026-11-14 | `07 D121` |
-| Time scale | The strategic clock, with interpolation | 2026-11-14 | `07 D122` |
+| Time scale | The strategic clock, with interpolation; from 2026-12-22 at a seventh of its pace while the 3D view is open (the owner: "A seventh") | 2026-11-14, 2026-12-22 | `07 D122`, `docs/42 §3.2` |
 | No dice when piloted | "The incident chance doesn't occur on the flight view - that one is the most clearly reminiscent of Starsector." Simulated travel keeps per-day incidents; piloted travel meets storms, placed groups and signals. This replaced the first design, in which every route day rolled incidents for every fleet | 2026-11-14 (the owner) | `07 D123`, `D125`, `DESIGN.md` change log |
 | Hostile groups when piloted | Placed per `(seed, cell, month)` by depth (option A), rather than the encounter roll spawning a chaser at sensor range | 2026-11-14 | `07 D123` |
 | Incident effects and content | The `fleet` effect, seven condition stats, eight MVP incidents shared by both modes; no incident costs fuel | 2026-11-14 | `07 D124` |
@@ -952,7 +954,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 - The owner has set the incident rule; the other flight-view calls (`07 D120`–`D129`) were built on the recommended options and are listed in `DESIGN.md` for the owner's review.
 - The spec session's reading of the owner's call for hostile groups (placed groups, option A) is marked "for the owner to confirm" in `07 D123`.
 - Cut in F1 (the cut-if-late list): the feed's *Flight view* button; the *Flight view on departure* setting's Auto and Never options (only the button exists); groups patrolling around their home cell within the month. The pause toggle is in the HUD, not in the saved settings.
-- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The owner has yet to decide how fast days pass while flying. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
+- **Hyperspace as its own place** (the owner, 2026-12-22): the scene is built (`docs/42 §3.3`). Not built: its rules, freighters on the roads, a failing road's flicker, warp streaks, and zooming into it from the map. The *2D Flight View* setting keeps the flat view, about 41 cells across (21 to 81).
 - **RS4**: not built. It was to agree a fuller news trigger for Hail with the events track (`docs/23 §4.4`). Hail opens no trade, contracts or recruiting; those stay with Dock.
 - **Ambient freighters** drawn from real shipments (`docs/23 §4.2`), and `07 D275`'s trade fleets: neither is drawn in real space.
 - RS2's 1440p real-space GPU row missed its 0.5 ms judge at 0.700 ms, on record, below the system view's own 0.820 ms.

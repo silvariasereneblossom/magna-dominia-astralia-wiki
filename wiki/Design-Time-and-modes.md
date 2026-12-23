@@ -60,6 +60,8 @@ AI empires run their heavy planner once every 30 days, staggered across the mont
 
 At the default speed 3 one year takes about 90 s and a Normal game of 450 years about 11.3 h. Player commands apply at the start of the next tick. An event choice applies on the tick after the choice is made.
 
+**In the hyperspace view** (`docs/42 §3.2`, the owner, 2026-12-22: "A seventh") every speed passes days at a seventh of its usual rate while the 3D view is open. Pausing or changing speed there keeps the part of the day still to come, and an order shortens it to a usual day at most. Only the app's driver knows; the simulation's days are the same.
+
 **Crisis pause** (`07 D287` call 3, M20e, merged 2026-11-28). A crisis's start, the fall of one of its seats, portals or hives, and its defeat pause the RTS clock. A stage step only notifies. Before M20e no major event paused the game except the flight view's "Pause on Incident", so this is its own Settings toggle, "Crisis Pause", on by default. TB never pauses for it.
 
 ### The round time control
@@ -72,7 +74,7 @@ A turn runs in four phases:
 
 1. **Planning** (simulation halted). The player issues commands; they are queued, shown as pending, and can be revoked at no cost (the × on each pending row while no tick runs). Pending commands are part of the save.
 2. **End Turn.** The batch is locked and tagged with the tick it applies on, tick 1 of the turn. Movement orders are continuous once issued.
-3. **Resolution.** One `step()` call a day of the turn. Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
+3. **Resolution.** One `step()` call a day of the turn. With the hyperspace view on a fleet, the days that fleet spends in hyperspace play one at a time, seven seconds each, until they end or the player skips (`docs/42 §3.2`). Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
 4. **Turn report.** A window that opens after each turn and is toggled by Report beside End Turn. It holds the choices waiting, a playback scrubber and a digest (below). Event popups that require a choice are presented now, in order; their effects apply on the tick after the choice, which is tick 1 of the next turn.
 
 As built in M13 (`07 D93`, `D94`), with the Pace Month from GP2:
