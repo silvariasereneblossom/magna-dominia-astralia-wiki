@@ -363,8 +363,8 @@ Megastructures add corridor holding: a Hyperspace Anchor stabilises every corrid
 - Cost 5,000 alloys and 800 components from the starbase's market over 1,080 days; upkeep 30 credits and 4 components.
 - Each crossing draws 20 energy per unit of hull size from the Lock's market. A Lock whose market holds no energy is shut (`07 D292`).
 - A fleet in a Hyperspace Lock system ordered to another own Hyperspace Lock system crosses in 1 day after the windup.
-- A fleet may also cross between its own Hyperspace Lock and the Hyperspace Lock of an empire it holds an open-borders treaty with, as between its own (`07 D114`). The treaty is what counts: an alliance alone does not open its members' Locks to each other.
-- **Trade links** (`07 D283`, built in M19a on 2026-11-23): an empire's own hub pair with usable Hyperspace Locks at both hubs' systems (its own, or an open-borders partner's) takes the jump's days when quicker than the flown route, with no piracy and no loss on the jump, freight paid on the shorter days only, and closed by a blockade at either gate. A Hyperspace Lock serves the hub at its own system. Pact routes and the Galactic Exchange's legs still fly.
+- A fleet may also cross between its own Hyperspace Lock and the Hyperspace Lock of an ally (`07 D327`) or of an empire it holds an open-borders treaty with (`07 D114`), as between its own. The Lock it leaves pays the energy, whoever owns it. A federation alone opens no Locks, as it opens no borders.
+- **Trade links** (`07 D283`, built in M19a on 2026-11-23): an empire's own hub pair with usable Hyperspace Locks at both hubs' systems (its own, an ally's or an open-borders partner's) takes the jump's days when quicker than the flown route, with no piracy and no loss on the jump, freight paid on the shorter days only, and closed by a blockade at either gate. A Hyperspace Lock serves the hub at its own system. Pact routes and the Galactic Exchange's legs still fly.
 
 There are no natural wormholes: they were removed with the lanes, and Hyperspace Locks are the buildable wormholes (`07 D46`).
 
@@ -450,6 +450,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 | Clouds after empires | Clouds rolled after placement and moved off homes | 2026-11-13 | `07 D46` |
 | Natural wormholes | Removed; Hyperspace Locks are the wormholes | 2026-11-13 | `07 D46` |
 | Allied Hyperspace Locks | Read as open borders, since alliances were 1.0 at the time | 2026-11-14 | `07 D114` |
+| Allies and Locks | Allies share them, without the open-borders treaty | 2026-12-22 | `07 D327` |
 | Hyperspace Anchor | Holds every corridor in its radius, not only its owner's | 2026-11-14 | `07 D78`, `DESIGN.md` |
 | Hyperspace Lock trade | A route shortcut for an empire's own hub pairs, as the Mass Driver's | 2026-11-23 | `07 D283` |
 | Galaxy shape for Sol starts | "Milky Way shape": a bar, two major and three minor arms with the Orion Spur, Sol fixed about 0.55 of the radius out; sharper arms for every spiral (option B, the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
@@ -469,7 +470,6 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 
 ## Discrepancies noted
 
-- **Allies and Locks.** An alliance opens its members' borders to each other's fleets (`diplomacy::may_enter`), but a Hyperspace Lock asks for the open-borders treaty itself. `07 D114` chose the treaty while alliances did not exist, and no later decision says whether allies' Locks should join.
 
 ## Sources
 
@@ -2438,7 +2438,7 @@ The owner's calls of 2026-11-21 (`07 D275`), built and merged 2026-11-22:
 - **Loading and unloading.** Docked at the source it loads each priority's stock above half its target (the dispatcher's reserve). Docked at the destination it unloads into stock **outside the import cap and the freight allowance**, which is what a convoy is for. A convoy adds nothing to freight capacity (call 1 A; `01 §8.2`'s trade-fleet capacity term was dropped).
 - **The leg** is an ordinary fleet move with fuel, storms, intercepts and incidents. A convoy destroyed loses its cargo to the sector's loot pool. A war declared or joined while fleets fly hyperspace routes planned at peace reruns `hyper::refresh` for the new side's fleets in hyperspace, so routes that cross on a cell and day intercept instead of passing through each other; the cost falls on the war's first day only (the war-time route refresh, the owner's call, track C, merged 2026-11-30; `00-status`).
 - **Cross-empire** unloading pays as the dispatcher's pact flows do (source price × the indices' ratio, no tariff cash); no pact, no route.
-- **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its lead hull's alloys, which are a warship's when one flies in the same fleet (since SP1 the first warship leads). Premiums and payouts book on the ships expense row.
+- **Insurance** (call 2 A): every empire may insure a route; each loaded leg pays 1.2 × the expected loss × the hold's value at the source price. A convoy lost is paid its cargo and its freighter's alloys, whichever ship leads the fleet. Premiums and payouts book on the ships expense row.
 - **Automation.** An idle freighter with automation on takes a route from its capital's market to an own market in another system that cannot land its demand (`07 D274`'s test). The AI builds up to two freighters (`ai.caps.tradeFleets`) while it has capped markets.
 - **Hulls.** The Freighter carries 150; the small and large freighters carry 60 and 400 (`hulls.json`).
 
@@ -2470,7 +2470,7 @@ Built and merged 2026-11-23 (`07 D275` call 4 B):
 
 ### Hyperspace Lock trade (M19a)
 
-The owner's call of 2026-11-23 (`07 D283` call 1 A: a route shortcut, as the Mass Driver's), merged the same day. An empire's own hub pair jumps when both hubs' systems hold a Hyperspace Lock it may use (its own, or an open-borders partner's, as fleets use them) and the jump is quicker than the flown route. The jump's leg takes the gateway's days, crosses no piracy region, loses nothing, has no corridor share, and is closed by a blockade at either gate. Freight is paid on the shorter days only. It is derived at route time, with no field rebuild when a gate is built or falls. Pact routes and the Exchange's legs still fly (their hub pairs are two empires').
+The owner's call of 2026-11-23 (`07 D283` call 1 A: a route shortcut, as the Mass Driver's), merged the same day. An empire's own hub pair jumps when both hubs' systems hold a Hyperspace Lock it may use (its own, an ally's, or an open-borders partner's, as fleets use them) and the jump is quicker than the flown route. The jump's leg takes the gateway's days, crosses no piracy region, loses nothing, has no corridor share, and is closed by a blockade at either gate. Freight is paid on the shorter days only. It is derived at route time, with no field rebuild when a gate is built or falls. Pact routes and the Exchange's legs still fly (their hub pairs are two empires').
 
 **Energy** (`07 D277` O3, the `D292` rider; merged 2026-11-28): a Lock is shut, for fleets and trade, while its starbase market holds no energy. A fleet's crossing needs 20 energy a unit of its hull size at that market and debits it (`07 D277 §23`). A trade jump draws none; it needs only a Lock that is not shut.
 
@@ -3554,7 +3554,7 @@ Medium seeds 1–3 gave 23, 24 and 23 ruins, of which 19, 21 and 21 lie at depth
 
 ### Hyperspace Lock trade links (M19a)
 
-An empire's hub pair takes the Hyperspace Lock jump when both hubs' systems hold a Hyperspace Lock it may use (its own, or an open-borders partner's) and the jump is quicker than the pair's route: the jump's days, no piracy, all cargo landed, closed by a blockade at either gate system. It is derived at route time, with no state, no save bump and no field rebuild; pact routes and the Galactic Exchange's legs still fly (`07 D283`, owner's call 1A; merged 2026-11-23 per `00-status.md`). The Mass Driver is the other structure trade reads (`07 D78`). See [trade-and-logistics.md](Design-Trade-and-logistics).
+An empire's hub pair takes the Hyperspace Lock jump when both hubs' systems hold a Hyperspace Lock it may use (its own, an ally's or an open-borders partner's) and the jump is quicker than the pair's route: the jump's days, no piracy, all cargo landed, closed by a blockade at either gate system. It is derived at route time, with no state, no save bump and no field rebuild; pact routes and the Galactic Exchange's legs still fly (`07 D283`, owner's call 1A; merged 2026-11-23 per `00-status.md`). The Mass Driver is the other structure trade reads (`07 D78`). See [trade-and-logistics.md](Design-Trade-and-logistics).
 
 ### Technology and the Kardashev gates
 
@@ -4841,7 +4841,7 @@ Attitude buckets: hostile < −200, unfriendly < −50, neutral, friendly > 50, 
 
 - **Commercial pact:** opens the trade network between the parties; each side's tariff comes from its own trade policy. Pact imports need credits: an empire with no credits imports nothing across a pact (`07 D111`). A pact supplies a deficit only when no domestic source in reach covers it, and pact imports over 30 days stay under 0.25 of the importer's 30-day income (`07 D236`).
 - **Closed borders:** a fleet may not be ordered into a foreign system without open borders or a war (`Reason::Closed`). Hyperspace between systems stays open. Cancelling open borders sends the other's fleets inside home.
-- **Allied Hyperspace Locks:** a fleet may cross between its own Hyperspace Lock and that of an empire it holds open borders with (`07 D114`).
+- **Allied Hyperspace Locks:** a fleet may cross between its own Hyperspace Lock and that of an ally (`07 D327`) or an empire it holds open borders with (`07 D114`).
 - **War closes migration** between the belligerents (`border` 0).
 - **Embargo** (M17b, `07 D275` call 6): closes a commercial pact for 5 years and bars a new one; −50 opinion with the target and −10 with its partners. The AI embargoes its rivals.
 
@@ -4965,7 +4965,7 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 | Opinion and treaties as built | Opinion computed when read with named terms; treaties as ledger bits; pact imports need credits; closed borders | 2026-11-14 | `07 D111` |
 | Wars | Wars as rows; score and exhaustion computed per `01 §11.3`; both sides at 100 end in the status quo; 10-year truce | 2026-11-14 | `07 D112` |
 | Starbase capture | A starbase at hull 0 passes to the hostile empire at 10% hull (`D113`), once no armed hostile ship still fights there (`D149`) | 2026-11-14, 2026-11-16 | `07 D113`, `D149` |
-| Allied Hyperspace Locks | Read as open borders until alliances | 2026-11-14 | `07 D114` |
+| Allied Hyperspace Locks | Read as open borders until alliances; since 2026-12-22 allies share them too | 2026-11-14 | `07 D114`, `D327` |
 | AI commercial pacts | From year 25, with 2 hubs and the reserve met on both sides (replaces `07 D116`'s "no commercial pact of its own") | 2026-11-18 | `07 D242` |
 | Pact trade protects the importer | Domestic sources first; pact imports capped at 0.25 of 30-day income | 2026-11-17 | `07 D236` |
 | Embargo | Closes a pact for 5 years, bars a new one; −50 / −10 opinion | 2026-11-21 | `07 D275` call 6 |
@@ -5832,7 +5832,7 @@ M0 measured both backends and chose `glow` (`07 D19`, `03 §3`). R1 (track U, me
 
 The GPU rows and the look are on [Presentation and UI](Design-Presentation-and-ui).
 
-**Large textures (TX0, `docs/39`).** As of 2026-12-22 the packing, the renderer's half and loading one ship by need are built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. No model uses them yet. The game loads only the sizes the screen can show, off the main thread and each into card memory of its own. When the budget is full it drops what is off screen, then shrinks what is on screen, the smallest first (built 2026-12-23). The budgets are 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High.
+**Large textures (TX0, `docs/39`).** As of 2026-12-22 the packing, the renderer's half and loading one ship by need are built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. No model uses them yet. The game loads only the sizes the screen can show, off the main thread and each into card memory of its own. When the budget is full it drops what is off screen, then shrinks what is on screen, the smallest first (built 2026-12-23). The budgets are 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High. The models, their own small pictures and what the card draws for itself come out of the same figure, and a picture that many models wear is on the card once. Each file is compared with a list built into the game before it is used, so a damaged one or one from another version never shows; the model keeps its own small pictures, and Settings says how the pack is (built 2026-12-23).
 
 ### Multi-core (`sim::par`)
 

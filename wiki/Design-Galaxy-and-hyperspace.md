@@ -158,8 +158,8 @@ Megastructures add corridor holding: a Hyperspace Anchor stabilises every corrid
 - Cost 5,000 alloys and 800 components from the starbase's market over 1,080 days; upkeep 30 credits and 4 components.
 - Each crossing draws 20 energy per unit of hull size from the Lock's market. A Lock whose market holds no energy is shut (`07 D292`).
 - A fleet in a Hyperspace Lock system ordered to another own Hyperspace Lock system crosses in 1 day after the windup.
-- A fleet may also cross between its own Hyperspace Lock and the Hyperspace Lock of an empire it holds an open-borders treaty with, as between its own (`07 D114`). The treaty is what counts: an alliance alone does not open its members' Locks to each other.
-- **Trade links** (`07 D283`, built in M19a on 2026-11-23): an empire's own hub pair with usable Hyperspace Locks at both hubs' systems (its own, or an open-borders partner's) takes the jump's days when quicker than the flown route, with no piracy and no loss on the jump, freight paid on the shorter days only, and closed by a blockade at either gate. A Hyperspace Lock serves the hub at its own system. Pact routes and the Galactic Exchange's legs still fly.
+- A fleet may also cross between its own Hyperspace Lock and the Hyperspace Lock of an ally (`07 D327`) or of an empire it holds an open-borders treaty with (`07 D114`), as between its own. The Lock it leaves pays the energy, whoever owns it. A federation alone opens no Locks, as it opens no borders.
+- **Trade links** (`07 D283`, built in M19a on 2026-11-23): an empire's own hub pair with usable Hyperspace Locks at both hubs' systems (its own, an ally's or an open-borders partner's) takes the jump's days when quicker than the flown route, with no piracy and no loss on the jump, freight paid on the shorter days only, and closed by a blockade at either gate. A Hyperspace Lock serves the hub at its own system. Pact routes and the Galactic Exchange's legs still fly.
 
 There are no natural wormholes: they were removed with the lanes, and Hyperspace Locks are the buildable wormholes (`07 D46`).
 
@@ -245,6 +245,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 | Clouds after empires | Clouds rolled after placement and moved off homes | 2026-11-13 | `07 D46` |
 | Natural wormholes | Removed; Hyperspace Locks are the wormholes | 2026-11-13 | `07 D46` |
 | Allied Hyperspace Locks | Read as open borders, since alliances were 1.0 at the time | 2026-11-14 | `07 D114` |
+| Allies and Locks | Allies share them, without the open-borders treaty | 2026-12-22 | `07 D327` |
 | Hyperspace Anchor | Holds every corridor in its radius, not only its owner's | 2026-11-14 | `07 D78`, `DESIGN.md` |
 | Hyperspace Lock trade | A route shortcut for an empire's own hub pairs, as the Mass Driver's | 2026-11-23 | `07 D283` |
 | Galaxy shape for Sol starts | "Milky Way shape": a bar, two major and three minor arms with the Orion Spur, Sol fixed about 0.55 of the radius out; sharper arms for every spiral (option B, the chosen shape with Sol between two arms, not taken) | 2026-11-30 | `07 D305` |
@@ -264,7 +265,6 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 
 ## Discrepancies noted
 
-- **Allies and Locks.** An alliance opens its members' borders to each other's fleets (`diplomacy::may_enter`), but a Hyperspace Lock asks for the open-borders treaty itself. `07 D114` chose the treaty while alliances did not exist, and no later decision says whether allies' Locks should join.
 
 ## Sources
 
