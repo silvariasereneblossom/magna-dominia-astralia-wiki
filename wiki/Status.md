@@ -54,7 +54,7 @@ The work in hand on 2026-12-22. A track that merged its last piece and has nothi
 |---|---|
 | ST | The origins' later phases, now that the persona gaps are merged (`docs/34`) |
 | U | Ways into hyperspace from the map and from a starbase, next to merge now that hyperspace is in; pictures of starbases in the panels; the main menu's launch time and the larger ship view by hand |
-| AN | The sky, the shores and the softer glow of the galaxy's core, with the Milky Way's gold kept, approved and waiting for one gate together; then hyperspace's storms and streams (`docs/42`) |
+| AN | The sky, the shores and the softer, golden middle of the galaxy are merged (2026-12-22). Now hyperspace's living clouds, storms and streams (`docs/42`), on a branch; then the galaxy map in true 3D |
 | EV | Event rows that open in the Log, and a Log kept in saves; story events; a happiness fault; the persona kits' guided steps. The rewritten events and the dig fixes are merged |
 | CC | TX3, people: the new heads and the creator's better light are approved and wait for one gate together; then 20 starting faces and 50 face sliders, whose screen is being built (approved by the owner, 2026-12-22), with an eye colour setting; then clothes with real shape and shoes, one trial outfit first (the owner, 2026-12-22); blinking and expressions are being planned |
 | RS | TX0, the texture system: the packing tool and reader (P1) are merged; the game loading packs (P3a) is in testing; then shipping them with the installer. The freighter and the Void Leviathan are painted and approved; the other civil ships follow in the same look |

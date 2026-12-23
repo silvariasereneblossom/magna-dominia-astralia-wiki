@@ -136,7 +136,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The build panel | The starbase's build list in four groups | built 2026-12-21 |
 | The fleet order cards | A card a fleet under the selected place, its main orders first | built 2026-12-21 |
 | The larger ship view | The designer's ship over the whole console, with zoom | built 2026-12-21 |
-| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 approved and waiting on its gate; PD2 designed |
+| PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars built, waiting on their gate, its nebulae designed |
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 

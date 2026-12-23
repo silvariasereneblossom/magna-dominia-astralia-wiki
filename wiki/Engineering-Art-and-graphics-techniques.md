@@ -44,8 +44,8 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Towns, mines and farms](#towns-mines-and-farms) | In `main` | 0.61 to 0.65 ms, 1.38 at full zoom |
 | [Stars](#stars) | In `main` | system view 0.91 ms; one star filling half the view 1.79 ms |
 | [The night sky](#the-night-sky) | In `main` | 0.085 ms more |
-| [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main`; a softer, golden middle on a branch | map 1.32 ms; branch 1.56 ms |
-| [Planets](#planets) | In `main`; better coasts on a branch | one world filling the view 1.50 ms |
+| [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main` | map 1.56 ms |
+| [Planets](#planets) | In `main` | one world filling the view 1.50 ms |
 | [Hyperspace in layers](#hyperspace-in-layers) | In `main` | 3.97 to 4.88 ms |
 | [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | On a branch | 9.10 to 10.10 ms |
 | [Ships' motion in hyperspace](#ships-motion-in-hyperspace) | Gliding in `main`; the rest on a branch | not measured |
@@ -289,26 +289,26 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 ### The Milky Way on the galaxy map
 
-**In `main`.** A softer, golden middle is on a branch (`track-an-glow`), and the owner has approved it.
+**In `main`,** with its softer, golden middle since 2026-12-22 (approved by the owner).
 
 - **For:** the glowing galaxy under the map's systems.
 - **How it works:** the game paints one picture, 512 pixels square, when a galaxy is made. It blurs the positions of the systems into a warm disc, a gold centre and blue arms, then adds pink clouds, dark dust lanes and grain. The picture always fits the galaxy, because it is made from it. The menus use the same picture, smaller.
 - **Where:** `painting` in `crates/render/src/galaxy.rs`.
-- **Cost:** GTX 1060, 1440p: the map took 1.322 ms with it and 1.184 without. The branch's map takes 1.56 ms against 1.36, all of it from its new background stars.
-- **On the branch:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and names there have a dark edge.
+- **Cost:** GTX 1060, 1440p: the map took 1.322 ms with it and 1.184 without. With the new middle and background stars (2026-12-22) it takes 1.56 ms against 1.36, all of it from the stars.
+- **The middle:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and names there have a dark edge.
 - **Dropped:** dimming the whole centre evenly, which still hid systems, and a dark edge on every name, which cost too much processor time.
-- **Limits:** on the branch, 11 to 20% of the lettering over the centre is still under the contrast goal. It hasn't been looked at in a browser.
+- **Limits:** 11 to 20% of the lettering over the centre is still under the contrast goal. It hasn't been looked at in a browser.
 
 ### Planets
 
-**In `main`.** Better coastlines and livelier background stars are on a branch (`track-an-pd2`, also in `track-an-glow`).
+**In `main`,** with more natural coastlines since 2026-12-22.
 
 - **For:** worlds that look real up close.
 - **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
 - **Where:** `crates/render/src/shaders/planet.wgsl`, `globe_fs` in `map.wgsl`, `crates/ui/src/planets.rs`, `assets/planets/` with `CREDITS.md`.
 - **Cost:** GTX 1060, 1440p, 2026-12-21: the system view 0.923 ms, against 0.907 before. One world filling the view 1.500 ms. Making a close-up's maps 2.61 ms, once.
 - **Dropped:** drawing planets in the shader the galaxy map uses, which slowed the map by 14%.
-- **Limits:** the maps of Saturn, Uranus and Neptune are made from measured colours, and some of their streaks are invented. By measurement the branch's coastlines are no less straight; the owner chose them by eye.
+- **Limits:** the maps of Saturn, Uranus and Neptune are made from measured colours, and some of their streaks are invented. By measurement the new coastlines are no less straight than the old; the owner chose them by eye.
 
 ![Saturn, its shadow across its rings](img/screens-pd1-saturn.png)
 
@@ -365,7 +365,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 - **Where:** `crates/ui/src/motion.rs` on the branch, and its version of 42 Hyperspace, section 3.4.
 - **Cost:** not measured.
 - **Limits:** at the fastest game speeds ships don't roll, because a turn is over at once. Reduced Motion turns off roll, bob and the camera's movement.
-- **Also on branches:** days that pass at a seventh of the usual speed while the view is open (`track-hs-pace`).
+- **Pace:** days pass at a seventh of the usual speed while the view is open (in `main` since 2026-12-22).
 
 ## Checking the work
 
