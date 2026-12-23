@@ -140,6 +140,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
 | Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
 | 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
+| The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
+| The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):

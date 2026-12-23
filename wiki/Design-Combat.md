@@ -249,7 +249,7 @@ Measured values from `05 C2`, `05 H1` and `07 D298` (CW1's bench, which also mea
 
 ### Presentation
 
-Battles are drawn in 3D: BS1 to BS5 merged 2026-12-15, which replaced `07 D231`'s flat battles. Ships are lit models of six size classes in three styles each (`docs/31`), with a part on every armed mount, the owner's livery, and three levels of detail by size on screen; a class arrowhead stands in below 18 px. Shots, shield flashes, deaths and debris are drawn as they happen. The battle screen (VX, 2026-12-16) shows ours in blue and theirs in red (a setting), a plate with hull and shield bars over each squadron, and a card for the picked ship. See [presentation-and-ui.md](Design-Presentation-and-ui).
+Battles are drawn in 3D: BS1 to BS5 merged 2026-12-15, which replaced `07 D231`'s flat battles. Ships are lit models of six size classes in three styles each (`docs/31`), with a part on every armed mount, the owner's livery, and three levels of detail by size on screen; a class arrowhead stands in below 18 px. Ships are lit by the star of the system they fight in, in its colour (2026-12-23, `docs/41 §4`). Shots, shield flashes, deaths and debris are drawn as they happen. The battle screen (VX, 2026-12-16) shows ours in blue and theirs in red (a setting), a plate with hull and shield bars over each squadron, and a card for the picked ship. See [presentation-and-ui.md](Design-Presentation-and-ui).
 
 **Keys** (`crates/ui/src/battle.rs`):
 

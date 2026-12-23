@@ -77,7 +77,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 **In `main`.**
 
 - **For:** ships as lit 3D models in battles, the ship designer, the fleet screens, hyperspace, and the system view on Standard and High.
-- **How it works:** a script runs Blender without a window. It builds each hull, adds small parts from a kit (vents, plates, masts, windows), and writes one file with three levels of detail. There are 18 hulls: six sizes in three styles. All of the catalogue's ships share them. Each hull has marked points called sockets, and the game puts a gun, a missile bay or a cover plate on each. In a battle the game picks the level by the ship's size on screen, with a small margin so it doesn't flicker between two.
+- **How it works:** a script runs Blender without a window. It builds each hull, adds small parts from a kit (vents, plates, masts, windows), and writes one file with three levels of detail. There are 18 hulls: six sizes in three styles. All of the catalogue's ships share them. Each hull has marked points called sockets, and the game puts a gun, a missile bay or a cover plate on each. In a battle the game picks the level by the ship's size on screen, with a small margin so it doesn't flicker between two. In a system and in battle, ships are lit from their own star's side and in its colour, equally strongly by every star (2026-12-23, 41 The world in 3D §4); hyperspace has no star and keeps a fixed light.
 - **Where:** `assets/blender/gltf_export.py` builds them, `assets/models/models.json` lists them with their limits, and `crates/ui/src/hull3d.rs` draws them. `scripts/blender-remote.ps1` runs the export and `tools models` checks the result. Lighter copies for the browser are in `assets/hulls-web/`.
 - **Size:** at full detail a fighter has about 4,300 triangles, a cruiser 24,700 and the largest hull 47,500. All 18 take 28 MB, and the browser's set 22 MB.
 - **Cost:** a battle of 12 ships a side with the closest ones in view, GTX 1060, 2026-12-22: 0.61 ms at 1080p, 1.04 ms at 1440p, 2.26 ms at 4K, and 314 MB of the card's memory.
@@ -90,12 +90,12 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 **In `main`.** All 18 hulls use one.
 
 - **For:** better outlines than the script's own boxy bodies.
-- **How it works:** Meshy is a service that makes 3D shapes with AI. The project made one shape per hull with it and uses the shape only. The export script throws away Meshy's textures, cleans and smooths the shape, turns it to face forward and scales it. Then it adds the game's own plating, windows, paint areas, engine flames and sockets.
+- **How it works:** Meshy is a service that makes 3D shapes with AI. The project made one shape per hull with it and uses the shape only. The shapes are in `assets/blender/ships/bases/`. The export script throws away Meshy's textures, cleans and smooths the shape, turns it to face forward and scales it. Then it adds the game's own plating, windows, paint areas, engine flames and sockets.
 - **Where:** `dress_body` in `assets/blender/gltf_export.py`. The hulls marked `"plan": "dress"` in `assets/models/models.json` use it.
 - **Licence:** made on a paid plan in December 2026, as `CREDITS.md` states.
 - **Cost:** when they first went in (2026-12-09) they had about twice the triangles of the hulls before them. That is why the browser has a lighter set.
 - **Dropped:** Meshy's own textures. The windows were painted on and didn't glow, the owner's colours couldn't be applied, some hulls had made-up lettering, and the files were too big.
-- **Limits:** the original shapes aren't in the repository, so the hulls can't be exported again from the repository alone. Their surfaces are slightly lumpy, which shows in reflections.
+- **Limits:** the hulls' surfaces are slightly lumpy, which shows in reflections.
 - **Next:** the [painted hulls](#painted-hulls) replace these bodies. The plan for the rest of the world's models needs none from Meshy (41 The world in 3D §2).
 
 ### Ship colours and fine plating
@@ -138,7 +138,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 **In `main`.** A sprite is a flat picture that stands in for a model.
 
 - **For:** things drawn small or in great numbers: fleets on the galaxy map, stations, civil ships, distant ships in battle, and all ships in the system view on Low and in the browser.
-- **How it works:** Blender renders each design from above three ways: its colour, which way each part faces, and what glows. The game uses the last two to light the flat picture from the nearby star, so it brightens on the correct side.
+- **How it works:** Blender renders each design from above three ways: its colour, which way each part faces, and what glows. The game uses the last two to light the flat picture from the nearby star, so it brightens on the correct side and, in a system or a battle, takes that star's colour.
 - **Where:** `assets/blender/sprites.py`, `tools sprites` (`crates/tools/src/sprites.rs`), `crates/ui/src/sprites.rs` and `assets/sprites/`.
 - **Cost:** 2,000 ships at 1080p on the GTX 1060: 0.075 ms, measured on the renderer before this one.
 - **Limits:** a sprite can't tilt with the camera or show its side. The owner's rule is that everything in the world becomes a real 3D object, and warships in the system view were the first step (41 The world in 3D).
@@ -148,7 +148,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 **Planned. Some models are on a branch, and nothing is in the game.** Starbases, stations and habitats are sprites today, and most of the 70 great works are only a ring marker.
 
 - **How it will work:** one kit of parts, shared with the painted hulls, and five families for the great works. A work is its family's body plus the part that says what it is. A starbase will turn slowly, and its icon will be a picture of that very base.
-- **Where it stands:** a habitat, a small station and five asteroids are modelled on `track-gx-space` (`assets/blender/space/`). The starbase has been drawn by the game's renderer from a test file, in all eight sizes. The first great works round a star are being modelled.
+- **Where it stands:** a habitat, a small station and five asteroids are modelled on `track-gx-space` (`assets/blender/space/`). The starbase has been drawn by the game's renderer from a test file, in all eight sizes; its script is in `main` (`assets/blender/ships/hulls/starbase.py`, 2026-12-23). The first great works round a star are being modelled.
 - **Cost:** not measured.
 - **More:** 41 The world in 3D.
 
@@ -215,7 +215,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 **In `main` since 2026-12-23.**
 
-- **For:** lighting a person like a portrait. Everything else uses one sun and an even light from the sky and ground.
+- **For:** lighting a person like a portrait. Everything else uses one sun, or a system's own star, and an even light from the sky and ground.
 - **How it works:** a warm main light, a weak cool one opposite and a rim from behind, all turning with the camera. The main light casts a shadow. Deeper skin gets a brighter light, and highlights flatten out gently instead of turning pure white.
 - **Where:** `Camera::figure` in `crates/render/src/backend.rs` and `shadow_map` in `backend_wgpu.rs`.
 - **Cost:** GTX 1060, 1440p, 2026-12-22, busy host: 1.194 ms for the dressed figure against 0.835 without it in the same sitting, on the first head. A close face took 1.667 ms.
@@ -390,7 +390,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 - **How it works:** `--gpu-bench` draws fixed scenes at 1080p, 1440p and 4K without a window. It draws ten frames to warm up, then asks the card itself how long each frame took. The figures that count come from the GTX 1060 in the test host, and are written into 08 CPU budget §1 with their date.
 - **Where:** `crates/render/src/bench.rs`, `crates/app/src/gpu_bench.rs`.
 - **Limits:**
-  - Most scenes leave out the interface. Whole frames with it are timed on `track-hs-whole` (`--gpu-bench-whole`).
+  - Most scenes leave out the interface. `--gpu-bench-whole` times whole frames with it.
   - Small 3D scenes depend on their place in the run: the same hull read about twice as slow last as first. Don't compare two shapes that way.
   - Each result is marked CLEAN or DIRTY, by how busy the host was. Treat a DIRTY one as rough.
   - Four character scenes turned out to draw a test dummy instead of a person (found on 2026-12-22). Look at a scene's picture before you trust its time.
