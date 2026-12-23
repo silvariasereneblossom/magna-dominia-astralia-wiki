@@ -1723,6 +1723,7 @@ A fleet is in supply within its supply range of a friendly starbase: readiness +
 - A starbase fights as its core (hull from its size, no armour or shields) plus its station's standing sections (below). The self-sufficiency bonus raises the core's maximum hull and the damage it deals (as readiness `100 × (1 + bonus)`) (`07 D40`), and since ST1 the sections' hull and weapon damage too (`07 D284`).
 - **Capture** (`07 D113`, as fixed by `D149`): a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire, with its system and its starbase colony, recorded as an occupation, with hull reset to 10%. It passes only once no armed ship hostile to the captor still fights in the battle; until then it stays in the fight at one hull point. Other colonies in the system still need an invasion. Pirates destroy a base at 0 instead.
 - **Retreat at capture** (ST1, `07 D284` call 3): every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`). The station's sections are kept with their lineage and damage, and its commander leaves the post and stays with the old owner (DESIGN, ST1's autonomous call 3).
+- **Charges** (`07 D325`): a starbase whose owner laid charges falls bare. Its buildings, its sections and the system's stations are wrecked, and its hull, size and stores pass to the captor.
 - A starbase colony cannot be invaded; it changes hands only by capture (`07 D40`, `D113`).
 
 ### Holdings (persona-owned)
@@ -2095,7 +2096,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 | | crew wages (`07 D320`, below) |
 | | civil upkeep (`07 D273`, below) |
 
-- **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, and after 180 consecutive days the Recession situation starts. Debt does not touch fleet readiness (`view::military::logistics`). The owner kept the −25% rule (DESIGN change log, 2026-11-17).
+- **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, and after 180 consecutive days the Recession situation starts. No fleet recovers readiness in debt, and each loses 5 per 30 days more (`07 D326`). The owner kept the −25% rule (DESIGN change log, 2026-11-17).
 - **Taxation, private wealth and vitality** (`07 D28`): tax rates Low 0.10, Standard 0.25, High 0.40, Punitive 0.60 with a one-year lock; vitality drifts toward `clamp(1 + (fairTax − taxRate), 0.5, 1.2)` with a half-life of about 3 years and multiplies every job output. Gross commerce `G = 4 × trade value` is collected at the hub (see [Trade and logistics](Design-Trade-and-logistics)). The full rules are on [Pops and society](Design-Pops-and-society).
 - **Crew wages** (`07 D320`, `docs/32`, built 2026-12-13): 0.0001 credits a head per 30 days aboard, half that for the reserve ashore, and 1.5 times for heads hired on contract. They are booked on the ships row. The docking overflow and the hull maintenance bonuses do not change them. They run in real time at every game length.
 - **The lone Trader** pays no ship or companion upkeep until SC3 is built (`07 D313`).
@@ -2792,7 +2793,7 @@ Support ships sail in the support group and draw stock loaded at a docked market
 
 The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Passenger Liner and the Salvage Ship have no job yet; `docs/40` scopes them.
 
-**The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
+**The lead ship** is a fleet's heaviest warship, by class and then by hull, or its first ship when it has none. In the persona's fleet it is the persona's own ship, if that is a warship (`07 D330`). It decides whether the fleet counts as a war fleet, what it does by itself and how the fleet looks on the map. Reinforce orders the design the fleet has most warships of, the heavier on a tie. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
 
 On a hyperspace route, repair stock halves hull wear and supply stock halves readiness attrition (`07 D72`). A fleet halted in hyperspace (an intercept, an ambush, a deep group, a cancelled move) has its supply re-checked where it stops; a tender with stock still keeps it supplied (`07 D191`).
 
@@ -2847,7 +2848,8 @@ A fleet is **in supply** within the supply range of a friendly starbase whose ma
 | In supply | readiness +10 per 30 days, to 100 |
 | Docked at a starbase | repair at the size's rate (1.5–5% a day) paid in alloys from its market (1 alloy per 100 points); refuel from its fuel stock |
 | Out of supply | no refuel, no repair, readiness −5 per 30 days |
-| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel |
+| Empire in debt | no recovery in supply, and readiness −5 per 30 days more: −5 in supply, −10 out of it (`07 D326`) |
+| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel; its empire's debt does not touch it |
 | Deep space, above depth 2 | per day, per cell of depth: readiness −0.5, fuel +10%, hull 0.1% (`07 D45`) |
 
 Readiness sets battle performance: in the tactical engine, rate of fire × `0.25 + 0.75 × readiness` and accuracy × `0.5 + 0.5 × readiness` (`07 D65`); in the resolver, damage × `readiness / 100` (`01 §10.3`). Each minute of a tactical battle costs every fleet 2 readiness (`07 D66`). A fleet at readiness 0 starts no fight (`05 M8`).
@@ -3070,7 +3072,7 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
   - **Piloting:** fly the flagship (move, aim, fire groups, shields). Only frigates and destroyers can be piloted.
   - **Command:** select and order squadrons from a radial menu or one-key orders, with pause. Orders: attack (an enemy squadron), escort, hold (a point), flank (left or right of the enemy's centre) and retreat; `Auto` follows the officer's personality (`07 D65`). Squadrons form automatically by side and hull class, 10 ships each.
   - **Larger flagships are commanded, not piloted.** A cruiser, capital or super-capital flagship takes orders like any other ship, with the Command skills applying (`11 §3`, `07 D66`).
-- **The flagship** is the largest hull of the player's lead fleet, its first in order of battle (`07 D66`; `sim::tactical`). The persona's own ship is not picked for it.
+- **The flagship** is the persona's own ship when its fleet is in the battle: the one the player picked or a superior assigned, else its fleet's largest (`07 D329`; `sim::persona::flagship`). That fleet stands first in the order of battle. Without it, the flagship is the largest hull of the player's lead fleet (`07 D66`).
 - **The end** (`07 D65`, `D67`). A side with nothing on the field and nothing to come is out. At 10 minutes, or after 60 s without a hit, the side with the smaller hull share on the field withdraws (the enemy on a tie). A side whose ships on the field average under 20% of their hull withdraws its free squadrons, in small and large actions alike.
 - **Smoothness** (`11 §3`): one-key orders, no command-point cost, instant retreat by the nearest edge, camera follow and free camera, every ship's hull, armour, capacitor and order readable at a glance.
 
@@ -3274,7 +3276,6 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
-- **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
 - **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 
@@ -3840,7 +3841,7 @@ One daily step in both clocks (`07 D92`). In RTS, orders take effect on the next
 - **Bombardment's opinion penalty** (`01 §10.5`'s first design) has no code.
 - **Surface exploration** (sites, ruins and encounters on hexes) was left out of the MVP with hooks (`07 D92`; `07` D7). `07 D294` (2026-11-28) makes third-person free roam on the surface a later goal of the 3D ground work; see [ground-exploration.md](Design-Ground-exploration).
 - **AI invasion tuning.** M10's invasion numbers were left to the economy balance pass (`07 D116`).
-- **Known gap: how the front advances.** `15 §3`'s design flips one hex for each won day. The built rule ties the number of held hexes to the share of the defence pool taken (`05 GC1`, `ground::day`), and no record says the owner was asked. Track C has been asked about it (2026-12-21).
+- **How the front advances** (the owner, 2026-12-22, `07 D326`): the hexes held follow the share of the defence pool broken, and the core falls last. `15 §3`'s first design, one hex for each won day, is dropped.
 
 ## Sources
 
@@ -4624,6 +4625,9 @@ FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of 
 
 - **Ranks by favour:** 0 / 100 / 300 / 700 / 1,500 / 3,000 favour gives Ensign, Lieutenant, Captain, Commodore, Admiral, High Command. For the Commander and Scientist they cap the fleet at 2 / 4 / 8 / 16 / 32 / all ships. For the Leader they set the post: Governor, then governor of 2 / 4 / 8 colonies (standing in for a sector governor, since no sector system exists), Minister, Ruler. The Scientist holds the Minister post at Admiral.
 - **Favour:** an assignment +20 to +60 on completion, −30 on failure, −10 per 30 days ignored; × 1.5 when it serves a governing coalition's mandate and × 0.5 against one; promotion speed × (1 + patron relation / 200) within ±50%. No other decay (call 3). `Query::Favour` gives the breakdown. The same ranks apply to a commission in a foreign empire.
+- **The flagship** (`07 D329`, `01 §19`): a superior assigns a Commander's or Scientist's ship, and from Captain they may ask for another. Everyone else with a fleet picks their own. The line and its key stand on the fleet's card on Fleets (`23 §8`).
+- **A new rank brings one ship,** once in a life, paid for in goods by the empire, a tenth of the price a month at most, and there after four years with the rest as the empire's debt: a destroyer (Lieutenant, Captain), a cruiser (Commodore), a capital ship (Admiral, High Command). It joins on the monthly planning day at one of the empire's starbases. A Scientist gets it as an escort.
+- **A lost fleet** starts again once in a life, with one ship at the capital on the next planning day. The empire pays for it afterwards. A debt held up for two years by one good is paid in others.
 - **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate. The Service card names each one's system, building, technology or site (TU2).
 - Empire 0 plans on the first day of the month with no AI planner. The persona has its own purse under `AI_RUN`, paid a salary from the day play begins: the post's (a Commander an Admiral's 40 a month, a Leader a Governor's 30), or 20 for a Scientist.
 - **The removal setting** (off by default; `docs/19` call 4): a coup or deposition against the persona succeeds as against an AI ruler. The persona is demoted with chance `(r + 100) / 200`, clamped to [0, 1], where `r` is its mean relation with empire 0's posted notables before the coup; demoted means Commodore (Commander) or Minister (Leader); otherwise it is exiled as a Mercenary inside empire 0's row. The setting never applies to an empire the persona founded; the Empire kit's starting empire does not count as founded (`07 D217` call 3).
@@ -4878,6 +4882,7 @@ The AI's diplomacy advisor runs on its planning day (`07 D116`): peace first (st
 - **The preview** (RB1-ui, 2026-12-05, `07 D316`): before the player declares war, claims, joins a war or ends a treaty, the Diplomacy screen shows who would join each side, the fleet power on both, and the opinion cost.
 - **Starbase capture:** a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire (the starbase, its system and its starbase colony), at 10% hull, once no armed ship hostile to the captor still fights in that battle (`07 D113`, `D149`). Other colonies in the system still need an invasion ([Ground combat](Design-Ground-combat)). Since ST1 (merged 2026-11-24), every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`, `07 D284` call 3; [Starbases](Design-Starbases)).
 - **Great works follow capture** (O5, 2026-11-29): works go with their colony row on capture or at peace; a captured Grandia work sleeps for 1,800 days. At war, an armed fleet may raze a hostile work in 90 days once its owner's starbase in that system is gone (`RazeWork`), and a Concord Waygate is closed to anyone at war with its holder (`07 D277 §26`; [Megastructures](Design-Megastructures)).
+- **Stellar Denial** (`07 D325`, 2026-12-22): at war, an empire with the technology may lay charges in a system it holds. What an enemy takes there loses its districts, buildings, sections and stations; homes, farms, power and clinics stay, and no one dies. A place handed over by peace, revolt or a defecting lord keeps its works. The loser pays −25 opinion with every contact for 60 months and −5 stability for 360 days, once a system. The militarist and machine AIs use it where they are outgunned 3 to 1 and the starbase is failing. That is rare: in 16 default games of 300 years, none did.
 - **The Lance:** a strike on an empire's fleet or starbase while not at war with it declared war on it, to humiliate (`07 D115`). The Lance was removed in O1 (2026-11-27, `07 D277 §8`); of the strategic weapons that replace it, firing the Lux Separatio means war with the owners it cuts off (`07 D277 §25`).
 - **War-time route refresh** (the owner's call, merged 2026-11-30): a war declared or joined while fleets fly hyperspace routes planned at peace reruns `hyper::refresh` for the new side's fleets in hyperspace, so routes that cross on a cell-day intercept instead of passing through each other. One side is refreshed, since an intercept is found from either route; the cost falls on the war's first day (`00-status.md`, DESIGN 2026-11-30).
 
@@ -5759,7 +5764,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 99. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 100. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -5869,7 +5874,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 98 on 2026-12-22, 99 since 2026-12-23. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 98 on 2026-12-22, 99 and 100 on 2026-12-23. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -6177,7 +6182,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 99 since 2026-12-23. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 100 since 2026-12-23. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -6519,7 +6524,7 @@ The owner took the recommended option on each of three layout calls on 2026-12-0
 2. The outliner's cards are **compact (56 px)**: a planet thumbnail, the name, a subtitle in the owner's colour, a pops badge and three icon-and-number stats.
 3. The **round time control replaces** the top bar's speed buttons, which were to go in U2c. That part is not built: the round control stands at the map's lower right and the top bar keeps its own. TB shows End Turn with the turn number; RTS shows pause and speed pips.
 
-UF3 merged on 2026-12-01 (`docs/23 §8`), and the look pass changed its heroes. Today the capital's world stands in the Empire banner, and ringed in gilt beside Markets; the Fleets console leads with the chosen fleet's lead ship as a 3D model; Diplomacy and Leaders have an emblem plate, and the Captain a placeholder bust; Research, the Designer and the Log have none. The hero column shows only where a sheet has 1,000 points of width (VT1). A hero re-uploads only when its subject changes, turns only on High while the game runs, and cost 0.046 ms at 1080p on the GTX 1060 (2026-12-01). The outliner's cards show stability, housing and Quality of Life, each with its modifier key.
+UF3 merged on 2026-12-01 (`docs/23 §8`), and the look pass changed its heroes. Today the capital's world stands in the Empire banner, and ringed in gilt beside Markets; the Fleets console leads with the chosen fleet's lead ship as a 3D model (the persona's flagship for its own fleet); Diplomacy and Leaders have an emblem plate, and the Captain a placeholder bust; Research, the Designer and the Log have none. The hero column shows only where a sheet has 1,000 points of width (VT1). A hero re-uploads only when its subject changes, turns only on High while the game runs, and cost 0.046 ms at 1080p on the GTX 1060 (2026-12-01). The outliner's cards show stability, housing and Quality of Life, each with its modifier key.
 
 ### Ships as 3D models (`07 D311`, `D312`)
 

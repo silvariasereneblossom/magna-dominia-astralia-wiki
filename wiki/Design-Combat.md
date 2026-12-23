@@ -92,7 +92,7 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
   - **Piloting:** fly the flagship (move, aim, fire groups, shields). Only frigates and destroyers can be piloted.
   - **Command:** select and order squadrons from a radial menu or one-key orders, with pause. Orders: attack (an enemy squadron), escort, hold (a point), flank (left or right of the enemy's centre) and retreat; `Auto` follows the officer's personality (`07 D65`). Squadrons form automatically by side and hull class, 10 ships each.
   - **Larger flagships are commanded, not piloted.** A cruiser, capital or super-capital flagship takes orders like any other ship, with the Command skills applying (`11 §3`, `07 D66`).
-- **The flagship** is the largest hull of the player's lead fleet, its first in order of battle (`07 D66`; `sim::tactical`). The persona's own ship is not picked for it.
+- **The flagship** is the persona's own ship when its fleet is in the battle: the one the player picked or a superior assigned, else its fleet's largest (`07 D329`; `sim::persona::flagship`). That fleet stands first in the order of battle. Without it, the flagship is the largest hull of the player's lead fleet (`07 D66`).
 - **The end** (`07 D65`, `D67`). A side with nothing on the field and nothing to come is out. At 10 minutes, or after 60 s without a hit, the side with the smaller hull share on the field withdraws (the enemy on a tie). A side whose ships on the field average under 20% of their hull withdraws its free squadrons, in small and large actions alike.
 - **Smoothness** (`11 §3`): one-key orders, no command-point cost, instant retreat by the nearest edge, camera follow and free camera, every ship's hull, armour, capacitor and order readable at a glance.
 
@@ -296,7 +296,6 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
-- **The persona's flagship.** `07 D66` makes the largest hull of the lead fleet the flagship "until M12's persona brings its own"; M12 is built and the rule has not changed.
 - **Known gap: captures.** No ship can be captured. `07 D66` left captures to M12's Boarding skill, and nothing reads its bonus. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Debris salvage by construction ships** (`05 M8`). The persona's fleet can salvage (RS3b).
 

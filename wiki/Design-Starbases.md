@@ -81,6 +81,7 @@ A fleet is in supply within its supply range of a friendly starbase: readiness +
 - A starbase fights as its core (hull from its size, no armour or shields) plus its station's standing sections (below). The self-sufficiency bonus raises the core's maximum hull and the damage it deals (as readiness `100 × (1 + bonus)`) (`07 D40`), and since ST1 the sections' hull and weapon damage too (`07 D284`).
 - **Capture** (`07 D113`, as fixed by `D149`): a starbase at hull 0 in a battle with an empire at war with its owner passes to that empire, with its system and its starbase colony, recorded as an occupation, with hull reset to 10%. It passes only once no armed ship hostile to the captor still fights in the battle; until then it stays in the fight at one hull point. Other colonies in the system still need an invasion. Pirates destroy a base at 0 instead.
 - **Retreat at capture** (ST1, `07 D284` call 3): every fleet of the old owner in the system takes the emergency jump to its nearest own system on the same tick (`diplomacy::retreat_from`). The station's sections are kept with their lineage and damage, and its commander leaves the post and stays with the old owner (DESIGN, ST1's autonomous call 3).
+- **Charges** (`07 D325`): a starbase whose owner laid charges falls bare. Its buildings, its sections and the system's stations are wrecked, and its hull, size and stores pass to the captor.
 - A starbase colony cannot be invaded; it changes hands only by capture (`07 D40`, `D113`).
 
 ### Holdings (persona-owned)

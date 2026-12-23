@@ -216,7 +216,7 @@ Support ships sail in the support group and draw stock loaded at a docked market
 
 The last two are SP1's (`07 D324`, docs/40). The Fleets screen shows a tile for each, with its figures on hover (`Query::Jobs`). The Passenger Liner and the Salvage Ship have no job yet; `docs/40` scopes them.
 
-**The lead ship** is a fleet's first warship, or its first ship when it has none. It decides whether the fleet counts as a war fleet, and what it does by itself. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
+**The lead ship** is a fleet's heaviest warship, by class and then by hull, or its first ship when it has none. In the persona's fleet it is the persona's own ship, if that is a warship (`07 D330`). It decides whether the fleet counts as a war fleet, what it does by itself and how the fleet looks on the map. Reinforce orders the design the fleet has most warships of, the heavier on a tie. On an order, any ship's job counts: a warship-led fleet with a science ship aboard surveys (SP1).
 
 On a hyperspace route, repair stock halves hull wear and supply stock halves readiness attrition (`07 D72`). A fleet halted in hyperspace (an intercept, an ambush, a deep group, a cancelled move) has its supply re-checked where it stops; a tender with stock still keeps it supplied (`07 D191`).
 
@@ -271,7 +271,8 @@ A fleet is **in supply** within the supply range of a friendly starbase whose ma
 | In supply | readiness +10 per 30 days, to 100 |
 | Docked at a starbase | repair at the size's rate (1.5–5% a day) paid in alloys from its market (1 alloy per 100 points); refuel from its fuel stock |
 | Out of supply | no refuel, no repair, readiness −5 per 30 days |
-| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel |
+| Empire in debt | no recovery in supply, and readiness −5 per 30 days more: −5 in supply, −10 out of it (`07 D326`) |
+| Kept ready at a foreign port (the persona's own fleet, for pay; `01 §19`) | as in supply, and burning no fuel; its empire's debt does not touch it |
 | Deep space, above depth 2 | per day, per cell of depth: readiness −0.5, fuel +10%, hull 0.1% (`07 D45`) |
 
 Readiness sets battle performance: in the tactical engine, rate of fire × `0.25 + 0.75 × readiness` and accuracy × `0.5 + 0.5 × readiness` (`07 D65`); in the resolver, damage × `readiness / 100` (`01 §10.3`). Each minute of a tactical battle costs every fleet 2 readiness (`07 D66`). A fleet at readiness 0 starts no fight (`05 M8`).

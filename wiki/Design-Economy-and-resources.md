@@ -270,7 +270,7 @@ Any market trades credits for goods with an off-map spot market at the local pri
 | | crew wages (`07 D320`, below) |
 | | civil upkeep (`07 D273`, below) |
 
-- **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, and after 180 consecutive days the Recession situation starts. Debt does not touch fleet readiness (`view::military::logistics`). The owner kept the −25% rule (DESIGN change log, 2026-11-17).
+- **Negative credits** are allowed. While the balance is negative, all job outputs fall 25%, and after 180 consecutive days the Recession situation starts. No fleet recovers readiness in debt, and each loses 5 per 30 days more (`07 D326`). The owner kept the −25% rule (DESIGN change log, 2026-11-17).
 - **Taxation, private wealth and vitality** (`07 D28`): tax rates Low 0.10, Standard 0.25, High 0.40, Punitive 0.60 with a one-year lock; vitality drifts toward `clamp(1 + (fairTax − taxRate), 0.5, 1.2)` with a half-life of about 3 years and multiplies every job output. Gross commerce `G = 4 × trade value` is collected at the hub (see [Trade and logistics](Design-Trade-and-logistics)). The full rules are on [Pops and society](Design-Pops-and-society).
 - **Crew wages** (`07 D320`, `docs/32`, built 2026-12-13): 0.0001 credits a head per 30 days aboard, half that for the reserve ashore, and 1.5 times for heads hired on contract. They are booked on the ships row. The docking overflow and the hull maintenance bonuses do not change them. They run in real time at every game length.
 - **The lone Trader** pays no ship or companion upkeep until SC3 is built (`07 D313`).
