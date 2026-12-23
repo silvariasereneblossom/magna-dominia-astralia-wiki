@@ -313,7 +313,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 | D310 | The galaxy view: dimmer stars, the shape carried by luminous dust | 2026-12-01 | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace), [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status) |
 | D311 | Ships as 3D models in the Fleets hero and the ship designer: a first R3 slice now | 2026-12-01 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Ships and fleets](Design-Ships-and-fleets) |
 | D312 | Hull customization: three hull shapes, and paint | 2026-12-02 | [Presentation and UI](Design-Presentation-and-ui), [Roadmap and status](Design-Roadmap-and-status), [Ships and fleets](Design-Ships-and-fleets), [Testing and benchmarking](Engineering-Testing-and-benchmarking) |
-| D313 | The scale of money, resources and people | 2026-12-02 | [Colonies and surfaces](Design-Colonies-and-surfaces), [Economy and resources](Design-Economy-and-resources), [Pops and society](Design-Pops-and-society), [Roadmap and status](Design-Roadmap-and-status), [Trade and logistics](Design-Trade-and-logistics), [Status at a glance](Status) |
+| D313 | The scale of money, resources and people | 2026-12-02 | [Colonies and surfaces](Design-Colonies-and-surfaces), [Economy and resources](Design-Economy-and-resources), [Pops and society](Design-Pops-and-society), [Roadmap and status](Design-Roadmap-and-status), [Trade and logistics](Design-Trade-and-logistics), Known faults, [Status at a glance](Status) |
 | D314 | Research rework: disciplines, six slots, knowledge and implementation | 2026-12-02 | [Economy and resources](Design-Economy-and-resources), [Progression](Design-Progression), [Roadmap and status](Design-Roadmap-and-status), [Starts and exploration](Design-Starts-and-exploration), [Time and modes](Design-Time-and-modes), [Status at a glance](Status) |
 | D315 | A beaten pirate retreats to where nobody else stands | 2026-12-02 | [Trade and logistics](Design-Trade-and-logistics) |
 | D316 | The AI robustness pass: all seven calls as recommended | 2026-12-03 | [AI empires and victory](Design-Ai-and-victory), [Diplomacy and war](Design-Diplomacy-and-war), [Economy and resources](Design-Economy-and-resources), [Roadmap and status](Design-Roadmap-and-status) |
@@ -357,7 +357,7 @@ No section of their own (ids reserved for a track's range and not used, or recor
 - **[Testing and benchmarking](Engineering-Testing-and-benchmarking)**: D32, D51, D86, D107, D147, D170, D261, D262, D263, D282, D291, D302, D303, D305, D307, D308, D312
 - **Tracks and hosts**: D32, D49, D86, D169, D260
 - **[The game design in one page](Game-design)**: D20, D31, D39, D44, D277, D278, D280, D322
-- **Known faults**: D46, D66, D89, D114
+- **Known faults**: D46, D66, D89, D114, D313
 - **[Project overview](Overview)**: D32, D233
 - **[Status at a glance](Status)**: D9, D34, D36, D38, D39, D40, D42, D43, D46, D270, D277, D278, D280, D281, D282, D283, D284, D285, D286, D287, D288, D289, D294, D298, D305, D313, D314, D317, D319, D320, D322, D323
 - **[Vision and pillars](Vision)**: D1, D3, D31, D39, D43, D44, D45, D47, D48, D49, D73, D233, D240, D277, D278, D280, D281, D284, D294, D295, D296, D302, D303, D304, D322

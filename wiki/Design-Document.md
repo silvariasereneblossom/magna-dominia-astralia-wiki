@@ -617,9 +617,9 @@ The standard sanity line holds on the Sol start unchanged (`economy::sol_opening
 
 The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation, and New Game picks them (OR3, `docs/34 §7.5`).
 
-**Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. Until New Game has its picker every game starts from the first, and AI empires don't take origins yet (OR6).
+**Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. New Game's *Your Empire* card picks the player's. With *AI Origins* on (off by default), each AI empire draws one of the three marked `ai`: A Common Beginning, The Harbour State or First to Hear. An empire that heard its neighbours sends its explorers to their homes first (OR6).
 
-**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all.
+**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all. The birth says what kind of place home is, and the game draws one among the good ones (OR6): a better score is more likely, but not certain. The Port means an empire's largest port outside its capital's system, and Ship-Born fits any port, wherever the ship last docked.
 
 **The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
@@ -718,7 +718,7 @@ No tech widens these ranges. The techs with a sensor bonus lengthen how far ever
 
 ## Not yet built or still open
 
-- AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
+- Whether AI Origins goes on by default, which is the owner's call. The names and texts of the eight origins (`docs/34`).
 - The five core peoples have the owner's names since 2026-12-21; their histories wait for her, and the world names chosen with them wait for a field (`07 D285`, `docs/21 §11`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
@@ -4281,7 +4281,7 @@ M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
 
 Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which replaces `07 D230` call 2, "persona origins, not planet origins".
 
-- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game's *Your Empire* card picks it (OR3); AI empires take none until OR6. See [Starts and exploration](Design-Starts-and-exploration).
+- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game's *Your Empire* card picks it (OR3); with *AI Origins* on, off by default, each AI empire draws one of the three marked for the AI (OR6). See [Starts and exploration](Design-Starts-and-exploration).
 - **The persona's** is a life path of four steps (OR1, save 92), made on the character creator's Past tab (OR3). It took the place of the twelve placeholder backgrounds of M15d in new games. See [Factions and characters](Design-Factions-and-characters).
 
 ### The peoples (SP1)
@@ -4408,7 +4408,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 - **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
-- **Origins:** the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
+- **Origins:** the story events (OR2), and whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.
 - **DX1:** salvage sites with a condition, layered digs beyond archaeology, and planet condition ratings. **PX1:** all of it.
 - **Genemodding:** GM2 to GM4 (`07 D286`); see [Pops and society](Design-Pops-and-society#genemodding).
@@ -4552,7 +4552,7 @@ Track M's probe found that the persona's combat skills had acted on empire-wide 
 | Talents | four picks, one at each of levels 5, 10, 15 and 20, from twelve talents (three offered a level) |
 | Late edge | at late level a light economy and diplomacy edge of +8% output and +15 AI opinion |
 
-M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`). After CW5c the personal fleet wins 59.0% and 60.3% at mid level and 72.3% and 74.3% late (its judge, 2026-12-08).
+M12c phase 2 built it (track M, merged 2026-11-28, save v51). Gunnery, Helm, the combat cortex and the reflex booster act through `persona.damage`, `persona.evasion` and `persona.speed`, read in both combat engines (`00-status`). The probe (`tools persona`) measured mid 55.5% (resolver) and 56.5% (tactical), late 67.5% and 73.8%, late output +8.7% and late opinion +15.8 (`00-status`). After CW5c the personal fleet wins 59.0% (tactical) and 60.3% (resolver) at mid level and 72.3% and 74.3% late (its judge, merged 2026-12-08). Measured again on 2026-12-23 at 4,000 seeds a duel: 58.3% and 61.0% at mid level, 72.3% and 74.0% late, where a fleet without the persona wins 52.8% and 53.0%. Between 2026-12-07 and then the probe's resolver column was wrong: it never engaged the personal fleet, which RS3a had made a condition for fighting there.
 
 **Talents** (`01 §19.2`, `persona.json` `talents`; the war column replaced by CW5c, `docs/24 §5.5`), modifier rows on the persona's empire, shown in the captain screen with their stacks:
 
@@ -4577,7 +4577,7 @@ A persona's past is picked in four steps: birth, upbringing, career and turning 
 
 - **What each step decides:** birth, where home is; upbringing, who the persona knows; career, the kit; the turning point, what is unsettled when play begins.
 - **What a choice gives:** a skill, practice, gear, credits, renown, a companion, a contact, a rival, reputation or a debt. Every path is worth 12 points on one price list, which datacheck enforces.
-- **Home:** at the end of the pre-run every port is scored from the picks. The best is taken, and two others are offered for 30 days (`Captain::Home`).
+- **Home:** at the end of the pre-run every port is scored from the picks. The home is drawn among those the birth describes, a better score more likely, and two others are offered for 30 days (`Captain::Home`). The Port means an empire's largest port outside its capital's system; Ship-Born fits any port (docs/34 §2.3).
 - **Ties:** a contact's relation settles at 30 and a rival's at −30, where any other fades to 0. A debt is paid monthly, or at once (`Captain::Repay`); after three missed payments the creditor becomes the rival.
 - **Age:** the persona is 30 when play begins, whatever the pre-run took.
 - **Persona traits** (`docs/34 §10`, approved by the owner 2026-12-22): sixteen, up to three a persona, at most 2 points together (a bad one adds a point to spend), for life. They are picked on the creator's Past tab, or drawn by Random Path. They take the place of the four birthrights.
@@ -4618,7 +4618,7 @@ FC2 built the AI's levy on the persona's fief as `Command::Levy`, taking 10% of 
 - **Ranks by favour:** 0 / 100 / 300 / 700 / 1,500 / 3,000 favour gives Ensign, Lieutenant, Captain, Commodore, Admiral, High Command. For the Commander and Scientist they cap the fleet at 2 / 4 / 8 / 16 / 32 / all ships. For the Leader they set the post: Governor, then governor of 2 / 4 / 8 colonies (standing in for a sector governor, since no sector system exists), Minister, Ruler. The Scientist holds the Minister post at Admiral.
 - **Favour:** an assignment +20 to +60 on completion, −30 on failure, −10 per 30 days ignored; × 1.5 when it serves a governing coalition's mandate and × 0.5 against one; promotion speed × (1 + patron relation / 200) within ±50%. No other decay (call 3). `Query::Favour` gives the breakdown. The same ranks apply to a commission in a foreign empire.
 - **Assignments** come from empire 0's plan, at most one at a time: Commander patrol, escort, blockade, defend (each names a system); Leader build X or raise stability; Scientist survey, research, excavate. The Service card names each one's system, building, technology or site (TU2).
-- Empire 0 plans on the first day of the month with no AI planner. The persona has its own purse under `AI_RUN`, paid a salary (the post's, or 20 a month for a Commander or Scientist).
+- Empire 0 plans on the first day of the month with no AI planner. The persona has its own purse under `AI_RUN`, paid a salary from the day play begins: the post's (a Commander an Admiral's 40 a month, a Leader a Governor's 30), or 20 for a Scientist.
 - **The removal setting** (off by default; `docs/19` call 4): a coup or deposition against the persona succeeds as against an AI ruler. The persona is demoted with chance `(r + 100) / 200`, clamped to [0, 1], where `r` is its mean relation with empire 0's posted notables before the coup; demoted means Commodore (Commander) or Minister (Leader); otherwise it is exiled as a Mercenary inside empire 0's row. The setting never applies to an empire the persona founded; the Empire kit's starting empire does not count as founded (`07 D217` call 3).
 
 ### People (M12b, FC2)
@@ -5747,7 +5747,7 @@ score = 0.5 × pops
 
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 98. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 99. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -5857,7 +5857,7 @@ The rules that keep results identical (`07 D169`): fixed partitions by id range;
 | Tables by name | every table dump names its table and columns (generated by `table!` and `group!`); restore matches by name; a column the save predates takes its default or the value in `serialize::DEFAULTS` (the migration as data); a table the save predates starts empty | `07 D50` |
 | Registry widths | a row saved narrower than the content is widened with defaults; a wider row refuses the load | `07 D50` |
 | Mods | the header carries each enabled mod's id, version and content hash in load order; a different set warns | `07 D52` |
-| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 98 since 2026-12-22. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
+| Version | 13 at P2's foundation, 59 on 2026-12-01, 94 on 2026-12-21, 98 on 2026-12-22, 99 since 2026-12-23. A save from version 28 or later loads (`OLDEST` in `crates/sim/src/serialize.rs`; `tests/det/save-v28.bin` proves it) | `02 §13` |
 
 **Replay.** Each save carries the player's `(apply_tick, Command)` log. AI commands are not logged, because the AI re-plans deterministically. `tools replay` recreates the world and compares yearly hashes (`02 §14`).
 
@@ -6165,7 +6165,7 @@ Records keyed by `id` merge in any array of records, not only at a file's top le
 - A registry row saved narrower than the content (the content gained entries) is widened with defaults. A row wider than the content refuses the load. This is why a save made with a mod's extra commodity is refused once the mod is removed (`05 M13`).
 - The save header carries `(id, version, content hash)` per enabled mod in load order (save version 16). A load with a different set warns in the status line with both differences and loads anyway (`07 D52`).
 - Old saves were pruned for MVP: the v2–v11 migration chain, its fixtures and the repairs only it called were deleted (`07 D50`). The rule was then that only the previous version loads; restoring by name made more affordable, and today **a save from version 28 on loads** (`OLDEST` in `crates/sim/src/serialize.rs`, proven by `tests/det/save-v28.bin`). From 1.0, every release keeps its migrations for good (`12 §1`).
-- The save version is 98 since 2026-12-22. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
+- The save version is 99 since 2026-12-23. It moves with each merge that adds saved state; most new columns take their default and need no code. Version 58 (D282 I1) converts a save's adopted M7 traditions to the new institutions on load (`07 D282`).
 
 ### Renamed ids (`07 D318`)
 
@@ -6841,7 +6841,7 @@ GR0–GR4 total about 6.4k lines on top of R1's 2.5k, plus about 0.3k of Blender
 
 # Roadmap and status
 
-**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 98.
+**Status:** in progress, checked 2026-12-21. Every MVP milestone is built, and M14 (MVP release 0.1) has two open boxes. Most of 1.0 is built too: in December the combat rework, star types, terraforming's projects, crew, the Incursion rework, game lengths, the precursor threads, the 3D battles, colonies and character creator, and the soundtrack were merged. The latest private release is 0.3.2 (2026-12-17); `main` is at 0.3.4, save version 99.
 
 This page is the build plan of Magna Dominia Astralia: what belongs to the MVP, 1.0 and later; every milestone with one line and its state; how the work is split across concurrent tracks; and what has been released and where. The game is built milestone by milestone by implementer sessions working from the spec, each milestone gated on the test host before the spec session merges it into `main`.
 
@@ -7024,7 +7024,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; faction mode's guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps not built |
-| OR1, OR3 to OR5 | The persona's life path; eight empire origins; their screens (`docs/34`) | built 2026-12-21 (saves 92 to 94); OR2 and OR6 designed |
+| OR1, OR3 to OR6 | The persona's life path; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 designed, and the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |

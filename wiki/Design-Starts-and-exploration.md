@@ -111,9 +111,9 @@ The standard sanity line holds on the Sol start unchanged (`economy::sol_opening
 
 The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origin of its own, and a persona has a life path set in the character creator. Both are in the simulation, and New Game picks them (OR3, `docs/34 §7.5`).
 
-**Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. Until New Game has its picker every game starts from the first, and AI empires don't take origins yet (OR6).
+**Empire origins** (OR4 and OR5, merged 2026-12-21). `exploration.json` holds eight, their names and texts placeholders: A Common Beginning (the standard start above), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. An origin can change the home system, the colonies, the stock, the ships, the neighbours and first contact. New Game's *Your Empire* card picks the player's. With *AI Origins* on (off by default), each AI empire draws one of the three marked `ai`: A Common Beginning, The Harbour State or First to Hear. An empire that heard its neighbours sends its explorers to their homes first (OR6).
 
-**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all.
+**The persona's life path** (OR1, merged 2026-12-21): birth, upbringing, career and turning point, 26 choices in all. The birth says what kind of place home is, and the game draws one among the good ones (OR6): a better score is more likely, but not certain. The Port means an empire's largest port outside its capital's system, and Ship-Born fits any port, wherever the ship last docked.
 
 **The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
@@ -212,7 +212,7 @@ No tech widens these ranges. The techs with a sensor bonus lengthen how far ever
 
 ## Not yet built or still open
 
-- AI empires' origins (OR6), behind a switch that starts off. The names and texts of the eight origins (`docs/34`).
+- Whether AI Origins goes on by default, which is the owner's call. The names and texts of the eight origins (`docs/34`).
 - The five core peoples have the owner's names since 2026-12-21; their histories wait for her, and the world names chosen with them wait for a field (`07 D285`, `docs/21 §11`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
 - SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).

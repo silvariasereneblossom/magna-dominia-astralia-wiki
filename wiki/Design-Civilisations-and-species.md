@@ -93,7 +93,7 @@ M15c (merged 2026-11-30; `07 D301` call 3, which answered `07 D230` call 3):
 
 Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which replaces `07 D230` call 2, "persona origins, not planet origins".
 
-- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game's *Your Empire* card picks it (OR3); AI empires take none until OR6. See [Starts and exploration](Design-Starts-and-exploration).
+- **The empire's** is one of eight in `exploration.json`: A Common Beginning (the standard start), The Harbour State, The Quiet Fleet, First to Hear, The Old Leases, The Long Truce, The Red Sun and The Cooling World. The simulation is built (OR4 and OR5). New Game's *Your Empire* card picks it (OR3); with *AI Origins* on, off by default, each AI empire draws one of the three marked for the AI (OR6). See [Starts and exploration](Design-Starts-and-exploration).
 - **The persona's** is a life path of four steps (OR1, save 92), made on the character creator's Past tab (OR3). It took the place of the twelve placeholder backgrounds of M15d in new games. See [Factions and characters](Design-Factions-and-characters).
 
 ### The peoples (SP1)
@@ -220,7 +220,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 - **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
-- **Origins:** the story events (OR2) and AI origins (OR6). The names and prose are drafts for the owner to rewrite.
+- **Origins:** the story events (OR2), and whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.
 - **DX1:** salvage sites with a condition, layered digs beyond archaeology, and planet condition ratings. **PX1:** all of it.
 - **Genemodding:** GM2 to GM4 (`07 D286`); see [Pops and society](Design-Pops-and-society#genemodding).
