@@ -315,7 +315,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 
 - **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 20–45 units apart are about 2–5 days at speed 100 in calm space (`01 §10.2`).
 - **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
-- **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
+- **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s` that the fleet's empire may ride (its own, an ally's, or one of an empire it has open borders with), the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`. A stranger's corridor is no faster, but storms in it do only `(1 − s)` of their damage.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
 - **Settled, never stepped.** The route's cells, entry days, arrival day, fuel and storm damage are computed at departure, stored in a shared route arena (a CSR column, no per-fleet `Vec`) and applied by settling on the route's events. A fleet in transit does no work on the ticks between them.
 - **Fuel:** `Σ fuelPerJump / 5` per hyperspace day, times `1 + storm` and the depth factor. Leaving a system for hyperspace burns a share on top (`07 D299`), except through a Lock. A fleet's tank holds `10 × Σ fuelPerJump`.
@@ -330,14 +330,15 @@ Each route's `(cell, day)` footprint, one per day it spends in a cell, is indexe
 
 ### Corridors
 
-Corridors are the built structure of hyperspace, trade routes that the player builds and that the currents keep trying to bend.
+Corridors are the built structure of hyperspace, trade routes that empires build and that the currents keep trying to bend. AI empires link their hubs with them, one at a time on their planning day, and order a broken one again (2026-12-22; 01 §2.1).
 
 | Aspect | Rule |
 |---|---|
 | Order | `BuildCorridor` between two own starbases (tech: Beacon Engineering) |
 | Path | the route a freighter plans that day |
 | Cost | 20 alloys and 2 components per cell, over 6 days per cell, built as two halves at the two starbases, each drawing half the bill by the local rule of `01 §10.4` |
-| Strength | built cells take 1.0 for the owner; a newer corridor takes a shared cell |
+| Strength | built cells take 1.0; a newer corridor takes a shared cell |
+| Who gains | shelter from storms for everyone; speed and drag cover for the owner, its allies and empires it has open borders with; trade only on an empire's own |
 | Drift | each month a cell loses `0.2 × shear × (1 − stabilisation)`, where `shear` is the change in the current across it since last month over the Normal strength (so Turbulent weather wears faster) |
 | Break | a cell below 0.3 breaks (0.2 with Corridor Stabilisation) |
 | Repair | a broken corridor stops charting its cells; `BuildCorridor` on the same pair re-surveys it at the same cost |
@@ -438,6 +439,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 | Star types | Twenty-one real classes from sourced figures, a curated mix with a Realistic setting, planets placed by flux in five bands, companions in place of the binary class, moderate star hazards, Sol's real neighbours on a Sol start; designed in `docs/29`; ST0 to ST3 built with the galactic centre on 2026-12-09 and ST5 on 2026-12-14, first-survey insight at 10 hundredths (the trade test's components bound) | 2026-12-05 | `docs/29 §8a`, the owner |
 | No hyperlanes | A dangerous hyperspace crossed from any system to any other, as in Starsector; replaces the hyperlanes | 2026-11-12 | `07 D43` |
 | Simulation model | A coarse grid with monthly weather; routes planned at departure with arrival and hazards computed then (live storms with free flight rejected) | 2026-11-12 | `07 D43` |
+| Who a corridor helps | Safe for everyone near it, faster only for its owner, allies and those with open borders | 2026-12-22 | `docs/42 §4.1` |
 | Strategic structure | Built beacon corridors bent by shifting currents; higher techs counter with stable corridors, warp or wormholes | 2026-11-12 | `07 D43` |
 | Late travel | All three tiers plus buildable Hyperspace Locks as a fourth tier | 2026-11-12 | `07 D43` |
 | Deep space | Danger rising with depth; three deep factions; caches, stashes and rich fields with deep outposts; built in M8c. The Crossing's guardians joined later | 2026-11-12 | `07 D45` |
@@ -5536,6 +5538,8 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 
 **Expansion pace:** a colony ship is built only while the empire's colonies (starbases aside) plus colony ships in flight stay under 8 plus its pops over 40 (`07 D237`, the spec session's call). The colony founding gate of `07 D273` (pops ≥ `colonyStep × m(m + 1) / 2`, m the planetary colonies past 10) applies too. AI empires score colony sites by supply resilience (`07 D274`).
 
+**Beacon roads** (2026-12-22, `docs/42 §4.1`): on its planning day an AI empire links its nearest two trade hubs that no standing corridor joins, one road at a time, when it knows Beacon Engineering, its income covers its costs, it makes alloys and components itself, and its stock covers twice the bill. A broken road is ordered again the same way (01 §2.1).
+
 ### What the player sees the AI do
 
 | Area | Behaviour | Source |
@@ -6320,7 +6324,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Hyperspace layer | One texel per cell on a `TEX` quad, re-uploaded when the month or a corridor changes: clouds violet, storms amber, corridors cyan, the deep darker; fleet routes as lines. The flight view draws hyperspace as a 3D place of its own (`docs/42`, 2026-12-22; see [Flight view](Design-Flight-view)) | `02 §11.2` |
 | Ships, stations, structures | Blender Cycles renders each design from straight above into albedo and normal-with-emissive atlases; the shader lights the quad from the system's star, in the star's colour (from the upper left on the galaxy map). Two instances per ship: a `GLYPH` (the class arrowhead below 18 px on screen) and the lit `SPRITE`; LOD decided in the shader. 150 sprites in six lineages. Since then a ship is a lit 3D model on the Fleets and Designer consoles (R3a), in the flight view (HS1), in real space (RS3a) and in battles (BS1); 18 hulls, six classes in three shapes, with a part on each mount of the fitting. Since 2026-12-22 warships are models in the system view too, on Standard and High, at small heights off the plane (`docs/41 §3`), and since 2026-12-23 the 16 civil ships and the Void Leviathan are models of their own in all these places. The galaxy map keeps the sprites, and so does the system view on Low and in the browser | `07 D76`, `00-status` (G2), `docs/23 §8` |
 | Planets | A procedural equirectangular texture per body, baked on the GPU on first view from its seed and class, drawn as a lit rotating sphere with a Fresnel atmosphere rim. Sixteen looks (continental, ocean, tropical, arid, desert, savanna, alpine, tundra, arctic, barren, molten, toxic, frozen, gas giant, ice giant, asteroid). Since AN1 (2026-12-09) a world turns by its own day and tilt: a 24-hour day takes 24 s, others 12 to 240 s, and a locked world does not turn. Low does not turn | `07 D83`, `docs/23 §8` |
-| Planet cache | 48 worlds, each two maps with their mip chains: the ground at 256×128 and the surface (slopes, clouds, settlement) at 128×64, 10 MB in all; LRU by last view; one close-up pair at 1024×512 (5.3 MB) for the planet screen or the world the system view is about, not on Low | `07 D83`; PD1, `23 §8` |
+| Planet cache | 48 worlds, each two maps with their mip chains: the ground at 256×128 and the surface (slopes, clouds, settlement) at 128×64, 10 MB in all; LRU by last view; one close-up pair at 1024×512 (5.3 MB) for the planet screen or the world the system view is about, not on Low; PD3 (merged 2026-12-23): 2048×1024 for a world with heights, 28 MB with them, made in strips over seventeen paints | `07 D83`; PD1, `23 §8` |
 | Sol | The 15 named major bodies use NASA, JPL and USGS public-domain maps at 512×256 WebP (0.17 MB); close up, twelve have them at 1024×512, four with real heights, and Earth its night lights (1 MB) | `07 D41`, `D83`; PD1 |
 | Hex surface | One egui textured mesh: 12 terrains and 10 features rendered by Blender into one 1024×416 atlas (40 KB lossy WebP); hidden hexes as flat fog. Since HX1 (2026-12-09) the board is drawn in 3D, as lit prisms with relief (HX2a) and district and feature models (HX2b, 2026-12-17). The flat board is what Low and *Reduced Motion* draw, and the player can switch to it | `07 D84`, `docs/23 §8` |
 | Magna Opera Astralia | Builders for the Matrioshka Brain, Dyson Sphere, Ringworld, Sun Dredge and Nicoll-Dyson Lance; drawn around the star, 110 units across | `07 D84` |
@@ -6342,7 +6346,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Same at 4K (2 pixels per point) | ≤ 2 ms | map 0.952 ms p50, system 0.213 ms; map 2.965 ms and system 1.977 ms on 2026-12-15. The map is over this line, which was set for a faster card |
 | Battle frame, 2,000 ships with effects, 1080p | ≤ 4 ms / ≤ 8 ms | 0.071 ms p50 (C2); 0.075 ms as sprites (G2); 0.425 ms (R1). Since battles became 3D, `08 §1` has a small action only: 12 ships a side, 0.61 and 0.62 ms (2026-12-22) |
 | Texture memory | ≤ 64 MB | 50.5 MB at 1080p, 62.4 MB at 4K (PD1, everything High holds at once) |
-| First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1) |
+| First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1); PD3's finer pair is made in strips over seventeen paints, one a frame, the longest 3.7 ms on the GTX 1060 |
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
 

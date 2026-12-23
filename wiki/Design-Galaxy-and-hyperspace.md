@@ -110,7 +110,7 @@ Weather is a pure function of `(seed, month)`, changed only where a great work a
 
 - **Departure.** A fleet leaves a system after a 3-day jump windup at the system edge, enters hyperspace and follows a route planned once, at departure, on the forecast grid. Arrivals appear at the destination's edge on the route's computed day. Neighbouring systems 20–45 units apart are about 2–5 days at speed 100 in calm space (`01 §10.2`).
 - **The planner:** A* over the eight neighbours of a cell, with days as the cost, at the slowest ship's speed (a ship in a Tug's tow moves at the tug's; [ships-and-fleets.md](Design-Ships-and-fleets)).
-- **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s`, the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`.
+- **Cell cost:** `cell / (speed / 10) × (drag + storm) × (1 − 0.5 × current·heading)` days. Inside a corridor of strength `s` that the fleet's empire may ride (its own, an ally's, or one of an empire it has open borders with), the cost is `× (1 − 0.33 s)`, and drag and storm are scaled by `(1 − s)`. A stranger's corridor is no faster, but storms in it do only `(1 − s)` of their damage.
 - **Stances:** `direct` minimises days; `cautious` adds the expected storm damage at 10 days per 1% hull and each expected encounter at 50 days. `FleetRoute` sets a fleet's stance for its next trips.
 - **Settled, never stepped.** The route's cells, entry days, arrival day, fuel and storm damage are computed at departure, stored in a shared route arena (a CSR column, no per-fleet `Vec`) and applied by settling on the route's events. A fleet in transit does no work on the ticks between them.
 - **Fuel:** `Σ fuelPerJump / 5` per hyperspace day, times `1 + storm` and the depth factor. Leaving a system for hyperspace burns a share on top (`07 D299`), except through a Lock. A fleet's tank holds `10 × Σ fuelPerJump`.
@@ -125,14 +125,15 @@ Each route's `(cell, day)` footprint, one per day it spends in a cell, is indexe
 
 ### Corridors
 
-Corridors are the built structure of hyperspace, trade routes that the player builds and that the currents keep trying to bend.
+Corridors are the built structure of hyperspace, trade routes that empires build and that the currents keep trying to bend. AI empires link their hubs with them, one at a time on their planning day, and order a broken one again (2026-12-22; 01 §2.1).
 
 | Aspect | Rule |
 |---|---|
 | Order | `BuildCorridor` between two own starbases (tech: Beacon Engineering) |
 | Path | the route a freighter plans that day |
 | Cost | 20 alloys and 2 components per cell, over 6 days per cell, built as two halves at the two starbases, each drawing half the bill by the local rule of `01 §10.4` |
-| Strength | built cells take 1.0 for the owner; a newer corridor takes a shared cell |
+| Strength | built cells take 1.0; a newer corridor takes a shared cell |
+| Who gains | shelter from storms for everyone; speed and drag cover for the owner, its allies and empires it has open borders with; trade only on an empire's own |
 | Drift | each month a cell loses `0.2 × shear × (1 − stabilisation)`, where `shear` is the change in the current across it since last month over the Normal strength (so Turbulent weather wears faster) |
 | Break | a cell below 0.3 breaks (0.2 with Corridor Stabilisation) |
 | Repair | a broken corridor stops charting its cells; `BuildCorridor` on the same pair re-surveys it at the same cost |
@@ -233,6 +234,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 | Star types | Twenty-one real classes from sourced figures, a curated mix with a Realistic setting, planets placed by flux in five bands, companions in place of the binary class, moderate star hazards, Sol's real neighbours on a Sol start; designed in `docs/29`; ST0 to ST3 built with the galactic centre on 2026-12-09 and ST5 on 2026-12-14, first-survey insight at 10 hundredths (the trade test's components bound) | 2026-12-05 | `docs/29 §8a`, the owner |
 | No hyperlanes | A dangerous hyperspace crossed from any system to any other, as in Starsector; replaces the hyperlanes | 2026-11-12 | `07 D43` |
 | Simulation model | A coarse grid with monthly weather; routes planned at departure with arrival and hazards computed then (live storms with free flight rejected) | 2026-11-12 | `07 D43` |
+| Who a corridor helps | Safe for everyone near it, faster only for its owner, allies and those with open borders | 2026-12-22 | `docs/42 §4.1` |
 | Strategic structure | Built beacon corridors bent by shifting currents; higher techs counter with stable corridors, warp or wormholes | 2026-11-12 | `07 D43` |
 | Late travel | All three tiers plus buildable Hyperspace Locks as a fourth tier | 2026-11-12 | `07 D43` |
 | Deep space | Danger rising with depth; three deep factions; caches, stashes and rich fields with deep outposts; built in M8c. The Crossing's guardians joined later | 2026-11-12 | `07 D45` |

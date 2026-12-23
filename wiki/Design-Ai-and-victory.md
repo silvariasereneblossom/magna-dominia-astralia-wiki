@@ -39,6 +39,8 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 
 **Expansion pace:** a colony ship is built only while the empire's colonies (starbases aside) plus colony ships in flight stay under 8 plus its pops over 40 (`07 D237`, the spec session's call). The colony founding gate of `07 D273` (pops ≥ `colonyStep × m(m + 1) / 2`, m the planetary colonies past 10) applies too. AI empires score colony sites by supply resilience (`07 D274`).
 
+**Beacon roads** (2026-12-22, `docs/42 §4.1`): on its planning day an AI empire links its nearest two trade hubs that no standing corridor joins, one road at a time, when it knows Beacon Engineering, its income covers its costs, it makes alloys and components itself, and its stock covers twice the bill. A broken road is ordered again the same way (01 §2.1).
+
 ### What the player sees the AI do
 
 | Area | Behaviour | Source |
