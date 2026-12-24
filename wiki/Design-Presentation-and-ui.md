@@ -270,6 +270,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | HX2a, HX2b | relief, district and feature models on the colony's board | 2026-12-16, 12-17 |
 | Soundtrack | 32 tracks, menu music, the music player (track MU, 0.3.3) | 2026-12-18 |
 | Main menu theme | the looped theme and the centred menu (0.3.4) | 2026-12-21 |
+| The 1280 pass | no word cut or broken on a console from 800 points up, and a top bar that holds still (`docs/23`, `track-u-1280`) | not merged yet |
 
 Sources: `git log main` merge commits and `00-status`. Up to R3b every merge passed a plain gate on the test hosts, and all but R3b left det unchanged, being presentation only; R3b adds the designs' look to the saved and hashed state, and its goldens are re-blessed.
 
@@ -310,6 +311,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 | Planets | Procedural GPU textures on first view, lit rotating spheres; Sol's bodies use fixed public-domain textures | 2026-11-11 | `07 D37`, `D41` |
 | Planets close up (PD1) | Relief, a drifting cloud layer, scattering air, sea glint, town lights by population, rings (Sol's as measured, one other giant in ten), larger real maps for Sol; the worlds turn on while paused (the owner's exception) | 2026-12-21 | `23 §8` |
 | Shores and background stars (PD2) | Coasts no longer follow the map's axes, on worlds with a generated sea only; the galaxy's background stars are soft and uneven, the brightest up to a black hole ring's light (the owner's pick, "B, livelier") | 2026-12-21 | `23 §8` |
+| Real globes (PD3) | Every world a mesh on Standard and High, with relief at its edge, clouds as a shell and maps of 2048×1024 near by; Saturn's rings at the brightness Hubble measured; Mars, the Moon and Mercury in their published colours. Up close the light stands 56 degrees off the line of sight (the owner, 2026-12-23: "56 degrees"), so the night side shows its cities. Low and the browser keep flat discs, lit at 42 | 2026-12-23 | `23 §8` |
 | The map's core | A softer glow, and a limit on the map's paint as a whole, so the systems on it show in every galaxy shape; a bar, as the Milky Way has, is painted gold as old stars; sensed names there have a dark edge all round; the main menu's galaxy keeps the full glow (the owner: "A, softer glow", then "Bring back some gold") | 2026-12-22 | `23 §8` |
 | Post-processing | None for the look of G1 to G4. Reversed by `D231` #5; bloom and tone mapping since R1 | 2026-11-11 | `07 D37` |
 | Art timing | A G-track of four milestones interleaved with the sim; G1 after M8 | 2026-11-08 | `07 D37` |
