@@ -117,7 +117,7 @@ The owner split origins in two on 2026-12-21 (`docs/34`): an empire has an origi
 
 **The twelve backgrounds** (M15d, `07 D301` call 4, merged 2026-12-01) were New Game's Origin until OR3 and stay for the saves that use them. Each has credits, gear, skill ranks, permanent modifiers and a two-event story chain; all are placeholders. The life path took their place. See [Factions and characters](Design-Factions-and-characters).
 
-**Lore and Sandbox galaxies** (`07 D285`, SP1a, merged 2026-12-04). A Lore galaxy, the default, seats the five core peoples and Humanity, with Humanity at Sol. A Sandbox galaxy has none of the five. See [Civilisations and species](Design-Civilisations-and-species).
+**Lore and Sandbox galaxies** (`07 D285`, SP1a, merged 2026-12-04). A Lore galaxy, the default, seats the five core peoples and Humanity, with Humanity at Sol. A Sandbox galaxy has none of the five. It has humans when the player plays them, or when New Game's Human Empire is ticked (off by default): one of the AI empires is then human, on a generated world (`07 D328`). See [Civilisations and species](Design-Civilisations-and-species).
 
 ### Dawn: the pre-FTL era
 
@@ -215,7 +215,7 @@ No tech widens these ranges. The techs with a sensor bonus lengthen how far ever
 - Whether AI Origins goes on by default, which is the owner's call. The names and texts of the eight origins (`docs/34`).
 - The five core peoples have the owner's names since 2026-12-21; their histories wait for her, and the world names chosen with them wait for a field (`07 D285`, `docs/21 §11`).
 - Discovery beyond the digs (`docs/17`, `07 D230`): relics as items or planet bonuses, and exploration on the ground by teams or the persona ([Ground exploration](Design-Ground-exploration)). Anomalies are still rolled at survey time.
-- SP1c, the core peoples' home sites and story threads, has no merge on record (`07 D285`).
+- The texts of the core peoples' home sites and story threads, for which SP1c built the places (`07 D285`).
 - The shared-sensors federation law is part of M18d (`07 D279`), not yet built.
 - Free-text empire and species names are a hook; names come from each species' list (`07 D97`).
 

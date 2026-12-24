@@ -160,7 +160,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | M20 | Crises: marauders, the Recusants, endgame crisis in 3 variants with escalation (`07 D287`) | built: M20a (framework) and M20b (marauders) 2026-11-25, M20c (the remnant) 2026-11-26, M20d-1 (the Incursion, the Ravening, escalation) and M20d-2 (the Machine Uprising) 2026-11-28, M20e (crisis UI and AI response) 2026-11-29 |
 | SY1 | Robots, synthetics and machine rights (`07 D289`) | built: SY1a (robots) 2026-11-26, SY1b (synthetics) 2026-11-27 |
 | M21 | Modding data packs: pack manager, validation UI (see [Modding and data](Design-Modding-and-data)) | partly built: the manifest, load order and merge rules (P2) and the Mods list with switches (2026-12-07) |
-| M22 | Full content: techs, institution trees, 300 events, situations, species packs, portraits, music | in progress: 415 techs, 194 of 300 events, 6 of 10 situations, the soundtrack |
+| M22 | Full content: techs, institution trees, 300 events, situations, species packs, portraits, music | in progress: 415 techs, 229 of 300 events, 6 of 10 situations, the soundtrack |
 | M23 | 1.0 release: balance, performance (stress year ≤ 15 s), accessibility, itch.io and Steam-ready build | designed |
 
 **Systems added since the MVP list** (merge dates from `git log main`):
@@ -170,7 +170,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | RB0, RB2, RB3a | The AI robustness pass (`docs/28`, `07 D316`): the probe suite, solvency with its churn guard, the sparring bot | built 2026-12-04 to 2026-12-07; RB1's treaty weights missed their judge and are parked, its previews for the player are built |
 | RR1, RR2 | One research pool over six slots; knowledge and implementation (`07 D314`, `docs/26`) | built 2026-12-03 and 2026-12-05 (save 73); RR3 designed |
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
-| SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c designed |
+| SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c, the home sites and the places for the event chains, built after them, its texts the owner's |
 | SP1 (specialist ships) | The Tug tows, the Explorer scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |

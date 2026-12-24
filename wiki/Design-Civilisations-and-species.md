@@ -1,6 +1,6 @@
 # Civilisations and species
 
-**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six core peoples counting Humanity (SP1a, 2026-12-04, save 70; the other five named by the owner on 2026-12-21), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). Not built: SP1c (on its branch, unmerged), AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
+**Status:** in progress, as of 2026-12-21. Built: species and traits (M14), the eight ethics, drift and 30 civics (M15a to M15c, 2026-11-29 and 11-30), Lore and Sandbox galaxies with six core peoples counting Humanity (SP1a, 2026-12-04, save 70; the other five named by the owner on 2026-12-21), the species creator (SP1b, 2026-12-05), the persona's people (SP1d, 2026-12-05, save 76), gene pools (GM1, 2026-12-09, save 82), lifespans and ruler cloning (GM-L, 2026-12-14, save 85), the codex and its threads (PR6a and PR6b, 2026-12-07 and 12-09), and eight empire origins (OR4 and OR5, 2026-12-21, saves 93 and 94). The core peoples' home sites and the places for their event chains (SP1c) are built, their texts not written. Not built: AI origins (OR6), GM2 to GM4, and planetary exploration (PX1).
 
 This system is what a civilisation is made of: the species its pops belong to, the ethics they hold, the civics that shape its government, the layered backstory of the precursors who came before, and the discoveries that reveal it. An empire picks a people or makes one, and its ethics, authority and civics, in New Game. A Lore galaxy seats five core peoples and Humanity; a Sandbox seats generated ones. The persona's people may differ from its empire's. The backstory is told only through what players dig up. The five core peoples have their names; their histories, governments and bodies are the owner's to write.
 
@@ -98,20 +98,20 @@ Both the empire and the persona have origins since 2026-12-21 (`docs/34`), which
 
 ### The peoples (SP1)
 
-The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. The five core peoples' names are the owner's, final since 2026-12-21; the worlds chosen with them are not used yet (`docs/21 §11`).
+The owner's fifteen calls of 2026-11-23 (`07 D285`) are built, apart from the texts SP1c waits for. This replaces `docs/17`'s call 4 (humans plus seven) and widens call 5 (the persona's species). Call 6 stands: machine and hive species are NPC only, and the creator cannot make them. The five core peoples' names are the owner's, final since 2026-12-21; the worlds chosen with them are not used yet (`docs/21 §11`).
 
 | Kind of people | Written by | Origin in the lore | Where it appears |
 |---|---|---|---|
 | Five core peoples | the owner | Concord member peoples, stranded on one world each by the Severance | every Lore galaxy; never a Sandbox |
-| Humanity | the owner | arose alone, after the Severance | every Lore galaxy, at Sol; a Sandbox too |
+| Humanity | the owner | arose alone, after the Severance | every Lore galaxy, at Sol; a Sandbox when the player plays it, or with Human Empire ticked, on a generated world |
 | Created peoples | the player in the creator, or the game's generator | arose alone, always | the seats left, in both modes |
 | Mod peoples | a mod | the mod declares it | as core peoples |
 
 - **One people, one empire, one homeworld** at the start of a game. A default Lore game (the player and 8 AI empires) seats the six authored peoples and two or three created ones (`07 D285 §1`).
-- **"People fixed, empire free"** (call 6): the player may play a core people and may not change its traits, climate, looks, ship set or homeworld; the empire's ethics, authority, civics, flag and persona stay free. A core people has an authored homeworld and history, traits from the ordinary list and budget (no signature trait), a lifespan, a portrait set and ship set reserved to it, name lists, a default government for the AI, and its own event chain. The home Concord sites with a codex thread for each of the five, and the event chains, are SP1c and not merged; humanity has none (`07 D285 §2`).
+- **"People fixed, empire free"** (call 6): the player may play a core people and may not change its traits, climate, looks, ship set or homeworld; the empire's ethics, authority, civics, flag and persona stay free. A core people has an authored homeworld and history, traits from the ordinary list and budget (no signature trait), a lifespan, a portrait set and ship set reserved to it, name lists, a default government for the AI, and its own event chain. The home Concord sites with a codex thread for each of the five, and the event chains, have their places since SP1c and wait for the owner's texts; a home site stays buried, with no dig and no label, until its text is in the game, and then opens by itself, in saved games too; humanity has none (`07 D285 §2`).
 - **The species creator** (call 5, "the full set"): free-text names, a generic portrait set (one of them humanoid), a generic ship set, a home world type that sets the climate, traits on the point budget, and a lifespan through traits (a base of 120 years moved by Long-lived and Fleeting; 80 in the design). There are four portraits and four ship sets. A created people is saved as a file the player can keep and share; a saved people marked to appear is used by the AI. The generator builds the AI's peoples from the same parts in one seeded draw (`07 D285 §3`).
 - **Lore and Sandbox galaxies** (call 2), a choice at new game. A Lore galaxy seats all six authored peoples, so its lowest AI count is five when the player plays an authored people and six otherwise. A Sandbox seats none of the five, with a switch for the story: with it, the Concord's ruins and the Ascendancy victory stay and the heirs' thread ends with the line lost; without it, precursor ruins are generic content and the story victories are off (`07 D285 §4`).
-- **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`). Built in SP1a, and the tokens in PR6b.
+- **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`). Built in SP1a, and the tokens in PR6b. The first codex entry the player finds that names them brings one event, a choice of 50 Unity or 150 Society research; AI empires get none, and no rule changes for that people (SP1e, `07 D328`; its text is a placeholder).
 - **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona (Intelligent: Research XP +10%), built in SP1d (`07 D285 §6`). The birthrights left new games with OR3's life path (`docs/34 §8`); persona traits are to take their place.
 - **Genemodding** (call 12): a core people can be gene-modded in play like any other; a clade of it still counts as that people for the lore (`07 D285 §7`; see genemodding below).
 
@@ -119,8 +119,9 @@ The owner's fifteen calls of 2026-11-23 (`07 D285`) are built apart from SP1c. T
 |---|---|---|
 | SP1a Peoples and the two modes | the `species` registry, the `peoples` table, one people an empire, Lore and Sandbox seating, home world type and lifespan, an AI humanity at Sol, the story switch, the heirs' draw | merged 2026-12-04 (`34c25e3f`), save 70 |
 | SP1b The creator | names, the pickers, lifespan traits, saved people files, the generator | merged 2026-12-05 (`e28d7a27`) |
-| SP1c Core extras and the story | home Concord sites, the event-chain hook | on `claude/track-sp1c`, last commit 2026-12-07; not merged |
+| SP1c Core extras and the story | home Concord sites, the event-chain hook | built; the five site texts and the event chains are the owner's to write |
 | SP1d The persona's people | the persona's people and picker, `persona` trait rows, lifespan into M12b, the stateless people, birthrights | merged 2026-12-05 (`e0acfa8c`), save 76 |
+| SP1e A human AI empire, the heirs' event | the Sandbox's Human Empire check box; the event that names the founders' heirs | built; the words and the two amounts are placeholders for the owner |
 
 The content asks for twelve portrait sets (six reserved, about six generic), which `07 D285 §14` names as the largest art ask so far.
 
@@ -180,7 +181,7 @@ FC4 built the hooks for the owner's 20–30 authored characters: a condition lis
 | # | Milestone | Contents | State |
 |---|---|---|---|
 | CV1 | Ethics, civics and origins | built as M15a–M15d, 2026-11-29 to 2026-12-01 (`07 D301`) | built |
-| SP1 | Species | replaced by `07 D285`'s SP1a–SP1d (the peoples, the creator, the story extras, the persona's people); the habitability function moved to TF1 | built but SP1c |
+| SP1 | Species | replaced by `07 D285`'s SP1a–SP1d (the peoples, the creator, the story extras, the persona's people); the habitability function moved to TF1 | built; SP1c's texts not written |
 | TT1 | Tech tree to 1.0 | replaced by track T's rework (`07 D278`, T1–T5) | built, 2026-11-23 to 11-27 |
 | LR1 | Lore and precursors | the eras, the codex, fragment chains, the dormant remnant hook into M20 | built by tracks PR and M (`07 D280`); the lore is the owner's to finish |
 | DX1 | Discovery sites | the site registry, layered digs, planet condition ratings, anomalies re-pooled | in part: the site registry (PR6a) and the anomalies (EV) |
@@ -218,7 +219,7 @@ FC1 shipped on the four built axes with the rename left as "a content and string
 
 ## Not yet built or still open
 
-- **The peoples** (`07 D285`): SP1c, the home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and SP1a was built on their recommendations. Open for the owner (`§14`): whether learning that a people is the founders' heirs changes any rule; whether an AI humanity appears in a Sandbox by default; the humanoid look in both modes or Sandbox only; the portrait budget. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
+- **The peoples** (`07 D285`): the texts of SP1c's home Concord sites and event chains. The `§14` calls went to the owner as questions 1–6 of 2026-12-04, and she took all the recommendations that evening: the heirs are story plus one event, and an AI humanity is off by default in a Sandbox with a check box (both built in SP1e, `07 D328`); the humanoid look is in both modes; portraits come from the 3D creator, with the emblem plate until then. The portrait and ship set picked in the creator are saved, but no picture follows from them yet. Hers to write: the five peoples' histories, governments and bodies, six event chains, five home-site threads, the stateless people's story, the mode names.
 - **Civics:** none of the 30 has a unique rule yet (`07 D301` M15c).
 - **Origins:** whether AI Origins goes on by default. The names and prose are drafts for the owner to rewrite.
 - **Lore:** the owner's final texts for the codex.

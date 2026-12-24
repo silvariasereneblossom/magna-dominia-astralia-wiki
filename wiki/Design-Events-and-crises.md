@@ -1,6 +1,6 @@
 # Events and crises
 
-**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 228 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
+**Status:** built, as of 2026-12-21, apart from the lists under "Not yet built". The events engine, situations, archaeology, first contact and the precursor chain date from M3, M6 and M11; track EV's EV0 to EV4 (2026-12-05 to 2026-12-15) added keyed random draws, AI empires that answer events, digs with their own chapters, 32 discovery events and first contacts with choices. The game has 229 events and six situations beside Faction Agitation (FC1). M20's crises (`07 D287`) are built: the marauders with a second rising, the Recusants as an empire of their own (PR1b, 2026-12-05), and an endgame crisis in three variants. The Incursion was reworked in IN1c and IN1f (2026-12-17, shipped in 0.3.0 and 0.3.1).
 
 Events are the narrative glue of the game: anomalies, digs, first contacts, leader deaths, era transitions and hyperspace incidents all run through one data-driven grammar of triggers, conditions, options and effects. Situations are progress bars a player steers with an approach and a price. Crises are galaxy-scale threats that arrive with the later eras and test every empire at once. The rule throughout is that only a real choice interrupts the player, and nothing tests which clock (real time or turns) is running.
 
@@ -28,7 +28,7 @@ Events are data (`01 §12.1`; schema in `06-data-schemas.md`). Each has:
 
 **Popups and timeouts.** Only events with a real choice interrupt; everything else goes to the notification feed. Hidden events (no popup) drive flavour outcomes; each is one line of the Log, and like every event that is over, it opens there to its place (a link to the map), its text and what it changed, a loss and a gain each in its colour (a gamble shows the branch it took). RTS and TB alike; the turn report keeps the line alone. A save keeps the Log's last 60 lines as they were worded that day. In TB, choices appear in the turn report. In both modes an option's effects apply on the tick after it is chosen, and an unanswered event takes its default option after `timeoutDays` (`01 §12.1`, `§15`). Event options whose conditions fail show greyed with their reason (M-QA2, `00-status`). A button gives credits and goods as the rest of the game shows them (120 internal credits read "12M"); the lone Trader, who is paid in plain credits, sees plain credits. An effect that lasts reads with its length ("+5 Stability for 6 Months", or "for Good"), and the button's hover shows where that figure stands now, with its breakdown. An AI empire answers its events at once (EV0).
 
-**Content.** 194 events in `data/content/events/`: 77 in `people.json`, 38 anomaly events, 38 hyperspace events, 27 archaeology events, 12 events of hex features and 2 era events. EV1 to EV4 wrote most of what came after the MVP's 40. `datacheck` refuses an MTTH event without days or with the wrong scope, an `on_fired` event nothing fires, an unknown situation, and missing strings (`05 M11`). The 1.0 plan is 300 events (`05` M22).
+**Content.** 229 events in `data/content/events/`: 77 in `people.json`, 33 in `story.json` (32 of the persona's life, and the founders' heirs), 38 anomaly events, 38 hyperspace events, 29 archaeology events, 12 events of hex features and 2 era events. EV1 to EV4 wrote most of what came after the MVP's 40. `datacheck` refuses an MTTH event without days or with the wrong scope, an `on_fired` event nothing fires, an unknown situation, and missing strings (`05 M11`). The 1.0 plan is 300 events (`05` M22).
 
 **`on_tech` events.** One event uses the trigger. `07 D278 §7` plans about a dozen with choices: an AI-rights chain after Sapient AI, a containment failure, a precursor signal answered.
 
@@ -217,7 +217,7 @@ Events, situations and their stages run on daily systems and heap timers in both
 - **The `on_tech` content** of `07 D278 §7`, beyond one event.
 - **Situations named for later:** Expedition Mystery and Plague. **Succession Crisis** is named in `01 §12.2` as a situation; FC3 built AI succession wars as civil wars instead (`07 D217`), and no source says whether the situation will still exist.
 - **Fleet, leader and system scopes for MTTH events** (built: empire and colony only).
-- **1.0 content:** 300 events and 10 situations (`05` M22); 228 and 7 are in.
+- **1.0 content:** 300 events and 10 situations (`05` M22); 229 and 7 are in.
 
 ## Discrepancies noted
 
