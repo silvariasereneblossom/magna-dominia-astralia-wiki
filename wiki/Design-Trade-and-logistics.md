@@ -88,7 +88,7 @@ Two further rules sit beside it:
 
 ### Stock policies
 
-Per market per commodity (`01 §7.8`): `auto` (the solver targets 90 days of demand), `stockpile N` (target N; imports until reached), `export surplus above N`, `forbid import`, `forbid export`, and `ban` (M17d, below). Defaults are `auto` everywhere; never touching them is the low-overhead path.
+Per market per commodity (`01 §7.8`): `auto` (the solver targets 90 days of demand; a port's refined fuel at least its reserve of 20, served after every other order, `07 D332`), `stockpile N` (target N; imports until reached), `export surplus above N`, `forbid import`, `forbid export`, and `ban` (M17d, below). Defaults are `auto` everywhere; never touching them is the low-overhead path.
 
 ### The spot market
 

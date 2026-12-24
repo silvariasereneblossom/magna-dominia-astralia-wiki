@@ -56,7 +56,7 @@ The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 �
 | Tier | tier t + 1 of a field opens once 6 of its tier-t techs are known (was 4 before the rework) |
 | Deed | its `when` condition holds, when it has one: for example a dig, a first contact, a battle, a pact, a deep dive or a finished great work; the tree shows the deed in words |
 | Age | its age's Kardashev type is reached: Type I for tiers 4–5, Type II for tiers 6–7 |
-| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping) |
+| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping). Dead beacons give a quarter of one and precursor caches half, in a technology of the finder's highest tier or the next that waits for no deed (`01 §2.1`) |
 
 No prerequisite sits in a higher tier, and there are no forks: nothing an empire researches closes anything else (`07 D278 §3`).
 

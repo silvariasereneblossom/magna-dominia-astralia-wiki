@@ -34,8 +34,8 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 - a forecast of recurring income, committed upkeep (builds and colonies in flight and their sprawl step), and a margin against a reserve of 3 months of upkeep (`reserveMonths`);
 - the supply balance for food, energy, alloys, rare metals and goods;
 - every commitment priced by its marginal recurring cost;
-- a **recovery order** (RB2, 2026-12-05) for a plan in debt or over its income, one step a plan: cancel its own unstarted orders, retire idle warships over the navy budget, forbid imports it does not need, sell stock above 360 days of demand, raise taxation;
-- a **priority ladder:** restore the reserve by selling surplus; after 3 plans in deficit, shed the building with the least output value per upkeep; fix forecast shortages at the colony with the most idle pops; then grow within the headroom (colonies, upgrades, military, pacts).
+- a **recovery order** (RB2, 2026-12-05) for a plan in debt or over its income, one step a plan: cancel its own unstarted orders, retire idle warships over the navy budget, forbid imports it does not need (never of a good a job there uses now, `07 D332`), sell stock above 360 days of demand, raise taxation;
+- a **priority ladder:** restore the reserve by selling surplus; after 3 plans in deficit, shed the building with the least output value per upkeep, never the last working producer of a good in use; fix forecast shortages at the colony with the most idle pops; then grow within the headroom (colonies, upgrades, military, pacts).
 
 **Expansion pace:** a colony ship is built only while the empire's colonies (starbases aside) plus colony ships in flight stay under 8 plus its pops over 40 (`07 D237`, the spec session's call). The colony founding gate of `07 D273` (pops ≥ `colonyStep × m(m + 1) / 2`, m the planetary colonies past 10) applies too. AI empires score colony sites by supply resilience (`07 D274`).
 

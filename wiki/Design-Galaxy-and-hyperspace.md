@@ -215,9 +215,23 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 
 | Site | Contents |
 |---|---|
-| Precursor cache | guarded by automata; one in five holds a derelict exotic hull at half strength. Of the rest, half give one of six named precursor items (a unique component or hull mod for the persona's fittings) and half 600 research into the empire's pool. Opened caches also give precursor clues (`07 D85`) |
-| Stash | a derelict destroyer at half hull (20%), a load of 50–200 into the hold (30%), or 200–800 credits |
+| Precursor cache | guarded by automata; 600 research into the empire's pool from each. One in three holds a derelict exotic hull at half strength; the rest give half the insight a technology needs, and half of these also one of six precursor items (a unique component or hull mod for the persona's fittings; nothing can fit one yet, known fault 61). Opened caches also give precursor clues (`07 D85`) |
+| Stash | a derelict destroyer at half hull (20%; a smaller warship the finder can build while it cannot build destroyers, and credits only when it can build no warship), a load of 50–200 into the hold (30%), or 200–800 credits; 15% more for each cell of depth past 2 |
 | Rich resource field | a deposit of amount 6–10 of ore, gas, rare ore, research or exotic matter, mined by a deep outpost |
+
+**Wild space** *(start; 2026-12-23, `docs/research/2026-12-23-free-exploration.md`)* gives a trip off the roads something to find and something to fear. It is every cell of depth 1 or 2 more than 4 cells from every home when the galaxy was made, about 740 in a Medium galaxy, marked once.
+
+| What | Number |
+|---|---|
+| Finds, besides signals | 3% of its cells, about 22 a galaxy, each paying once |
+| Of them lost cargo | seven in ten: a stash without the gain from depth, its ship a warship of a kind the finder can build |
+| Of them dead Concord beacons | two in ten: the charts show every find within 6 cells and the beacon gives a quarter of the insight a technology needs; they stand unlit in the flight view once found, the road beacon's own model without its lamp |
+| Of them precursor caches | one in ten, with a guard of power 300 |
+| Raiders | 0.6% a day from year 5, at depth 3's strength (200), sparing any fleet of over three times that, in the unlit part more than 4 cells from any owned system |
+| Incidents there | depth 3's odds, from the first day |
+| Wear, readiness, fuel | as in charted space |
+
+The raiders' part is marked again only when a system changes hands or a road opens or breaks (`deep::rewild`). A cautious route weighs their odds. A plotted route's tooltip names the chance of meeting them and what makes it up. An older save has the finds too, since they follow from the seed: they show the next time a fleet passes, except in a cell where a work already stands. Relighting a dead beacon waits for `docs/42 §4.3`.
 
 - **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only an Explorer, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
 - **Deep outposts:** `BuildOutpost` loads the bill (120 alloys, 10 components) at the own starbase market where the construction ship stands when ordered. The ship flies to the found field and builds for 90 days. The hold fills at 6 per deposit unit per 30 days, up to 500, and a freighter standing at the outpost loads what fits and unloads where it docks. A Pharos in reach ships the hold itself. Nothing teleports (`07 D39`). A research field reports to the ledger like a research station.

@@ -420,9 +420,23 @@ Encounter odds per day are `0.002 × (d − 2)²`, capped at 0.15. Strength is `
 
 | Site | Contents |
 |---|---|
-| Precursor cache | guarded by automata; one in five holds a derelict exotic hull at half strength. Of the rest, half give one of six named precursor items (a unique component or hull mod for the persona's fittings) and half 600 research into the empire's pool. Opened caches also give precursor clues (`07 D85`) |
-| Stash | a derelict destroyer at half hull (20%), a load of 50–200 into the hold (30%), or 200–800 credits |
+| Precursor cache | guarded by automata; 600 research into the empire's pool from each. One in three holds a derelict exotic hull at half strength; the rest give half the insight a technology needs, and half of these also one of six precursor items (a unique component or hull mod for the persona's fittings; nothing can fit one yet, known fault 61). Opened caches also give precursor clues (`07 D85`) |
+| Stash | a derelict destroyer at half hull (20%; a smaller warship the finder can build while it cannot build destroyers, and credits only when it can build no warship), a load of 50–200 into the hold (30%), or 200–800 credits; 15% more for each cell of depth past 2 |
 | Rich resource field | a deposit of amount 6–10 of ore, gas, rare ore, research or exotic matter, mined by a deep outpost |
+
+**Wild space** *(start; 2026-12-23, `docs/research/2026-12-23-free-exploration.md`)* gives a trip off the roads something to find and something to fear. It is every cell of depth 1 or 2 more than 4 cells from every home when the galaxy was made, about 740 in a Medium galaxy, marked once.
+
+| What | Number |
+|---|---|
+| Finds, besides signals | 3% of its cells, about 22 a galaxy, each paying once |
+| Of them lost cargo | seven in ten: a stash without the gain from depth, its ship a warship of a kind the finder can build |
+| Of them dead Concord beacons | two in ten: the charts show every find within 6 cells and the beacon gives a quarter of the insight a technology needs; they stand unlit in the flight view once found, the road beacon's own model without its lamp |
+| Of them precursor caches | one in ten, with a guard of power 300 |
+| Raiders | 0.6% a day from year 5, at depth 3's strength (200), sparing any fleet of over three times that, in the unlit part more than 4 cells from any owned system |
+| Incidents there | depth 3's odds, from the first day |
+| Wear, readiness, fuel | as in charted space |
+
+The raiders' part is marked again only when a system changes hands or a road opens or breaks (`deep::rewild`). A cautious route weighs their odds. A plotted route's tooltip names the chance of meeting them and what makes it up. An older save has the finds too, since they follow from the seed: they show the next time a fleet passes, except in a cell where a work already stands. Relighting a dead beacon waits for `docs/42 §4.3`.
 
 - **Finding sites:** a site is found when a fleet's route passes within its sensor radius in cells, or by a `DeepSurvey` order: a science ship holds a cell for 20 days (a fleet with only an Explorer, 40) and reveals every site within 3 cells. A found site is looted or claimed by a fleet entering its cell.
 - **Deep outposts:** `BuildOutpost` loads the bill (120 alloys, 10 components) at the own starbase market where the construction ship stands when ordered. The ship flies to the found field and builds for 90 days. The hold fills at 6 per deposit unit per 30 days, up to 500, and a freighter standing at the outpost loads what fits and unloads where it docks. A Pharos in reach ships the hold itself. Nothing teleports (`07 D39`). A research field reports to the ledger like a research station.
@@ -804,7 +818,7 @@ Click to move, plus nudge keys (`07 D121`):
 | Click a system or starbase | `FleetMove` to that system |
 | Right-click | a move to the fleet's current cell: the fleet halts in hyperspace |
 | WASD or arrows | one command per key press: a move to the cell 4 cells ahead in that direction, from where the fleet is now |
-| Hover | plots the route the planner would take, its days, the share of the tank it needs and what is aboard (a short fleet's plot flies at its slow speed, as the move does, since 2026-12-16), and the strip of odds, through `Query::Plot { fleet, cell }` on the query channel, answered by the simulation's own planner on the live world and never committed; asked once per hovered cell change |
+| Hover | plots the route the planner would take, its days, the share of the tank it needs and what is aboard (a short fleet's plot flies at its slow speed, as the move does, since 2026-12-16), the strip of odds, the chance of meeting raiders or other hostile ships with the days and odds that make it up, and at a found site its name and guard, through `Query::Plot { fleet, cell }` on the query channel, answered by the simulation's own planner on the live world and never committed; asked once per hovered cell change |
 | `R` | toggles the route stance between `direct` and `cautious` |
 | Tab | cycles the player's fleets in hyperspace |
 | Q / E, middle or Alt drag, Home | turn the camera, orbit it, reset it (HS1); WASD follows the camera's turn |
@@ -840,7 +854,7 @@ Piloted travel covers the fleet the player flies in the view. There are no incid
 - **Storms** hurt when flown into, through M8c's existing per-day storm damage (`0.5% × storm` of hull, armour first, halved by shields) and fuel `× (1 + storm)`. An Explorer takes the damage to 0.7, not the fuel (SP1).
 - **Operational fuel burn** (`07 D299`, built as D290b, merged 2026-11-29). On top of upkeep, every fleet burns fuel on departure (0.25 × `fuelPerJump`), on an emergency jump (1 ×) and each battle day (0.05 ×); the hyperspace burn is Σ`fuelPerJump` / 5. The owner's call says the persona's fleet burns fuel the same way in the flight view and in real space. Burns are charged on the existing departure, jump and battle events, at tick boundaries in RTS and TB (`07 D290 §15`).
 - **Hostile groups are placed in space** (`07 D123` option A, the spec session's reading of the owner's call):
-  - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space.
+  - **Placement:** pirates and deep factions as a pure function of `(seed, cell, month)`, with density by depth (`patrolOdds × (d − 2)` per cell and month, up to `patrolMax`) and strength by depth as for encounters. None stand in charted space, except raiders in wild space from year 5 (`wild.patrolOdds`, 0.13% a cell and month, about the 0.6% a day a fleet that is not piloted meets). A group of raiders doesn't appear to a fleet of more than three times its power.
   - **Sighting:** a piloted route's sight event (`EV_SIGHT`) falls on the first day its sensor range reaches a group. The groups in sight then materialise at their home cells and are recorded for the month (the ledgers' `pmonth`, `pcells` and `pfleets`); a defeated group stays gone until the next month's placement; those far out of sight are dropped.
   - **Noticing:** a group notices the fleet only if its route passes within `patrolSense` cells (3, less than most sensor ranges) at a cell the group can reach while the fleet is there. It moves there and waits; otherwise it gives up where it is.
   - **The meeting:** a group waiting on the route is a rival there, so M8c's intercept decides the meeting. Every re-plan of the piloted fleet re-plans the chase, so a player who sees a group ahead can route around it before it notices.
@@ -1702,7 +1716,7 @@ A trade hub needs an own starbase of size 2 or more (`07 D40`). The opening's ho
 - Construction is never carried by the construction ship. The ledger (credits, influence, unity, research) stays an empire number; only commodities are physical.
 - Stations deliver their output to the system's starbase market, which offers it on to the system's colonies by in-system shipment.
 - **The starbase market is the system's depot** (`07 D40`): it offers its stock above its own reserve, takes no push and pushes nothing; what reaches it is pulled to the deficits by need.
-- Fuel and alloys reach a starbase only by shipment. Docked fleets top up from its fuel, and its market demands the docked fleets' use so the solver stocks it (`07 D40`).
+- Fuel and alloys reach a starbase only by shipment. Docked fleets top up from its fuel, and its market demands the docked fleets' use so the solver stocks it (`07 D40`). It orders at least 20 refined fuel for visiting fleets, whatever its use (`fuelReserve`, `07 D332`).
 
 ### Self-sufficiency
 
@@ -2175,10 +2189,10 @@ The owner asked for the AI's economic root cause to be fixed rather than patched
 - **Pricing:** every commitment is priced by its marginal recurring cost (upkeep, sprawl step, the supply it draws, what it makes at expected staffing); a colony ship is priced as the colony it founds, including its civil-upkeep step (`07 D273`).
 - **The priority ladder:**
   1. restore the reserve by selling surplus (never food, a short commodity, what its own builds wait for, its spokes' 90 days, or what the same market bought in the last 30 days);
-  2. after `shedAfter` (3) plans in deficit, retire the building with the least output value per upkeep;
-  3. fix supply at the best site in the empire (most idle pops, a slot, inputs by quantity);
+  2. after `shedAfter` (3) plans in deficit, retire the building with the least output value per upkeep, but never the last working producer of a good the empire uses (`07 D331`), nor a refinery that its fleets' burn needs (`D332`);
+  3. fix supply at the best site in the empire (most idle pops, a slot, inputs by quantity); the first producer of a missing good goes in even in deficit (`07 D331`), and so does every refinery that the fleets' burn needs (`D332`);
   4. grow within the headroom (colonies, upgrades, military, pacts).
-- **Recovery** (RB2, `docs/28 §3`, built 2026-12-05): an empire in debt, or committed past its income, takes one step a plan, in this order: cancel its own upkeep and growth orders that have not started; retire idle warships over the navy budget; forbid the import of goods that land beyond their need (reopened when the reserve is back); sell stock above 360 days of demand; raise the tax a step.
+- **Recovery** (RB2, `docs/28 §3`, built 2026-12-05): an empire in debt, or committed past its income, takes one step a plan, in this order: cancel its own upkeep and growth orders that have not started, the first producer of a missing good and the refineries its fleets need aside; retire idle warships over the navy budget; forbid the import of goods that land beyond their need, but not where a job uses them (`07 D332`; reopened when the reserve is back); sell stock above 360 days of demand; raise the tax a step.
 - **The Supply rung:** a commodity its markets make under `budget.critical` (0.5) of their demand is critical; the ladder may place a second producer for it in the same plan, at another colony, admitted on the empire's stock and inbound (`07 D237`, 2026-11-18).
 - **Deficits** (`07 D264`, the owner's call of 2026-11-19): when a colony's or the empire's projected 30-day balance of a commodity is negative, the AI acts instead of waiting for the market. The ladder answers every forecast shortage, worst first, with up to `budget.deficitMax` (3) producers per commodity per plan, counting producers in flight; then each non-capital colony with a negative 30-day balance gets one local producer, skipped when another own market in the system makes a daily surplus that covers the gap (`07 D273`'s energy fix).
 - **Halt growth** (`07 D264`): `Command::HaltGrowth` stops births and immigration at a colony. The player toggles it on the colony panel; the AI halts a colony whose food deficit has no producer placed this plan and whose stock covers under 90 days (`haltCoverDays`), lifting it on a positive food balance or when a food producer completes.
@@ -2383,7 +2397,7 @@ Two further rules sit beside it:
 
 ### Stock policies
 
-Per market per commodity (`01 §7.8`): `auto` (the solver targets 90 days of demand), `stockpile N` (target N; imports until reached), `export surplus above N`, `forbid import`, `forbid export`, and `ban` (M17d, below). Defaults are `auto` everywhere; never touching them is the low-overhead path.
+Per market per commodity (`01 §7.8`): `auto` (the solver targets 90 days of demand; a port's refined fuel at least its reserve of 20, served after every other order, `07 D332`), `stockpile N` (target N; imports until reached), `export surplus above N`, `forbid import`, `forbid export`, and `ban` (M17d, below). Defaults are `auto` everywhere; never touching them is the low-overhead path.
 
 ### The spot market
 
@@ -3930,7 +3944,7 @@ The owner reworked the tree on 2026-11-21 (`07 D278`). The rules below are `01 �
 | Tier | tier t + 1 of a field opens once 6 of its tier-t techs are known (was 4 before the rework) |
 | Deed | its `when` condition holds, when it has one: for example a dig, a first contact, a battle, a pact, a deep dive or a finished great work; the tree shows the deed in words |
 | Age | its age's Kardashev type is reached: Type I for tiers 4–5, Type II for tiers 6–7 |
-| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping) |
+| Insight (built in T2, 2026-11-24) | or its insight has reached half, which waives all of the above (tech skipping). Dead beacons give a quarter of one and precursor caches half, in a technology of the finder's highest tier or the next that waits for no deed (`01 §2.1`) |
 
 No prerequisite sits in a higher tier, and there are no forks: nothing an empire researches closes anything else (`07 D278 §3`).
 
@@ -5540,8 +5554,8 @@ One budget per AI empire, kept in the sim, refreshed before each plan and saved:
 - a forecast of recurring income, committed upkeep (builds and colonies in flight and their sprawl step), and a margin against a reserve of 3 months of upkeep (`reserveMonths`);
 - the supply balance for food, energy, alloys, rare metals and goods;
 - every commitment priced by its marginal recurring cost;
-- a **recovery order** (RB2, 2026-12-05) for a plan in debt or over its income, one step a plan: cancel its own unstarted orders, retire idle warships over the navy budget, forbid imports it does not need, sell stock above 360 days of demand, raise taxation;
-- a **priority ladder:** restore the reserve by selling surplus; after 3 plans in deficit, shed the building with the least output value per upkeep; fix forecast shortages at the colony with the most idle pops; then grow within the headroom (colonies, upgrades, military, pacts).
+- a **recovery order** (RB2, 2026-12-05) for a plan in debt or over its income, one step a plan: cancel its own unstarted orders, retire idle warships over the navy budget, forbid imports it does not need (never of a good a job there uses now, `07 D332`), sell stock above 360 days of demand, raise taxation;
+- a **priority ladder:** restore the reserve by selling surplus; after 3 plans in deficit, shed the building with the least output value per upkeep, never the last working producer of a good in use; fix forecast shortages at the colony with the most idle pops; then grow within the headroom (colonies, upgrades, military, pacts).
 
 **Expansion pace:** a colony ship is built only while the empire's colonies (starbases aside) plus colony ships in flight stay under 8 plus its pops over 40 (`07 D237`, the spec session's call). The colony founding gate of `07 D273` (pops ≥ `colonyStep × m(m + 1) / 2`, m the planetary colonies past 10) applies too. AI empires score colony sites by supply resilience (`07 D274`).
 

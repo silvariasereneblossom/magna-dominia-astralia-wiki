@@ -60,7 +60,7 @@ A trade hub needs an own starbase of size 2 or more (`07 D40`). The opening's ho
 - Construction is never carried by the construction ship. The ledger (credits, influence, unity, research) stays an empire number; only commodities are physical.
 - Stations deliver their output to the system's starbase market, which offers it on to the system's colonies by in-system shipment.
 - **The starbase market is the system's depot** (`07 D40`): it offers its stock above its own reserve, takes no push and pushes nothing; what reaches it is pulled to the deficits by need.
-- Fuel and alloys reach a starbase only by shipment. Docked fleets top up from its fuel, and its market demands the docked fleets' use so the solver stocks it (`07 D40`).
+- Fuel and alloys reach a starbase only by shipment. Docked fleets top up from its fuel, and its market demands the docked fleets' use so the solver stocks it (`07 D40`). It orders at least 20 refined fuel for visiting fleets, whatever its use (`fuelReserve`, `07 D332`).
 
 ### Self-sufficiency
 
