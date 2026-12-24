@@ -70,7 +70,7 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 
 Both clocks are one `Driver` (`crates/app/src/driver.rs`). Player commands in both modes go through `pending_commands` at `World.tick`, so they are saved while paused and revocable until the next tick (`02 §8`).
 
-**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). Plans have grown since: the dearest empire's average plan read 401.5 µs on 2026-12-17 against a line of 291 (GitHub issue 3).
+**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). Plans have grown since: the dearest empire's average plan read 463 to 479 µs on 2026-12-24 against a line of about 297 (GitHub issue 3).
 
 ### The renderer (R1)
 
@@ -159,7 +159,7 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
 Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
 
-The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The row has been over its line since the systems of December: 401.5 µs against 291 on 2026-12-17, and 422.6 µs with the carrier rework (H2d) in (GitHub issue 3).
+The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The row has been over its line since the systems of December: 401.5 µs against 291 on 2026-12-17, 422.6 µs with the carrier rework (H2d) in, and 463 to 479 against about 297 on 2026-12-24 (GitHub issue 3). The year-150 day is over its line too: 8.15 to 8.31 µs a colony that day (`08 §1`).
 
 ### Idle cost
 

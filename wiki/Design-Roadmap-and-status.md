@@ -144,6 +144,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Civil ships and small groups | A model for every civil ship; the player's own fleets as up to four hulls in the system view (`docs/41`) | built 2026-12-23 |
 | Turning starbases | Starbases, habitats and small stations as 3D models in the system view, the starbase panel, the lists and a base's own window (`docs/41 §9`) | built 2026-12-24 |
 | The twenty faces | Starting faces mixed from scanned shapes, bone and age, 53 face sliders and Undo; skin close up; a sharper still picture | built 2026-12-24 |
+| Hair made of strands | Fourteen hair styles of single hairs, over the clothes on every body; eyes that can close, though nothing blinks yet | built 2026-12-24 |
 | The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
 | The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
 | Narrow windows | Task groups, Markets, the Designer and three more screens down to 800 points; every screen at 1280 | built 2026-12-23 |
@@ -197,10 +198,12 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | SP1c, SP1e | The five peoples' home sites, buried until their texts are written; the heirs' event; a human computer empire in a Sandbox (`07 D328`) | built 2026-12-23 |
 | The flagship | The player picks the persona's ship, a new rank brings one, a lost fleet starts again; the heaviest warship leads a fleet (`07 D329`, `D330`) | built 2026-12-23 (save 100) |
 | Stellar Denial, debt and readiness | Charges that wreck a system's works as an enemy takes it (`07 D325`); debt wears down fleets (`07 D326`) | built 2026-12-23 (save 100) |
+| A rare crash | A rounding error in a planet's free jobs could stop the game, in releases 0.3.0 to 0.3.2 too (known fault 65, closed) | mended 2026-12-24 |
 | Shared Locks, freight insurance | Allies share Hyperspace Locks (`07 D327`); insurance pays for the freighter | built 2026-12-23 |
 | First contracts, happiness | Easier bounties and escorts for a new captain; happiness in whole points | built 2026-12-23 |
 | Events by name in saves | Waiting events in saves from 0.3.0 to 0.3.2 load as the right ones | built 2026-12-23 (save 101) |
 | Wild space | Finds off the beacon roads, and raiders there from the fifth year (`docs/42`) | built 2026-12-23 |
+| Finds near home | A computer empire's science ship picks up lost cargo or a dead beacon near its own systems, one in five years at most (`docs/42`) | built 2026-12-24 |
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
 | Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
 | Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
