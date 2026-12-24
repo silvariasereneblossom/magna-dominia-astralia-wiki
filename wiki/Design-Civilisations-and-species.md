@@ -44,7 +44,7 @@ Of the 23 traits, twelve can be picked for a people. Ten more come only from gen
 
 **Gene-only traits:** Cryophile, Xerophile, Hydrophile, Extremophile, Robust, Efficient Metabolism, Gifted, Placid, Frail and Gluttonous.
 
-The generic species' own traits are combat traits because economic defaults (Industrious, Prolific, Charismatic, Intelligent) grew seed 1's year-150 world from 127 to 144 colonies and pushed one AI plan over its CPU tripwire (`07 D99`). Leader and empire names come from each species' list; a created people's name and adjective are typed, up to 28 characters (SP1b). FC2 added given and family names per species in `notables.json`, moddable (`07 D216`).
+The generic species' own traits are combat traits because economic defaults (Industrious, Prolific, Charismatic, Intelligent) grew seed 1's year-150 world from 127 to 144 colonies and pushed one AI plan over its CPU tripwire (`07 D99`). Leader and empire names come from each species' list; a leader who goes over to another empire (won over, defecting, crowned there, or with a realm that joins the persona's) keeps its people, and so its name and lifespan; a created people's name and adjective are typed, up to 28 characters (SP1b). FC2 added given and family names per species in `notables.json`, moddable (`07 D216`).
 
 **Lifespan** (GM-L, merged 2026-12-14): a people lives 120 years at base, moved by its traits. A leader's or persona's own roll of 110 to 130 years moves by its people's difference from 120.
 
