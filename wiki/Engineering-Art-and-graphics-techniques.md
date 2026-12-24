@@ -136,6 +136,16 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 - **Dropped:** laying out the old hulls' textures again to sharpen them, because every one of those hulls is being replaced.
 - **Limits:** edges thinner than a pixel sparkle as a ship turns, so plate edges were widened, and a ship is checked turning as well as still. Only one painted hull can go in until the game can drop textures it no longer needs (see the next section).
 
+### Engine plumes
+
+**In the game since 2026-12-24 (joint-11). The owner approved the look on 2026-12-24.**
+
+- **For:** engines that glow like hot gas. Before, each flame was a solid cone, which looked like a flat white wedge.
+- **How it works:** the painted cone at each nozzle becomes a shell with eight sides. For each pixel on the shell the graphics card adds up the light of the gas behind it, in eight steps along the line of sight, closer together near the plume's middle.
+- **Where:** `crates/render/src/shaders/plume.wgsl` and `crates/render/src/backend_wgpu/plume.rs`; the rules are in 41 The world in 3D, section 3.
+- **Cost:** on the GTX 1060 at 1440p, 0.41 ms with one battleship's engines seen from right beside them, 0.1 to 0.2 ms with 30 ships at full power, and nothing measurable in the game's ordinary views (2026-12-24; the limit is 0.5 ms).
+- **Limits:** Low draws no plumes. A real plume in a vacuum is wider and nearly invisible, so size and brightness are scaled for the eye.
+
 ### Texture packing and loading
 
 **The packing tool is in `main`, and so is loading since 2026-12-23. The rest is planned.** No texture has gone through it into the game yet.
@@ -163,7 +173,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 **Starbases, habitats and small stations are in `main`** since 2026-12-24, on Standard and High. **Great works are planned:** most of the 70 are only a ring marker today.
 
-- **How it works:** a starbase has a model for each of its eight sizes and wears the sections built on it. The whole base turns once in about four minutes, and its dish and upper ring turn on their own. The star lights one side; the other falls dark, and rows of windows come on there. A base's icon in the lists is a picture of that very base.
+- **How it works:** a starbase has a model for each of its eight sizes and wears the sections built on it. The whole base turns once in about four minutes, and its dish and upper ring turn on their own. The star lights one side; the other falls dark, and rows of windows come on there. A base's icon in the lists is a picture of that very base, and ships are to get theirs the same way.
 - **Great works, as planned:** one kit of parts and five families. A work is its family's body plus the part that says what it is.
 - **Where:** `crates/ui/src/station3d.rs` (the models), `crates/ui/src/base3d.rs` (the pictures), `assets/models/base-*.glb` and `space-*.glb`, and the script `assets/blender/ships/hulls/starbase.py`.
 - **Cost:** GTX 1060, 1440p, Standard, 2026-12-23: 3.96 to 3.98 ms for a whole frame with a starbase close, against 2.96 with the sprite; 0.1 to 0.25 ms more in other views. The files add 32 MB to the program.
@@ -238,6 +248,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Stored as lines:** the file keeps a hair's points, normals and width, not its triangles (`extras.hairs`, `docs/06 §8`). All fourteen take 10,778 KB; as triangles they take 30,434. The reader builds the ribbons while the game loads. A style's hairs are in a shuffled order, so a lighter cut can take the first part of them.
 - **Light cuts:** `hair-low.glb`, for Low, the browser and small pictures, is cut from the same hairs: at most 12,000 triangles a style. Whole hairs go and the rest are drawn wider; of the locs and twists whole ropes go. 2,018 KB, against 3,921 before.
 - **Over clothes:** hair below the jaw is lifted to lie 2.5 to 10 mm above whatever is worn outermost. Where each hair lies is worked out on a thread of its own when the hair or the clothes change, and the old hair stands until it is ready. While a slider is dragged it is laid again every second frame, and exactly on release.
+- **Worked out beforehand:** which points of the head a light style is tied to and how it hangs, and where the layers of a made-up person's outfit meet, are the same for everyone, so `tools worn` keeps them in `worn.bin` (8 MB, read in under 10 ms; working them out takes about 5 s). A test fails when the file is older than the hair, the bodies or the clothes.
 - **Shading:** a strand has its own lean, tone, gap and shine from a tile made in code (`detail::strands`). Dark hair has a warm edge of light; fair and grey hair differ hair by hair. The shadow hair throws on skin is softened alike in all colours, or its edge is a red line.
 - **Shells must not be doubled:** two faces of a shell in the same place are blended twice and show as dark veins (4.4% of the buzz cut's shell, 2026-12-24).
 - **Shaved dark hair covers more at rest (2026-12-24):** the wide light at rest lights the skin through the buzz cut's half-clear shell, so a black one showed a pale crown (41 of 255 against 27 in the moving light). There the shell's cover `a` becomes `1 - (1 - a)^1.5`, for dark hair only: 35 in front, and the fade's sides follow. At 1.8 and more, specks of skin and the shell's overlaps show.

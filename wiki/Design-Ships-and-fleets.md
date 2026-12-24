@@ -1,6 +1,6 @@
 # Ships and fleets
 
-**Status:** built, except the last panels of capital complements, as of 2026-12-21. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b; the AI navy scale-up (`07 D290`) merged 2026-11-28, with gas limits (`07 D299`: D290b 2026-11-29, D290c 2026-11-30). Capital complements (`05 H2`, `07 D288`): H2a, H2b and H2c merged 2026-11-30 to 2026-12-01, H2d (the AI's side) and H2e-1 (clamps on the player's own designs, save 91) on 2026-12-17; H2e-2, the designer's escort picker and the fleet manager's escort figures, is parked and not built. The full weapon roster came with CW3 and CW4 (2026-12-04), in-place refits with CW5a (2026-12-05), crews with CR1–CR6 (2026-12-13 to 15) and per-hull durability with HB1 (2026-12-17).
+**Status:** built, as of 2026-12-24. The hull catalogue and fleet hierarchy in H1 (2026-11-13), on M8's ships and logistics; the persona's per-ship fitting in M12a and its officers in M12b; the AI navy scale-up (`07 D290`) merged 2026-11-28, with gas limits (`07 D299`: D290b 2026-11-29, D290c 2026-11-30). Capital complements (`05 H2`, `07 D288`): H2a, H2b and H2c merged 2026-11-30 to 2026-12-01, H2d (the AI's side) and H2e-1 (clamps on the player's own designs, save 91) on 2026-12-17; H2e-2, the designer's escort picker and the fleet manager's escort figures, was built on 2026-12-24. The full weapon roster came with CW3 and CW4 (2026-12-04), in-place refits with CW5a (2026-12-05), crews with CR1–CR6 (2026-12-13 to 15) and per-hull durability with HB1 (2026-12-17).
 
 Ships are known by named hulls (98 in the catalogue) while six general size classes carry the rules, in the manner of Starsector. Each hull belongs to one of six design lineages, is fitted from an ordnance-point budget with weapons, fighter wings and hull mods, and carries one ship system. Ships sail in fleets that are divided automatically into squadrons and task groups under a doctrine, supplied with fuel and readiness from starbases and support ships. The persona's own fleet is the only one fitted ship by ship; navies use designs.
 
@@ -169,7 +169,7 @@ The owner's direction of 2026-11-24 (`07 D288`): bias the AI toward large capita
 Pirates keep their small hulls. The persona's fleet is exempt from the conversion and keeps frigates as real ships (`07 D288 §1` calls 7 and 8). In H2c's runs few AI empires had Integrated Escorts by year 100 (the year-100 leader held it on 1 of 16 seeds; `07 D288 §12`).
 
 **Not built:**
-- **H2e-2, the panels** (parked on 2026-12-17, DESIGN change log): the designer's escort picker and figures, and the fleet manager's "Escorts N of M" chip with its breakdown. The two queries behind them (`Query::Carried`, `Query::Reserves`) exist and no panel reads them, so a player's design always takes the auto-pick.
+- **H2e-2, the panels** (built 2026-12-24, `07 D288 §14`): the Designer's Escorts row picks the frigate design and counts the clamps; the Designer's Power counts the escorts; a fleet's card has "Escorts N of M" with every carrier and what it waits for on hover; a starbase's panel counts the escorts in reserve.
 - Also left from H2c: escort health repair, Mk II pirate cruisers leading pirate fleets from galactic Era III, keeping pickets to own space, the per-ship list behind the conversion notice.
 - **Stacked squadrons** wait until after H2 and a measurement of real AI navies (`07 D288 §1` call 10).
 
@@ -344,7 +344,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 | Fuel tiers | Four tiers with a preferred fuel and fallback; fuel as a real bottleneck for fleets | 2026-11-13 | `07 D73`, `D57` |
 | Calibration | The owner accepted H1's reached resolver calibration ("accept and hold"), enforced at 26 / 26; tightened to 23 / 22 with CW8 | 2026-11-13; 2026-12-15 | `07 D72`; `docs/24` |
 | Hull balance (HB1) | Fix by cause; the band's top widened to 85%; two hulls outside it accepted | 2026-12-16 | `00-status.md` 2026-12-17 |
-| Escorts on the player's designs | An escort design per design, the auto-pick by default; older saves filled on load; the panels parked | 2026-12-17 | `07 D288 §13` |
+| Escorts on the player's designs | An escort design per design, the auto-pick by default; older saves filled on load; the panels parked, then built on 2026-12-24 | 2026-12-17 | `07 D288 §13`, `§14` |
 | Crew trains at real speed | Not scaled by the game's length | 2026-12-15 | GP4, `data/pace.json` |
 | Officers per ship | Built in M12b with the companions (deferred from M12a) | 2026-11-16 | `07 D135`, `D140` |
 | Capital complements | Corvettes ride as escorts in capitals from the mid-game tech Integrated Escorts; caps 2 / 6 / 12; conversion at once with the overflow refunded; the owner's carrier-death rule; Starsector's damage and rebuild; pirates and pickets keep small hulls; the persona exempt; AI consolidation; stacked squadrons later | 2026-11-24 | `07 D288` |
@@ -353,7 +353,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 ## Not yet built or still open
 
-- **Known gap: H2e-2** (the escort picker in the designer, the escort chip and breakdown in the fleet manager), planned and parked on 2026-12-17, and the items H2c left (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-21. See "Capital complements (H2)" above.
+- **Known gap: what H2c left** (escort repair, Mk II pirate leads): designed (`07 D288`), not built as of 2026-12-24. See "Capital complements (H2)" above.
 - **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes (`07 D290 §14`).
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).

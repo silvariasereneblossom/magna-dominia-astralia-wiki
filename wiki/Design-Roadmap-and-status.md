@@ -100,7 +100,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | H2b | Escorts in combat: the resolver's escort layer, the tactical expand and fold-back | built 2026-12-01 |
 | H2c | AI carriers, the Integrated Escorts research, `Ships::refit` (save v59) | built 2026-12-01 |
 | H2d, H2e-1 | The AI's capital lean and consolidation; a design carries its escort design (save 91) | built 2026-12-17 |
-| H2e-2 | The escort picker in the designer, the figures in the fleet manager | designed; parked 2026-12-17 |
+| H2e-2 | The escort picker in the designer, the figures in the fleet manager | built 2026-12-24 (`track-u-escorts`) |
 | D305 | The galaxy's shape: a measured Milky Way for Sol starts, sharper spiral arms | built 2026-11-30; Elliptical central density 2026-12-01 |
 | D307 | Job priorities set by the player (four levels, empire-wide with colony overrides; save v56), then the UI controls on track U | built 2026-12-01 (both) |
 | D282 I1+I3 | Institutions replace traditions: twelve trees, capacity breakpoints, the office rule (save v58) | built 2026-12-01; I2a built 2026-12-02 (save v60); I2b 2026-12-04 (save v66); I4 and I5 designed |
@@ -223,6 +223,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
+| Trading that pays its way | A captain's cargo moves the price, and an empire's ports in a system share one. A docked Trader could make hundreds of millions without flying (known fault 50, closed; `07 D339`) | built 2026-12-24 (save 105) |
 | Leaders keep their people | A leader who joined another empire, by an offer, by defecting or with their whole empire, took that empire's names and years of life (known fault 64, closed); those who changed sides in an older save stay as they are | built 2026-12-24 |
 | Families are of one people | Leaders of different peoples whose family names had the same number in their lists counted as kin: they could inherit, claim a throne or seek vengeance for a stranger (known fault 66, closed) | built 2026-12-24 |
 | Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |

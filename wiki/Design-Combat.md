@@ -149,7 +149,7 @@ The owner asked to see combat's numbers beside the reference games (Stellaris 4.
 |---|---|---|
 | CW0 | Probes (`tools cw0`, a `tools tiers` skeleton), tools only | merged 2026-11-28 |
 | CW1 | The damage model: three types, armour by hit size, the resolver's capacitor and structural terms | merged 2026-11-30 |
-| H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a to H2c merged 2026-11-30 to 2026-12-01; H2d and H2e-1 2026-12-17; H2e-2's panels parked |
+| H2 | Capital complements (between CW1 and CW2 by call CW-13) | H2a to H2c merged 2026-11-30 to 2026-12-01; H2d and H2e-1 2026-12-17; H2e-2's panels 2026-12-24 |
 | CW2 | Statuses and synergy | merged 2026-12-02 (save 61) |
 | CW3 | The weapon roster's file, tiers 1 and 2, the spinal mount, auto-design by role | merged 2026-12-04 (save 67) |
 | CW4 | Weapons of tiers 3 to 7 and the tech curve | merged 2026-12-04 |
