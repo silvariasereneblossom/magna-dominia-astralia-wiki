@@ -224,7 +224,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Portraits | Human characters of twenty or more show a generated face wherever they appear; the browser and the other peoples keep the drawn bust (`docs/23`) | built 2026-12-24 |
-| Ships in the lists | Small still pictures of each ship's own model in the designer, the Fleets console, the outliner and the Captain page; the browser keeps symbols (`docs/41 §9`) | built 2026-12-24 |
+| Ships in the lists | Small still pictures of each ship's own model in the designer, the Fleets console, the outliner and the Captain page; in the browser only warships have one (`docs/41 §9`) | built 2026-12-24 |
 | Engine plumes | Glowing 3D flames that follow the thrust, on Standard and High | built 2026-12-24 |
 | Four districts | Industrial, generator, gas and crystal districts as textured models, on colonies in the open air (`docs/38 §9`) | built 2026-12-24 |
 | Special buildings | Models of their own for 41 kinds of building in three ages (`docs/38 §10`) | models made 2026-12-24; not on the board in play until each has a saved place |
