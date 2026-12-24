@@ -344,9 +344,9 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **How it works:** the game paints one picture, 512 pixels square, when a galaxy is made. It blurs the positions of the systems into a warm disc, a gold centre and blue arms, then adds pink clouds, dark dust lanes and grain. The picture always fits the galaxy, because it is made from it. The menus use the same picture, smaller.
 - **Where:** `painting` in `crates/render/src/galaxy.rs`.
 - **Cost:** GTX 1060, 1440p: the map took 1.322 ms with it and 1.184 without. With the new middle and background stars (2026-12-22) it takes 1.56 ms against 1.36, all of it from the stars.
-- **The middle:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and names there have a dark edge.
+- **The middle:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and every name has a soft plate as strong as the painting behind it is bright: the map reads the painting's own light there.
 - **Dropped:** dimming the whole centre evenly, which still hid systems, and a dark edge on every name, which cost too much processor time.
-- **Limits:** 11 to 20% of the lettering over the centre is still under the contrast goal. It hasn't been looked at in a browser.
+- **Limits:** the plates were fitted to one galaxy, where all 469 names meet the contrast goal, the lowest at 4.50. Names overlap over the bar when zoomed out. It hasn't been looked at in a browser.
 
 ### Planets
 

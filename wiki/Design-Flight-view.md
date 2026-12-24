@@ -25,7 +25,7 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 | Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, gliding through the day as fleets do, with a line to where they are heading |
 | No spoilers | encounters are pre-rolled from the seed, so the view shows odds and never outcomes; a contact chasing the fleet is shown once it appears |
 
-**The HUD** (as built, `05 F1`): fuel and days left, readiness, hull, the depth band, the storm, today's odds and the arrival. A piloted fleet rolls no incident dice; the simulated odds are shown for comparison. The *Pause on incident* toggle lives in the HUD.
+**The HUD** (as built, `05 F1`): fuel and days left, readiness, hull, the depth band, the storm, today's odds and the arrival. The incident figure counts the fleet's own bonuses since 2026-12-24, and its tooltip lists them. A piloted fleet rolls no incident dice; the tooltip then says what it would roll. The *Pause on incident* toggle lives in the HUD.
 
 ### Controls
 
@@ -62,7 +62,7 @@ Simulated travel covers every journey with the view closed, every AI fleet, and 
 
   `p = min(base × (1 + 2 × storm + 0.5 × (drag − 1) + 0.25 × max(d − 2, 0)) × (1 − 0.5 × corridor), cap)`
 
-  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. An Explorer in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside the persona's own share (below).
+  with `base` 0.01 and `cap` 0.08, all of it data in `exploration.json` `hyperspace.incident`. A 20-day trip through charted calm runs about 18%; through a storm on the fringe, about 50%. An Explorer in the fleet takes the result to 0.7 (`scoutDeep`, SP1, 2026-12-21), beside its empire's bonuses and the persona's own share (below).
 - **When it is rolled:** like encounters, a pure function of `(seed, cell, day)`, found when the route is planned. `hyper::next_event` schedules `EV_INCIDENT` on the heap, with no polling. Firing it does not change the route.
 - **Who:** every empire's fleets under the same rules; the AI takes each event's default option. Pirates and deep factions roll none.
 
@@ -130,7 +130,7 @@ Three modifier keys, registered by M12a with their sources. The persona's own bo
 
 | Key | Persona skill | Effect |
 |---|---|---|
-| `hyper.incident` | Navigation | the incident odds, −10%, −20% and −30% as each rank comes |
+| `hyper.incident` | Navigation | the incident odds, −10%, −20% and −30% as each rank comes, on the persona's fleet; eleven technologies, Storm Pilots and the Psionic Singularity lower them for every fleet of the empire, by 26% all together (2026-12-24; `07 D334`, `01 §2.1`) |
 | `hyper.sensor` | Survey | the cells of sensor radius for site finding, group sighting and the view's ring (`deep::sight_radius`); the sensor techs' cells count on every fleet of the empire, the persona's only on its own (2026-12-21) |
 | `hyper.burn` | Logistics | fuel per day; since D290b (2026-11-29) the fuel techs' `hyper.burn` cuts every fleet's upkeep and burns, while the persona's rows cut only its own fleet's (`07 D290 §15`) |
 

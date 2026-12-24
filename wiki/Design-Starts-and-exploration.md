@@ -84,15 +84,18 @@ Body names are fixed (the system shows "Sol"), and the named major bodies are dr
 | Earth | 3 | continental, 16 | — | homeworld, as the standard origin's |
 | Luna (Earth) | 3 | barren moon, 6 | ore 3 | moon base |
 | Mars | 4 | arid cold rocky, 9 (habitability below 40, so a dome) | ore 4, rare ore 2 | the domed colony in place of the cold rocky colony |
+| Phobos, Deimos (Mars) | 4 | barren moons, 4 each | ore 2; — | — |
 | The Belt (Ceres) | 5 | asteroid belt | ore 6, rare ore 3 | ore and rare-ore stations |
 | Jupiter | 6 | gas giant, 30 | gas 6, research 3 | gas station |
 | Io, Europa, Ganymede, Callisto | 6 | molten 6; frozen 6; frozen 8; frozen 7 | energy 3; research 4; ore 3; ore 2 | — |
 | Saturn | 7 | gas giant, 28 | gas 5 | gas station |
 | Titan (Saturn) | 7 | toxic moon, 8 | gas 4 | — |
+| Mimas, Enceladus, Tethys, Dione, Rhea, Iapetus (Saturn) | 7 | frozen 4; 4; 5; 5; 5; 5 | —; research 3; —; —; —; — | — |
 | Uranus | 8 | ice giant, 25 | gas 3 | — |
-| Neptune, Triton | 9 | ice giant, 25; frozen moon, 5 | gas 3; ore 2 | — |
+| Miranda, Ariel, Umbriel, Titania, Oberon (Uranus) | 8 | frozen 4; 5; 5; 5; 5 | — | — |
+| Neptune, Triton, Proteus | 9 | ice giant, 25; frozen moon, 5; barren moon, 4 | gas 3; ore 2; — | — |
 
-**The Sol opening** (M9, `07 D56`). The colonies, jobs, stock, ledger, ships, starbase, leaders and techs are the standard origin's, placed in Sol: Earth with the homeworld layout and Highport and the size-2 Station, the moon base on Luna, and the domed colony on Mars with the cold-rocky districts and forced hexes. The four stations sit on Sol's richer deposits: the Belt's ore 6 and rare ore 3, Jupiter's gas 6 and Saturn's gas 5. Earth, Luna, Mars, the Belt, the four giants and Jupiter's moons start surveyed, leaving four bodies for the science ship: Mercury, Venus, Titan and Triton. Neptune sits at orbit 9, one past the system edge (orbit 8).
+**The Sol opening** (M9, `07 D56`). The colonies, jobs, stock, ledger, ships, starbase, leaders and techs are the standard origin's, placed in Sol: Earth with the homeworld layout and Highport and the size-2 Station, the moon base on Luna, and the domed colony on Mars with the cold-rocky districts and forced hexes. The four stations sit on Sol's richer deposits: the Belt's ore 6 and rare ore 3, Jupiter's gas 6 and Saturn's gas 5. Everything starts surveyed but four bodies, which are left for the science ship: Mercury, Venus, Titan and Triton. The small moons are charted from the start, or a science ship would spend its first months on them: with twelve of them left to survey, a computer Humanity was about a seventh behind in colonies and people by year 40. Fourteen of Sol's twenty-one moons came on 2026-12-23 (the owner: "Full bodies"); a game saved before keeps its seven. Neptune sits at orbit 9, one past the system edge (orbit 8).
 
 | Check | Value (per 30 days) |
 |---|---|
@@ -103,7 +106,9 @@ Body names are fixed (the system shows "Sol"), and the named major bodies are dr
 | Rare ore, rare metals | 4 rare ore; the Metal Refinery uses 3 → rare metals **+2.6**, rare ore +1 |
 | Energy, refined fuel, alloys, luxuries, credits, stability, freight | as standard (freight: in-system shipments about 36 units, spending about 4) |
 | Research | as standard, 21 a month in one pool; when M9 measured it, the player's headless First Jump median was +11% on the standard origin's (seeds 1–6: 798.5 against 717.5 ticks) |
-| Unworked deposits | Mercury ore 5 and energy 4; Venus gas 4; Luna ore 3; Mars ore 4 and rare ore 2; Jupiter research 3; Io energy 3; Europa research 4; Ganymede ore 3; Callisto ore 2; Titan gas 4; Uranus gas 3; Neptune gas 3; Triton ore 2 |
+| Unworked deposits | Mercury ore 5 and energy 4; Venus gas 4; Luna ore 3; Mars ore 4 and rare ore 2; Jupiter research 3; Io energy 3; Europa research 4; Ganymede ore 3; Callisto ore 2; Titan gas 4; Uranus gas 3; Neptune gas 3; Triton ore 2; and on the small moons, Phobos ore 2 and Enceladus research 3 |
+
+The fourteen small moons are poor worlds. Only two hold a deposit, Enceladus and Phobos (the spec session, 2026-12-24). The first draft gave nine of them one, and a computer Humanity, whose construction ship builds on every deposit in reach, had a fifth fewer colonies at year 10. With two it has 8.5% fewer then (over 96 games, 95% range 15 to 2%), and as many as before from year 20. More can come back once computer empires weigh a poor station against the next colony. Those empires see the moons among their sites, but rate them below Mercury and far below the good worlds of other systems, so in 96 games of 60 years none settled one; a player may.
 
 The standard sanity line holds on the Sol start unchanged (`economy::sol_opening_passes_the_sanity_line`), and M9 measured the First Jump inside the required ±20% of the standard origin.
 

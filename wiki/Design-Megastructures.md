@@ -146,7 +146,7 @@ The Matrioshka Brain now draws energy 3,000 a stage and makes its empire's first
 | Topopolis | an O, B, A or F star, or a blue supergiant | 6 | a habitat: housing +40, 3 slots, Quality of Life +5 a section; colony pops −20% at the last |
 | Grand Lock | a size-6 starbase with the builder's Lock | 3 | a day's crossing to any charted system within 15, 25, then 40 cells, for charged cells |
 | Umbral Harvester | a size-5 starbase in a nebula; two an empire | 3 | Dark Matter 2, 4, 6 a month to 240, hauled by ship; the cloud thins |
-| Psionic Singularity | a body with the builder's colony of 120+ pops | 3 | unity, stability, fewer route incidents, the persona's lifespan, scaled by that colony's pops |
+| Psionic Singularity | a body with the builder's colony of 120+ pops | 3 | unity, stability, 6% fewer route incidents for every fleet, the persona's lifespan, scaled by that colony's pops |
 
 The Matrioshka Brain gains the Chorus as its upgrade. O4a left `SetCurrent` and hauling without a UI; O6b added the Heading and Haul controls (below).
 

@@ -210,6 +210,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Leaders keep their people | A leader who joined another empire, by an offer, by defecting or with their whole empire, took that empire's names and years of life (known fault 64, closed); those who changed sides in an older save stay as they are | built 2026-12-24 |
+| Families are of one people | Leaders of different peoples whose family names had the same number in their lists counted as kin: they could inherit, claim a throne or seek vengeance for a stranger (known fault 66, closed) | built 2026-12-24 |
 | Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |
 | The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
 | Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |
