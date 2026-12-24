@@ -1,6 +1,6 @@
 # Art and graphics techniques
 
-**Status:** current as of 2026-12-24, 07:01 ET for people, 2026-12-24, 06:22 ET for smooth edges and starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
+**Status:** current as of 2026-12-24, 14:12 ET for the colony board, planets, smooth edges and ships' motion, 07:01 ET that day for people, 06:22 ET for starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
 
 How the game's pictures and sound are made: what each technique is for, how it works, where its code is, what it costs, and what was tried and dropped. It is written for someone new to the project. The rules and full detail stay in the numbered documents, which each section links to. Some of those documents, or their newest versions, are so far only on a branch, and the section says so.
 
@@ -41,16 +41,16 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Hair](#hair) | In `main` | figure with the face close 3.72 to 6.58 ms in the styles timed, limit 8 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
 | [Portrait light](#portrait-light) | In `main` | in the face figure |
-| [The colony board](#the-colony-board) | In `main` | 0.52 ms |
-| [Ground textures](#ground-textures) | Planned; a sample approved | sample 1.85 to 2.36 ms, target 2.0 |
-| [Towns, mines and farms](#towns-mines-and-farms) | In `main` | 0.61 to 0.65 ms, 1.38 at full zoom |
+| [The colony board](#the-colony-board) | In `main` | the whole planet screen 2.18 to 3.59 ms, before the cities' textures |
+| [Ground textures](#ground-textures) | In `main` | board alone 2.7 to 6.5 ms, target 2.0 |
+| [Towns, mines and farms](#towns-mines-and-farms) | In `main` | not measured since they got textures |
 | [Stars](#stars) | In `main` | system view 0.91 ms; one star filling half the view 1.79 ms |
 | [The night sky](#the-night-sky) | In `main` | 0.085 ms more |
 | [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main` | map 1.56 ms |
 | [Planets](#planets) | In `main` | one world filling the view 1.50 ms |
 | [Hyperspace in layers](#hyperspace-in-layers) | In `main` | 3.97 to 4.88 ms |
 | [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | On a branch | 9.10 to 10.10 ms |
-| [Ships' motion in hyperspace](#ships-motion-in-hyperspace) | Gliding in `main`; the rest on a branch | not measured |
+| [Ships' motion in hyperspace](#ships-motion-in-hyperspace) | In `main` | 0.06 to 0.21 ms more a frame |
 | [Pictures without a window](#pictures-without-a-window) | In `main` | none in play |
 | [Timing the graphics card](#timing-the-graphics-card) | In `main` | none in play |
 | [Films](#films) | From numbered pictures in `main`; straight to video on a branch | none in play |
@@ -79,7 +79,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 - **For:** clean outlines, and masts, rings and rails that hold together from afar instead of breaking up into dots.
 - **How it works:** the card takes four samples in every pixel and makes them one, so an edge gets steps between its colour and what is behind it. Where only some of the four are very bright, as at a lamp's edge, each is held to 1.5 times white; otherwise a lamp's edge would stay hard. The glow is worked out before that limit, so it keeps its strength. Nothing is carried from one frame to the next, so a paused view stands still.
 - **Where:** `crates/render/src/backend_wgpu/edges.rs` and `crates/render/src/shaders/edges.wgsl`. The switch is Smooth Edges in Settings, on by default.
-- **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, on a host with other programs running: 0.4 ms more on the galaxy map, 0.5 in a battle, 0.7 to 0.8 in the opening view of a system with 69 fleets, and 1.0 to 1.2 with a world close. The limit is 2.0. The samples take 177 MB of graphics memory at 1440p, by calculation.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, on a host with other programs running: 0.4 ms more on the galaxy map, 0.5 in a battle, 0.7 to 0.8 in the opening view of a system with 69 fleets, and 1.0 to 1.2 with a world close. The limit is 2.0. The map, the battle, the system view and the character creator share one set of samples since 2026-12-24: 128 to 164 MB of graphics memory at 1440p.
 - **Dropped:** holding back the light of each triangle by itself. A nozzle made of many small triangles lost light all over, and its glow got weaker.
 - **Limits:**
   - Low, the browser and hyperspace don't have it. Hyperspace follows once its new clouds are in.
@@ -277,34 +277,35 @@ The character creator draws one human figure, live. All of its art comes from tw
 **In `main`.**
 
 - **For:** a colony's surface, up to 91 hexes, as a board that tilts and turns. A flat version stays for Low, Reduced Motion and anyone who prefers it.
-- **How it works:** each hex is a low block whose height depends on its terrain, with that terrain's picture on top. Mountains, hills, trees and craters are simple shapes made in code, placed by the hex's number so neighbours differ and a hex always looks the same. Districts and features are small models. Copies of one shape are drawn together, which is cheap, and a board nobody touches is not redrawn.
+- **How it works:** since 2026-12-23 a surface colony is one landscape: a thread of its own shapes the ground from a few height pictures, so mountains, coasts and woods run on from hex to hex, and the same colony always looks the same. Habitats, starbases and the browser keep the first board: a low block for each hex with its terrain's picture on top. Districts and features are small models. Copies of one shape are drawn together, which is cheap, and a board nobody touches is not redrawn.
 - **Where:** `crates/ui/src/surface3d.rs` (3D), `crates/ui/src/surface.rs` (flat), `assets/surface/`, `assets/models/colony.glb`.
-- **Cost:** GTX 1060, 91 hexes, 2026-12-17: 0.524 ms at 1440p, 0.308 at 1080p and 1.128 at 4K. The limit is 0.6 ms at 1440p.
+- **Light (2026-12-24):** one sun, 40 degrees up, casts shadows, and corners that see little sky are darker. Both are read from two depth pictures of the board, one from the sun and one from above. Only Standard and High on the desktop have them.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-23, the whole planet screen of a grown homeworld, before the shadows and the cities' textures: 3.06 ms at the opening view, 3.59 closer and 2.18 at the closest. The first board of a session opens in pieces, and its longest frame takes 24 to 28 ms (2026-12-24, limit 33). The first board of blocks took 0.524 ms (2026-12-17).
 - **Dropped:** simpler hex edges to save time. The cost follows the number of pixels, not of triangles, so it saved nothing.
-- **Limits:** no shadows and no night. The terrain pictures are only 160 pixels wide, so they blur up close.
+- **Limits:** it is always day. The sun is to move with the planet, night included, for looks only (the owner, 2026-12-22), and that isn't built.
 - **More:** 23 UX pass §8, entries VL1 and HX1.
 
 ### Ground textures
 
-**Planned. The owner approved a sample on 2026-12-22, and the game still uses the old pictures.**
+**In `main` since 2026-12-23,** on surface colonies on Standard and High. The owner approved the look the same day. The browser keeps the old pictures.
 
 - **For:** ground that looks like one landscape and holds up close.
-- **How it will work:** about twelve sets of ground (rock, sand, snow and so on) shared by every world and tinted for each kind of planet. They blend where two terrains meet. Water, lava and hex lines are drawn by the shader. The sample was made in Python and Blender: worn-down heights, with free photo scans (Poly Haven, CC0) used for fine grain only and the game's own colours laid under them.
-- **Where:** `assets/blender/tx2/` and `docs/38-ground-textures.md`.
-- **Cost:** the sample's lighter version of 19 hexes, in the game's renderer on the GTX 1060 at 1440p, 2026-12-21: 1.85 ms at the opening view and 2.26 to 2.36 close up. The target is 2.0. Drawing the sun's shadow adds 0.27 to 0.57 ms, depending on its sharpness.
+- **How it works:** twelve sets of ground (rock, sand, snow and so on) shared by every world and tinted for each kind of planet. They blend where two terrains meet. Water, lava and hex lines are drawn by the shader. Pictures 512 pixels wide are built into the game, and the texture pack brings sharper ones. They are made in Python and Blender: worn-down heights, with free photo scans (Poly Haven, CC0) used for fine grain only and the game's own colours laid under them.
+- **Where:** `crates/render/src/shaders/ground.wgsl`, `crates/render/src/backend_wgpu/land.rs`, `assets/surface/`, `assets/blender/tx2/` and `docs/38-ground-textures.md`.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-23, the board alone: 2.7 to 4.3 ms at the opening view and 3.9 to 6.0 closer, by its size; tropical wood close up is the slowest at 6.5. That is over the target of 2.0, and the owner chose not to cut quality for it. The whole screen fits well inside a frame.
 - **Dropped:** photo scans at their true size (a flat haze from the game's camera), real height surveys (soft, with streaks on steep ground), scanned trees (a brown mass), loose stones (they looked like litter), and hiding repeats by mixing three copies of a texture while drawing (1.6 to 2.1 ms).
-- **Limits:** the texture system can load the sets as one stack since 2026-12-23, but the shader that draws them isn't built.
+- **Limits:** the browser and Low don't have it yet, and the trees are still simple.
 
 ### Towns, mines and farms
 
-**In `main` since 2026-12-22.** The owner approved the pictures the same day, for looks only.
+**In `main` since 2026-12-22, with textures and shadows since 2026-12-24.** For looks only.
 
 - **For:** settlements that grow with their people and look more modern as the empire advances.
-- **How it works:** a script lays out one hex of buildings from a list of rules and random numbers. The game holds 54 finished models: cities in five sizes and three ages, mines and farms in three sizes and two ages, each in two layouts. The world's id and the hex's place choose the layout and one of six turns, so neighbours differ. The age is one saved byte for each colony and never goes back.
-- **Where:** `towns.py` and `settle.py` in `assets/blender/tx2/`, `assets/models/settle.bin` (1.4 MB) and `crates/ui/src/settle.rs`.
-- **Cost:** 37 hexes, nine of them city, on today's ground, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom.
+- **How it works:** a script lays out one hex of buildings from a list of rules and random numbers. The game holds 54 finished models: cities in five sizes and three ages, mines and farms in three sizes and two ages, each in two layouts. Walls, roofs, streets, fields and water share 27 painted surfaces, windows are glass that reflects the sky, and dirt gathers where little sky reaches. Each model has a lighter version and a full one for up close. The world's id and the hex's place choose the layout and one of six turns, so neighbours differ. The age is one saved byte for each colony and never goes back.
+- **Where:** `towns.py` and `settle.py` in `assets/blender/tx2/`, `dress.py` (the painted surfaces) and `pack.py` beside them, `assets/models/settle.bin` (5.2 MB) for the PC and `settle-web.bin` (3.0 MB) for the browser, `crates/ui/src/settle.rs` and `crates/render/src/shaders/town.wgsl`.
+- **Cost:** 37 hexes, nine of them city, on the first board, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom. The models have textures and up to seven times the triangles since then and haven't been timed again.
 - **Dropped:** building cities in the game from 110 separate parts (whole models are simpler), rings of every age in one city (the ages looked alike), and orange windows (now a warmer gold).
-- **Limits:** only worlds with open air. There is no lighter set for the browser, and no night on the board in play. Whether streets join across hexes is not confirmed: each hex is laid out alone.
+- **Limits:** only worlds with open air. The models have warm gold windows and work lights for the night, but so far only test pictures show them: the board in play has no night. Whether streets join across hexes is not confirmed: each hex is laid out alone.
 - **Planned:** a building on the board for each of the 47 building kinds. So far that is a mock-up on `track-gx-buildings`. The game will pick where each one stands (the owner, 2026-12-22).
 
 ## Space
@@ -346,14 +347,14 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Cost:** GTX 1060, 1440p: the map took 1.322 ms with it and 1.184 without. With the new middle and background stars (2026-12-22) it takes 1.56 ms against 1.36, all of it from the stars.
 - **The middle:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and every name has a soft plate as strong as the painting behind it is bright: the map reads the painting's own light there.
 - **Dropped:** dimming the whole centre evenly, which still hid systems, and a dark edge on every name, which cost too much processor time.
-- **Limits:** the plates were fitted to one galaxy, where all 469 names meet the contrast goal, the lowest at 4.50. Names overlap over the bar when zoomed out, which `track-u-name-room` (not merged) mends: each has a zoom from which it is drawn, found once in order of importance, so nothing blinks when the map is dragged. It hasn't been looked at in a browser.
+- **Limits:** the plates were fitted to one galaxy, where all 469 names meet the contrast goal, the lowest at 4.50. Where names would overlap, the less important one waits (2026-12-24): each has a zoom from which it is drawn, found once in order of importance, so nothing blinks when the map is dragged. It hasn't been looked at in a browser.
 
 ### Planets
 
 **In `main`,** with more natural coastlines since 2026-12-22.
 
 - **For:** worlds that look real up close.
-- **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
+- **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. Mars' are NASA's laser measurements since 2026-12-24, 2,048 pixels wide, so its great volcanoes stand at their full height; they are drawn at twice true height. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
 - **Where:** `crates/render/src/shaders/planet.wgsl`, `globe_fs` in `map.wgsl`, `crates/ui/src/planets.rs`, `assets/planets/` with `CREDITS.md`.
 - **Cost:** GTX 1060, 1440p, 2026-12-21: the system view 0.923 ms, against 0.907 before. One world filling the view 1.500 ms. Making a close-up's maps 2.61 ms, once.
 - **In lists (2026-12-24):** each world has a small still of its own globe, drawn once into a shared sheet and at most two in a frame. The sheet takes 16 MB on the graphics card, 8 on Low. The browser shows flat discs instead.
@@ -407,14 +408,13 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 ### Ships' motion in hyperspace
 
-**A plain glide is in `main`. The rest is on a branch (`track-hs-motion`).**
+**In `main` since 2026-12-24.** The owner approved the movement from its film. Until then fleets slid from yesterday's place to today's.
 
-- **For:** ships that feel heavy. The owner found the glide "very static, like a bit too on rails, and somewhat floaty".
-- **How it works in `main`:** a fleet slides from the place the simulation had it yesterday to today's.
-- **On the branch:** the fleet follows a smooth curve. Its bow leads into a turn, the hull rolls and settles, and engine flames grow with thrust. Large ships do it slowly. Up to eight escorts follow, each a moment late. The camera falls a little behind and leans, and never shakes. It is drawing only: the simulation doesn't know of it, and a flagship is never drawn more than 1.2 units from its true place, one and a half of its own lengths.
-- **Where:** `crates/ui/src/motion.rs` on the branch, and its version of 42 Hyperspace, section 3.4.
-- **Cost:** not measured.
-- **Limits:** at the fastest game speeds ships don't roll, because a turn is over at once. Reduced Motion turns off roll, bob and the camera's movement.
+- **For:** ships that feel heavy. The owner found the slide "very static, like a bit too on rails, and somewhat floaty".
+- **How it works:** the fleet follows a smooth curve through its route. Its bow leads into a turn, the hull slides after it, rolls and settles, and engine flames grow with thrust. Large ships do it slowly. Away from a lit road, and most in a storm, ships are shoved about. Up to eleven escorts fly down the flagship's course, each on its own line and a moment late. In a bigger fleet each hull stands for several ships. The camera falls a little behind and leans, and never shakes. It is drawing only: the simulation doesn't know of it, and a flagship is never drawn more than 1.2 units from its true place, one and a half of its own lengths.
+- **Where:** `crates/ui/src/motion.rs`, with every amount in `feel` at its top, and 42 Hyperspace, section 3.4.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, eight ships where one was drawn before: 2.43 to 2.47 ms a whole frame up close against 2.26 to 2.31, and 0.06 to 0.09 more in the wider views. Twelve ships, the most there are, weren't timed.
+- **Limits:** at the fastest game speed ships don't roll, because a turn is over at once. Reduced Motion turns off the shoves, the roll and the camera's own movement. Fleets can still pass through each other.
 - **Pace:** days pass at a seventh of the usual speed while the view is open (in `main` since 2026-12-22).
 
 ## Checking the work

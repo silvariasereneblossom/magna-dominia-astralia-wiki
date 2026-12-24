@@ -214,6 +214,12 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Each screen's own place | A screen of the rail opens where you left it; the Log could open empty (known fault 68, closed) | built 2026-12-24 |
 | Trade routes, faster | Only the part of a hub's route field behind a changed road is searched again; the same routes | built 2026-12-24 |
 | The peoples' bodies | The body list of the five peoples is data; nothing of it is on screen yet (`07 D333`) | built 2026-12-24 |
+| Cities in sunlight | Textured cities, mines and farms on the colony board, with a standing sun and its shadows on Standard and High; no night on the board yet (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
+| Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
+| One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |
+| Mars and Sol's distances | Mars from NASA's measured heights; the panels of Sol's planets give their measured distances, while the map keeps its orbits evenly spaced | built 2026-12-24 |
+| Names that wait | Where two star names would cross, the less important one waits for a closer zoom or the pointer (`docs/23 §8`) | built 2026-12-24 |
+| Contracts in the Log | The Log names the contract, the empire and the pay | built 2026-12-24 |
 | Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
