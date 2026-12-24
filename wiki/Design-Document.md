@@ -4323,7 +4323,7 @@ The owner's fifteen calls of 2026-11-23 (`07 D285`) are built, apart from the te
 - **The species creator** (call 5, "the full set"): free-text names, a generic portrait set (one of them humanoid), a generic ship set, a home world type that sets the climate, traits on the point budget, and a lifespan through traits (a base of 120 years moved by Long-lived and Fleeting; 80 in the design). There are four portraits and four ship sets. A created people is saved as a file the player can keep and share; a saved people marked to appear is used by the AI. The generator builds the AI's peoples from the same parts in one seeded draw (`07 D285 §3`).
 - **Lore and Sandbox galaxies** (call 2), a choice at new game. A Lore galaxy seats all six authored peoples, so its lowest AI count is five when the player plays an authored people and six otherwise. A Sandbox seats none of the five, with a switch for the story: with it, the Concord's ruins and the Ascendancy victory stay and the heirs' thread ends with the line lost; without it, precursor ruins are generic content and the story victories are off (`07 D285 §4`).
 - **The founders' heirs** (call 4) are drawn each game from the five stranded peoples, one hidden byte the codex fragments read through a people token (`07 D285 §5`). Built in SP1a, and the tokens in PR6b. The first codex entry the player finds that names them brings one event, a choice of 50 Unity or 150 Society research; AI empires get none, and no rule changes for that people (SP1e, `07 D328`; its text is a placeholder).
-- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona (Intelligent: Research XP +10%), built in SP1d (`07 D285 §6`). The birthrights left new games with OR3's life path (`docs/34 §8`); persona traits are to take their place.
+- **The persona's people** (call 10) defaults to its empire's; the player may pick any people in the galaxy, or create one for the persona alone. Such a people is **stateless**: it is seeded as a minority of 4 pops on the capitals of up to three host empires that accept foreigners, then lives as ordinary cohorts. The people's lifespan feeds the persona's mortality (M12b), its traits with `persona` rows apply to the persona (Intelligent: Research XP +10%), built in SP1d (`07 D285 §6`). The birthrights left new games with OR3's life path (`docs/34 §8`); sixteen persona traits took their place on 2026-12-22 (`docs/34 §10`).
 - **Genemodding** (call 12): a core people can be gene-modded in play like any other; a clade of it still counts as that people for the lore (`07 D285 §7`; see genemodding below).
 
 | Phase | Contents | State |
@@ -5867,7 +5867,7 @@ M0 measured both backends and chose `glow` (`07 D19`, `03 §3`). R1 (track U, me
 
 The GPU rows and the look are on [Presentation and UI](Design-Presentation-and-ui).
 
-**Large textures (TX0, `docs/39`).** As of 2026-12-22 the packing, the renderer's half and loading one ship by need are built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. No model uses them yet. The game loads only the sizes the screen can show, off the main thread and each into card memory of its own. When the budget is full it drops what is off screen, then shrinks what is on screen, the smallest first (built 2026-12-23). The budgets are 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High. The models, their own small pictures and what the card draws for itself come out of the same figure, and a picture that many models wear is on the card once. Each file is compared with a list built into the game before it is used, so a damaged one or one from another version never shows; the model keeps its own small pictures, and Settings says how the pack is (built 2026-12-23).
+**Large textures (TX0, `docs/39`).** As of 2026-12-22 the packing, the renderer's half and loading by need (ships, a colony board's ground, people's garments) are built: `tools textures` turns master images on the test host into compressed files a quarter of the size on the card, and `assets/textures/materials.json` lists the materials. No model uses them yet. The game loads only the sizes the screen can show, off the main thread and each into card memory of its own. When the budget is full it drops what is off screen, then shrinks what is on screen, the smallest first (built 2026-12-23). The budgets are 512 MB on Low and in the browser, 1 GB on Standard, 2 GB on High, and what the card has free on Very High. The models, their own small pictures and what the card draws for itself come out of the same figure, and a picture that many models wear is on the card once. Each file is compared with a list built into the game before it is used, so a damaged one or one from another version never shows; the model keeps its own small pictures, and Settings says how the pack is (built 2026-12-23).
 
 ### Multi-core (`sim::par`)
 
@@ -6657,7 +6657,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 
 - **Game feel:** UF4 (Blender backdrops and illustrated event windows) and UF5 (a UI sound kit).
 - **Learnability (UL) and the guided first hour (U3):** see "Three depths" above. TU1 covers the first goals and TU2 the guided first steps in both modes.
-- **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
+- **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts. Every character gets a generated face from the creator as the portrait (the owner, 2026-12-04 and again 2026-12-24); human characters come first, with CC5.
@@ -7018,11 +7018,16 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The fleet order cards | A card a fleet under the selected place, its main orders first | built, 2026-12-22 |
 | The larger ship view | The designer's ship over the whole console, with zoom | built, 2026-12-22 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
-| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the colony board's cities and the new head merged 2026-12-22 and 23 |
+| PD3 | Worlds as real globes; rocky worlds with real shape and published colours; the night side with its town lights (`docs/41`) | built 2026-12-23 |
+| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the budget, the pack's checks, the colony board's cities, its landscape and ground, and the new head merged 2026-12-22 and 23, each ground feature drawn once 2026-12-24; the pack is still empty |
 | Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
 | 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
+| Civil ships and small groups | A model for every civil ship; the player's own fleets as up to four hulls in the system view (`docs/41`) | built 2026-12-23 |
+| Turning starbases | Starbases, habitats and small stations as 3D models in the system view, the starbase panel and the lists (`docs/41 §9`) | built 2026-12-24 |
 | The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
 | The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
+| Narrow windows | Task groups, Markets, the Designer and three more screens down to 800 points; every screen at 1280 | built 2026-12-23 |
+| The Codex and flagship cards | The Codex card has headings; a colony's buildings stand three across at 1440 | built 2026-12-24 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
 **1.0 milestones** (`05`, 1.0 table):
@@ -7064,10 +7069,20 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; the guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps built 2026-12-22 and 23 |
-| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 built 2026-12-22 on `track-ev-story`; the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
+| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 merged 2026-12-23; the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
-| Beacon roads | The player orders and rebuilds them from a starbase | built 2026-12-22; the AI doesn't build them yet |
+| SP1c, SP1e | The five peoples' home sites, buried until their texts are written; the heirs' event; a human computer empire in a Sandbox (`07 D328`) | built 2026-12-23 |
+| The flagship | The player picks the persona's ship, a new rank brings one, a lost fleet starts again; the heaviest warship leads a fleet (`07 D329`, `D330`) | built 2026-12-23 (save 100) |
+| Stellar Denial, debt and readiness | Charges that wreck a system's works as an enemy takes it (`07 D325`); debt wears down fleets (`07 D326`) | built 2026-12-23 (save 100) |
+| Shared Locks, freight insurance | Allies share Hyperspace Locks (`07 D327`); insurance pays for the freighter | built 2026-12-23 |
+| First contracts, happiness | Easier bounties and escorts for a new captain; happiness in whole points | built 2026-12-23 |
+| Events by name in saves | Waiting events in saves from 0.3.0 to 0.3.2 load as the right ones | built 2026-12-23 (save 101) |
+| Wild space | Finds off the beacon roads, and raiders there from the fifth year (`docs/42`) | built 2026-12-23 |
+| Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
+| Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
+| Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
+| Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |
 | The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
 | Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |
 | Persona traits | Sixteen, up to three a persona (`docs/34 §10`) | built 2026-12-22 |
