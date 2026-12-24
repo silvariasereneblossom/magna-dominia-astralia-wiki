@@ -35,6 +35,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Ships and stations as sprites](#ships-and-stations-as-sprites) | In `main` | 0.075 ms for 2,000 ships at 1080p (older renderer) |
 | [Stations and great works in 3D](#stations-and-great-works-in-3d) | Planned; some models on a branch | not measured |
 | [The body](#the-body) | In `main` | full figure, dressed: 2.69 ms, target 2.0 |
+| [Heads mixed from shapes](#heads-mixed-from-shapes) | On a branch | nothing in a frame |
 | [Skin](#skin) | In `main` | face close up 5.18 ms, target 3.0 |
 | [Hair](#hair) | In `main` | figure with hair 2.01 ms, target 1.06 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
@@ -158,16 +159,33 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 ### The body
 
-**In `main`, with the finer head since 2026-12-23.** 25 more face sliders are a trial on `track-cc-faces`.
+**In `main`, with the finer head since 2026-12-23.** Twenty ready faces and 25 more face sliders came after it.
 
 - **For:** one body that every look is made from.
-- **How it works:** a script takes the base mesh, skeleton and shape changes that MakeHuman released into the public domain (CC0). It simplifies the mesh and stores 71 shape changes, each a list of how far every point moves. The creator's 37 sliders blend them. The blending happens on the processor, and only when something changes.
+- **How it works:** a script takes the base mesh, skeleton and shape changes that MakeHuman released into the public domain (CC0). It smooths the mesh to a finer one, cuts that down again with most of its triangles kept for the head, and stores 121 shape changes, each a list of how far every point moves. The creator's sliders blend them (62 of the 64; Masc to Fem mixes heads, and Brow Fullness draws more or fewer hairs). The blending happens on the processor, and only when something changes.
 - **Where:** `assets/blender/character_export.py`, `crates/render/src/character.rs`, `crates/ui/src/creator.rs`, `assets/characters/`.
-- **Cost:** drawing the dressed figure, GTX 1060, 1440p, 2026-12-22, busy host: 2.69 ms, over its target of 2.0 (1.135 ms with the first head, 2026-12-21). Moving a slider with full dress: 0.53 ms of processor time on the development PC, with a limit of 6.
-- **The head:** it has far more triangles (34,000) than the first one, with sculpted eyelids and lips and new eyes. It changes the face of every saved character once, which the owner accepted.
+- **Cost:** drawing the dressed figure, GTX 1060, 1440p, 2026-12-22, busy host: 2.69 ms, over its target of 2.0 (1.135 ms with the first head, 2026-12-21). Moving a slider with full dress: 0.53 ms of processor time on the development PC, with a limit of 6. That was measured on the first head's lighter mesh and hasn't been repeated.
+- **The head:** it has far more triangles (34,000 of the figure's 46,000) than the first one, with sculpted eyelids and lips and new eyes. It changes the face of every saved character once, which the owner accepted.
 - **Limits:** there is one human body and no other species yet. The figure stands still. Movement is planned.
 - **Not to be used:** CharMorph, a similar Blender tool, is for reading about only. Its licences would carry over to the game's models, so none of its code, meshes or data may come in.
 - **More:** 23 UX pass §7.
+
+### Heads mixed from shapes
+
+- **State:** on branch `track-cc-portrait`, 2026-12-23.
+- **For:** faces that differ as people do, across groups, sexes and ages, without a stored model for each.
+- **How it works:** ICT-FaceKit, a free library from USC's Institute for Creative Technologies, holds an average head and 100 shapes learnt from scans. A script lays them over our own head's points, so our lids, lips, hair, clothes and sliders keep working. The 100 are then reduced to 24 building blocks, and any face is a sum of them. Against the full 100, half of a face's points are within 0.4 mm and 95 in 100 within 1.0.
+- **Proportions from surveys:** the starting faces' sizes are drawn from two surveys that measured heads by the same method, so that no group is made of another's average: Anthrotech's report on the NIOSH head-and-face survey of US workers (3,997 people) and Du and others 2008 on Chinese workers (3,000 people). The 5th to 95th percentile of every size, in all ten groups of men and women, can be made within 0.6 mm. Lip height isn't in them: it is checked against a Kenyan study (PMC6384287, 72 people). Only proportions are taken; our heads are about 9% smaller than the real averages.
+- **Masculine to feminine:** the library has no labels. The direction is the smallest change that moves the features that differ (brow height and arch, brow ridge, eye opening, jaw, chin, upper lip, lips, cheeks) together with the surveys' own difference between that group's women and men. How far each feature goes was chosen by eye. It is worked out inside each face's own group and stored with the face.
+- **Age:** our own body's ageing shape gives folds, bags and sagging. The library's shapes then hold the person's own nose and lips, but for the little that age does.
+- **Even shading on open skin (branch `track-cc-bone`):** a cheek's triangles are long and thin, and their own normals show as ripples in a side light. On open skin each point takes the average of the normals round it, in a bell as wide as the triangles there are large (2.1 to 4.7 mm, widest over the jowl; the width is stored for each point); lids, lips, nostrils and ears keep their own. Who averages whom is worked out once, when the heads load (`ease` in `crates/render/src/character.rs`), so it follows every slider. A mesh with two and a half times the triangles was tried first and still rippled.
+- **Bone, muscle and age (branch `track-cc-bone`):** the heads were smooth where a face has bone, for the library's shapes are broad. A second layer gives them cheekbone, cheek hollow, jaw corner, chewing muscle, temple, brow ridge, chin, the long muscles of the neck and the collarbones; age adds the fold from nose to mouth, bags, jowls and the neck's cords. Each form is a curve of our own along the average face with a bell-shaped width, pushed along the broad way out; three evened layers from CC0 heads lie under them. Everyone has a usual strength of each, and five sliders (cheekbones, cheek hollow, jaw corner, brow ridge, temples) go from almost none to twice that. A form is stored as an addition to the slider's own shape, so it needs no code of its own and no saved byte. The strength is level B, the owner's choice of 2026-12-23. Folds are nearly nothing on the young, and Head Fullness softens bone and neck, most of all the cheek hollow, of which three quarters are gone at its high end: with lean cheeks a heavy face looks pinched. In front of the ear, ridge and hollow both fade out, for the chewing muscle fills the space under the arch there. A pad of up to 3 mm lies between the eye's outer rim and the arch; without it the far cheek's outline fell in beside the eye and jumped out again.
+- **Added points:** a 3 mm fold smears on a cheek whose points stand 4 to 5 mm apart. 9,937 points are added in strips along the folds, bags and jowls, from the eye's outer rim to the cheekbone, and on the neck (19,808 triangles). Each is stored as the pair of points it stands between and made when the file is read (`finer` and `spread` in `crates/render/src/character.rs`), last in the lists, so hair, hats and clothes tied to the old numbers still fit. Across a sharp crease an added point stands plainly halfway: on the curve the skin folded over itself beside the nose and showed as a dark line. No form pushes on that groove either. Low draws the coarser body as before, and the browser leaves the points out.
+- **Where:** `assets/characters/heads.glb`, `add_shapes` in `crates/render/src/gltf.rs`, `weights` in `crates/view/src/look.rs`, and the weights in `data/content/bodyplans.json`.
+- **Cost:** no processor work in a frame; on the graphics card the added 19,808 triangles and the finer skin made the same day cost 0.10 to 0.12 ms together with the face close and turning (GTX 1060, 1440p, Standard, 2026-12-23: 3.93 to 4.00 ms a whole frame, against 3.81 to 3.90 that morning), and 0.15 ms on Low; what is the triangles' alone was not timed. 2.7 MB, 5.2 to 5.4 ms each time a face slider moves in full dress (the limit is 6), and 0.3 to 0.4 s once, when the creator first opens.
+- **Limits:** six lengths don't describe a face, so lids, nose bridge and cheeks were set by eye. The library doesn't say who was scanned.
+- **Licence:** MIT, kept apart from the CC0 body, with the notice in `assets/characters/LICENSE`.
+- **Dropped:** one feminine step for every face (up to 2.5 mm out for some groups), and random faces at the library's full spread, which came out as caricatures.
 
 ### Skin
 
@@ -175,7 +193,10 @@ The character creator draws one human figure, live. All of its art comes from tw
 
 - **For:** believable skin in every tone.
 - **How it works:** the texture is nearly white. The game multiplies it by a colour worked out from two sliders, how much melanin and how much flush. Blue light is darkened first and red last, as in real skin. Pores come from generated noise, with no photographs.
-- **The maps and the light in the skin:** a separate script makes the maps, with pores, lip creases and redness where skin is thin. Red light reaches a little further into shadow, there are two layers of shine, and deep skin gets a broader, warmer highlight. The tones were checked against a published archive of measured skin colours, and nothing from the archive is shipped.
+- **The maps and the light in the skin:** a separate script makes the maps, with pores, lip creases and redness where skin is thin. Red light reaches a little further into shadow, there are two layers of shine, and deep skin gets a broader, warmer highlight. The deepest (from about depth 170 of 255) gets the opposite again: a tighter one, warmer depths and a little more fill, for it shows its shape by its highlights, and a wide shine lay on it as a grey film. The tones were checked against a published archive of measured skin colours, and nothing from the archive is shipped. The maps are 2,048 pixels wide, and 512 on Low and in the browser.
+- **Close up:** the maps have about half a millimetre to a texel on the face, so a pore gets two texels. A 512-pixel tile made in code (`detail::pores`, on `track-cc-portrait`, 2026-12-23) repeats 24 times over them, at 11 texels a millimetre: pores, the lattice of lines between them, and oily patches. It bends the shine at full strength and the shading at 0.6, and shades each pore a little darker. Not on Low or in the browser. Not timed yet.
+- **Pigment, blood and veins:** the colour map says where a face has more or less of each: lids, lip edges and the forehead have more pigment, palms and soles less; cheeks, nose, ears and lips have more blood; the skin under the eyes shows blue. Each of the three darkens red, green and blue light in its own proportion, so the game can take one map apart again (`layered`) and give every skin depth its own share. Deep skin varies more by pigment. The places and amounts are painted by eye, not measured. The cheeks' red has no edge of its own: a wide bell whose outline wanders.
+- **Eyes:** a clear dome over an iris set back from it (`eye_lit`). Each light shows as one small round spot. The key's spot is brought nearer the viewer than the key stands, for a light from the side otherwise lands on the white and the eye stares. The upper lid shades the ball under it, and the lower lid's edge is painted smooth, wet and a little redder.
 - **Where:** `skin_lit` in `crates/render/src/shaders/pbr.wgsl`, `skin` in `data/content/bodyplans.json`, and `assets/blender/skin_maps.py`.
 - **Cost of the head, skin, hair and light together:** GTX 1060, 1440p, 2026-12-22, with other programs running on the host. All three targets are missed today.
 
@@ -194,6 +215,8 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **For:** hair that follows any head shape and any colour.
 - **How it works:** flat ribbons with strands painted on them ("cards") lie over thin shells shaped like the scalp. Every point of the hair is tied to the three nearest points of the head, so it moves with the sliders. Pixels at the edge are kept or dropped in a fine pattern, which looks soft without real transparency.
 - **Locks:** thin cards are grouped into locks that grow from the crown. The bob, the waves and the long style are dropped into place by a simulation. Hair is drawn in two passes, a solid middle and then a soft edge.
+- **Hairline and brows (on `track-cc-portrait`, 2026-12-23):** a wig's edge comes from wide cards that start at full width on the line. Cards rooted there are now thin, and short cards of seven single hairs, each drawn to its own point, thin out into the skin over a faded shell. A strand has to start above that shell, or its first centimetre is hidden and the shell shows as a flat patch at the parting. The shell's fade is blended until it is whole; with a solid core from 62% on, the core ended in a ragged line. The brows use the same single hairs, stored from the sparsest brow to the fullest, so a slider can draw just the first part of them.
+- **Strands from a distance:** gaps finer than about half a millimetre close up at a portrait's distance and a card turns into a flat strip, so each card holds five or six strands with wide gaps.
 - **Where:** `strand`, `shell` and `STYLES` in `assets/blender/character_export.py`, and `pbr_fs_hair` in `pbr.wgsl`.
 - **Cost:** the figure with long hair, GTX 1060, 1440p: 2.01 ms (2026-12-22, busy host), against 0.982 for the first styles (2026-12-21).
 - **Dropped:** a grey sheen that washed out dark hair, a brim on the afro, fringes cut dead straight, and the first rebuilt sample, which the owner found "too glossy, blocky and untextured".
@@ -220,7 +243,8 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Where:** `Camera::figure` in `crates/render/src/backend.rs` and `shadow_map` in `backend_wgpu.rs`.
 - **Cost:** GTX 1060, 1440p, 2026-12-22, busy host: 1.194 ms for the dressed figure against 0.835 without it in the same sitting, on the first head. A close face took 1.667 ms.
 - **Dropped:** a shadow read 16 times for each pixel, which missed every time limit. Skin now reads it six times.
-- **Limits:** Low and the browser get the light without the shadow.
+- **When the figure holds still** (on `track-cc-portrait`, a trial): 64 quick pictures are added together, each lit by one lamp or one side of the room with its own shadow. That gives soft shadows, light spreading in skin and smooth edges from the passes a moving figure already uses. `backend_wgpu/still.rs`; its time on the GTX 1060 is not measured yet.
+- **Limits:** Low and the browser get the light without the shadow, and no still picture.
 
 ## Cities and ground
 

@@ -78,7 +78,7 @@ Web GPU rows are not measured (`08 §1`).
 - **The ship designer's larger view (owner 2026-12-21):** a click on the ship, or its key, opens it over the whole console, to turn, zoom to 2× and move, with its livery along the foot (`docs/23 §8`).
 - **The fleet order cards (owner 2026-12-21):** under a selected system or world, a card a fleet with what it does, the orders it is for, and the rest behind More. A key that can't be used says why in the sim's own words. Fleets in other systems fold behind one line (`docs/23 §8`).
 - **The starbase's build list (owner 2026-12-21):** four bars in place of about 80 unexplained keys ([Starbases](Design-Starbases), `docs/23 §8`). In a window under 900 points tall the colony list folds to its head while a starbase of yours is selected; a click on the head opens or folds it at any size.
-- **The starbases' pictures (owner 2026-12-22; built 2026-12-23, not in the browser):** a starbase's row in the colony list, its next size in the build list and its panel show the 3D model of that very base, at its size and with its built sections. The panel's model turns while the game runs and holds still while it is paused (`docs/23 §8`).
+- **The starbases' pictures (owner 2026-12-22; built 2026-12-23, not in the browser):** a starbase's row in the colony list, its next size in the build list, its panel and the banner of its own window (2026-12-24) show the 3D model of that very base, at its size and with its built sections. The panel's model and the banner's turn while the game runs and hold still while it is paused (`docs/23 §8`).
 - **Music direction (owner, 2026-11-17, 2026-12-03):** by mood, leaning orchestral, as a full Stellaris-like soundtrack with RimWorld-style war and peace selection (`07 D238`).
 
 ### The egui UI
