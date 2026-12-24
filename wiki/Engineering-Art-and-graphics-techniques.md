@@ -1,6 +1,6 @@
 # Art and graphics techniques
 
-**Status:** current as of 2026-12-24, 14:12 ET for the colony board, planets, smooth edges and ships' motion, 07:01 ET that day for people, 06:22 ET for starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
+**Status:** current as of 2026-12-24, 17:55 ET for the colony board, towns and districts, engine plumes, planets and portraits, 14:12 ET that day for smooth edges and ships' motion, 07:01 ET that day for people, 06:22 ET for starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
 
 How the game's pictures and sound are made: what each technique is for, how it works, where its code is, what it costs, and what was tried and dropped. It is written for someone new to the project. The rules and full detail stay in the numbered documents, which each section links to. Some of those documents, or their newest versions, are so far only on a branch, and the section says so.
 
@@ -32,6 +32,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Meshy bases](#meshy-bases-for-the-hulls) | In `main` | part of the battle figure |
 | [Ship colours and fine plating](#ship-colours-and-fine-plating) | In `main` | not measured alone |
 | [Painted hulls](#painted-hulls) | On a branch, not in the game | up to about 0.1 ms more than today's hulls |
+| [Engine plumes](#engine-plumes) | In `main` | 0.41 ms at the worst, limit 0.5 |
 | [Texture packing and loading](#texture-packing-and-loading) | Packing and loading in `main`; the rest planned | 0.1 to 0.34 s to load one ship, without stopping the game |
 | [Ships and stations as sprites](#ships-and-stations-as-sprites) | In `main` | 0.075 ms for 2,000 ships at 1080p (older renderer) |
 | [Stations and great works in 3D](#stations-and-great-works-in-3d) | Bases, habitats and small stations in `main`; great works planned | about 1 ms more with a base close, 0.1 to 0.25 elsewhere |
@@ -41,6 +42,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Hair](#hair) | In `main` | figure with the face close 3.72 to 6.58 ms in the styles timed, limit 8 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
 | [Portrait light](#portrait-light) | In `main` | in the face figure |
+| [Portraits of made-up people](#portraits-of-made-up-people) | In `main` | drawn once each; two single frames of 18.0 and 20.3 ms, limit 16.7 |
 | [The colony board](#the-colony-board) | In `main` | the whole planet screen 2.18 to 3.59 ms, before the cities' textures |
 | [Ground textures](#ground-textures) | In `main` | board alone 2.7 to 6.5 ms, target 2.0 |
 | [Towns, mines and farms](#towns-mines-and-farms) | In `main` | not measured since they got textures |
@@ -144,7 +146,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 - **How it works:** the painted cone at each nozzle becomes a shell with eight sides. For each pixel on the shell the graphics card adds up the light of the gas behind it, in eight steps along the line of sight, closer together near the plume's middle.
 - **Where:** `crates/render/src/shaders/plume.wgsl` and `crates/render/src/backend_wgpu/plume.rs`; the rules are in 41 The world in 3D, section 3.
 - **Cost:** on the GTX 1060 at 1440p, 0.41 ms with one battleship's engines seen from right beside them, 0.1 to 0.2 ms with 30 ships at full power, and nothing measurable in the game's ordinary views (2026-12-24; the limit is 0.5 ms).
-- **Limits:** Low draws no plumes. A real plume in a vacuum is wider and nearly invisible, so size and brightness are scaled for the eye.
+- **Limits:** Low draws no plumes. In orbit the engines are almost out. From far away in hyperspace a plume reads as a round light; a longer flame there is planned. A real plume in a vacuum is wider and nearly invisible, so size and brightness are scaled for the eye.
 
 ### Texture packing and loading
 
@@ -173,7 +175,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 **Starbases, habitats and small stations are in `main`** since 2026-12-24, on Standard and High. **Great works are planned:** most of the 70 are only a ring marker today.
 
-- **How it works:** a starbase has a model for each of its eight sizes and wears the sections built on it. The whole base turns once in about four minutes, and its dish and upper ring turn on their own. The star lights one side; the other falls dark, and rows of windows come on there. A base's icon in the lists is a picture of that very base, and ships are to get theirs the same way.
+- **How it works:** a starbase has a model for each of its eight sizes and wears the sections built on it. The whole base turns once in about four minutes, and its dish and upper ring turn on their own. The star lights one side; the other falls dark, and rows of windows come on there. A base's icon in the lists is a picture of that very base. Since 2026-12-24 a ship in a list is a picture of its own model too, in its design's paints, each drawn once; the browser and a hull without a model keep the symbol.
 - **Great works, as planned:** one kit of parts and five families. A work is its family's body plus the part that says what it is.
 - **Where:** `crates/ui/src/station3d.rs` (the models), `crates/ui/src/base3d.rs` (the pictures), `assets/models/base-*.glb` and `space-*.glb`, and the script `assets/blender/ships/hulls/starbase.py`.
 - **Cost:** GTX 1060, 1440p, Standard, 2026-12-23: 3.96 to 3.98 ms for a whole frame with a starbase close, against 2.96 with the sprite; 0.1 to 0.25 ms more in other views. The files add 32 MB to the program.
@@ -281,6 +283,16 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **When the figure holds still** (in `main` since 2026-12-24, a trial): 64 quick pictures are added together, each lit by one lamp or one side of the room with its own shadow. That gives soft shadows, light spreading in skin and smooth edges from the passes a moving figure already uses. `backend_wgpu/still.rs`. Once the picture stands, a frame that has to be drawn costs 0.86 to 0.87 ms with the face close, against 3.93 to 4.00 while the figure turns (GTX 1060, 1440p, Standard, 2026-12-23). What each of the 64 costs was not timed alone.
 - **Limits:** Low and the browser get the light without the shadow, and no still picture.
 
+### Portraits of made-up people
+
+**In `main` since 2026-12-24,** on the desktop, Low included.
+
+- **For:** a face for every human character the game makes up, used as their portrait. The owner asked for it on 2026-12-24.
+- **How it works:** the game gives each character a look of their own, the way the player makes one in the creator, and draws the creator's figure once into a shared sheet. After that the portrait is a still picture. Lists use the light of a moving figure. The two largest places are refined with the still light within about a second. The light hair and 18 outfits are worked out beforehand and shipped in one file of 8.6 MB.
+- **Where:** `crates/ui/src/creator/portraits.rs`, `assets/characters/worn.bin` and 23 UX pass.
+- **Cost:** 20 MB of graphics memory. On the GTX 1060 two single frames took 18.0 and 20.3 ms where 16.7 are allowed (2026-12-24); the cause is being looked for.
+- **Limits:** the drawn bust stays for the other peoples, who have no finished heads yet, for anyone under twenty, because the head has no child's shape, for a companion not hired yet, and in the browser.
+
 ## Cities and ground
 
 ### The colony board
@@ -312,12 +324,12 @@ The character creator draws one human figure, live. All of its art comes from tw
 **In `main` since 2026-12-22, with textures and shadows since 2026-12-24.** For looks only.
 
 - **For:** settlements that grow with their people and look more modern as the empire advances.
-- **How it works:** a script lays out one hex of buildings from a list of rules and random numbers. The game holds 54 finished models: cities in five sizes and three ages, mines and farms in three sizes and two ages, each in two layouts. Walls, roofs, streets, fields and water share 27 painted surfaces, windows are glass that reflects the sky, and dirt gathers where little sky reaches. Each model has a lighter version and a full one for up close. The world's id and the hex's place choose the layout and one of six turns, so neighbours differ. The age is one saved byte for each colony and never goes back.
-- **Where:** `towns.py` and `settle.py` in `assets/blender/tx2/`, `dress.py` (the painted surfaces) and `pack.py` beside them, `assets/models/settle.bin` (5.2 MB) for the PC and `settle-web.bin` (3.0 MB) for the browser, `crates/ui/src/settle.rs` and `crates/render/src/shaders/town.wgsl`.
+- **How it works:** a script lays out one hex of buildings from a list of rules and random numbers. The game holds 78 finished models of districts: cities in five sizes and three ages, and mines, farms and the industrial, generator, gas and crystal districts in three sizes and two ages, each in two layouts. For those last four, the second layout is the first one's mirror image. Walls, roofs, streets, fields and water share 27 painted surfaces, windows are glass that reflects the sky, and dirt gathers where little sky reaches. Each model has a lighter version and a full one for up close. The world's id and the hex's place choose the layout and one of six turns, so neighbours differ. The age is one saved byte for each colony and never goes back.
+- **Where:** `towns.py`, `works.py` (the four districts), `buildings.py` (the special buildings) and `settle.py` in `assets/blender/tx2/`, `dress.py` (the painted surfaces) and `pack.py` beside them, `assets/models/settle.bin` (10.5 MB) for the PC and `settle-web.bin` (4.9 MB) for the browser, `crates/ui/src/settle.rs` and `crates/render/src/shaders/town.wgsl`.
 - **Cost:** 37 hexes, nine of them city, on the first board, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom. The models have textures and up to seven times the triangles since then and haven't been timed again.
 - **Dropped:** building cities in the game from 110 separate parts (whole models are simpler), rings of every age in one city (the ages looked alike), and orange windows (now a warmer gold).
 - **Limits:** only worlds with open air. The models have warm gold windows and work lights for the night, but so far only test pictures show them: the board in play has no night. Whether streets join across hexes is not confirmed: each hex is laid out alone.
-- **Planned:** a building on the board for each of the 47 building kinds. So far that is a mock-up on `track-gx-buildings`. The game will pick where each one stands (the owner, 2026-12-22).
+- **Special buildings:** 41 of the 47 building kinds have a model of their own, 25 buildings and 16 upgrades, in three ages; the other six are the cores. The models are in the program since 2026-12-24, but a colony in play doesn't show them yet: each needs a place on its hex that is saved with the game. The game will pick the place (the owner, 2026-12-22). Twelve of them add 0.12 ms on the GTX 1060.
 
 ## Space
 
@@ -365,7 +377,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 **In `main`,** with more natural coastlines since 2026-12-22.
 
 - **For:** worlds that look real up close.
-- **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. Mars' are NASA's laser measurements since 2026-12-24, 2,048 pixels wide, so its great volcanoes stand at their full height; they are drawn at twice true height. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
+- **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. Mars' are NASA's laser measurements since 2026-12-24, 2,048 pixels wide, so its great volcanoes stand at their full height; they are drawn at twice true height. The Earth's heights and city lights have the same width since 2026-12-24, twice as fine as before, for the close view on Standard and High. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
 - **Where:** `crates/render/src/shaders/planet.wgsl`, `globe_fs` in `map.wgsl`, `crates/ui/src/planets.rs`, `assets/planets/` with `CREDITS.md`.
 - **Cost:** GTX 1060, 1440p, 2026-12-21: the system view 0.923 ms, against 0.907 before. One world filling the view 1.500 ms. Making a close-up's maps 2.61 ms, once.
 - **In lists (2026-12-24):** each world has a small still of its own globe, drawn once into a shared sheet and at most two in a frame. The sheet takes 16 MB on the graphics card, 8 on Low. The browser shows flat discs instead.

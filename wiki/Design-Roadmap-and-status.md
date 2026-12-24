@@ -138,7 +138,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The larger ship view | The designer's ship over the whole console, with zoom | built, 2026-12-22 |
 | PD1, PD2 | Planet detail; nebulae and the backdrop | PD1 merged 2026-12-21; PD2's shores and background stars merged 2026-12-22, its nebulae designed |
 | PD3 | Worlds as real globes; rocky worlds with real shape and published colours; the night side with its town lights (`docs/41`) | built 2026-12-23 |
-| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the budget, the pack's checks, the colony board's cities, its landscape and ground, and the new head merged 2026-12-22 and 23, each ground feature drawn once 2026-12-24; the pack is still empty |
+| TX0–TX3 | High-quality textures and their memory budgets (`DESIGN.md`, 2026-12-21) | started 2026-12-21; the loading, the budget, the pack's checks, the colony board's cities, its landscape and ground, and the new head merged 2026-12-22 and 23, each ground feature drawn once and all seven districts textured 2026-12-24; the pack is still empty |
 | Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
 | 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
 | Civil ships and small groups | A model for every civil ship; the player's own fleets as up to four hulls in the system view (`docs/41`) | built 2026-12-23 |
@@ -223,6 +223,13 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
+| Portraits | Human characters of twenty or more show a generated face wherever they appear; the browser and the other peoples keep the drawn bust (`docs/23`) | built 2026-12-24 |
+| Ships in the lists | Small still pictures of each ship's own model in the designer, the Fleets console, the outliner and the Captain page; the browser keeps symbols (`docs/41 §9`) | built 2026-12-24 |
+| Engine plumes | Glowing 3D flames that follow the thrust, on Standard and High | built 2026-12-24 |
+| Four districts | Industrial, generator, gas and crystal districts as textured models, on colonies in the open air (`docs/38 §9`) | built 2026-12-24 |
+| Special buildings | Models of their own for 41 kinds of building in three ages (`docs/38 §10`) | models made 2026-12-24; not on the board in play until each has a saved place |
+| A sharper Earth | Heights and city lights twice as fine, close up on Standard and High | built 2026-12-24 |
+| A body for your own people | New Game mixes one from the five peoples and humans; the figure is grey, and nothing in play shows it (`07 D336`) | the page built 2026-12-24 |
 | Trading that pays its way | A captain's cargo moves the price, and an empire's ports in a system share one. A docked Trader could make hundreds of millions without flying (known fault 50, closed; `07 D339`) | built 2026-12-24 (save 105) |
 | Leaders keep their people | A leader who joined another empire, by an offer, by defecting or with their whole empire, took that empire's names and years of life (known fault 64, closed); those who changed sides in an older save stay as they are | built 2026-12-24 |
 | Families are of one people | Leaders of different peoples whose family names had the same number in their lists counted as kin: they could inherit, claim a throne or seek vengeance for a stranger (known fault 66, closed) | built 2026-12-24 |
