@@ -142,7 +142,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Hyperspace as its own place | Its own scene, slower days while it is open, the ways in from the map (`docs/42`) | built 2026-12-22; its new rules designed |
 | 3D warships in the system view | The first step of a world wholly in 3D (`docs/41`) | built 2026-12-22 |
 | Civil ships and small groups | A model for every civil ship; the player's own fleets as up to four hulls in the system view (`docs/41`) | built 2026-12-23 |
-| Turning starbases | Starbases, habitats and small stations as 3D models in the system view, the starbase panel and the lists (`docs/41 §9`) | built 2026-12-24 |
+| Turning starbases | Starbases, habitats and small stations as 3D models in the system view, the starbase panel, the lists and a base's own window (`docs/41 §9`) | built 2026-12-24 |
+| The twenty faces | Starting faces mixed from scanned shapes, bone and age, 53 face sliders and Undo; skin close up; a sharper still picture | built 2026-12-24 |
 | The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
 | The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
 | Narrow windows | Task groups, Markets, the Designer and three more screens down to 800 points; every screen at 1280 | built 2026-12-23 |
@@ -201,6 +202,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
 | Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
+| No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |
 | The persona's gaps | Fuel, repairs and readiness at foreign ports, survey charts for the Settler, Assign for hired officers | built 2026-12-22 (save 97) |
 | Growing settlements | Cities, mines and farms by size and age on the colony board (`docs/38 §9`) | built 2026-12-22 (save 98) |

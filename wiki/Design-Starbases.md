@@ -149,7 +149,7 @@ Founding, upgrades, ship orders and colony-ship claims are Commands applied at t
 - **The station numbers** (tiers, section costs, the 50% core protection, commander effects) were the implementer session's proposals; the owner may overturn any (`07 D284`). DESIGN's list of ST1's autonomous calls stands for her review.
 - **Holdings**: leasing, the Hangar, Workshop, Barracks, Comms and Battery modules, and the tier-3 upgrade into a starbase colony are not built (`07 D133`).
 - **AI cores** as a researchable tech and as synthetic-ascension persona cores belong to the tech tree (`07 D278`) and the synthetic-ascension scope, not yet built.
-- **A 3D model that grows.** The owner accepted a starbase model with eight sizes and its built sections, for the outliner, the starbase panel and the system view (2026-12-05, DESIGN change log). It is SD6 of `docs/31`, built on 2026-12-23 for the system view, the colony list, the build list and the starbase panel (`docs/41 §9`). It turns, and its dish and rings turn on their own. In battles, on Low and in the browser's system view a starbase is still a sprite.
+- **A 3D model that grows.** The owner accepted a starbase model with eight sizes and its built sections, for the outliner, the starbase panel and the system view (2026-12-05, DESIGN change log). It is SD6 of `docs/31`, built on 2026-12-23 for the system view, the colony list, the build list and the starbase panel (`docs/41 §9`), and since 2026-12-24 for the banner of a starbase's or a habitat's own window. It turns, and its dish and rings turn on their own. In battles, on Low and in the browser's system view a starbase is still a sprite.
 - `07 D40` is among the M-calls DESIGN lists as open for the owner's review.
 
 ## Discrepancies noted
