@@ -346,7 +346,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Cost:** GTX 1060, 1440p: the map took 1.322 ms with it and 1.184 without. With the new middle and background stars (2026-12-22) it takes 1.56 ms against 1.36, all of it from the stars.
 - **The middle:** the centre stops short of white, so systems in it stay visible. On the test galaxy 22 of 68 were washed out before and none are now. The bar of old stars across the centre is gold, and every name has a soft plate as strong as the painting behind it is bright: the map reads the painting's own light there.
 - **Dropped:** dimming the whole centre evenly, which still hid systems, and a dark edge on every name, which cost too much processor time.
-- **Limits:** the plates were fitted to one galaxy, where all 469 names meet the contrast goal, the lowest at 4.50. Names overlap over the bar when zoomed out. It hasn't been looked at in a browser.
+- **Limits:** the plates were fitted to one galaxy, where all 469 names meet the contrast goal, the lowest at 4.50. Names overlap over the bar when zoomed out, which `track-u-name-room` (not merged) mends: each has a zoom from which it is drawn, found once in order of importance, so nothing blinks when the map is dragged. It hasn't been looked at in a browser.
 
 ### Planets
 
@@ -356,6 +356,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **How it works:** a shader makes two maps for each world, one of colour and one of slopes, clouds and settlements. Sol's worlds start from NASA and USGS pictures, with real heights for Mercury, Earth, the Moon and Mars. While drawing, the game adds an atmosphere that reddens at sunset, glinting seas, clouds with shadows, city lights that grow with population, and rings.
 - **Where:** `crates/render/src/shaders/planet.wgsl`, `globe_fs` in `map.wgsl`, `crates/ui/src/planets.rs`, `assets/planets/` with `CREDITS.md`.
 - **Cost:** GTX 1060, 1440p, 2026-12-21: the system view 0.923 ms, against 0.907 before. One world filling the view 1.500 ms. Making a close-up's maps 2.61 ms, once.
+- **In lists (2026-12-24):** each world has a small still of its own globe, drawn once into a shared sheet and at most two in a frame. The sheet takes 16 MB on the graphics card, 8 on Low. The browser shows flat discs instead.
 - **Dropped:** drawing planets in the shader the galaxy map uses, which slowed the map by 14%.
 - **Limits:** the maps of Saturn, Uranus and Neptune are made from measured colours, and some of their streaks are invented. By measurement the new coastlines are no less straight than the old; the owner chose them by eye.
 

@@ -19,7 +19,7 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 | Window | the map's layout with far more room: the usual gap between two stars is 8 units, and the view is 12 units across, 4 to 40 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
 | The medium | one folded medium in many colours (`docs/42`): storms stand up in amber, and beacon roads are calm, ice-blue lanes with a light at each beacon and small ones between. It replaced HS1's volumes, which held the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
 | Places | systems as openings with their star inside and their name over them, paler with distance (only those the player has found); found deep sites and outposts; signals |
-| Subject fleet | its flagship's hull in 3D, moving smoothly on its route (interpolated between days), the route ahead with day ticks and the arrival day |
+| Subject fleet | its flagship's hull in 3D with up to 11 of its own ships behind it (in a bigger fleet each stands for several), flying a smooth curve through its route with weight: they gather speed, bank, brake and answer an order at once (`docs/42 §3.4`); never drawn more than 1.2 units from the simulation's place. The route ahead with day ticks and the arrival day |
 | Other fleets | those within sensor range, with their routes when visible, and a marker on a scheduled intercept with a sensed hostile |
 | Route marks | each day coloured by danger: whichever is higher of the storm and the encounter odds |
 | Hazards | found sites and signals as gold diamonds; met hostile groups ringed in red, gliding through the day as fleets do, with a line to where they are heading |
@@ -163,7 +163,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 ### Budget
 
 - Nothing runs while the view is closed: no snapshot is built and no frame is drawn.
-- While it is open, its mesh of a 41 × 41-cell window, its routes and up to 64 sensed fleets is built in ≤ 0.3 ms native, rebuilt only when the window, the month, a route or the visible fleets change; a frame draws only the sprites' interpolation; no repaint while paused and idle. As measured at F1: 8.6 µs against 351 µs.
+- While it is open, its mesh of a 41 × 41-cell window, its routes and up to 64 sensed fleets is built in ≤ 0.3 ms native, rebuilt only when the window, the month, a route or the visible fleets change; a frame draws only the sprites' interpolation; no repaint while paused and idle. The 3D view (`docs/42`) draws every frame while time runs, because its ships fly. As measured at F1: 8.6 µs against 351 µs.
 - The incident roll adds one hash per route cell-day at planning (the route's event scan with its incident rolls measured 13.1 µs); the route-plan row across Huge stayed inside its line (223.1 µs against 234 µs).
 
 ## Key decisions

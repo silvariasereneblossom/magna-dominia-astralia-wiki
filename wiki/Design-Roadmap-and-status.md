@@ -205,7 +205,15 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Wild space | Finds off the beacon roads, and raiders there from the fifth year (`docs/42`) | built 2026-12-23 |
 | Finds near home | A computer empire's science ship picks up lost cargo or a dead beacon near its own systems, one in five years at most (`docs/42`) | built 2026-12-24 |
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
-| Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
+| Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102) |
+| War work | An empire at war hires an armed captain for a Blockade, a Raid or a Defend; its enemies answer. The judge's floor of 300 credits a year was missed, so the pay isn't settled. The letter of marque is not in the game yet (`docs/44`) | built 2026-12-24 |
+| Sol's small moons | Fourteen more moons at Sol to visit and settle, 21 in all; two hold a deposit. Older saves keep their seven | built 2026-12-24 |
+| Fewer incidents for every fleet | Eleven technologies, the Storm Pilots and the Psionic Singularity lower the odds of a hyperspace incident for all of an empire's fleets, by 1 to 6% each; Navigation still for the persona's fleet only (`07 D334`; known fault 38, closed) | built 2026-12-24 (save 103) |
+| Worlds' pictures | A small picture of its own globe for every planet, moon and belt in the lists (`docs/41 §9`) | built 2026-12-24 |
+| Names over a bright sky | A soft dark plate behind a system's name where the galaxy behind it is bright | built 2026-12-24 |
+| Each screen's own place | A screen of the rail opens where you left it; the Log could open empty (known fault 68, closed) | built 2026-12-24 |
+| Trade routes, faster | Only the part of a hub's route field behind a changed road is searched again; the same routes | built 2026-12-24 |
+| The peoples' bodies | The body list of the five peoples is data; nothing of it is on screen yet (`07 D333`) | built 2026-12-24 |
 | Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |

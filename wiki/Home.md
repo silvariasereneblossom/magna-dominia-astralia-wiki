@@ -98,5 +98,5 @@ Checked 2026-12-21. **Built** means merged into `main`; **in progress** means pa
 | Graphics and sound | In progress | 3D ships, battles and colonies, living stars, a 32-track soundtrack; high-quality textures are in work |
 | Ground exploration in 3D | Designed | Planned for after release |
 | Modding | In progress | Folder mods with patches; data packs and code mods to come |
-| Performance | In progress | CPU cost is the first constraint; four targets were missed in the last readings and are tracked |
+| Performance | In progress | CPU cost is the first constraint; six targets were missed in the last readings and are tracked |
 | Distribution | Open | Private releases up to 0.3.2, with a Windows installer |
