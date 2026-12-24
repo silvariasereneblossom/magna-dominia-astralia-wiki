@@ -55,6 +55,8 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
 
+Smooth edges (2026-12-24) came after these figures. On the GTX 1060 at 1440p on Standard they add 0.4 ms on the galaxy map, 0.7 to 0.8 in the opening view of a system with 69 fleets, 1.0 to 1.2 with a world close, and 0.5 in a battle (`08 §1`, `docs/41 §5`).
+
 The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, though no art uses it yet; Very High is not in the game.
 
 Web GPU rows are not measured (`08 §1`).

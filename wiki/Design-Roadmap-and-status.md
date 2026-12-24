@@ -147,6 +147,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
 | The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
 | Narrow windows | Task groups, Markets, the Designer and three more screens down to 800 points; every screen at 1280 | built 2026-12-23 |
+| Smooth edges | Four samples a pixel in the system view, battles and the galaxy map, on Standard and High; hyperspace follows with its new clouds (`docs/41 §5`) | built 2026-12-24 |
+| The top row | Menu stays on the top bar's first row at every width; no name covers the map's keys | built 2026-12-24 |
 | The Codex and flagship cards | The Codex card has headings; a colony's buildings stand three across at 1440 | built 2026-12-24 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
@@ -201,6 +203,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Wild space | Finds off the beacon roads, and raiders there from the fifth year (`docs/42`) | built 2026-12-23 |
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
 | Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
+| Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |

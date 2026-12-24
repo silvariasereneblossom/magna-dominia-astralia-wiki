@@ -6151,7 +6151,8 @@ What still names ids in code: the dev staging helpers for the bench and the scre
 Events are compiled at load into an enum tree interpreted over `(world, scope)`, with no closures or boxed trait objects per event; trigger buckets index events by trigger kind (`02 §10`). The grammar (`06 §11`):
 
 - **Triggers** (13, `crates/data/src/events.rs`): `on_survey`, `on_project_complete`, `on_colonize`, `on_hex_survey`, `on_daily_mtth` (with `mtthDays`, rolled with `p_day = 1 − 2^(−1/mtthDays)`), `on_contact`, `on_tech`, `on_era`, `on_leader_death`, `on_battle_end`, `on_hyperspace`, `on_conquer`, `on_fired`. No trigger may depend on which clock is active.
-- **Conditions**, as built: `all`, `any`, `not`, `flag`, `projectKind`, `stat` comparisons, `feature`, `random`, `star`, `dig` and `bodyClass`. There are no scope switches and no Rust predicates.
+- **Conditions**, as built: `all`, `any`, `not`, `flag`, `projectKind`, `stat` comparisons, `feature`, `random`, `star`, `dig`, `bodyClass`, `path` and `tie`. There are no scope switches and no Rust predicates.
+- **Words explained:** an event may list the game's own words its text uses in `terms`; the string `term.<id>` gives each one's meaning, and `datacheck` refuses a missing one.
 - **Effects**, as built: `ledger`, `purse`, `stock`, `modifier`, `flag`, `event` (with `delayDays`), `situation`, `partisans`, `secede`, `leader`, `clue`, `fleet`, `reveal`, `tech`, `tribute`, `hex`, `opinion` and `weighted` branches.
 
 Events with options interrupt unless hidden; turn-based mode defers them to the turn report. Unanswered events take their default option after `timeoutDays` in both clocks (`02 §10`). Situations, leaders and archaeology are data in `narrative.json` (`06 §12`, `07 D85`, `D97`); species are in `species.json`.
@@ -6378,6 +6379,8 @@ The presentation is everything the player sees and hears: the galaxy and system 
 | First planet view | ≤ 5 ms per body / ≤ 15 ms | 0.34–1.40 ms over the 16 looks (G3); a close-up pair 2.6 ms (PD1); PD3's finer pair is made in strips over seventeen paints, one a frame, the longest 3.7 ms on the GTX 1060 |
 | Map frame CPU, Huge | ≤ 1.5 ms / ≤ 4 ms | not restated |
 | UI frame, busiest screen | ≤ 2 ms / ≤ 5 ms | not restated |
+
+Smooth edges (2026-12-24) came after these figures. On the GTX 1060 at 1440p on Standard they add 0.4 ms on the galaxy map, 0.7 to 0.8 in the opening view of a system with 69 fleets, 1.0 to 1.2 with a world close, and 0.5 in a battle (`08 §1`, `docs/41 §5`).
 
 The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, though no art uses it yet; Very High is not in the game.
 
@@ -7032,6 +7035,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | The star's light on ships | In the system view and in battle, in the star's own colour (`docs/41 §4`) | built 2026-12-23 |
 | The event line | The report under the map is one line of fixed height; its list opens over the map (`docs/23 §8`) | built 2026-12-23 |
 | Narrow windows | Task groups, Markets, the Designer and three more screens down to 800 points; every screen at 1280 | built 2026-12-23 |
+| Smooth edges | Four samples a pixel in the system view, battles and the galaxy map, on Standard and High; hyperspace follows with its new clouds (`docs/41 §5`) | built 2026-12-24 |
+| The top row | Menu stays on the top bar's first row at every width; no name covers the map's keys | built 2026-12-24 |
 | The Codex and flagship cards | The Codex card has headings; a colony's buildings stand three across at 1440 | built 2026-12-24 |
 | UL, U3 | The rest of track U's order (`docs/23 §8`) | not recorded as built under these names |
 
@@ -7086,6 +7091,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Wild space | Finds off the beacon roads, and raiders there from the fifth year (`docs/42`) | built 2026-12-23 |
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
 | Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102); war work (`docs/44`) designed |
+| Events that fit | Events keep to places and times that suit them, and explain the game's own words | built 2026-12-24 |
 | Research estimates | A technology's days left stay true after a gift of research | built 2026-12-24 |
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Beacon roads | The player orders and rebuilds them from a starbase; computer empires link their busiest hubs and mend broken roads (`docs/42`) | built 2026-12-22 and 23 |

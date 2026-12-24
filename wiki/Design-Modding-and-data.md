@@ -75,7 +75,8 @@ What still names ids in code: the dev staging helpers for the bench and the scre
 Events are compiled at load into an enum tree interpreted over `(world, scope)`, with no closures or boxed trait objects per event; trigger buckets index events by trigger kind (`02 §10`). The grammar (`06 §11`):
 
 - **Triggers** (13, `crates/data/src/events.rs`): `on_survey`, `on_project_complete`, `on_colonize`, `on_hex_survey`, `on_daily_mtth` (with `mtthDays`, rolled with `p_day = 1 − 2^(−1/mtthDays)`), `on_contact`, `on_tech`, `on_era`, `on_leader_death`, `on_battle_end`, `on_hyperspace`, `on_conquer`, `on_fired`. No trigger may depend on which clock is active.
-- **Conditions**, as built: `all`, `any`, `not`, `flag`, `projectKind`, `stat` comparisons, `feature`, `random`, `star`, `dig` and `bodyClass`. There are no scope switches and no Rust predicates.
+- **Conditions**, as built: `all`, `any`, `not`, `flag`, `projectKind`, `stat` comparisons, `feature`, `random`, `star`, `dig`, `bodyClass`, `path` and `tie`. There are no scope switches and no Rust predicates.
+- **Words explained:** an event may list the game's own words its text uses in `terms`; the string `term.<id>` gives each one's meaning, and `datacheck` refuses a missing one.
 - **Effects**, as built: `ledger`, `purse`, `stock`, `modifier`, `flag`, `event` (with `delayDays`), `situation`, `partisans`, `secede`, `leader`, `clue`, `fleet`, `reveal`, `tech`, `tribute`, `hex`, `opinion` and `weighted` branches.
 
 Events with options interrupt unless hidden; turn-based mode defers them to the turn report. Unanswered events take their default option after `timeoutDays` in both clocks (`02 §10`). Situations, leaders and archaeology are data in `narrative.json` (`06 §12`, `07 D85`, `D97`); species are in `species.json`.

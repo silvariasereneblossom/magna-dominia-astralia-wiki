@@ -1,6 +1,6 @@
 # Art and graphics techniques
 
-**Status:** current as of 2026-12-24, 05:14 ET for people, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
+**Status:** current as of 2026-12-24, 05:14 ET for people, 2026-12-24, 06:22 ET for smooth edges and starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
 
 How the game's pictures and sound are made: what each technique is for, how it works, where its code is, what it costs, and what was tried and dropped. It is written for someone new to the project. The rules and full detail stay in the numbered documents, which each section links to. Some of those documents, or their newest versions, are so far only on a branch, and the section says so.
 
@@ -27,15 +27,16 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | Technique | State | Cost on the GTX 1060, 1440p |
 |---|---|---|
 | [The renderer](#the-renderer) | In `main` | galaxy map 1.12 ms, system view 0.82 ms (2026-11-28) |
+| [Smooth edges](#smooth-edges) | In `main`, but not in hyperspace | 0.4 to 1.2 ms more, by view |
 | [Ship models from the kit](#ship-models-from-the-kit) | In `main` | a small battle, 1.04 ms |
 | [Meshy bases](#meshy-bases-for-the-hulls) | In `main` | part of the battle figure |
 | [Ship colours and fine plating](#ship-colours-and-fine-plating) | In `main` | not measured alone |
 | [Painted hulls](#painted-hulls) | On a branch, not in the game | up to about 0.1 ms more than today's hulls |
 | [Texture packing and loading](#texture-packing-and-loading) | Packing and loading in `main`; the rest planned | 0.1 to 0.34 s to load one ship, without stopping the game |
 | [Ships and stations as sprites](#ships-and-stations-as-sprites) | In `main` | 0.075 ms for 2,000 ships at 1080p (older renderer) |
-| [Stations and great works in 3D](#stations-and-great-works-in-3d) | Planned; some models on a branch | not measured |
+| [Stations and great works in 3D](#stations-and-great-works-in-3d) | Bases, habitats and small stations in `main`; great works planned | about 1 ms more with a base close, 0.1 to 0.25 elsewhere |
 | [The body](#the-body) | In `main` | full figure, dressed: 2.69 ms, target 2.0 |
-| [Heads mixed from shapes](#heads-mixed-from-shapes) | On a branch | nothing in a frame |
+| [Heads mixed from shapes](#heads-mixed-from-shapes) | In `main` | 0.10 to 0.12 ms with the finer skin, face close |
 | [Skin](#skin) | In `main` | face close up 5.18 ms, target 3.0 |
 | [Hair](#hair) | In `main` | figure with hair 2.01 ms, target 1.06 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
@@ -70,6 +71,20 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
   - One heavy effect in a shared shader can slow everything else that uses it. Stars, planets and sky stars have their own for that reason.
   - Everything drawn has to be copied to the card first. `wgpu` has a fault that makes those copies very slow on some cards with Vulkan (https://github.com/gfx-rs/wgpu/issues/10484), so the game carries its own changed copy of the library that picks the memory, `vendor/gpu-allocator`. It goes when `wgpu` has the fix (03 Tech stack).
 - **More:** 02 Architecture §11, 08 CPU budget §1.
+
+### Smooth edges
+
+**In `main`** since 2026-12-24, in the system view, in battles and on the galaxy map.
+
+- **For:** clean outlines, and masts, rings and rails that hold together from afar instead of breaking up into dots.
+- **How it works:** the card takes four samples in every pixel and makes them one, so an edge gets steps between its colour and what is behind it. Where only some of the four are very bright, as at a lamp's edge, each is held to 1.5 times white; otherwise a lamp's edge would stay hard. The glow is worked out before that limit, so it keeps its strength. Nothing is carried from one frame to the next, so a paused view stands still.
+- **Where:** `crates/render/src/backend_wgpu/edges.rs` and `crates/render/src/shaders/edges.wgsl`. The switch is Smooth Edges in Settings, on by default.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, on a host with other programs running: 0.4 ms more on the galaxy map, 0.5 in a battle, 0.7 to 0.8 in the opening view of a system with 69 fleets, and 1.0 to 1.2 with a world close. The limit is 2.0. The samples take 177 MB of graphics memory at 1440p, by calculation.
+- **Dropped:** holding back the light of each triangle by itself. A nozzle made of many small triangles lost light all over, and its glow got weaker.
+- **Limits:**
+  - Low, the browser and hyperspace don't have it. Hyperspace follows once its new clouds are in.
+  - On a large starbase seen from afar, 16.7 pixels a frame still jump, against a limit of 3 (19.2 without smooth edges). What is left lies along the turning rings, on the lit side.
+- **More:** 41 The world in 3D §5.
 
 ## Ships
 
@@ -138,7 +153,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 **In `main`.** A sprite is a flat picture that stands in for a model.
 
-- **For:** things drawn small or in great numbers: fleets on the galaxy map, stations, distant ships in battle, and all ships in the system view on Low and in the browser.
+- **For:** things drawn small or in great numbers: fleets on the galaxy map, great works, starbases in battle, distant ships in battle, and all ships and stations in the system view on Low and in the browser.
 - **How it works:** Blender renders each design from above three ways: its colour, which way each part faces, and what glows. The game uses the last two to light the flat picture from the nearby star, so it brightens on the correct side and, in a system or a battle, takes that star's colour.
 - **Where:** `assets/blender/sprites.py`, `tools sprites` (`crates/tools/src/sprites.rs`), `crates/ui/src/sprites.rs` and `assets/sprites/`.
 - **Cost:** 2,000 ships at 1080p on the GTX 1060: 0.075 ms, measured on the renderer before this one.
@@ -146,11 +161,13 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 ### Stations and great works in 3D
 
-**Planned. Some models are on a branch, and nothing is in the game.** Starbases, stations and habitats are sprites today, and most of the 70 great works are only a ring marker.
+**Starbases, habitats and small stations are in `main`** since 2026-12-24, on Standard and High. **Great works are planned:** most of the 70 are only a ring marker today.
 
-- **How it will work:** one kit of parts, shared with the painted hulls, and five families for the great works. A work is its family's body plus the part that says what it is. A starbase will turn slowly, and its icon will be a picture of that very base.
-- **Where it stands:** a habitat, a small station and five asteroids are modelled on `track-gx-space` (`assets/blender/space/`). The starbase has been drawn by the game's renderer from a test file, in all eight sizes; its script is in `main` (`assets/blender/ships/hulls/starbase.py`, 2026-12-23). The first great works round a star are being modelled.
-- **Cost:** not measured.
+- **How it works:** a starbase has a model for each of its eight sizes and wears the sections built on it. The whole base turns once in about four minutes, and its dish and upper ring turn on their own. The star lights one side; the other falls dark, and rows of windows come on there. A base's icon in the lists is a picture of that very base.
+- **Great works, as planned:** one kit of parts and five families. A work is its family's body plus the part that says what it is.
+- **Where:** `crates/ui/src/station3d.rs` (the models), `crates/ui/src/base3d.rs` (the pictures), `assets/models/base-*.glb` and `space-*.glb`, and the script `assets/blender/ships/hulls/starbase.py`.
+- **Cost:** GTX 1060, 1440p, Standard, 2026-12-23: 3.96 to 3.98 ms for a whole frame with a starbase close, against 2.96 with the sprite; 0.1 to 0.25 ms more in other views. The files add 32 MB to the program.
+- **Limits:** the browser and Low keep the sprites on the map, and a starbase in battle is still a sprite. Seen from afar, some edges on a turning base still jump (see [Smooth edges](#smooth-edges)).
 - **More:** 41 The world in 3D.
 
 ## People
