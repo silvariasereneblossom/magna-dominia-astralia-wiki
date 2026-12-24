@@ -224,6 +224,8 @@ On a hyperspace route, repair stock halves hull wear and supply stock halves rea
 
 Fleets cross hyperspace on routes planned at departure at the slowest ship's speed (a ship in tow moves at the tug's), after a 3-day jump windup at the system edge; within a system, moving between a body, the starbase and the edge takes `1 + |orbit_a − orbit_b|` days and no fuel (`01 §10.2`). Routes, intercepts and depth are on [galaxy-and-hyperspace.md](Design-Galaxy-and-hyperspace); flying a fleet by hand is on [flight-view.md](Design-Flight-view).
 
+**Sailing with a freighter** (43; track ST, 2026-12-23): `Command::FleetEscort` sends a fleet (`ORDER_ESCORT`) to a freighter that waits in port (`ORDER_CONVOY`). `explore::set_off` starts both on the same day, and `hyper::share` gives the freighter a copy of the escort's course at the slower one's speed. `hyper::halt` stops both. The map rings the freighter's port and draws its course dashed. The escort contract gives the order, from its **Sail With It** key on the Contracts card (`sim::convoy`).
+
 ### Fuel
 
 | Rule | Value (`01 §10.2`, `data/content/hulls.json`) |

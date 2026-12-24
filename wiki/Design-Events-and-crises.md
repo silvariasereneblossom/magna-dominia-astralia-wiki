@@ -52,7 +52,7 @@ The life path's 26 choices bring 32 events of their own (`events/story.json`, `d
 
 ### First contact (built, M11 and EV4)
 
-The sensor recovery pass starts a 60-day contact project for each empire whose ships or starbases an empire newly sees. The project's timer opens comms both ways (the flag diplomacy reads), ends the other side's project, and fires `on_contact` for both (`07 D85`). Since EV4 (merged 2026-12-15, `03741b89`) contacts bring events with choices, reactions by the other empire's personality and later encounters. They move opinion both ways; a hostile first contact costs at most 10 (the owner, 2026-12-14). The tech hook `universal_translators` will remove "the language delay on first contact" (`docs/20`). First contact and three species met gate Xeno-linguistics and Comparative Xenology (`07 D278 §4`).
+The sensor recovery pass starts a 60-day contact project for each empire whose ships or starbases an empire newly sees. The project's timer opens comms both ways (the flag diplomacy reads), ends the other side's project, and fires `on_contact` for both (`07 D85`). A free captain's company is the exception: `people::contact_done` fires no `on_contact` for it, and `persona::known_at` opens comms with its home port's empire at the start and when another home is taken. Since EV4 (merged 2026-12-15, `03741b89`) contacts bring events with choices, reactions by the other empire's personality and later encounters. They move opinion both ways; a hostile first contact costs at most 10 (the owner, 2026-12-14). The tech hook `universal_translators` will remove "the language delay on first contact" (`docs/20`). First contact and three species met gate Xeno-linguistics and Comparative Xenology (`07 D278 §4`).
 
 ### The precursor chain (built, M11)
 

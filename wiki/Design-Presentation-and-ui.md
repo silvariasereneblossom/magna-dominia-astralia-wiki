@@ -272,7 +272,7 @@ On 2026-12-01 the owner asked for the ship as a 3D model in the Fleets hero and 
 | Soundtrack | 32 tracks, menu music, the music player (track MU, 0.3.3) | 2026-12-18 |
 | Main menu theme | the looped theme and the centred menu (0.3.4) | 2026-12-21 |
 | The 1280 pass | no word cut or broken on a console from 800 points up, and a top bar that holds still (`docs/23`, `track-u-1280`) | 2026-12-23 |
-| The Codex card | the Codex on the Empire console with headings, titles and counts; a colony's buildings three across at 1440 (`docs/23`, `track-u-codex`) | not merged yet |
+| The Codex card | the Codex on the Empire console with headings, titles and counts; a colony's buildings three across at 1440 (`docs/23`) | merged 2026-12-24 |
 
 Sources: `git log main` merge commits and `00-status`. Up to R3b every merge passed a plain gate on the test hosts, and all but R3b left det unchanged, being presentation only; R3b adds the designs' look to the saved and hashed state, and its goldens are re-blessed.
 
