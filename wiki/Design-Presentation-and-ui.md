@@ -340,7 +340,7 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Left from U2 and the polish:** U2c, which was to drop the top bar's speed buttons; the signal rail; a politics room for the Faction layer; PL2 as a milestone; the flat or 3D choice of the planet's board is not kept between sessions.
 - **Small faults listed on 2026-12-16 and not rechecked here:** at 800 points wide, a banner dial's two-line word, a large action's list over its keys, hex labels cut short and two stacked scroll cues; also half-empty screens and stand-in art.
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map (`docs/23 §6`).
-- **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts.
+- **The creator:** CC5 to CC7 (idles and expression, live portraits, companions, leaders and the other species' bodies), and the heraldry creator. Portraits everywhere are placeholder busts. Every character gets a generated face from the creator as the portrait (the owner, 2026-12-04 and again 2026-12-24); human characters come first, with CC5.
 - **Flight and hyperspace:** `docs/42`'s rules and the rest of its scene, RS4 and ambient freighters.
 - **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
 - **Approved on 2026-12-21, not on `main`:** the painted textures (TX1 to TX3) and a Very High preset (`DESIGN.md`).
