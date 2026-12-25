@@ -45,7 +45,7 @@ State changes from outside the simulation only through a `Command`, a serialisab
 
 ### AI planning, the only periodic work
 
-AI empires run their heavy planner once every 30 days, staggered across the month. With `day = tick % 30 ∈ 0..29`, AI empire `e` (0-based among AI empires) of `N` plans on `planDay = floor(e × 30 / N)` and queues its commands in the saved `pendingCommands` table to apply on the following tick. No tick carries more than one plan. Plans run inline at the start of the planning tick under either clock, with no worker thread; a tripwire fails CI if one plan exceeds 250 µs × the host's calibration (`07 D55`, the owner's call of 2026-11-13, replacing the worker-thread design first written into `05 M9`).
+AI empires run their heavy planner once every 30 days, staggered across the month. With `day = tick % 30 ∈ 0..29`, AI empire `e` (0-based among AI empires) of `N` plans on `planDay = floor(e × 30 / N)` and queues its commands in the saved `pendingCommands` table to apply on the following tick. No tick carries more than one plan. Plans run inline at the start of the planning tick under either clock, with no worker thread; a tripwire fails CI if the dearest empire's average plan exceeds 330 µs × the host's calibration (250 until 2026-12-24, `07 D346`; `07 D55`, the owner's call of 2026-11-13, replacing the worker-thread design first written into `05 M9`).
 
 ### The real-time clock (RTS)
 
@@ -121,7 +121,7 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 |---|---|---|
 | Science ships | auto-explore and auto-research anomalies | manual target, project queue |
 | Construction ships | auto-build stations on every surveyed deposit in owned systems (home system first), then habitats at the richest in-system bodies while alloys exceed 200, in owned systems only; materials by the local rule of `01 §10.4` | manual |
-| Colonies | the governor builds districts and buildings toward the designation, keeps 1 slot free, fixes projected shortages in a priority order, builds a Spaceport when freight utilisation is over 80%, builds housing when crowding is over 1.1, zones before it builds; auto-expedition | per-planet "manual" toggle |
+| Colonies | the governor builds districts and buildings toward the designation, keeps 1 slot free, fixes projected shortages in a priority order, builds a Spaceport when freight utilisation is over 80%, builds housing when crowding is over 1.1, zones before it builds; auto-expedition | the Automatic Building switch on each colony (the governor here is that automation, not the leader) |
 | Markets | all stock policies `auto`; sells overflow; every 30 days buys any traded commodity that covers under 30 days of demand up to 30 days, while credits stay at 3 months of upkeep or more (`07 D308`) | per commodity |
 | Research | each slot on auto takes the goals' next step, else the cheapest tech of the field with the fewest slots at work; a slot off auto takes only the goals' next step | per slot |
 | Fleets | auto-upgrade when docked; auto-refuel; auto-return to supply when readiness < 50 or fuel < 10 hyperspace days (`2 × Σ fuelPerJump`) | stance, manual orders |
@@ -143,7 +143,7 @@ Automation runs as standing orders on the timer heap, never by per-tick polling.
 |---|---|---|---|
 | Daily resolution | Every rule resolves every tick at 1/30 of the per-30-day content rate; the month is display only | 2026-11-01 | `01 §1` (v0.8) |
 | Default TB turn length | One month (30 ticks) | 2026-11-13 (owner's answer to `D6`) | `07 D6` |
-| AI planning | Inline at the start of the planning tick, no worker thread, a 250 µs × calibration tripwire; replaces the worker-thread plan of `05 M9` | 2026-11-13 | `07 D55` |
+| AI planning | Inline at the start of the planning tick, no worker thread, a tripwire of 250 µs × calibration, 330 since 2026-12-24; replaces the worker-thread plan of `05 M9` | 2026-11-13, 2026-12-24 | `07 D55`, `D346` |
 | Player battles pause the clock | No tick runs while the player's battle waits, in RTS and TB | 2026-11-13 | `07 D66` |
 | Turn report | Playback kept by the driver, unsaved and unhashed; digest of ledgers and price moves; a TB window after each turn | 2026-11-14 | `07 D93` |
 | 10-day turns and auto end turn | 10-day turns built as an unsaved driver setting; auto end turn waits only on choices and a waiting battle; TB stance picker on military fleets | 2026-11-14 | `07 D94` |

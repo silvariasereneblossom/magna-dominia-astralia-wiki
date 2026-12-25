@@ -9,7 +9,7 @@ AI empires play the same game as the player: the same rules, the same command AP
 ### What the AI is (built, `01 §13`)
 
 - **Same rules, same commands.** The AI issues the same `Command`s as the player, including market trades and trade policies; its plan is validated like any player's (`01 §13`, `07 D218` call 9). In Era I every AI exploits its home system (stations, domes, habitats) and researches the Hyperspace Drive before anything interstellar.
-- **Cadence.** Each AI empire runs its planner once every 30 days on its own planning day and a cheap reactive layer every day; its markets, growth and research resolve daily like everyone's. The reactive layer walks only the contested set: an AI's unarmed fleet idle in a contested system leaves for home, one caught in hyperspace makes the emergency jump of any fleet leaving a battle (the persona's own ship stays, since its battle is the player's), and armed fleets fight or disengage by the combat rules (`07 D55`). Each plan is timed against a CPU tripwire of 250 µs × calibration, judged on the dearest empire's mean over 12 real planning days (`07 D308`, `docs/08`; [Architecture and performance](Design-Architecture-and-performance)). It is over that line: 422.6 µs with H2d, against 401.5 µs on main just before it (2026-12-17, issue #3).
+- **Cadence.** Each AI empire runs its planner once every 30 days on its own planning day and a cheap reactive layer every day; its markets, growth and research resolve daily like everyone's. The reactive layer walks only the contested set: an AI's unarmed fleet idle in a contested system leaves for home, one caught in hyperspace makes the emergency jump of any fleet leaving a battle (the persona's own ship stays, since its battle is the player's), and armed fleets fight or disengage by the combat rules (`07 D55`). Each plan is timed against a CPU tripwire of 330 µs × calibration (250 until 2026-12-24, `07 D346`), judged on the dearest empire's mean over 12 real planning days (`07 D308`, `docs/08`; [Architecture and performance](Design-Architecture-and-performance)). It is inside that line: 322 to 327 µs against 390 to 395 on the test host (2026-12-24).
 - **No special treatment.** The AI takes the same colony founding gate and civil upkeep as the player, and the same mitigations; only the persona's skills are the player's (the spec session's reading of `07 D273`, DESIGN).
 
 ### Personalities
@@ -198,6 +198,7 @@ score = 0.5 × pops
 |---|---|---|---|
 | AI behaviour in M9 | Traditions in personality order; the Trader's immigration Open; difficulty as modifier rows without Ruthless's free hub and full map; the reactive layer on the contested set | 2026-11-13 | `07 D55` |
 | AI plan tripwire | Judged on the dearest empire's mean of 12 real planning days, each the median of nine timings (`07 D308`, 2026-12-03; one tick before that, `07 D110`); build loops capped at 8 tries a plan | 2026-11-14, 2026-12-03 | `07 D110`, `07 D308` |
+| AI plan tripwire, the line | 330 µs × calibration, 250 before; the plans stay on the simulation's own core | 2026-12-24 | `07 D346` |
 | AI war and navy | Diplomacy advisor, war by power ratio, war orders, invasions through ground combat | 2026-11-14 | `07 D116` |
 | AI economic model | One budget per AI empire in the sim with a priority ladder (replaces the separate colony-ship, warship and credits guards) | 2026-11-17 | `07 D237` |
 | AI commercial pacts | From year 25 with 2 hubs and the reserve met on both sides (replaces `07 D116`'s "no commercial pact of its own") | 2026-11-18 | `07 D242` |
@@ -217,7 +218,6 @@ score = 0.5 × pops
 
 ## Not yet built or still open
 
-- **The AI plan's CPU line** (GitHub issue #3): the plan is over 250 µs × calibration on main. The owner had H2d judged against main instead of the line (2026-12-17).
 - **The ascension victory** and its capstones, after the ascension paths.
 - **The AI strength programme, AS1 to AS6** (honest information and the strength model, the war planner, coalitions, exploit bots, coherence, the difficulty rework with six presets and sliders): designed (`07 D302`, `D303`, `docs/25`), not built and on no track as of 2026-12-21.
 - **R2's cash reserve** is in the code with its switch off.

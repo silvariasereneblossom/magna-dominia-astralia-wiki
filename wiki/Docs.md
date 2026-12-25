@@ -78,7 +78,7 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 41-world-in-3d.md | What in the world is still drawn flat, how its 3D models get made, the order, and the whole-frame speed line | – | In progress: ships, starbases, habitats and small stations as models, the star's light on them, smooth edges, engine plumes, the worlds' pictures and hyperspace's clouds are built | [Presentation and UI](Design-Presentation-and-ui) |
 | 42-hyperspace.md | Hyperspace as a place of its own: its look, scale and pace, the settled rules, and the steps | the owner's calls of 2026-12-22 (`DESIGN`) | In progress: the scene, its clouds with depth and the ships' movement are in the game; of the rules, computer empires build and mend beacon roads | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
 | 43-escort-contract.md | The escort contract: the freighter, sailing with it, the attack, pay and the test before its gate | the spec session, 2026-12-23 | Built and merged, 2026-12-24 (save 102) |
-| 44-war-work.md | War contracts (Blockade, Raid, Defend) and the letter of marque | approved (track ST) | The three contracts are built on `track-st-war-work` and judged: every limit held but the floor of 300 a year; the letter is not built |
+| 44-war-work.md | War contracts (Blockade, Raid, Defend); the letter of marque, set aside | approved (track ST) | The three contracts are in `main`: every limit held but the floor of 300 a year. A Raid that pays by the tonne is on `track-st-raid`, judged 2026-12-25: every limit holds |
 
 ## The design tracker
 

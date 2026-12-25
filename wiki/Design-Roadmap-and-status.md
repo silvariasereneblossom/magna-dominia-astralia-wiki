@@ -207,15 +207,18 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Finds near home | A computer empire's science ship picks up lost cargo or a dead beacon near its own systems, one in five years at most (`docs/42`) | built 2026-12-24 |
 | Fuel for every fleet | Ports keep a reserve; computer empires in debt keep the refineries their fleets need (`07 D331`, `D332`) | built 2026-12-23 |
 | Escort contracts | A freighter to sail beside, one attack on the way, pay when it docks (`docs/43`) | built 2026-12-24 (save 102) |
-| War work | An empire at war hires an armed captain for a Blockade, a Raid or a Defend; its enemies answer. The judge's floor of 300 credits a year was missed, so the pay isn't settled. The letter of marque is not in the game yet (`docs/44`) | built 2026-12-24 |
+| War work | An empire at war hires an armed captain for a Blockade, a Raid or a Defend; its enemies answer. The judge's floor of 300 credits a year was missed, so the pay isn't settled. A Raid that pays by the tonne is on `track-st-raid`, judged 2026-12-25. The letter of marque is set aside (`docs/44`) | built 2026-12-24 |
 | Sol's small moons | Fourteen more moons at Sol to visit and settle, 21 in all; two hold a deposit. Older saves keep their seven | built 2026-12-24 |
 | Fewer incidents for every fleet | Eleven technologies, the Storm Pilots and the Psionic Singularity lower the odds of a hyperspace incident for all of an empire's fleets, by 1 to 6% each; Navigation still for the persona's fleet only (`07 D334`; known fault 38, closed) | built 2026-12-24 (save 103) |
 | Worlds' pictures | A small picture of its own globe for every planet, moon and belt in the lists (`docs/41 §9`) | built 2026-12-24 |
 | Names over a bright sky | A soft dark plate behind a system's name where the galaxy behind it is bright | built 2026-12-24 |
 | Each screen's own place | A screen of the rail opens where you left it; the Log could open empty (known fault 68, closed) | built 2026-12-24 |
 | Trade routes, faster | Only the part of a hub's route field behind a changed road is searched again; the same routes | built 2026-12-24 |
-| The peoples' bodies | The body list of the five peoples is data; nothing of it is on screen yet (`07 D333`) | built 2026-12-24 |
-| Cities in sunlight | Textured cities, mines and farms on the colony board, with a standing sun and its shadows on Standard and High; no night on the board yet (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
+| The peoples' bodies | The body list of the five peoples is data, and so are their skins and first head pieces; only New Game's Body page shows any of it (`07 D333`, `D336`) | built 2026-12-24 |
+| Starbases in battle | A 3D model that fights: its turrets turn and fire, its shield lights up where it is hit, and it burns and breaks in two (`docs/41`) | built 2026-12-25 |
+| Portraits where people serve | Faces on fleets, colonies and starbases, in story windows, for the player's own ruler and for people they know | built 2026-12-25 |
+| A faster first start | The main menu no longer waits while the graphics driver prepares the game | built 2026-12-25 |
+| Cities in sunlight | Textured cities, mines and farms on the colony board, with a sun that follows the globe, its shadows and a night with lit windows on Standard and High (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
 | Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
 | One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |
 | Clouds with depth | Hyperspace's clouds as a moving volume on Standard and High, with storms lit from inside and forked lightning; a Soft Lightning setting. Low and the browser keep painted layers (`docs/42 §3.3`) | built 2026-12-24 |

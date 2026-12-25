@@ -1,6 +1,6 @@
 # Architecture and performance
 
-**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 102. Over their lines when last measured: the AI plan (GitHub issue 3), Huge at year 300, and CPU while idle and at speed 3.
+**Status:** built, as of 2026-12-21. The engine was built in M0–M2 and reworked in P1 (performance) and P2 (saves and registries); `sim::par` merged 2026-11-18 with no parallel caller in the simulation yet. The dispatch rework PERF-D merged on 2026-11-27; R1 moved the renderer from `glow` to `wgpu` on 2026-11-28 (`07 D296`); PERF-2 merged on 2026-12-07. The save stands at version 102. Over their lines when last measured: Huge at year 300, and CPU while idle and at speed 3.
 
 The game is one deterministic Rust simulation that serves both clocks (real time with pause, and turn-based), runs natively and in a browser from the same code, and saves in well under a second. CPU cost is the first design constraint: the whole economy resolves every tick at 1/30 of its 30-day rates, so no tick carries a month's work, and a paused game steps nothing. For the player this means a large late game that stays fast, saves that replay exactly, and turn-based and real-time play that give identical results.
 
@@ -70,7 +70,7 @@ Boundaries are enforced by `Cargo.toml` dependencies and by clippy `disallowed_t
 
 Both clocks are one `Driver` (`crates/app/src/driver.rs`). Player commands in both modes go through `pending_commands` at `World.tick`, so they are saved while paused and revocable until the next tick (`02 §8`).
 
-**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). Plans have grown since: the dearest empire's average plan read 323 to 329 µs on 2026-12-24, with joint-9, against a line of 291 to 305 (GitHub issue 3).
+**AI planning** runs once every 30 days per AI empire, AI index `e` of `N` planning on day `floor(e × 30 / N)`. The plan reads the world at the start of its tick and its commands apply on the next tick. No thread is used: when `07 D55` was decided (2026-11-13) a plan cost 15–50 µs at Medium year 150, below a pool's round trip. Budgets are counted in candidate evaluations, never in time, so a plan is lockstep-safe (`02 §9`). Plans have grown since: the dearest empire's average plan read 322 to 327 µs on 2026-12-24, with joint-12. That is still about what a worker's copy of the world and the hand-off cost, so the plans stay on the simulation's own core (`07 D346`).
 
 ### The renderer (R1)
 
@@ -141,7 +141,7 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 | Empty shell resident memory | ≤ 128 MB working set, raised from 100 MB for R1's `wgpu` shell (DESIGN, 2026-11-28) | none |
 | Resident memory, Huge year 300 | ≤ 150 MB | ≤ 250 MB |
 | Save, Huge | ≤ 300 ms | ≤ 1 s |
-| Cold start to main menu | ≤ 1 s | ≤ 3 s after download |
+| Cold start to main menu | ≤ 1 s; the very first, while the graphics driver builds the game's programs, aims under 5 s: 1.6 s on the GTX 1060, 15.1 s before (2026-12-24) | ≤ 3 s after download |
 
 The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
@@ -159,7 +159,7 @@ The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 
 Since M-BASE (2026-11-20) the year-150 pair is stated per colony (`08 §1`). The `D291` lines (2026-11-26) are a deliberate debt: P-DELIV's piracy fix lets about twice the freight land at year 150, and the owner chose to merge with new lines and win the cost back in PERF-D (`07 D291`, `08 §1`).
 
-The AI plan's CI tripwire is 250 µs × calibration (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The row has been over its line since the systems of December: 401.5 µs against 291 on 2026-12-17, 422.6 µs with the carrier rework (H2d) in, 463 to 479 against about 297 on the morning of 2026-12-24, and 323 to 329 against 291 to 305 with joint-9 later that day (GitHub issue 3). The year-150 day is over its line too: 7.0 to 7.2 µs a colony with joint-9 (`08 §1`).
+The AI plan's CI tripwire is 330 µs × calibration (`07 D346`, the owner, 2026-12-24); it was 250 (`07 D55`). It was judged on the heaviest empire's median of nine timings (`07 D110`); since 2026-11-29 the row reads its max as the median of three passes, because one pass scattered ±20% (track M's option a, DESIGN). Since 2026-12-03 the row times a year of real planning days and judges the dearest empire's mean of its 12 warm plans, with a 3% margin between trees in one session; what the game pays on a plan's first run is printed and not judged (`07 D308`). The row was over the old line from the systems of December on: 401.5 µs against 291 on 2026-12-17, 422.6 µs with the carrier rework (H2d) in, 463 to 479 against about 297 on the morning of 2026-12-24, 323 to 329 against 291 to 305 with joint-9 later that day, and 322 to 327 against 296 to 300 with joint-12 that night. Against the new line, 390 to 395 on that host, the last reading holds. The year-150 day is inside its line again with joint-12: 6.64 to 6.70 µs a colony against 6.77 (`08 §1`).
 
 ### Idle cost
 
@@ -230,7 +230,7 @@ Files whose content changed are written with the host's clock so cargo cannot re
 | Architecture for performance and modding | Performance from architecture; per-colony markets kept; AI planning off the tick (M9); three concurrent tracks after M8c, each in its own worktree and host folder | 2026-11-13 | `07 D49` |
 | Saves by name | Tables and columns restore by name, `serialize::DEFAULTS` as the migration list, save v13; only the previous version loads until 1.0 | 2026-11-13 | `07 D50` |
 | P1 scope | Exact single-thread rework; snapping and lazy settling dropped; `rayon` and the spin pool dropped; bench lines re-baselined to host medians plus 10%, CI at 2×; 15 s per late-game year stays the hard guard. Replaced the earlier native `parallel` feature of `02 §6.4` | 2026-11-13 | `07 D51` |
-| AI planning inline | Plans run between ticks with no thread; 250 µs tripwire | 2026-11-13 | `07 D55` |
+| AI planning inline | Plans run between ticks with no thread; 250 µs tripwire, 330 since 2026-12-24 | 2026-11-13, 2026-12-24 | `07 D55`, `D346` |
 | Huge judged at the design scale | 3 s a year and 12 ms worst tick at ≈ 450–1,000 colonies; the 3,000-colony run is a stress benchmark. Replaced the earlier ≤ 4 ms and ≤ 2 s Huge lines (`D234` before it) | 2026-11-18 | `07 D239`, `D263` |
 | Core offloading | Threads only through `sim::par` (fixed partitions, ordered merges); det must hash the same single- and multi-threaded; the native client is the real target and the web stays single-threaded; a Cores setting (Auto, 1, or 2 up to cores − 1, capped at 8; Auto = min(cores − 1, 6) at 4+ cores) | 2026-11-18 | `07 D240` |
 | Phase 1 reverted | Production and markets in parallel were slower at Huge; the harness stays with no caller; the Cores setting waits for a pass that pays | 2026-11-18 | `07 D261`, `DESIGN.md` change log |
