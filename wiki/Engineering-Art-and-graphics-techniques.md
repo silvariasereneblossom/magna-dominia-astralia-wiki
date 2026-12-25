@@ -42,7 +42,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [Hair](#hair) | In `main` | figure with the face close 3.72 to 6.58 ms in the styles timed, limit 8 |
 | [Clothes and how they fit](#clothes-and-how-they-fit) | In `main` | in the figure above |
 | [Portrait light](#portrait-light) | In `main` | in the face figure |
-| [Portraits of made-up people](#portraits-of-made-up-people) | In `main` | drawn once each; two single frames of 18.0 and 20.3 ms, limit 16.7 |
+| [Portraits of made-up people](#portraits-of-made-up-people) | In `main` | drawn once each; its frame times on the GTX 1060 are being taken again |
 | [The colony board](#the-colony-board) | In `main` | the whole planet screen 2.18 to 3.59 ms, before the cities' textures |
 | [Ground textures](#ground-textures) | In `main` | board alone 2.7 to 6.5 ms, target 2.0 |
 | [Towns, mines and farms](#towns-mines-and-farms) | In `main` | not measured since they got textures |
@@ -291,7 +291,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **For:** a face for every human character the game makes up, used as their portrait. The owner asked for it on 2026-12-24.
 - **How it works:** the game gives each character a look of their own, the way the player makes one in the creator, and draws the creator's figure once into a shared sheet. After that the portrait is a still picture. Lists use the light of a moving figure. The two largest places are refined with the still light within about a second. The light hair and 18 outfits are worked out beforehand and shipped in one file of 8.6 MB.
 - **Where:** `crates/ui/src/creator/portraits.rs`, `assets/characters/worn.bin` and 23 UX pass.
-- **Cost:** 20 MB of graphics memory. On the GTX 1060 two single frames took 18.0 and 20.3 ms where 16.7 are allowed (2026-12-24); the cause is being looked for.
+- **Cost:** 20 MB of graphics memory. The two frames of 18.0 and 20.3 ms written here on 2026-12-24 were timed through DirectX 12. The game draws through Vulkan, so they are withdrawn, and the page is timed again (2026-12-25).
 - **Limits:** the drawn bust stays for the other peoples, who have no finished heads yet, for anyone under twenty, because the head has no child's shape, for a companion not hired yet, and in the browser.
 
 ## Cities and ground
