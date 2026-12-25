@@ -3125,7 +3125,7 @@ The engine is its own crate, `tactics`, `#![forbid(unsafe_code)]`, under the sim
 
 - **The clock.** No tick runs while the player's battle waits, in RTS and in a TB turn alike; the result applies on the next tick, also inside a TB turn (`07 D66`).
 - **`BattleResult`** is the single command back into the sim: ships lost, hull, armour and shields left, readiness, the battle's length in steps, and the input-log hash. A saved game stores the result, not the battle (`11 §2`, `07 D66`).
-- **Write-back** (`07 D66`). A destroyed ship leaves the resolver's debris. Survivors keep hull, armour and shields. Every fleet loses 2 readiness per minute fought. A fleet whose surviving ships all left the field takes the emergency jump without its loss roll. The system is then checked again.
+- **Write-back** (`07 D66`). A destroyed ship leaves the resolver's debris. Survivors keep hull, armour and shields. Every fleet loses 2 readiness per minute fought. A fleet whose surviving ships all left the field takes the emergency jump without its loss roll. The system is then checked again. What else a battle leaves is the same in both engines, listed in 11 §2.1.
 - **Saving mid-battle** keeps the world as it stood when the battle opened and the input log so far; on load the battle opens where its log ends (`07 D66`).
 
 ### Calibration of the resolver
@@ -7126,6 +7126,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | A faster first start | The main menu no longer waits while the graphics driver prepares the game | built 2026-12-25 |
 | Saving in the background | Saves and settings are written beside the picture, and the main menu reads music and saves the same way; not in the web version | built 2026-12-25 |
 | Events that hold the map still | While an event waits for an answer, the map behind it takes no clicks and gives no orders; an answered event closes at once, also while paused | built 2026-12-25 |
+| The galaxy in depth | On Standard and High the galaxy map has thick, glowing arms when it tilts; Low and the browser keep the flat painting (`docs/41`) | built 2026-12-25 |
 | Cities in sunlight | Textured cities, mines and farms on the colony board, with a sun that follows the globe, its shadows and a night with lit windows on Standard and High (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
 | Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
 | One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |

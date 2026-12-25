@@ -220,6 +220,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | A faster first start | The main menu no longer waits while the graphics driver prepares the game | built 2026-12-25 |
 | Saving in the background | Saves and settings are written beside the picture, and the main menu reads music and saves the same way; not in the web version | built 2026-12-25 |
 | Events that hold the map still | While an event waits for an answer, the map behind it takes no clicks and gives no orders; an answered event closes at once, also while paused | built 2026-12-25 |
+| The galaxy in depth | On Standard and High the galaxy map has thick, glowing arms when it tilts; Low and the browser keep the flat painting (`docs/41`) | built 2026-12-25 |
 | Cities in sunlight | Textured cities, mines and farms on the colony board, with a sun that follows the globe, its shadows and a night with lit windows on Standard and High (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
 | Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
 | One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |
