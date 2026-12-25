@@ -43,7 +43,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 Each stays open 180 days. Taking one needs reputation ≥ 0 with the issuer. Completion is detected from events the sim already emits; deadlines sit on the timer heap. A contract taken and left to expire costs −5 reputation. The Contracts card shows the ones taken first, then quests, war work, escorts, bounties, and the deliveries by their pay (`view::explore::board`). Survey contracts were cut (`07 D133`).
 - **The escort** (`sim::convoy`, 43, 2026-12-23): the issuer's freighter waits in port, sails with the captain, is attacked once between 25% and 75% of the way by raiders of at most 60% of the captain's power, and the pay comes when it docks. It needs an armed fleet. An empire posts one only for a course of one tank (36 days). The fleet fills its tank before it leaves, for what its money buys, at a price the key names; while it escorts, it stays in a fight to half its hull on any stance, and the stance's hover says so. Lost, or not docked 180 days after it was taken, it fails.
 - **War work** (`sim::warwork`, 44, 2026-12-23): an empire at war also offers a Blockade (600), a Raid (up to 750, by the tonne, and the goods) and a Defend (450, and 450 more after a fight there) to an armed captain with a reputation of 0 or more. Its enemies fight the captain on sight and close their ports until the contract ends. The captain works for one side at a time and has one war contract at a time. After a win, or a Raid that paid, its employer pauses for 360 days. A Raid can be ended early from outside the system. An enemy that sees a hold or a raid sends its idle fleets within 30 days once they have 80% of the strength there, and peace pays the share done. Rules: `01 §19`.
-- **Easier contracts** (`sim::easier`, 2026-12-23): a new captain with armed ships has one easier escort and one easier bounty at a time, beside the six, until 25 renown above what the life path gave. With no weak pirates in sight, a lone raider is placed for the bounty. It can't jump away once the captain has beaten it. Ordinary pirates still can (known fault 53). Numbers and limits: `01 §19`.
+- **Easier contracts** (`sim::easier`, 2026-12-23): a new captain with armed ships has one easier escort and one easier bounty at a time, beside the six, until 25 renown above what the life path gave. With no weak pirates in sight, a lone raider is placed for the bounty. It can't jump away once the captain has beaten it. An ordinary bounty's pirates can't either, if the captain's fleet is at least as strong as they are when they flee. Numbers and limits: `01 §19`.
 - **Reputation** per empire runs −100..100, drifting 1 per 30 days toward 0: +5 per contract (+20 for war work), +1 a month in a post, −5 for war work against it and −20 for a Raid's first goods, −8 for a demand and −4 for a threat to a fleet in real space, −15 for smuggling caught, −20 for a betrayal, −30 for an operation exposed. At ≤ −30 the persona is an **outlaw** there (patrols engage, no docking); at ≥ 30 **trusted** (shipyard access, gear, commissions, −5% prices); at ≥ 60 **favoured** (holdings in their space).
 - **Fuel, repairs and readiness at foreign ports** (the owner, 2026-12-21; `01 §19`): a port that trades with the persona sells its own fleet a full tank at the port's fuel price and spread, and repairs by the day for the alloys they take plus 50% labour. It also keeps the fleet's guns ready by the day, for 0.4 of the armed ships' monthly upkeep a point; without that an idle free captain's guns are useless within a year. `Query::Port` gives the three bills with their terms. AI empires don't use it.
 - **Holdings** are persona-owned starbase rows; built: 90 days to build, a 500-unit Warehouse, a Trade Post without tariff, raids on undefended holdings. Leasing, the other modules and the tier-3 upgrade are not built (`07 D133`).
@@ -66,27 +66,29 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Aptitude | Skill | Grows by | Rank effects (1 / 2 / 3; elite adds the last clause) |
 |---|---|---|---|
 | Command | Tactics | a battle the personal fleet fights, 20 XP | squad damage +0.5 / 1 / 2.5%; elite: a weapon status the fleet lands has a 30% chance of one more stack |
-| Command | Logistics | nothing yet | hyperspace fuel burn −10 / 20 / 30% |
+| Command | Logistics | a day the personal fleet sails in hyperspace, 0.25 XP | hyperspace fuel burn −10 / 20 / 30% |
 | Command | Coordination | a battle with ≥ 3 ships, 20 XP | empire fleet capacity +2 / 4 / 6 |
 | Command | Inspiration | a victory, 25 XP | empire army strength +5 / 10 / 15%; elite: companions' loyalty never falls below 30 |
 | Piloting | Gunnery | a victory, 25 XP | squad damage +0.5 / 1 / 1.5%; elite: +0.03 on the damage multiplier against the layer a weapon type is strong on (`docs/24 §5.5`) |
-| Piloting | Helm | nothing yet | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6% |
+| Piloting | Helm | a day the personal fleet fights, 1 XP, at most 20 a battle | squad evasion +0.5 / 1 / 3%, speed +1 / 2 / 6% |
 | Piloting | Damage Control | a refit of a personal ship, 30 XP | the personal fleet's repair +25 / 50 / 75% |
-| Piloting | Boarding | nothing yet | capture +5 / 10 / 15%, which nothing reads yet |
+| Piloting | Boarding | a stash or lost cargo the personal fleet claims, 20 XP; 40 where it finds a ship | capture +5 / 10 / 15%, which nothing reads yet; the game says so beside the number |
 | Administration | Governance | 3 XP a month for each ungoverned colony; 30 for any assignment met | attention +1 / 2 / 3 (§19.1); at a governor post's colony, stability +2 / 4 / 6 |
-| Administration | Industry | nothing yet | empire build speed +5 / 10 / 15% |
-| Administration | Bureaucracy | nothing yet | administrative capacity +10 / 20 / 30; civil upkeep per pop −5 / 10 / 15% |
-| Administration | Planning | nothing yet | pop growth +5 / 10 / 15%; the pops a colony ship takes −5 / 10 / 15% |
+| Administration | Industry | a construction completed, 15 XP; ships, armies, refits and implementations left out | empire build speed +5 / 10 / 15% |
+| Administration | Bureaucracy | an edict issued, 30 XP | administrative capacity +10 / 20 / 30; civil upkeep per pop −5 / 10 / 15% |
+| Administration | Planning | a colony, habitat or starbase founded, 100 XP; one founding counts once | pop growth +5 / 10 / 15%; the pops a colony ship takes −5 / 10 / 15% |
 | Trade & Intrigue | Haggling | the value the persona trades (1 XP per 20 plain credits, at most 15 a trade) | the buy and sell spread −1 / 2 / 3 points; tariffs paid −10 / 20 / 30%; elite: buy caps raised from 0.2 to 0.3 × stock |
 | Trade & Intrigue | Rhetoric | a contract completed, 50 XP | AI opinion of the persona +2 / 4 / 5; personal relation gains +10 / 20 / 30% |
 | Trade & Intrigue | Smuggling | trades with the transponder off where outlaw or banned, as Haggling | sensor profile −1 / 2 / 3 cells; the chance of being caught falls with rank |
 | Trade & Intrigue | Espionage | operations, 50 XP, half if exposed | ranks open the operations and show plots earlier (`07 D219`); intel radius +2 / 4 / 6 cells, which nothing reads yet |
-| Exploration | Navigation | nothing yet | hyperspace incidents −10 / 20 / 30%, for the fleet the persona is aboard; deep attrition −20 / 40 / 60%, which nothing reads yet |
-| Exploration | Survey | nothing yet | the personal fleet's sensor radius +1 / 2 / 3 cells |
-| Exploration | Salvage | a cache resolved, 40 XP | loot +25 / 50 / 75%: alloys brought out of wreckage by the fleet it sails with |
+| Exploration | Navigation | a day the personal fleet sails past charted space: 1 XP in the fringe, 2 in the deep, 3 in the abyss | hyperspace incidents −10 / 20 / 30%, for the fleet the persona is aboard; deep attrition −20 / 40 / 60%, which nothing reads yet |
+| Exploration | Survey | a body the personal fleet surveys, 3 XP; a deep survey, 20 | the personal fleet's sensor radius +1 / 2 / 3 cells |
+| Exploration | Salvage | a cache resolved, 40 XP; a stash or lost cargo claimed, 20 | loot +25 / 50 / 75%: alloys brought out of wreckage by the fleet it sails with |
 | Exploration | Research | a cache resolved, 40 XP | empire research +3 / 6 / 9% in each field |
 
-Eight skills have no activity that trains them; their ranks come from points, from the life path's practice and from a people's traits. Track C scopes the skills that nothing reads (the owner, 2026-12-21).
+Ranks also come from points, from the life path's practice and from a people's traits. Track C scopes the skills that nothing reads (the owner, 2026-12-21).
+
+**What the persona does and what its empire does.** The fleet's skills count what the personal fleet does with the persona aboard. Industry, Bureaucracy and Planning count what the empire does while the persona rules it, or its free company does. In an employer's empire they grow by nothing, except Industry by the constructions in a colony whose governor the persona is. XP is counted when the thing happens (a voyage's days at its next event or its end), so real time and turns give the same. The amounts follow a rule fixed before they were counted in real games (`07 D347`).
 
 The effects and the XP above are what content and code hold; `01 §19.2` lists the effects that were designed and are not built. Damage, evasion and speed are M12c's retuned values (see the force-multiplier subsection below).
 
@@ -301,7 +303,7 @@ Success is the kind's base + 10% per rank − 10% against a Paranoid target; exp
 
 - **Fanatic parties** are left to 1.x.
 - **The life path's words.** Its names and prose, its 32 story events among them (OR2, `docs/34 §7.7`), are drafts for her to rewrite, and the twelve backgrounds are placeholders (`07 D301`).
-- **Skills with nothing to train them:** Logistics, Helm, Boarding, Industry, Bureaucracy, Planning, Navigation and Survey. **Keys that nothing reads:** `persona.capture`, `persona.loot`, `persona.intel` and `persona.attrition` (Boarding, Salvage, part of Espionage and of Navigation, two kit items). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
+- **Keys that nothing reads:** `persona.capture`, `persona.intel` and `persona.attrition` (Boarding, part of Espionage and of Navigation, the Boarding Kit). These are known gaps. Track C plans them with the specialist ships (`docs/40 §3`; `docs/DESIGN.md`, 2026-12-21 18:12 and 18:32).
 - **The genome of the persona** (`07 D286`, GM3).
 - The "precursor tech's insight later" of the Concord Archivist and Precursor Heir is not described as built in `07 D301`.
 - **The owner's 20–30 authored characters:** the hooks exist; no characters ship until she writes them.

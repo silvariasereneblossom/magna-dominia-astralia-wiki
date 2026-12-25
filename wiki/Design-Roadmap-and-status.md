@@ -193,7 +193,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; the guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps built 2026-12-22 and 23 |
-| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 merged 2026-12-23; the five-year worth check measured 2026-12-25: The Counting House misses, 18 of 21 starts not settled (`docs/34 §7.6`); of the traits four pass, two stand at their line and six don't show in trading (`docs/34 §10.3`) |
+| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, on by default in New Game, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 merged 2026-12-23; the five-year worth check measured 2026-12-25: The Counting House misses, 18 of 21 starts not settled (`docs/34 §7.6`); of the traits four pass, two stand at their line and six don't show in trading (`docs/34 §10.3`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | SP1c, SP1e | The five peoples' home sites, buried until their texts are written; the heirs' event; a human computer empire in a Sandbox (`07 D328`) | built 2026-12-23 |
@@ -225,7 +225,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
 | One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |
 | Clouds with depth | Hyperspace's clouds as a moving volume on Standard and High, with storms lit from inside and forked lightning; a Soft Lightning setting. Low and the browser keep painted layers (`docs/42 §3.3`) | built 2026-12-24 |
-| Fleets that meet | In hyperspace one passes over the other (`docs/42`) | built 2026-12-24 |
+| Fleets that meet | In hyperspace one passes over the other head-on, and at an angle they swing out and pass side by side (`docs/42`) | built 2026-12-24, side by side approved 2026-12-25 |
 | Mars and Sol's distances | Mars from NASA's measured heights; the panels of Sol's planets give their measured distances, while the map keeps its orbits evenly spaced | built 2026-12-24 |
 | Names that wait | Where two star names would cross, the less important one waits for a closer zoom or the pointer (`docs/23 §8`) | built 2026-12-24 |
 | Contracts in the Log | The Log names the contract, the empire and the pay | built 2026-12-24 |
