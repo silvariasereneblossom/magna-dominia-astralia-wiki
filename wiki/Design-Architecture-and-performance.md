@@ -141,7 +141,7 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 | Empty shell resident memory | ≤ 128 MB working set, raised from 100 MB for R1's `wgpu` shell (DESIGN, 2026-11-28) | none |
 | Resident memory, Huge year 300 | ≤ 150 MB | ≤ 250 MB |
 | Save, Huge | ≤ 300 ms | ≤ 1 s |
-| Cold start to main menu | ≤ 1 s; the very first, while the graphics driver builds the game's programs, aims under 5 s: 1.6 s on the GTX 1060, 15.1 s before (2026-12-24) | ≤ 3 s after download |
+| Cold start to main menu | ≤ 1 s; the very first, while the graphics driver builds the game's programs, aims under 5 s: about 1.9 s on the GTX 1060, 15.4 s before (2026-12-24, corrected the day after). In the menu and after a click there, at most 33 ms of work in a frame on the dev PC and 50 on the GTX 1060: 22 to 32 ms on the dev PC but for one click of 1,401 (known fault 79); the GTX 1060 is still to be timed | ≤ 3 s after download |
 
 The GPU rows are on [Presentation and UI](Design-Presentation-and-ui).
 

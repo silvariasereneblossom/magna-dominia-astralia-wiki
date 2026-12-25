@@ -101,7 +101,7 @@ An unanswered event auto-resolves to its default option after `timeoutDays` in b
 | Economy | every tick, all empires | identical (one daily resolution for each day of the turn) |
 | AI planning | every 30 days per AI empire on its planning day `floor(e × 30 / N)` | identical (runs during resolution) |
 | Reactions | standing orders + player can pause | standing orders only; the UI nudges stance selection on every fleet order |
-| Events needing a choice | a popup at once while the clock runs on, with optional pauses for a flight incident and for a crisis; effects the tick after the choice | collected into the turn report; effects on tick 1 of the next turn |
+| Events needing a choice | a popup at once while the clock runs on, with optional pauses for a flight incident and for a crisis; effects the tick after the choice. In both modes the map under it takes no clicks, and an answered popup closes at once | collected into the turn report; effects on tick 1 of the next turn |
 | Combat and price visibility | live | playback scrubber from battle reports and daily price logs |
 | Autosave (a Settings toggle, on by default) | yearly, into a ring of 5 | every turn, into the same ring |
 | Research picks | auto-pick by default (a setting); with it off, the empty slot waits for the player | the same |
