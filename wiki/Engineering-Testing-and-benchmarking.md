@@ -62,6 +62,7 @@ Runs go to the test host by default. With `-ComputerName auto`, a plain gate tak
 **The lighter load on the second test host** (the owner, by 2026-12-02; `07 D32`). This spares the second test host, because its disk was saturated. The rule was that every run goes to the test host and only overflow to the second test host, until it has a faster disk. `CLAUDE.md` now sends plain gates to the second test host again, and they run there (829 tests on 2026-12-21). What still holds:
 
 - Benches, calibrations and all timed rows go to the test host.
+- **Mind the daily scan.** Windows Defender scans the test host every day, set for 05:00 ET plus a random delay, and keeps one of its eight cores busy for almost an hour: 05:22 to 06:16 on 2026-12-24, and from 05:22 again on 12-25. A timing that runs beside it doesn't count for fine differences.
 - the second test host takes one job at a time, in a track's existing warm target where there is one. `host-run.ps1` may run there within that. No script checks that the target is warm. `fmt-remote.ps1` still runs there by default (rustfmt only, no build).
 - A run on the second test host is capped at 8,192 MB, because the machine has 15.9 GB of RAM. `host-run.ps1` and `gate-remote.ps1` refuse a larger `-MB` there before they copy anything. More is the owner's to agree: the track tells the spec session how much it needs and why, and the spec session asks the owner. Once that is agreed, the run passes `-AllowMB` along with the larger `-MB`. The other host has no such guard.
 
@@ -122,6 +123,11 @@ One point of the first host's storage pool is 3.64 GB. Trim is on in Windows and
 **Smoke.** `tools smoke` drives the release app through its own actions: new game, year 1 at speed 5, save, relaunch, load, switch to turn-based, end a turn, and check the turn report shows. It runs natively and in headless Chrome against the gate's `dist`, and prints two throughput rows, the year at speed 5 natively and in WebAssembly (`07 D170`).
 
 **Balance.** `tools balance` runs AI-only games, by default 3 seeds for 100 years, writes per-year CSVs and judges boxes drawn from `01 §18`, such as the First Jump by year 3 and colonies outside home by years 20 and 50; the other targets print as probes (`07 D147`). Some boxes are judged on an eight-seed mean (`DESIGN.md` change log, 2026-11-24).
+
+**Judges for a change to the computer empires.** A change that moves how AI empires play is tried on throwaway seeds, then judged once on fresh ones, with and without the change (often 24 games of 300 years each way). The limits stand in a script whose hash is noted before the first judged game. Before that hash, every line gets its false-alarm rate, and none may stand over 10% (the spec session, 2026-12-25, `07 D344`):
+- **How:** take pairs of earlier games of the same seed, with and without some change. Draw as many pairs as the judge will play, with repeats, and swap the two games of a pair at random, so that no effect is left. Run the judge on 2,000 such draws and count how often each line fails. Write the figure beside the line.
+- **A line over 10%** measures luck. Word it "not more beyond chance, and never over" a hard limit, and set that limit where luck rarely reaches it.
+- **Draw the trial's own pairs too,** without the swap. That tells how likely the change is to pass, and whether the judged run is worth its hours.
 
 **Merging on a failed bench row.** Several merges since 2026-11-27 went in on a `-Bench` that exited 1 only on rows main already misses (the M9 daily tick, the planning-day row, the hull balance), each recorded by the spec session as an exception in the `DESIGN.md` change log (for example PERF-D steps 1–2 on 2026-11-27, D290c on 2026-11-30, D282 on 2026-12-01). The `07 D86` rule on smoke and balance boxes is unchanged.
 

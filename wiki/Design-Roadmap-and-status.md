@@ -181,7 +181,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
 | SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c, the home sites and the places for the event chains, built after them, its texts the owner's |
 | SP1 (specialist ships) | The Tug tows, the Explorer scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96) |
-| SP2 (the Salvage Ship) | More wreckage where its side holds the field, collected unasked; a lost ship raised one time in four (`docs/40 §2.1`, `07 D342`) | built 2026-12-24 (save 106); its use by AI empires, Boarding and SP3 onward designed |
+| SP2 (the Salvage Ship) | More wreckage where its side holds the field, collected unasked; a lost ship raised one time in four (`docs/40 §2.1`, `07 D342`) | built 2026-12-24 (save 106); its use by AI empires failed its judge (`07 D343`); Boarding and SP3 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |
 | D319 | Replace and upgrade a building in place | built 2026-12-07 to 2026-12-14 |
@@ -193,7 +193,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | IN1–IN3 | The Incursion rework: siege answers, decay, salvage, truces (`07 D287`) | built 2026-12-17 (save 90) |
 | PR1–PR4, PR6, PR7a | The precursor powers, the Crossing and the Threshold victory, the site threads and codex (`07 D280`) | built 2026-12-05 to 2026-12-15; the rest designed |
 | EV0–EV4, TU1, TU2 | Events, archaeology, first-contact encounters; the briefing and first goals; the guided first steps | built 2026-12-05 to 2026-12-21; the persona kits' steps built 2026-12-22 and 23 |
-| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 merged 2026-12-23; the five-year worth check owed until trading is fixed (`docs/34 §7.6`) |
+| OR1 to OR6 | The persona's life path and its 32 events; eight empire origins; their screens; AI Origins, off by default, and the balance checks (`docs/34`) | built 2026-12-21 to 12-23 (saves 92 to 94 and 99); OR2 merged 2026-12-23; the five-year worth check measured 2026-12-25: The Counting House misses, 18 of 21 starts not settled (`docs/34 §7.6`) |
 | PERF-2, PERF-2b | The performance pass (`07 D300`): the M9 day 15% faster | built 2026-12-07 |
 | Exact ledger totals | Upkeep totals kept exactly; freight capacity follows a starbase at once | built 2026-12-23 |
 | SP1c, SP1e | The five peoples' home sites, buried until their texts are written; the heirs' event; a human computer empire in a Sandbox (`07 D328`) | built 2026-12-23 |
@@ -218,6 +218,7 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | Starbases in battle | A 3D model that fights: its turrets turn and fire, its shield lights up where it is hit, and it burns and breaks in two (`docs/41`) | built 2026-12-25 |
 | Portraits where people serve | Faces on fleets, colonies and starbases, in story windows, for the player's own ruler and for people they know | built 2026-12-25 |
 | A faster first start | The main menu no longer waits while the graphics driver prepares the game | built 2026-12-25 |
+| Saving in the background | Saves and settings are written beside the picture, and the main menu reads music and saves the same way; not in the web version | built 2026-12-25 |
 | Cities in sunlight | Textured cities, mines and farms on the colony board, with a sun that follows the globe, its shadows and a night with lit windows on Standard and High (`docs/38 §8.4`, `§9.7`) | built 2026-12-24 |
 | Fleets with weight | In hyperspace ships turn, lean, speed up and brake like heavy craft, escorts each on their own line; up to 12 ships stand for a fleet (`docs/42 §3.4`) | built 2026-12-24 |
 | One set of samples | The 3D views share their smooth-edge samples; after a tour of all views the game holds 914 MB of graphics memory instead of 1,428, and 1,171 if the character creator opens straight after a battle (`08 §1`) | built 2026-12-24 |
