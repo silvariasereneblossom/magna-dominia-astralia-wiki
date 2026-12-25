@@ -275,8 +275,7 @@ The hyperspace layer is one texel per cell (clouds violet, storms amber, the dee
 - `05 M8c`'s bench box is unticked. The full tick was 15–17% over M8b's; that line was replaced when P1 re-baselined the budget (`docs/08 §1`), and P1's route plan read 214–225 µs at calibration 1.2, inside 200 µs × calibration.
 - AI Hyperspace Locks: nothing in the AI's works planner (`ai::works`) rules the Lock out, and nothing prefers it. It comes only as "a kind it holds none of", after the works that answer a need. How often one is built has no recorded count.
 - **3D hyperspace** (track HS): HS1 merged 2026-12-04, HS2 and HS3 on 2026-12-08. The plan's HS4 and HS5 have no merge on record.
-- **AI beacon roads:** no AI code orders `BuildCorridor`, so only the player builds corridors (read 2026-12-22).
-- **Hyperspace as its own place** (the owner, 2026-12-22): beacons that make it safe, streams, AI empires that build and follow roads. Designed in `docs/42`; the rules are settled; the numbers and the balance are not. Its clouds are a moving volume (track AN), which changes no rule of the grid above.
+- **Hyperspace as its own place** (the owner, 2026-12-22): beacons that make it safe, streams, AI empires that build and follow roads. Designed in `docs/42`; the rules are settled; the numbers and the balance are not. AI empires build and mend beacon roads since 2026-12-23 (`docs/42 §4.1`); streams, sight and the other rules are not built. Its clouds are a moving volume (track AN), which changes no rule of the grid above.
 - The looks of the new star classes, ST4 (`docs/29 §5`), and Sagittarius A*'s look and map mark, GC3 (`docs/30`), are not built.
 
 ## Discrepancies noted

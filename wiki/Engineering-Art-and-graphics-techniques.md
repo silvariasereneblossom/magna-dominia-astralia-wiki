@@ -1,6 +1,6 @@
 # Art and graphics techniques
 
-**Status:** current as of 2026-12-24, 17:55 ET for the colony board, towns and districts, engine plumes, planets and portraits, 14:12 ET that day for smooth edges and ships' motion, 07:01 ET that day for people, 06:22 ET for starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
+**Status:** current as of 2026-12-24, 21:39 ET for hyperspace's clouds, fleets that pass each other and the special buildings, 17:55 ET that day for the colony board, towns and districts, engine plumes, planets and portraits, 14:12 ET that day for smooth edges and ships' motion, 07:01 ET that day for people, 06:22 ET for starbases, and 2026-12-22, 18:06 ET for the rest. Each technique says whether it is in `main` (the shared version the game is built from), on a branch (built, not merged), or only planned
 
 How the game's pictures and sound are made: what each technique is for, how it works, where its code is, what it costs, and what was tried and dropped. It is written for someone new to the project. The rules and full detail stay in the numbered documents, which each section links to. Some of those documents, or their newest versions, are so far only on a branch, and the section says so.
 
@@ -50,12 +50,12 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [The night sky](#the-night-sky) | In `main` | 0.085 ms more |
 | [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main` | map 1.56 ms |
 | [Planets](#planets) | In `main` | one world filling the view 1.50 ms |
-| [Hyperspace in layers](#hyperspace-in-layers) | In `main` | 3.97 to 4.88 ms |
-| [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | In `main` with `track-an-volume` | 13.9 ms the whole frame in a storm on Standard |
+| [Hyperspace in layers](#hyperspace-in-layers) | In `main`, for Low and the browser | 3.97 to 4.88 ms |
+| [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | In `main`, for Standard and High | 13.9 ms the whole frame in a storm on Standard |
 | [Ships' motion in hyperspace](#ships-motion-in-hyperspace) | In `main` | 0.06 to 0.21 ms more a frame |
 | [Pictures without a window](#pictures-without-a-window) | In `main` | none in play |
 | [Timing the graphics card](#timing-the-graphics-card) | In `main` | none in play |
-| [Films](#films) | From numbered pictures in `main`; straight to video on a branch | none in play |
+| [Films](#films) | In `main` | none in play |
 | [The soundtrack and its loop](#the-soundtrack-and-its-loop) | In `main` | no graphics cost; processor cost not measured |
 
 ## The renderer
@@ -330,7 +330,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Cost:** 37 hexes, nine of them city, on the first board, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom. The models have textures and up to seven times the triangles since then and haven't been timed again.
 - **Dropped:** building cities in the game from 110 separate parts (whole models are simpler), rings of every age in one city (the ages looked alike), and orange windows (now a warmer gold).
 - **Limits:** only worlds with open air. The models have warm gold windows and work lights for the night, but so far only test pictures show them: the board in play has no night. Whether streets join across hexes is not confirmed: each hex is laid out alone.
-- **Special buildings:** 41 of the 47 building kinds have a model of their own, 25 buildings and 16 upgrades, in three ages; the other six are the cores. Since 2026-12-24 each stands on a place of its own on a colony's hexes, saved with the game. The game picks the place (the owner, 2026-12-22). Twelve of them add 0.12 ms on the GTX 1060.
+- **Special buildings:** 41 of the 47 building kinds have a model of their own, 25 buildings and 16 upgrades, in three ages; the other six are the cores. Since 2026-12-24 each finished one stands on a place of its own on a colony's hexes, saved with the game. A building that finds no free place still works and has no model on the board. The flat board, which Low and Reduced Motion use, doesn't show them. The game picks the place (the owner, 2026-12-22). Twelve of them add 0.12 ms on the GTX 1060.
 
 ## Space
 
@@ -413,7 +413,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 ### Hyperspace's clouds as a volume
 
-**In `main` with the merge of `track-an-volume`.** The owner approved the calm clouds on 2026-12-22 (17:59 ET) and the whole look, storms included, on 2026-12-24 (14:46 ET).
+**In `main` since 2026-12-24 (joint-12), on Standard and High.** Low and the browser keep [the layers](#hyperspace-in-layers). The owner approved the calm clouds on 2026-12-22 (17:59 ET) and the whole look, storms included, on 2026-12-24 (14:46 ET).
 
 - **For:** clouds with real thickness, which flow, catch light, burn inside storms and part round ships.
 - **How it works:** for each pixel, the shader walks along the line of sight in steps and adds up the cloud it passes through. This is called ray marching. The steps are shortest just inside a cloud's face, where detail shows. At some steps it also looks toward a light, so clouds shade themselves. An earlier pass moves the clouds along a swirling flow. To save time, only one pixel in four is walked in each frame, and the rest are carried over from the frames before and moved with the camera. Neighbouring pixels start their walk at slightly different points, and at new ones each frame. A freshly walked pixel counts for 40% and the carried one for the rest, so those starts blend away. When the view changes size, the last picture is stretched to fit and carried on, so nothing has to be walked afresh. In a storm the walk is by need: long steps in the clear, short ones at a cloud's face, and the place where a pixel first meets the face is searched for, so neighbours agree on it.
@@ -431,7 +431,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 - **Cost now:** the whole frame in a storm on the GTX 1060, 1440p, Standard: 13.90 ms in the middle, 14.50 at worst, with the card at 1847 to 1885 MHz (2026-12-24). The row in the budget has the rest.
 - **Dropped:** walking every pixel in every frame, which took a whole frame's time by itself on the GTX 1060. Also a fixed pattern of starting points with fresh pixels shown as they came: it left rows of faint dots on steep clouds seen close (2026-12-22). And bending steep walls of cloud by a sine wave: its even turns showed as lines like the grain of wood, so noise bends them now (2026-12-23). And exact light on stored shapes alone: it lit wisps that the exact clouds don't have, as bright patches with hard edges (2026-12-24).
-- **Limits:** it costs more than twice what the layers do on the GTX 1060. Carried pixels differ slightly from freshly walked ones, by 1 to 2 steps of 255 on average. No record shows it drawn in a browser yet. Lightning is held to about one stroke a second, for flash safety. Reduced Motion stops it and slows the flow to a quarter.
+- **Limits:** it costs more than twice what the layers do on the GTX 1060. Carried pixels differ slightly from freshly walked ones, by 1 to 2 steps of 255 on average. The browser never draws it, whatever its graphics setting. Lightning is held to about one stroke a second, for flash safety. Reduced Motion stops it and slows the flow to a quarter. The setting *Soft Lightning* turns each stroke into a glow that swells and fades over three seconds.
 
 ### Ships' motion in hyperspace
 
@@ -441,7 +441,8 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 - **How it works:** the fleet follows a smooth curve through its route. Its bow leads into a turn, the hull slides after it, rolls and settles, and engine flames grow with thrust. Large ships do it slowly. Away from a lit road, and most in a storm, ships are shoved about. Up to eleven escorts fly down the flagship's course, each on its own line and a moment late. In a bigger fleet each hull stands for several ships. The camera falls a little behind and leans, and never shakes. It is drawing only: the simulation doesn't know of it, and a flagship is never drawn more than 1.2 units from its true place, one and a half of its own lengths.
 - **Where:** `crates/ui/src/motion.rs`, with every amount in `feel` at its top, and 42 Hyperspace, section 3.4.
 - **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, eight ships where one was drawn before: 2.43 to 2.47 ms a whole frame up close against 2.26 to 2.31, and 0.06 to 0.09 more in the wider views. Twelve ships, the most there are, weren't timed.
-- **Limits:** at the fastest game speed ships don't roll, because a turn is over at once. Reduced Motion turns off the shoves, the roll and the camera's own movement. Fleets can still pass through each other.
+- **Limits:** at the fastest game speed ships don't roll, because a turn is over at once. Reduced Motion turns off the shoves, the roll and the camera's own movement.
+- **Fleets that meet** (2026-12-24, joint-12): the fleet in view keeps its height, and the other climbs over it before they meet, then comes down once it is alone. It is for looks only (`motion::decks`).
 - **Pace:** days pass at a seventh of the usual speed while the view is open (in `main` since 2026-12-22).
 
 ## Checking the work
