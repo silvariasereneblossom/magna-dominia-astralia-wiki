@@ -180,7 +180,8 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | RR1, RR2 | One research pool over six slots; knowledge and implementation (`07 D314`, `docs/26`) | built 2026-12-03 and 2026-12-05 (save 73); RR3 designed |
 | SC1, SC2 | The scale of money and people (`07 D313`, `docs/27`) | built 2026-12-03; SC3 and SC4 designed |
 | SP1a, SP1b, SP1d | The peoples, the species creator, the persona's own people (`07 D285`) | built 2026-12-04 and 2026-12-05 (save 76); SP1c, the home sites and the places for the event chains, built after them, its texts the owner's |
-| SP1 (specialist ships) | The Tug tows, the Explorer scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96); SP2 onward designed |
+| SP1 (specialist ships) | The Tug tows, the Explorer scouts, Raiders leave wreckage (`docs/40`, `07 D324`) | built 2026-12-21 (save 96) |
+| SP2 (the Salvage Ship) | More wreckage where its side holds the field, collected unasked; a lost ship raised one time in four (`docs/40 §2.1`, `07 D335`) | built 2026-12-24 (save 106); its use by AI empires, Boarding and SP3 onward designed |
 | GM1, GM-L | The gene pool; leader lifespans and ruler cloning (`07 D286`) | built 2026-12-09 (save 82) and 2026-12-14 (save 85); the rest designed |
 | Q1–Q3 | Quality of Life in place of amenities (`07 D317`) | built 2026-12-05 to 2026-12-07 |
 | D319 | Replace and upgrade a building in place | built 2026-12-07 to 2026-12-14 |
@@ -225,9 +226,9 @@ States follow `DESIGN.md`'s key: **built** (merged into `main` and verified), **
 | No technology twice | A technology that finished on an empire's planning day could be researched and paid for again (known fault 63, closed) | built 2026-12-24 |
 | Portraits | Human characters of twenty or more show a generated face wherever they appear; the browser and the other peoples keep the drawn bust (`docs/23`) | built 2026-12-24 |
 | Ships in the lists | Small still pictures of each ship's own model in the designer, the Fleets console, the outliner and the Captain page; in the browser only warships have one (`docs/41 §9`) | built 2026-12-24 |
-| Engine plumes | Glowing 3D flames that follow the thrust, on Standard and High | built 2026-12-24 |
+| Engine plumes | Glowing 3D flames that follow the thrust, on Standard and High; in hyperspace long, tapering ones up to the ship's own length, so a fleet reads from far away (`docs/42`) | built 2026-12-24 |
 | Four districts | Industrial, generator, gas and crystal districts as textured models, on colonies in the open air (`docs/38 §9`) | built 2026-12-24 |
-| Special buildings | Models of their own for 41 kinds of building in three ages (`docs/38 §10`) | models made 2026-12-24; not on the board in play until each has a saved place |
+| Special buildings | Models of their own for 41 kinds of building in three ages (`docs/38 §10`) | built 2026-12-24, each on a saved place (save 107) |
 | A sharper Earth | Heights and city lights twice as fine, close up on Standard and High | built 2026-12-24 |
 | A body for your own people | New Game mixes one from the five peoples and humans; the figure is grey, and nothing in play shows it (`07 D336`) | the page built 2026-12-24 |
 | Trading that pays its way | A captain's cargo moves the price, and an empire's ports in a system share one. A docked Trader could make hundreds of millions without flying (known fault 50, closed; `07 D339`) | built 2026-12-24 (save 105) |

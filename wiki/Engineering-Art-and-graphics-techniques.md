@@ -51,7 +51,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | [The Milky Way on the galaxy map](#the-milky-way-on-the-galaxy-map) | In `main` | map 1.56 ms |
 | [Planets](#planets) | In `main` | one world filling the view 1.50 ms |
 | [Hyperspace in layers](#hyperspace-in-layers) | In `main` | 3.97 to 4.88 ms |
-| [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | On a branch | 9.10 to 10.10 ms |
+| [Hyperspace's clouds as a volume](#hyperspaces-clouds-as-a-volume) | In `main` with `track-an-volume` | 13.9 ms the whole frame in a storm on Standard |
 | [Ships' motion in hyperspace](#ships-motion-in-hyperspace) | In `main` | 0.06 to 0.21 ms more a frame |
 | [Pictures without a window](#pictures-without-a-window) | In `main` | none in play |
 | [Timing the graphics card](#timing-the-graphics-card) | In `main` | none in play |
@@ -69,6 +69,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 - **Dropped:** the first renderer, on OpenGL through `glow`. It was replaced on 2026-11-28 because the glow, the lit models and the tilted camera needed more than it offered. The price was about 17 MB more memory at the main menu.
 - **Limits:**
   - Older browsers allow only 15 values between two stages of a shader. `tools shaders` translates every shader for them and fails if one won't go.
+  - A shader's label must be a plain file name, such as `painted.wgsl`. DirectX's newer compiler (DXC) takes the label for a file's name: "hyper: painted" failed all 192 times, and the same text under a plain name never did (2026-12-23). The older compiler (FXC), which players without a graphics kit get, took both. A test checks the name of every shader. **Not explained** (2026-12-23): one test run that opened the graphics card in four threads at once hung, and never again since; and the first failing run used DirectX, though the tests get Vulkan on that PC. The drawing tests now print the system they use.
   - A shader mustn't leave a pixel early before its last slope calculation (`dpdx`, `dpdy`, `textureSample`). On an AMD card this made edge pixels flicker, and the NVIDIA cards didn't show it.
   - One heavy effect in a shared shader can slow everything else that uses it. Stars, planets and sky stars have their own for that reason.
   - Everything drawn has to be copied to the card first. `wgpu` has a fault that makes those copies very slow on some cards with Vulkan (https://github.com/gfx-rs/wgpu/issues/10484), so the game carries its own changed copy of the library that picks the memory, `vendor/gpu-allocator`. It goes when `wgpu` has the fix (03 Tech stack).
@@ -140,13 +141,13 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 
 ### Engine plumes
 
-**In the game since 2026-12-24 (joint-11). The owner approved the look on 2026-12-24.**
+**In the game since 2026-12-24 (joint-11); the longer flames in hyperspace with joint-12. The owner approved both looks on 2026-12-24.**
 
 - **For:** engines that glow like hot gas. Before, each flame was a solid cone, which looked like a flat white wedge.
-- **How it works:** the painted cone at each nozzle becomes a shell with eight sides. For each pixel on the shell the graphics card adds up the light of the gas behind it, in eight steps along the line of sight, closer together near the plume's middle.
+- **How it works:** the painted cone at each nozzle becomes a shell with eight sides. For each pixel on the shell the graphics card adds up the light of the gas behind it, in eight steps along the line of sight, closer together near the plume's middle. In hyperspace the same shell is stretched up to the ship's own length, narrows to a point it shares with the nozzles beside it, and hides what is behind it.
 - **Where:** `crates/render/src/shaders/plume.wgsl` and `crates/render/src/backend_wgpu/plume.rs`; the rules are in 41 The world in 3D, section 3.
-- **Cost:** on the GTX 1060 at 1440p, 0.41 ms with one battleship's engines seen from right beside them, 0.1 to 0.2 ms with 30 ships at full power, and nothing measurable in the game's ordinary views (2026-12-24; the limit is 0.5 ms).
-- **Limits:** Low draws no plumes. In orbit the engines are almost out. From far away in hyperspace a plume reads as a round light; a longer flame there is planned. A real plume in a vacuum is wider and nearly invisible, so size and brightness are scaled for the eye.
+- **Cost:** on the GTX 1060 at 1440p, 0.41 ms with one battleship's engines seen from right beside them, 0.1 to 0.2 ms with 30 ships at full power, and nothing measurable in the game's ordinary views (2026-12-24; the limit is 0.5 ms). The longer flames add at most 0.09 ms to a frame in hyperspace, also in a storm.
+- **Limits:** Low draws no plumes. In orbit the engines are almost out. In hyperspace a cloud in front of a ship hides its flame, though not the light at its stern; from very far away only that light shows. At full thrust the flame there still has a hard edge; a softer one is planned. A real plume in a vacuum is wider and nearly invisible, so size and brightness are scaled for the eye.
 
 ### Texture packing and loading
 
@@ -329,7 +330,7 @@ The character creator draws one human figure, live. All of its art comes from tw
 - **Cost:** 37 hexes, nine of them city, on the first board, GTX 1060, 1440p, 2026-12-22, one run: 0.61 to 0.65 ms by age, and 1.38 at full zoom. The models have textures and up to seven times the triangles since then and haven't been timed again.
 - **Dropped:** building cities in the game from 110 separate parts (whole models are simpler), rings of every age in one city (the ages looked alike), and orange windows (now a warmer gold).
 - **Limits:** only worlds with open air. The models have warm gold windows and work lights for the night, but so far only test pictures show them: the board in play has no night. Whether streets join across hexes is not confirmed: each hex is laid out alone.
-- **Special buildings:** 41 of the 47 building kinds have a model of their own, 25 buildings and 16 upgrades, in three ages; the other six are the cores. The models are in the program since 2026-12-24, but a colony in play doesn't show them yet: each needs a place on its hex that is saved with the game. The game will pick the place (the owner, 2026-12-22). Twelve of them add 0.12 ms on the GTX 1060.
+- **Special buildings:** 41 of the 47 building kinds have a model of their own, 25 buildings and 16 upgrades, in three ages; the other six are the cores. Since 2026-12-24 each stands on a place of its own on a colony's hexes, saved with the game. The game picks the place (the owner, 2026-12-22). Twelve of them add 0.12 ms on the GTX 1060.
 
 ## Space
 
@@ -394,7 +395,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 ### Hyperspace in layers
 
-**In `main`** since 2026-12-22.
+**In `main`** since 2026-12-22. Since the clouds became a volume only Low and the browser keep it, as `painted.wgsl`.
 
 - **For:** clouds with depth, cheaply.
 - **How it works:** the processor draws a square plan of what is near the camera: storms, roads, streams, openings. The shader then stacks flat sheets of cloud at different depths and shapes them by the plan. As the camera moves, the sheets slide past each other, and the eye reads that as depth. High uses six sheets, Standard five, and Low and the browser three, with more for storms.
@@ -412,12 +413,14 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 ### Hyperspace's clouds as a volume
 
-**On a branch (`track-an-volume`), still changing on 2026-12-22.** The owner has approved its look (17:59 ET that day). Before it goes in, its movement should vary more, some openings need mending, and the whole frame has to hold 60 a second on the GTX 1060.
+**In `main` with the merge of `track-an-volume`.** The owner approved the calm clouds on 2026-12-22 (17:59 ET) and the whole look, storms included, on 2026-12-24 (14:46 ET).
 
 - **For:** clouds with real thickness, which flow, catch light, burn inside storms and part round ships.
-- **How it works:** for each pixel, the shader walks along the line of sight in steps and adds up the cloud it passes through. This is called ray marching. The steps are shortest just inside a cloud's face, where detail shows. At some steps it also looks toward a light, so clouds shade themselves. An earlier pass moves the clouds along a swirling flow. To save time, only one pixel in four is walked in each frame, and the rest are carried over from the frames before and moved with the camera.
-- **Where:** `warp_fs` (the flow), `march_fs` (the walk) and `keep_fs` (the carrying over) in `hyper.wgsl` on the branch.
-- **Cost:** 1440p, Standard, without ships or panels, 2026-12-22:
+- **How it works:** for each pixel, the shader walks along the line of sight in steps and adds up the cloud it passes through. This is called ray marching. The steps are shortest just inside a cloud's face, where detail shows. At some steps it also looks toward a light, so clouds shade themselves. An earlier pass moves the clouds along a swirling flow. To save time, only one pixel in four is walked in each frame, and the rest are carried over from the frames before and moved with the camera. Neighbouring pixels start their walk at slightly different points, and at new ones each frame. A freshly walked pixel counts for 40% and the carried one for the rest, so those starts blend away. When the view changes size, the last picture is stretched to fit and carried on, so nothing has to be walked afresh. In a storm the walk is by need: long steps in the clear, short ones at a cloud's face, and the place where a pixel first meets the face is searched for, so neighbours agree on it.
+- **The clouds are stored** (2026-12-24): the walk looks up each cloud's shape and light in two grids of points round the camera, and an eighth of the points are worked out anew each frame. On High and up the shape near a cloud's surface, and the light where a ray first meets a cloud, are still worked out in full; Standard takes both from the grids. Where a ray enters a cloud it looks twice more between its last two steps, or steep banks show rows of dots. The sizes and what is lost are in 42 Hyperspace, section 3.1.
+- **Published methods it follows:** walking one pixel in several and carrying the rest over from earlier frames is from the clouds of *Horizon Zero Dawn* (Schneider and Vos, SIGGRAPH 2015). Storing light in a grid that rays then read is from volumetric fog (Wronski, SIGGRAPH 2014). That grid follows the view; ours lies fixed in the world and moves with the camera a point at a time.
+- **Where:** `warp_fs` (the flow), `fill_fs` (the grids), `march_fs` (the walk), `keep_fs` (the carrying over) and `even_fs` (the smoothing) in `hyper.wgsl`, and `backend_wgpu/grids.rs`. The lightning's strokes are in `backend_wgpu/bolt.rs`.
+- **Cost before the clouds were stored:** 1440p, Standard, without ships or panels, 2026-12-22:
 
   | Card | Ordinary scene | Crowded scene |
   |---|---|---|
@@ -426,7 +429,8 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
   | GTX 1060, the same without the walk | 2.79 ms | 3.30 ms |
   | RTX 5070 Ti, one pixel in four | 0.87 ms | 1.10 ms |
 
-- **Dropped:** walking every pixel in every frame, which took a whole frame's time by itself on the GTX 1060.
+- **Cost now:** the whole frame in a storm on the GTX 1060, 1440p, Standard: 13.90 ms in the middle, 14.50 at worst, with the card at 1847 to 1885 MHz (2026-12-24). The row in the budget has the rest.
+- **Dropped:** walking every pixel in every frame, which took a whole frame's time by itself on the GTX 1060. Also a fixed pattern of starting points with fresh pixels shown as they came: it left rows of faint dots on steep clouds seen close (2026-12-22). And bending steep walls of cloud by a sine wave: its even turns showed as lines like the grain of wood, so noise bends them now (2026-12-23). And exact light on stored shapes alone: it lit wisps that the exact clouds don't have, as bright patches with hard edges (2026-12-24).
 - **Limits:** it costs more than twice what the layers do on the GTX 1060. Carried pixels differ slightly from freshly walked ones, by 1 to 2 steps of 255 on average. No record shows it drawn in a browser yet. Lightning is held to about one stroke a second, for flash safety. Reduced Motion stops it and slows the flow to a quarter.
 
 ### Ships' motion in hyperspace
@@ -460,7 +464,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 - **For:** knowing what a technique costs before it is merged.
 - **How it works:** `--gpu-bench` draws fixed scenes at 1080p, 1440p and 4K without a window. It draws ten frames to warm up, then asks the card itself how long each frame took. The figures that count come from the GTX 1060 in the test host, and are written into 08 CPU budget §1 with their date.
-- **Where:** `crates/render/src/bench.rs`, `crates/app/src/gpu_bench.rs`.
+- **Where:** `crates/render/src/bench.rs`, `crates/app/src/gpu_bench.rs` and the folder `gpu_bench/` beside it.
 - **Limits:**
   - Most scenes leave out the interface. `--gpu-bench-whole` times whole frames with it.
   - Small 3D scenes depend on their place in the run: the same hull read about twice as slow last as first. Don't compare two shapes that way.
@@ -471,14 +475,14 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 
 ### Films
 
-**In `main`, a film is made by hand from numbered pictures. On `track-an-volume`, the game writes video files itself.**
+**In `main`.** The game writes films of hyperspace itself; a film of anything else is joined by hand from numbered pictures.
 
 - **For:** judging movement: clouds, storms, turning ships, the main menu.
-- **How it works in `main`:** `--menu-shots` with `--length N` saves N pictures of the main menu at 30 a second on a clock of its own, so a slow computer still gives an even film. `ffmpeg`, a free video tool, joins them.
-- **On the branch:** with `--hyper-shots <folder>` and the setting `MDA_FILM=<seconds>`, the game draws hyperspace at 1080p, 30 frames a second, and passes each frame straight to `ffmpeg`. It makes five films: the opening view, a storm, close to a fleet, passing over an opening, and a storm's edge. A second script puts two versions side by side for the owner, and it isn't in the repository.
-- **Where:** `crates/app/src/shots.rs` in `main`, and `film` in `crates/render/src/bench.rs` and `hyperspace` in `gpu_bench.rs` on the branch.
+- **By hand:** `--menu-shots` with `--length N` saves N pictures of the main menu at 30 a second on a clock of its own, so a slow computer still gives an even film. `ffmpeg`, a free video tool, joins them.
+- **By the game:** with `--hyper-shots <folder>` and the setting `MDA_FILM=<seconds>`, the game draws hyperspace at 1080p, 30 frames a second, and passes each frame straight to `ffmpeg`. It makes five films: the opening view, a storm, close to a fleet, passing over an opening, and a storm's edge. A second script puts two versions side by side for the owner, and it isn't in the repository.
+- **Where:** `crates/app/src/shots.rs`, `film` in `crates/render/src/bench.rs` and `pictures` in `crates/app/src/gpu_bench/hyperspace.rs`.
 - **Cost:** not measured, and none in play.
-- **Limits:** `ffmpeg` has to be installed. The branch's films show the renderer's picture without names or panels. The films of ships' motion were made with a temporary change to `gpu_bench.rs` that is in no branch. It drew the game with its interface at 60 frames a second and passed the frames to `ffmpeg` too (track HS, 2026-12-22).
+- **Limits:** `ffmpeg` has to be installed. The game's own films show the renderer's picture without names or panels. The films of ships' motion were made with a temporary change to `gpu_bench.rs` that is in no branch. It drew the game with its interface at 60 frames a second and passed the frames to `ffmpeg` too (track HS, 2026-12-22).
 - **Planned:** an opening movie, drawn live by the game instead of stored as a video.
 
 ## The soundtrack and its loop

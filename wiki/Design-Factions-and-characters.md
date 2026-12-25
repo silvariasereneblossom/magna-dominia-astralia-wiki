@@ -31,7 +31,7 @@ One persona entity, three frameworks, seven starting kits (`01 §19`, `07 D31`, 
 
 ### Trading, contracts and reputation (M12a)
 
-- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card trades a lot, ten lots or as much as fits, and says how much may still be bought this month (TU2). An empire's ports in a system share one price for a captain, and a cargo moves it: buying a fiftieth of what they hold doubles it, selling as much halves it, and half of that is gone in two weeks. What a taken delivery asks for moves nothing. The ports' own prices, which the empires trade at, answer only through the market rules, within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale; goods bought at the contract's own market while it runs don't count.
+- **Trading:** buy at `price × 1.05`, sell at `price × 0.95 × (1 − tariff)`, the external terms of `01 §7.7`; the market's empire keeps the tariff. Buys are capped at 0.2 × stock per 30 days. The Captain's Trade card has a row a good with the ports under it, trades a lot, ten lots or as much as fits, and says before a click what a cargo costs a tonne, where it moves the price and for how long, and how much may still be bought this month. An empire's ports in a system share one price for a captain, and a cargo moves it: buying a fiftieth of what they hold doubles it, selling as much halves it, and half of that is gone in two weeks. What a taken delivery asks for moves nothing. Ports that hold 90 days of what they use ask and pay twice the usual price at most, and up to four times with less in store (`07 D341`). The ports' own prices, which the empires trade at, answer only through the market rules, within 10 days. Delivery contracts pay `0.3 × price × amount` on top of the sale; goods bought at the contract's own market while it runs don't count.
 - **Contracts** are generated on the issuer's planning day, at most 6 open per empire:
 
 | Contract | Pays |
@@ -83,7 +83,7 @@ Skills reach three **scopes**: personal (the persona and its flagship), squad (t
 | Trade & Intrigue | Espionage | operations, 50 XP, half if exposed | ranks open the operations and show plots earlier (`07 D219`); intel radius +2 / 4 / 6 cells, which nothing reads yet |
 | Exploration | Navigation | nothing yet | hyperspace incidents −10 / 20 / 30%, for the fleet the persona is aboard; deep attrition −20 / 40 / 60%, which nothing reads yet |
 | Exploration | Survey | nothing yet | the personal fleet's sensor radius +1 / 2 / 3 cells |
-| Exploration | Salvage | a cache resolved, 40 XP | loot +25 / 50 / 75%, which nothing reads yet |
+| Exploration | Salvage | a cache resolved, 40 XP | loot +25 / 50 / 75%: alloys brought out of wreckage by the fleet it sails with |
 | Exploration | Research | a cache resolved, 40 XP | empire research +3 / 6 / 9% in each field |
 
 Eight skills have no activity that trains them; their ranks come from points, from the life path's practice and from a people's traits. Track C scopes the skills that nothing reads (the owner, 2026-12-21).
@@ -92,7 +92,7 @@ The effects and the XP above are what content and code hold; `01 §19.2` lists t
 
 **Story points** come one per level and one per 5 caches resolved. Built uses: make a skill elite; recruit a companion, or deal with a notable, above the persona's renown; build in an s-mod; +20 stability on one colony for a year; halve a construction's remaining time. Designed and not built: surviving a death roll, recovering a lost ship, evading an encounter, an event option's best outcome, an AI deal at score ≥ −20.
 
-**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%). They cost 400 to 1,500 plain credits where the persona is trusted. Nothing reads capture or loot yet, so the boarding kit and the salvage tools do nothing.
+**Gear**, twelve items in three slots (`persona.json` `gear`): Implant (neural link +1 officer slot; combat cortex squad damage +1%; reflex booster squad evasion +1%; longevity graft +15 years), Kit (survey rig +1 detection radius; trader's ledger spread −1 point; boarding kit capture +5%; salvage tools loot +25%), Regalia (signet renown gain +25%; commission seal contract pay +20%; crown of office stability +3 where the persona rules; merchant charter tariff −10%). They cost 400 to 1,500 plain credits where the persona is trusted. Nothing reads capture yet, so the boarding kit does nothing.
 
 ### The persona as force multiplier (M12c, `07 D295`)
 
