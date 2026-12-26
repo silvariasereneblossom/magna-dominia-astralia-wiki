@@ -43,7 +43,7 @@ This page gives each system's state in a few lines. The system's own page has th
 | Sound | built | A 32-track soundtrack by mood, a music player, a main menu theme | The opening film: a draft plan of 2026-12-25 (45), nothing built | [Presentation and UI](Design-Presentation-and-ui) |
 | Ground exploration in 3D | designed | Nothing built | GR0 to GR3 (`07 D294`), after release (the owner, 2026-12-04) | [Ground exploration](Design-Ground-exploration) |
 | Modding | in progress | Folder mods with patches, saves keyed by name (P2) | Data packs (M21); WebAssembly code mods | [Modding and data](Design-Modding-and-data) |
-| Performance | in progress | The daily economy inside its budget; PERF-2 and PERF-2b (2026-12-07) | Six targets were missed in the last readings: the Huge year, processor time while paused, speed 3 at year 150, the AI plan (issue 3) and, on 2026-12-24, a day on a Medium map at year 150 and a route plan with many beacon roads (slower since two source files were split; left as it is). See Known faults | [Architecture and performance](Design-Architecture-and-performance) |
+| Performance | in progress | The daily economy inside its budget; PERF-2 and PERF-2b (2026-12-07) | Four targets were missed in the last readings: the Huge year, speed 3 at year 150, a route plan with many beacon roads and, by a little, the settlement of an empire's gene pools. See Known faults | [Architecture and performance](Design-Architecture-and-performance) |
 | Distribution | open | A Windows installer and zip, a web zip and an untested Linux zip for each private release | The storefront's mechanics, the production web deploy, code signing (`07 D9`, `D270`) | [Roadmap and status](Design-Roadmap-and-status) |
 
 ## Tracks
