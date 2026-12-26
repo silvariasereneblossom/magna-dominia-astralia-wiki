@@ -29,7 +29,7 @@ New Game offers five lengths (`07 D322`, `docs/33`). The length `L` in years set
 | Grand | 600 | × 2 | 15 h |
 | Epic | 800 | × 2.67 | 20 h |
 
-- **Progression stretches:** build, research, survey and terraforming days × p, the bills that pay for them × p, growth rates ÷ p, and years that mark progress × p.
+- **Progression stretches:** build, research, survey and terraforming days × p, the bills that pay for them × p, growth rates ÷ p, and years that mark progress × p. The research and unity that events and precursor caches give are × p too, so a find keeps its worth against those costs; what a fleet meets on its way through hyperspace is not, because travel is real and a longer game brings more of it (`07 D348`).
 - **The action stays real:** combat, travel, weather, the economy's daily flows, crew training, warships' building days and bills, lifespans and the time to answer an event.
 - **Where it is set:** `data/pace.json` gives every time key in the content one of five classes (days, bill, rate, year, real), and `datacheck` refuses a key without one. `view::pace` holds the arithmetic.
 - **The numbers in the docs and the content are the 300-year base.** Every screen shows the paced figure.
@@ -173,7 +173,7 @@ None.
 - 01 §15 Turn-based vs real-time specifics
 - 01 §17 Automation defaults
 - SPEC.md (glossary: tick, month, turn, command, planning day)
-- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D275, D278, D287, D308, D309, D314, D322
+- 07 Decisions: D6 (the owner's answers of 2026-11-13 at the top), D55, D66, D89, D93, D94, D96, D97, D145, D240, D242, D264, D275, D278, D287, D308, D309, D314, D322, D348
 - 33 Game length
 - 23 The UI/UX pass, §8 (UF3's round time control)
 - 00 Status (M20e, the construction deadlock fix, UF3)

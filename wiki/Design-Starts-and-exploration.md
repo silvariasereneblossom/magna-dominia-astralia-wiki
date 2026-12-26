@@ -6,7 +6,7 @@ Every empire begins as a fledgling near-space civilisation with no faster-than-l
 
 ## How it works
 
-Costs and days on this page are the 300-year base. Another game length multiplies building, survey, dig and project days, and the bills for them, by its pace: × 1.5 at Normal (`07 D322`; see [Time and modes](Design-Time-and-modes)).
+Costs and days on this page are the 300-year base. Another game length multiplies building, survey, dig and project days, the bills for them, and the research and unity a find gives, by its pace: × 1.5 at Normal (`07 D322`; see [Time and modes](Design-Time-and-modes)).
 
 ### The home system template
 

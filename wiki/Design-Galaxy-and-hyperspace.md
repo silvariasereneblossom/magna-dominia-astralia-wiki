@@ -12,7 +12,7 @@ The schematic is not to scale. The rules behind each numbered item are in the se
 
 ### Conventions
 
-Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10 days. Generation is a pure function of `(seed, settings)`: same inputs, same galaxy, on every platform. Costs and building days on this page are the 300-year base; a longer or shorter game multiplies them by its pace, × 1.5 at Normal (`07 D322`; see [Time and modes](Design-Time-and-modes)). Travel, weather and the 3-day windup are the same at every length.
+Map coordinates are a 1000 × 1000 unit square. Ship `speed` is map units per 10 days. Generation is a pure function of `(seed, settings)`: same inputs, same galaxy, on every platform. Costs, building days and a cache's research on this page are the 300-year base; a longer or shorter game multiplies them by its pace, × 1.5 at Normal (`07 D322`; see [Time and modes](Design-Time-and-modes)). Travel, weather and the 3-day windup are the same at every length.
 
 ### Settings
 
