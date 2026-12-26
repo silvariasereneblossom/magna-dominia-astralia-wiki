@@ -120,7 +120,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
-| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests | TU1, TU2 |
+| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests. When the first colony ship turns back or is lost, the guide goes back to that step and says what to do (2026-12-25) | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)

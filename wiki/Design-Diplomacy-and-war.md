@@ -112,6 +112,32 @@ The player at 100 takes −10 happiness until peace. **Both sides at 100 end the
 
 A 10-year truce follows. The receiver's acceptance is `own exhaustion − other's + other's score − own score`, plus 0 / 0 / 100 for the three terms; an exhausted side accepts any (`07 D112`).
 
+### An empire without a planet (built)
+
+An empire that loses its last planet has a year of 360 days to settle or retake one, and falls if it doesn't (`07 D349`; `rebels::lost`, `hopeless`, `fall`; `conflict.homeYears`). Starbases are no planets.
+
+| Question | Rule |
+|---|---|
+| When does the year start? | On the day the last planet goes. If a war or its own rebels may still give one back, at the end of that war |
+| What ends it? | Any planet of its own, settled or retaken |
+| What happens after it? | Wars, treaties, federation and vassalage end with nobody to blame; vassals go free; leaders leave; fleets disband |
+| Who gets the starbases? | The empire with the most people in the same system. The others are abandoned, and their systems are free to claim |
+| Rebels? | The same year; their starbases go to the parent. Rebels without even a starbase end at once |
+| Who is left out? | Pirates, the crisis powers and a captain's free company |
+| The player's empire? | It never falls. The top bar shows the days left, and the notice stays until there is a planet |
+
+The Log has a line when an empire loses its last planet, when it has one again and when it falls. Diplomacy keeps a fallen empire on the list as Fallen, with nothing to propose. A captain in its service keeps ship and purse; any ship owed is lost.
+
+The first colony ship of an empire without a planet isn't held back for food or consumer goods, since it makes neither. The money must still be there.
+
+### A lost capital (built)
+
+An empire whose capital is lost for good gets a new one the same day: its most populous other planet (`07 D351`; `rebels::seat`). If a war or its own rebels may still give the capital back, it waits for the end of that war. An empire without a planet gets the next one it settles or retakes. An old capital retaken later is an ordinary planet.
+
+The new capital does all the old one did for the empire: the treasury, a trade hub, putting new technology into use, and the larger fleet at its starbase. Ships sent home go there, and a computer empire gathers its transports there. It never joins a rising. What belongs to the homeworld stays there, such as its habitability of 100.
+
+The player's empire gets a New Capital notice in the top bar and may choose another planet once, with Make Capital on that planet's page or Keep as Capital on the present one's (`MoveCapital`). The capital's page always says why it is the capital.
+
 ### The AI at war (built)
 
 - **War target:** after the First Jump and at peace, the weakest contact it outguns by its personality's ratio (`ai.json` `war`: militarist 1.0, expansionist 1.5, industrialist 2.0, trader and scholar 3.0), under +50 opinion, with no NAP or truce. It claims the target's two systems nearest its capital while a claim's influence stays in reserve, and declares to conquer once it holds a claim (`07 D116`). It never picks the Recusants, nor an empire it keeps the Incursion's truce with. FC3 divides the ratio by `1 + hawk` from the governing coalition's war-hawk weight; a `war` of 0 still never declares. A target's defensive-pact partners, levied vassals and federation fellows count in its strength.
@@ -198,6 +224,8 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 | War-time route refresh | A war declared or joined refreshes the new side's hyperspace routes, so crossing routes intercept | 2026-11-30 | the owner, DESIGN 2026-11-30 |
 | Partisans | Only in colonies taken in a war, while it lasts; a rising is sized against the colony's defence | 2026-12-15 | `07 D323` |
 | The Incursion's truce | An AI starts no war, claim or federation war on an empire that fought the Incursion beside it | 2026-12-17 | `07 D287` |
+| An empire without a planet | A year to find a new home, then it falls; the player's never does | 2026-12-25 | `07 D349` |
+| A lost capital | The most populous other planet takes its place at once; the player may choose another | 2026-12-25 | `07 D351` |
 | Coalitions | Aggression draws pacts and coalitions; peaceful growth does not (designed, AS3) | 2026-11-29 | `07 D303` AS-5 |
 
 ## Not yet built or still open
