@@ -79,6 +79,7 @@ State is as of 2026-12-21; [Status at a glance](Status) has the detail.
 | 42-hyperspace.md | Hyperspace as a place of its own: its look, scale and pace, the settled rules, and the steps | the owner's calls of 2026-12-22 (`DESIGN`) | In progress: the scene, its clouds with depth and the ships' movement are in the game; of the rules, computer empires build and mend beacon roads | [Galaxy and hyperspace](Design-Galaxy-and-hyperspace) |
 | 43-escort-contract.md | The escort contract: the freighter, sailing with it, the attack, pay and the test before its gate | the spec session, 2026-12-23 | Built and merged, 2026-12-24 (save 102) |
 | 44-war-work.md | War contracts (Blockade, Raid, Defend); the letter of marque, set aside | approved (track ST) | The three contracts are in `main`: every limit held but the floor of 300 a year. A Raid that pays by the tonne is on `track-st-raid`, judged 2026-12-25: every limit holds |
+| 45-opening-film.md | The opening film, set to the whole of "First Light Particles": the song's times, the two times its title is sung, ten takes, what the renderer lacks, what has to be rebuilt in film quality | the owner's asks of 2026-12-21 and 2026-12-25 | Draft; nothing filmed or built | [Presentation and UI](Design-Presentation-and-ui) |
 
 ## The design tracker
 

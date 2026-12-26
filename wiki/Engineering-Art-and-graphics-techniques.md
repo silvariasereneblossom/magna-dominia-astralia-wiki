@@ -490,7 +490,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 - **Where:** `crates/app/src/shots.rs`, `film` in `crates/render/src/bench.rs` and `pictures` in `crates/app/src/gpu_bench/hyperspace.rs`.
 - **Cost:** not measured, and none in play.
 - **Limits:** `ffmpeg` has to be installed. The game's own films show the renderer's picture without names or panels. The films of ships' motion were made with a temporary change to `gpu_bench.rs` that is in no branch. It drew the game with its interface at 60 frames a second and passed the frames to `ffmpeg` too (track HS, 2026-12-22).
-- **Planned:** an opening movie, drawn live by the game instead of stored as a video.
+- **Planned:** an opening film, drawn frame by frame on the owner's PC and kept as a video (45, a draft of 2026-12-25). An earlier plan had the game draw it live.
 
 ## The soundtrack and its loop
 

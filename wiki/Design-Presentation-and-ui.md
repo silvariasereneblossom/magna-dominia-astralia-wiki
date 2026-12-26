@@ -57,7 +57,7 @@ The presentation is everything the player sees and hears: the galaxy and system 
 
 Smooth edges (2026-12-24) came after these figures. On the GTX 1060 at 1440p on Standard they add 0.4 ms on the galaxy map, 0.7 to 0.8 in the opening view of a system with 69 fleets, 1.0 to 1.2 with a world close, and 0.5 in a battle (`08 §1`, `docs/41 §5`).
 
-The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, though no art uses it yet; Very High is not in the game.
+The 64 MB texture line above is replaced. On 2026-12-21 the owner set budgets by preset: "Low/browser at 512 MB, Standard to 1 GB, High at 2 GB, Very High as high as it can go" (`DESIGN.md`, change log). The texture pack keeps to them since 2026-12-23, and since 2026-12-25 the civil ships and the colony ground name its files, though it can't be downloaded yet; Very High is not in the game.
 
 Web GPU rows are not measured (`08 §1`).
 
@@ -76,7 +76,7 @@ Web GPU rows are not measured (`08 §1`).
   - **Fallback:** where no track can play (no folder, a failed fetch), the procedural synthesis (`ui::audio::Synth`) plays the mood as before, one log line is written a session, and a track is tried again every 30 s, never a frame at a time (test `missing_soundtrack_folder`). The three era beds are gone (-759 KB).
   - **Credits:** every credit line on the credits screen and in `assets/audio/CREDITS.md`; the music player shows the track and artist, with Previous, Play or Pause, Next and the list, in the pause menu and in Settings during a game, never on the main menu (the owner, 2026-12-21); a picked track plays to its end whatever the mood.
   - **RTS and TB** alike; pause does not stop the music, and an idle paused game wakes once per track change.
-- **New Game and Your Story (OR3, owner 2026-12-21, `docs/34 §7.5`):** New Game opens on its mode, *Empire* (with an origin for the civilisation) or *Persona* (with the life path in one line and its story). A persona's game shows the Your Story card on its first day, with the home's score line by line, the people the path brought and two other homes; the pause menu opens it again.
+- **New Game and Your Story (OR3, owner 2026-12-21, `docs/34 §7.5`):** New Game opens on Sol with Humanity (2026-12-25; *Standard* is one click away) and on its mode, *Empire* (with an origin for the civilisation) or *Persona* (with the life path in one line and its story). A persona's game shows the Your Story card on its first day, with the home's score line by line, the people the path brought and two other homes; the pause menu opens it again.
 - **The ship designer's larger view (owner 2026-12-21):** a click on the ship, or its key, opens it over the whole console, to turn, zoom to 2× and move, with its livery along the foot (`docs/23 §8`).
 - **The fleet order cards (owner 2026-12-21):** under a selected system or world, a card a fleet with what it does, the orders it is for, and the rest behind More. A key that can't be used says why in the sim's own words. Fleets in other systems fold behind one line (`docs/23 §8`).
 - **The starbase's build list (owner 2026-12-21):** four bars in place of about 80 unexplained keys ([Starbases](Design-Starbases), `docs/23 §8`). In a window under 900 points tall the colony list folds to its head while a starbase of yours is selected; a click on the head opens or folds it at any size.
@@ -347,8 +347,8 @@ Sources: `git log main` merge commits and `00-status`. Up to R3b every merge pas
 - **Ships:** hull mods that show, escorts in their clamps, a livery for the persona's own fleet, and models on the galaxy map (`docs/23 §6`).
 - **The creator:** CC5 to CC7 (idles and expression, portraits that move, and the other species' bodies), and the heraldry creator. Every character gets a generated face from the creator as the portrait (the owner, 2026-12-04 and again 2026-12-24). Human characters of twenty or more have theirs since 2026-12-24, on the desktop; the drawn bust stays for the other peoples, for companions not hired yet and in the browser.
 - **Flight and hyperspace:** `docs/42`'s rules and the rest of its scene, RS4 and ambient freighters.
-- **Stars and planets:** the opening, and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
-- **Approved on 2026-12-21, not on `main`:** the full-size painted textures (the texture pack is still empty), TX3's remade clothes, and a Very High preset (`DESIGN.md`).
+- **Stars and planets:** the opening film (a draft plan, 45), and Sol's real star catalogue (SP3, held). Nebulae and the backdrop (PD2) are in work.
+- **Approved on 2026-12-21, not on `main`:** the full-size painted textures (the texture pack's first files are listed since 2026-12-25 and not published), TX3's remade clothes, and a Very High preset (`DESIGN.md`).
 - **R2's deferred pieces:** warming a layer's assets on hover, and notices with a jump button (`docs/23 §5`).
 - **Later calls** (`docs/23 §11`): interdicting ambient shipments, piloting the player's other fleets in real space, boarding, voice beyond barks, and whether *Faction* also means the persona's house.
 - **Web GPU rows** are not measured (`08 §1`).

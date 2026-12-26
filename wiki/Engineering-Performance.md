@@ -36,8 +36,8 @@ The reference machine is the test host: a virtual machine with 8 logical cores o
 | Huge year 275 with the endgame crisis and D290's navies (seed 1 census) | 15 s guard | 4.65 s a year over years 250–275, worst tick 13.35 ms (2026-11-28, `501db67`); about 4.7 s a year (2026-11-28, `07 D300`); after D290b's fuel burns, 5.57 s a year over years 250–275 and a 19.09 ms worst tick (2026-11-29) | `07 D290`, `D300` |
 | Huge AI-only stress run (≈ 3,000 colonies) | tracked, not a gate | 6.09 s a year, 23.4 ms worst tick (2026-11-18) | `07 D239` |
 | War storm on Huge year 300 | 15 s a year; worst day 75 ms since 2026-12-17 (the owner; 12 ms before) | 14.25 s a year, worst day 60.7 ms (combat 33.9, dispatch 12.2), median day 37.6 ms, on 12,103 ships in 948 fleets (the test host, 2026-12-17); 13.69 s with H2d. On the second test host: 7.29 s and 36.90 ms (2026-12-08). Earlier: 12.34 s at about 10% of systems contested; about 15.3 s and 75–80 ms at 30% (2026-11-21) | GitHub issue 2; `07 D262`; `DESIGN.md` change log |
-| Idle, paused, 60 seconds | under 50 ms of CPU | **Over:** 141 to 1,375 ms on screen on 2026-12-08, before the idle fixes merged that evening (`d6db66f4`); no later reading was found. No frame is drawn, but for the turning worlds of an open system (PD1), not measured on screen yet. The living main menu (MB1, 2026-12-21), before a game, is a separate row of `08 §1` with no line set | `DESIGN.md` change log |
-| Speed 3 at Medium year 150 | ≤ 3% of a core | **Over:** 7.6 to 13.4% on `main` (2026-12-08, before the same fixes) | `DESIGN.md` change log |
+| Idle, paused, 60 seconds | under 50 ms of CPU | **Over:** 1,850 to 1,900 ms on 2026-12-25 (`main` at `e71df488e`, release, one run each on the second test host, 2560 by 1440 on Standard), all of it sound: 1,300 ms unpack the music, 480 ms mix. No frame is drawn, but for the turning worlds of an open system (PD1: 2,700 ms in all) and the day of a colony's board (TX2: 5,900 to 6,800 ms). The living main menu (MB1, 2026-12-21), before a game, is a separate row of `08 §1` with no line set | `DESIGN.md` change log |
+| Speed 3 at Medium year 150 | ≤ 3% of a core | **Over:** 6.9% on the galaxy map, 13.3% in a system, 16.4% on a colony board (2026-12-25, the same runs); 7.6 to 13.4% on 2026-12-08 | `DESIGN.md` change log |
 
 Read plainly:
 
@@ -46,7 +46,7 @@ Read plainly:
 - **The web floor is held at 228 ticks/s, under the 300 target.** PERF-2 did not win the rest of the dispatch cost back (`07 D291`, `D300`).
 - **Huge is over both its lines:** 3.70 s a year against 3, and a 16.80 ms worst day against 12, on a world above the design scale's top (1,457 colonies against 1,000).
 - **The war storm is inside its lines:** 14.25 s against 15 for the year, and 60.7 ms against 75 for the worst day. No gate runs it.
-- **Idle and speed-3 CPU were over their lines when last measured** (2026-12-08). The idle cost rose with the move to `wgpu`.
+- **Idle and speed-3 CPU were over their lines when last measured** (2026-12-25). The idle cost rose with the move to `wgpu`.
 
 ## Design decisions that produced the numbers
 
