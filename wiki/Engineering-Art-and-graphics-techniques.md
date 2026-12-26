@@ -27,7 +27,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 | Technique | State | Cost on the GTX 1060, 1440p |
 |---|---|---|
 | [The renderer](#the-renderer) | In `main` | galaxy map 1.12 ms, system view 0.82 ms (2026-11-28) |
-| [Smooth edges](#smooth-edges) | In `main`, but not in hyperspace | 0.4 to 1.2 ms more, by view |
+| [Smooth edges](#smooth-edges) | In `main`; in hyperspace on High alone | 0.4 to 1.2 ms more, by view |
 | [Ship models from the kit](#ship-models-from-the-kit) | In `main` | a small battle, 1.04 ms |
 | [Meshy bases](#meshy-bases-for-the-hulls) | In `main` | part of the battle figure |
 | [Ship colours and fine plating](#ship-colours-and-fine-plating) | In `main` | not measured alone |
@@ -85,7 +85,7 @@ Times are the middle value of many frames (p50) unless a section says otherwise.
 - **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, on a host with other programs running: 0.4 ms more on the galaxy map, 0.5 in a battle, 0.7 to 0.8 in the opening view of a system with 69 fleets, and 1.0 to 1.2 with a world close. The limit is 2.0. The map, the battle, the system view and the character creator share one set of samples since 2026-12-24: 128 to 164 MB of graphics memory at 1440p.
 - **Dropped:** holding back the light of each triangle by itself. A nozzle made of many small triangles lost light all over, and its glow got weaker.
 - **Limits:**
-  - Low, the browser and hyperspace don't have it. Hyperspace follows once its new clouds are in.
+  - Low and the browser don't have it, and Standard doesn't in hyperspace: the whole frame there took 16.3 ms on the GTX 1060, over the limit of 16.0 (2026-12-26).
   - On a large starbase seen from afar, 16.7 pixels a frame still jump, against a limit of 3 (19.2 without smooth edges). What is left lies along the turning rings, on the lit side.
 - **More:** 41 The world in 3D §5.
 
