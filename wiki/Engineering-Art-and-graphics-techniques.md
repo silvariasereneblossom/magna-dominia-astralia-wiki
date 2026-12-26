@@ -450,7 +450,7 @@ Hyperspace is the place ships cross between systems, with a view of its own: a s
 - **Cost:** GTX 1060, 1440p, Standard, 2026-12-24, the time 95 of 100 frames stay under, eight ships where one was drawn before: 2.43 to 2.47 ms a whole frame up close against 2.26 to 2.31, and 0.06 to 0.09 more in the wider views. Twelve ships, the most there are, weren't timed.
 - **Limits:** at the fastest game speed ships don't roll, because a turn is over at once. Reduced Motion turns off the shoves, the roll and the camera's own movement.
 - **Fleets that meet** (2026-12-24, joint-12): the fleet in view keeps its height, and the other climbs over it before they meet, then comes down once it is alone. It is for looks only (`motion::decks`).
-- **Pace:** days pass at a seventh of the usual speed while the view is open (in `main` since 2026-12-22).
+- **Pace:** days pass at the usual speed, one second at speed 1, and `feel::DAY` says how many of the ships' own seconds pass in one. The distances between stars are set so that a hop reads like a trip between planets.
 
 ## Checking the work
 

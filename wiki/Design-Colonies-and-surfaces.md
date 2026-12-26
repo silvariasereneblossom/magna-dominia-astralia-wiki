@@ -114,7 +114,7 @@ Not built: transit hexes, buildings on hexes, pollution spread, land value (`01 
 
 ### Buildings
 
-Building slots = 1 + floor(pops / 8) + capital slots, max 12; the capital occupies none. Build 90 days (capital upgrades 180), drawn from the local market. Upkeep is credits only; jobs consume commodities, buildings do not. The techs and works that add slots (such as Arcology Design) count inside the 12. `buildings.json` has 47 rows: those below, their tier-2 forms, and the starbase core.
+Building slots = 1 + floor(pops / 8) + capital slots, max 12; the capital occupies none. Lost people take slots away but no building ("10 of 9"; the count explains itself on hover). Build 90 days (capital upgrades 180), drawn from the local market. Upkeep is credits only; jobs consume commodities, buildings do not. The techs and works that add slots (such as Arcology Design) count inside the 12. `buildings.json` has 47 rows: those below, their tier-2 forms, and the starbase core.
 
 | Building | Cost | Upkeep /mo | Jobs | Effect |
 |---|---|---|---|---|

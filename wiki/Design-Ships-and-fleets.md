@@ -70,7 +70,9 @@ Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfl
 
 Support and civilian hulls (16): Science Ship, Construction Ship, Colony Ship, Light Freighter, Freighter, Heavy Freighter, Light Tanker, Tanker, Heavy Tanker, Troop Transport, Passenger Liner, Salvage Ship, Explorer, Tug, Repair Ship and Supply Ship. They carry plain job names since 2026-12-22 (the owner: "Plain job names"; `docs/DESIGN.md` has the names they had before). The light and heavy freighters, the three tankers, the liner, salvage ship, explorer, tug, repair ship and supply ship are new in H1 (`07 D71`). The Passenger Liner and the Salvage Ship have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
-**Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls, and `tools calibrate` and the bench row check that band; two hulls are outside it, down from 35 (`00-status.md`).
+**Balance.** The owner's target since 2026-12-25 (`07 D350`): in the middle of its tiers, ten ships of any warship hull match 8 to 12 of its class's standard ship, and at no tier fewer than 7 or more than 14. `tools calibrate` counts it tier by tier, both sides fitted automatically with the parts and ship technologies of that tier, in open space with full commanders. 26 of the 58 hulls miss it today; their strengths are the next step.
+
+Before that, a hull was judged by its share of wins at equal numbers, with every component open. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls. Two hulls were outside it then (`00-status.md`); the count by tier found many more.
 
 `01 §10.1` prints the four Line reference hulls and the common civilian hulls; every other hull's numbers are its `hulls.json` row.
 
@@ -130,7 +132,7 @@ Ship systems are data: 32 systems over 8 kinds, one per hull, shared across hull
 
 ### Designer and auto-design
 
-A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). The player may make designs in the ship designer (`05 H1`), whose larger view shows the ship over the whole console (2026-12-21).
+A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). A role whose best gun on a mount scores under 70% of the best that fits there is left out on it (`07 D350`). The player may make designs in the ship designer (`05 H1`), whose larger view shows the ship over the whole console (2026-12-21).
 
 **In-place refits** (CW5a, merged 2026-12-05, save 75; `docs/24 §5.4`). A design names its successor. A ship on a replaced design refits where its fleet stops at an own yard: a construction that takes a yard slot, a fifth of the hull's build days and the share of its bill its changed slots take. The owner of a design can turn this off on its card (`DesignUpgrade`). On loading a version-14 save every design is refitted by auto-design from what its empire knows (`07 D69`).
 
@@ -345,6 +347,8 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 | Fuel tiers | Four tiers with a preferred fuel and fallback; fuel as a real bottleneck for fleets | 2026-11-13 | `07 D73`, `D57` |
 | Calibration | The owner accepted H1's reached resolver calibration ("accept and hold"), enforced at 26 / 26; tightened to 23 / 22 with CW8 | 2026-11-13; 2026-12-15 | `07 D72`; `docs/24` |
 | Hull balance (HB1) | Fix by cause; the band's top widened to 85%; two hulls outside it accepted | 2026-12-16 | `00-status.md` 2026-12-17 |
+| How far apart hulls may be | Ten ships match 8 to 12 of the class's standard ship, 7 to 14 at any one tier; replaces the band | 2026-12-25 | `07 D350` |
+| Automatic fitting | A role with only a weak gun for a mount (under 70% of the best) is left out there | 2026-12-25 | `07 D350` |
 | Escorts on the player's designs | An escort design per design, the auto-pick by default; older saves filled on load; the panels parked, then built on 2026-12-24 | 2026-12-17 | `07 D288 §13`, `§14` |
 | Crew trains at real speed | Not scaled by the game's length | 2026-12-15 | GP4, `data/pace.json` |
 | Officers per ship | Built in M12b with the companions (deferred from M12a) | 2026-11-16 | `07 D135`, `D140` |
@@ -358,7 +362,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes (`07 D290 §14`).
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
-- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
+- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with seven carried matchups (`07 D350`). The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
 - **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.

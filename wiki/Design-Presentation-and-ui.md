@@ -63,7 +63,7 @@ Web GPU rows are not measured (`08 §1`).
 
 ### Audio
 
-- **Engine:** `kira` 0.12 on both targets; on the web it drives Web Audio through `cpal`. It starts on the first click or key, meeting the browser's gesture gate. Vorbis in Ogg (`07 D88`).
+- **Engine:** `kira` 0.12 on both targets; on the web it drives Web Audio through `cpal`. Natively the soundtrack is read four seconds at a time (`ui::audio::tape`), and a new default device is followed as soon as Windows names it, within ten seconds at most. It starts on the first click or key, meeting the browser's gesture gate. Vorbis in Ogg (`07 D88`).
 - **Buses:** interface, effects, ambience and music under the master, each a slider on a 40 dB taper, plus a mute. Each sound plays at most every 70 ms. A paused, idle game queues nothing; the audio thread keeps the music going (`07 D88`).
 - **Cues:** clicks; settings and planet view open and close; a rejected command errs; completions chime; research, eras, colonies and events notify; stalls, lost fleets, recessions, intercepts and conquests warn; the player's fleets jumping whoosh; weapon fire, hits and explosions in battle (`07 D88`).
 - **Effects:** 19 CC0 effects (Kenney packs and OpenGameArt), mono, 32 kHz, 157 KB (`07 D88`).
@@ -120,7 +120,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
-| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests. When the first colony ship turns back or is lost, the guide goes back to that step and says what to do (2026-12-25) | TU1, TU2 |
+| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests. When the science ship is lost, the first colony ship turns back, is lost or has no free world to go to, or a Trader doesn't reach the other port, the guide goes back to that step and says what to do (2026-12-25). When a Trader's map shows no other port, it leads the ship from star to star until one is found (2026-12-26) | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)

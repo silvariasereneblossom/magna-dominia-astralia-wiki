@@ -16,7 +16,7 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 
 | Aspect | Rule |
 |---|---|
-| Window | the map's layout with far more room: the usual gap between two stars is 8 units, and the view is 12 units across, 4 to 40 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
+| Window | the map's layout with far more room: the usual gap between two stars is 6 units, and the view is 18 units high, 4 to 30 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
 | The medium | a volume of cloud in many colours that flows, curls and glows (`docs/42`), below the ships and in places above them, and moves on while the game is paused: storms stand up dark, with amber fire inside that lights the banks round it, and beacon roads are calm, ice-blue lanes with a light at each beacon and small ones between. It replaced HS1's volumes, which held the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
 | Places | systems as openings, holes down through the clouds, with their star inside and lighting their walls, and their name over them, paler with distance (only those the player has found); found deep sites and outposts; signals |
 | Subject fleet | its flagship's hull in 3D with up to 11 of its own ships behind it (in a bigger fleet one hull can stand for several, as the hover on the count in the card says), flying a smooth curve through its route with weight: they gather speed, bank, brake and answer an order at once (`docs/42 §3.4`); never drawn more than 1.2 units from the simulation's place. The route ahead with day ticks and the arrival day |
@@ -50,7 +50,7 @@ Held-key steering every tick was rejected because it is non-deterministic under 
 
 ### Time
 
-There is one world and one clock (`07 D122`). While the 3D view is open that clock passes days at a seventh of the usual pace at every speed (the owner, 2026-12-22: "A seventh"; `docs/42 §3.2`); leaving it returns the usual pace. An order shortens the day in hand to a usual one at most, and the fastest speed pulls the view back to its widest. The 2D view keeps the map's pace. Incident popups pause the clock exactly as other event popups do.
+There is one world and one clock (`07 D122`). A day lasts as long with the 3D view open as anywhere else (the owner, 2026-12-25: "One clock everywhere; distance gets compressed."; `docs/42 §3.2`), and fleets fly alike in hyperspace and inside a system (the owner, 2026-12-26: "Yes, like this"; `07 D353`). At the fastest speed the map takes over from the 3D view and follows the fleet, and a slower speed or a pause brings the view back, unless the player has moved the map. Incident popups pause the clock exactly as other event popups do.
 
 ### Simulated travel
 
@@ -122,7 +122,7 @@ Effects come through the events engine (`07 D124`):
 
 ### Turn-based behaviour
 
-In TB a turn plays the days the fleet in view spends in hyperspace, seven seconds each, and resolves the rest at once; Space, Enter or *Skip* runs to the end (`docs/42 §3.2`). The view then shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
+In TB a turn plays the days the fleet in view spends in hyperspace, one second each, and resolves the rest at once; Space, Enter or *Skip* runs to the end (`docs/42 §3.2`). The view then shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
 
 ### Persona hooks
 
@@ -173,7 +173,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | A flight view | Top-down in strategic mode, plus a secondary Starsector-style flight view for interstellar travel; travel can also be simulated, with a percentage chance of an encounter or event depending on stellar conditions | 2026-11-13 | `07` D3 (the owner's answers of 2026-11-13) |
 | What the view is | A close, fleet-centred mode of the galaxy map, about 41 × 41 cells (an overlay and a free-flight scene rejected) | 2026-11-14 | `07 D120` |
 | Controls | Click to move, right-click halts, WASD nudges 4 cells, `R` stance, hover plots via `Query::Plot` | 2026-11-14 | `07 D121` |
-| Time scale | The strategic clock, with interpolation; from 2026-12-22 at a seventh of its pace while the 3D view is open (the owner: "A seventh") | 2026-11-14, 2026-12-22 | `07 D122`, `docs/42 §3.2` |
+| Time scale | The strategic clock, with interpolation (the owner, 2026-12-25: "One clock everywhere; distance gets compressed."; from 2026-12-22 until then "A seventh" of its pace while the 3D view was open) | 2026-11-14, 2026-12-25 | `07 D122`, `D353`, `docs/42 §3.2` |
 | No dice when piloted | "The incident chance doesn't occur on the flight view - that one is the most clearly reminiscent of Starsector." Simulated travel keeps per-day incidents; piloted travel meets storms, placed groups and signals. This replaced the first design, in which every route day rolled incidents for every fleet | 2026-11-14 (the owner) | `07 D123`, `D125`, `DESIGN.md` change log |
 | Hostile groups when piloted | Placed per `(seed, cell, month)` by depth (option A), rather than the encounter roll spawning a chaser at sensor range | 2026-11-14 | `07 D123` |
 | Incident effects and content | The `fleet` effect, seven condition stats, eight MVP incidents shared by both modes; no incident costs fuel | 2026-11-14 | `07 D124` |

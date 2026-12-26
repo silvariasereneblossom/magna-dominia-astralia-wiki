@@ -30,7 +30,7 @@ The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crate
 | `data` | `tactics`, `serde`, `schemars` | `sim` | content JSON, schema types, registry loader and interning, derived tables |
 | `view` | `data`, `tactics` | `sim` internals | the `SimView` snapshot layout, the `Command` and `TickEvent` enums, the `table!` macro, the hash and the UI-visible tables |
 | `render` | `wgpu` and `egui-wgpu` (since R1, 2026-11-28), `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport, the HDR, bloom and 3D mesh passes of R1, the sky and the 3D characters |
-| `ui` | `egui`, `view`, `data`, `tactics`, `render`, `kira` | `sim` | screens, store, tooltips, the colony's hex board, the battle and flight views, audio |
+| `ui` | `egui`, `view`, `data`, `tactics`, `render`, `kira`, `symphonia` | `sim` | screens, store, tooltips, the colony's hex board, the battle and flight views, audio |
 | `app` | all but `tools` | none | the `eframe` shell (native and web), sim thread and web stepper, saves, settings, PWA assets |
 | `tools` | all but `app` | none | headless runner, `bench`, `datacheck`, `det`, `gate`, `replay`, balance, arena, sprites, smoke; it links `ui` and `render` for the checks and rows that need them |
 
@@ -124,8 +124,10 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 
 | Situation | Native | Web |
 |---|---|---|
-| Paused, no input | 0% CPU (no wake-ups) | 0% |
+| Paused, no input, sound off | 0% CPU (no wake-ups; under 50 ms in 60 s) | 0% |
+| Paused, no input, with music | ≤ 1% of one core, 600 ms in 60 s | no line of its own |
 | Speed 3 (4 ticks/s), Medium, year 150 | ≤ 3% of one core | ≤ 8% |
+| The same in an open star system and on a colony's board | ≤ 15% of one core | not set |
 | Speed 5 throughput, Medium year 150 | ≥ 1,500 ticks/s | ≥ 300 ticks/s |
 | Daily tick, Medium year 150, whole economy included | ≤ 0.3 ms median, p99 ≤ 3× | ≤ 1.2 ms |
 | Economy per tick (≈ 320 markets, ≈ 1,500 cohorts) | ≤ 0.15 ms | ≤ 0.6 ms |
@@ -163,7 +165,7 @@ The AI plan's CI tripwire is 330 µs × calibration (`07 D346`, the owner, 2026-
 
 ### Idle cost
 
-A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU line of the idle game, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
+A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU lines of the paused game are met since 2026-12-26: about 440 ms over 60 seconds with music, 1 ms with the sound off; it was 1,858 ms the day before. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 

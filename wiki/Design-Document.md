@@ -67,7 +67,7 @@ AI empires run their heavy planner once every 30 days, staggered across the mont
 
 At the default speed 3 one year takes about 90 s and a Normal game of 450 years about 11.3 h. Player commands apply at the start of the next tick. An event choice applies on the tick after the choice is made.
 
-**In the hyperspace view** (`docs/42 §3.2`, the owner, 2026-12-22: "A seventh") every speed passes days at a seventh of its usual rate while the 3D view is open. Pausing or changing speed there keeps the part of the day still to come, and an order shortens it to a usual day at most. Only the app's driver knows; the simulation's days are the same.
+**In the hyperspace view** (`docs/42 §3.2`, `07 D353`, the owner, 2026-12-25: "One clock everywhere; distance gets compressed.") days pass at their usual rate. Pausing or changing speed there keeps the part of the day still to come. The fastest speed shows the trip on the map.
 
 **Crisis pause** (`07 D287` call 3, M20e, merged 2026-11-28). A crisis's start, the fall of one of its seats, portals or hives, and its defeat pause the RTS clock. A stage step only notifies. Before M20e no major event paused the game except the flight view's "Pause on Incident", so this is its own Settings toggle, "Crisis Pause", on by default. TB never pauses for it.
 
@@ -81,7 +81,7 @@ A turn runs in four phases:
 
 1. **Planning** (simulation halted). The player issues commands; they are queued, shown as pending, and can be revoked at no cost (the × on each row of the report strip's list, while no tick runs). Pending commands are part of the save.
 2. **End Turn.** The batch is locked and tagged with the tick it applies on, tick 1 of the turn. Movement orders are continuous once issued.
-3. **Resolution.** One `step()` call a day of the turn. With the hyperspace view on a fleet, the days that fleet spends in hyperspace play one at a time, seven seconds each, until they end or the player skips (`docs/42 §3.2`). Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
+3. **Resolution.** One `step()` call a day of the turn. With the hyperspace view on a fleet, the days that fleet spends in hyperspace play one at a time, one second each, until they end or the player skips (`docs/42 §3.2`). Reactions during resolution come only from standing orders (fleet stance, market policies, auto-build), never from new input. AI planners run on their planning days inside the resolution, as in RTS.
 4. **Turn report.** A window that opens after each turn and is toggled by Report beside End Turn. It holds the choices waiting, a playback scrubber and a digest (below). Event popups that require a choice are presented now, in order; their effects apply on the tick after the choice, which is tick 1 of the next turn.
 
 As built in M13 (`07 D93`, `D94`), with the Pace Month from GP2:
@@ -801,7 +801,7 @@ A close, fleet-centred mode of the galaxy map, a screen like the battle screen (
 
 | Aspect | Rule |
 |---|---|
-| Window | the map's layout with far more room: the usual gap between two stars is 8 units, and the view is 12 units across, 4 to 40 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
+| Window | the map's layout with far more room: the usual gap between two stars is 6 units, and the view is 18 units high, 4 to 30 on the wheel. Under 6 the camera follows low behind the fleet (HS2). The wheel past the widest is the map again |
 | The medium | a volume of cloud in many colours that flows, curls and glows (`docs/42`), below the ships and in places above them, and moves on while the game is paused: storms stand up dark, with amber fire inside that lights the banks round it, and beacon roads are calm, ice-blue lanes with a light at each beacon and small ones between. It replaced HS1's volumes, which held the weather field (drag, storm and next month's storm blended across the month), currents as drifting arrows, corridors with strength and owner colour, depth bands darkening toward the abyss, nebulae; HS3 gave it a violet grade and a faint lattice of the hyperspace cells |
 | Places | systems as openings, holes down through the clouds, with their star inside and lighting their walls, and their name over them, paler with distance (only those the player has found); found deep sites and outposts; signals |
 | Subject fleet | its flagship's hull in 3D with up to 11 of its own ships behind it (in a bigger fleet one hull can stand for several, as the hover on the count in the card says), flying a smooth curve through its route with weight: they gather speed, bank, brake and answer an order at once (`docs/42 §3.4`); never drawn more than 1.2 units from the simulation's place. The route ahead with day ticks and the arrival day |
@@ -835,7 +835,7 @@ Held-key steering every tick was rejected because it is non-deterministic under 
 
 ### Time
 
-There is one world and one clock (`07 D122`). While the 3D view is open that clock passes days at a seventh of the usual pace at every speed (the owner, 2026-12-22: "A seventh"; `docs/42 §3.2`); leaving it returns the usual pace. An order shortens the day in hand to a usual one at most, and the fastest speed pulls the view back to its widest. The 2D view keeps the map's pace. Incident popups pause the clock exactly as other event popups do.
+There is one world and one clock (`07 D122`). A day lasts as long with the 3D view open as anywhere else (the owner, 2026-12-25: "One clock everywhere; distance gets compressed."; `docs/42 §3.2`), and fleets fly alike in hyperspace and inside a system (the owner, 2026-12-26: "Yes, like this"; `07 D353`). At the fastest speed the map takes over from the 3D view and follows the fleet, and a slower speed or a pause brings the view back, unless the player has moved the map. Incident popups pause the clock exactly as other event popups do.
 
 ### Simulated travel
 
@@ -907,7 +907,7 @@ Effects come through the events engine (`07 D124`):
 
 ### Turn-based behaviour
 
-In TB a turn plays the days the fleet in view spends in hyperspace, seven seconds each, and resolves the rest at once; Space, Enter or *Skip* runs to the end (`docs/42 §3.2`). The view then shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
+In TB a turn plays the days the fleet in view spends in hyperspace, one second each, and resolves the rest at once; Space, Enter or *Skip* runs to the end (`docs/42 §3.2`). The view then shows the fleet where the turn left it and its route ahead (`07 D127`). Clicks and nudges are queued commands that apply on the next turn's first tick. Incidents and signals show in the turn report and take their choice on the next turn. A fleet piloted in TB stays piloted until the view closes, across turns. Identical orders give identical results under both clocks, because nothing in the view touches the simulation. See [time-and-modes.md](Design-Time-and-modes).
 
 ### Persona hooks
 
@@ -958,7 +958,7 @@ The owner decided on 2026-11-28 (`07 D296`, call U-2) that the flight view goes 
 | A flight view | Top-down in strategic mode, plus a secondary Starsector-style flight view for interstellar travel; travel can also be simulated, with a percentage chance of an encounter or event depending on stellar conditions | 2026-11-13 | `07` D3 (the owner's answers of 2026-11-13) |
 | What the view is | A close, fleet-centred mode of the galaxy map, about 41 × 41 cells (an overlay and a free-flight scene rejected) | 2026-11-14 | `07 D120` |
 | Controls | Click to move, right-click halts, WASD nudges 4 cells, `R` stance, hover plots via `Query::Plot` | 2026-11-14 | `07 D121` |
-| Time scale | The strategic clock, with interpolation; from 2026-12-22 at a seventh of its pace while the 3D view is open (the owner: "A seventh") | 2026-11-14, 2026-12-22 | `07 D122`, `docs/42 §3.2` |
+| Time scale | The strategic clock, with interpolation (the owner, 2026-12-25: "One clock everywhere; distance gets compressed."; from 2026-12-22 until then "A seventh" of its pace while the 3D view was open) | 2026-11-14, 2026-12-25 | `07 D122`, `D353`, `docs/42 §3.2` |
 | No dice when piloted | "The incident chance doesn't occur on the flight view - that one is the most clearly reminiscent of Starsector." Simulated travel keeps per-day incidents; piloted travel meets storms, placed groups and signals. This replaced the first design, in which every route day rolled incidents for every fleet | 2026-11-14 (the owner) | `07 D123`, `D125`, `DESIGN.md` change log |
 | Hostile groups when piloted | Placed per `(seed, cell, month)` by depth (option A), rather than the encounter roll spawning a chaser at sensor range | 2026-11-14 | `07 D123` |
 | Incident effects and content | The `fleet` effect, seven condition stats, eight MVP incidents shared by both modes; no incident costs fuel | 2026-11-14 | `07 D124` |
@@ -1129,7 +1129,7 @@ Not built: transit hexes, buildings on hexes, pollution spread, land value (`01 
 
 ### Buildings
 
-Building slots = 1 + floor(pops / 8) + capital slots, max 12; the capital occupies none. Build 90 days (capital upgrades 180), drawn from the local market. Upkeep is credits only; jobs consume commodities, buildings do not. The techs and works that add slots (such as Arcology Design) count inside the 12. `buildings.json` has 47 rows: those below, their tier-2 forms, and the starbase core.
+Building slots = 1 + floor(pops / 8) + capital slots, max 12; the capital occupies none. Lost people take slots away but no building ("10 of 9"; the count explains itself on hover). Build 90 days (capital upgrades 180), drawn from the local market. Upkeep is credits only; jobs consume commodities, buildings do not. The techs and works that add slots (such as Arcology Design) count inside the 12. `buildings.json` has 47 rows: those below, their tier-2 forms, and the starbase core.
 
 | Building | Cost | Upkeep /mo | Jobs | Effect |
 |---|---|---|---|---|
@@ -2666,7 +2666,9 @@ Fighter wings (14, role `fighter`, carried in bays, not buildable alone): Dartfl
 
 Support and civilian hulls (16): Science Ship, Construction Ship, Colony Ship, Light Freighter, Freighter, Heavy Freighter, Light Tanker, Tanker, Heavy Tanker, Troop Transport, Passenger Liner, Salvage Ship, Explorer, Tug, Repair Ship and Supply Ship. They carry plain job names since 2026-12-22 (the owner: "Plain job names"; `docs/DESIGN.md` has the names they had before). The light and heavy freighters, the three tankers, the liner, salvage ship, explorer, tug, repair ship and supply ship are new in H1 (`07 D71`). The Passenger Liner and the Salvage Ship have no job in the sim, so since 2026-12-21 no yard builds them and neither the build list nor the designer shows them (the owner: "Remove them from build list, scope jobs for them"; `docs/40` has the jobs). A save that has one keeps it.
 
-**Balance.** Every military hull fights its class's Line reference (4 Bannerwick, 3 Halyard, 2 Lodestar, 1 Grandmarch or 1 Concordance), auto-designed from every component with full commanders in open space; `tools calibrate --tune-hulls` bisected a factor on hull, armour and shields for each hull outside 25–75% win rate. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls, and `tools calibrate` and the bench row check that band; two hulls are outside it, down from 35 (`00-status.md`).
+**Balance.** The owner's target since 2026-12-25 (`07 D350`): in the middle of its tiers, ten ships of any warship hull match 8 to 12 of its class's standard ship, and at no tier fewer than 7 or more than 14. `tools calibrate` counts it tier by tier, both sides fitted automatically with the parts and ship technologies of that tier, in open space with full commanders. 26 of the 58 hulls miss it today; their strengths are the next step.
+
+Before that, a hull was judged by its share of wins at equal numbers, with every component open. In H1 two passes moved 47 hulls and brought them all inside (`07 D71`, `05 H1`). The combat rework undid that, and **HB1** (merged 2026-12-17, the owner's "Fix by cause") put it back: carriers pick their strongest wing, the two new wings take tier-1 guns, and 30 hulls have their own durability factor of 0.825 to 3.0 on hull, armour and shields together, already in their rows. The owner widened the band's top to 85% for precursor hulls. Two hulls were outside it then (`00-status.md`); the count by tier found many more.
 
 `01 §10.1` prints the four Line reference hulls and the common civilian hulls; every other hull's numbers are its `hulls.json` row.
 
@@ -2726,7 +2728,7 @@ Ship systems are data: 32 systems over 8 kinds, one per hull, shared across hull
 
 ### Designer and auto-design
 
-A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). The player may make designs in the ship designer (`05 H1`), whose larger view shows the ship over the whole console (2026-12-21).
+A design is a hull plus its fit within the OP budget (`07 D69`). **Auto-design** is the default: it generates a sensible design for each hull when new components are researched (`01 §10.1`). A role whose best gun on a mount scores under 70% of the best that fits there is left out on it (`07 D350`). The player may make designs in the ship designer (`05 H1`), whose larger view shows the ship over the whole console (2026-12-21).
 
 **In-place refits** (CW5a, merged 2026-12-05, save 75; `docs/24 §5.4`). A design names its successor. A ship on a replaced design refits where its fleet stops at an own yard: a construction that takes a yard slot, a fifth of the hull's build days and the share of its bill its changed slots take. The owner of a design can turn this off on its card (`DesignUpgrade`). On loading a version-14 save every design is refitted by auto-design from what its empire knows (`07 D69`).
 
@@ -2941,6 +2943,8 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 | Fuel tiers | Four tiers with a preferred fuel and fallback; fuel as a real bottleneck for fleets | 2026-11-13 | `07 D73`, `D57` |
 | Calibration | The owner accepted H1's reached resolver calibration ("accept and hold"), enforced at 26 / 26; tightened to 23 / 22 with CW8 | 2026-11-13; 2026-12-15 | `07 D72`; `docs/24` |
 | Hull balance (HB1) | Fix by cause; the band's top widened to 85%; two hulls outside it accepted | 2026-12-16 | `00-status.md` 2026-12-17 |
+| How far apart hulls may be | Ten ships match 8 to 12 of the class's standard ship, 7 to 14 at any one tier; replaces the band | 2026-12-25 | `07 D350` |
+| Automatic fitting | A role with only a weak gun for a mount (under 70% of the best) is left out there | 2026-12-25 | `07 D350` |
 | Escorts on the player's designs | An escort design per design, the auto-pick by default; older saves filled on load; the panels parked, then built on 2026-12-24 | 2026-12-17 | `07 D288 §13`, `§14` |
 | Crew trains at real speed | Not scaled by the game's length | 2026-12-15 | GP4, `data/pace.json` |
 | Officers per ship | Built in M12b with the companions (deferred from M12a) | 2026-11-16 | `07 D135`, `D140` |
@@ -2954,7 +2958,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 - **D290's balance boxes** (`07 D290 §8`) are census lines, not built boxes (`07 D290 §14`).
 - **Fleet power and readiness.** D290b's census found that fleet power does not read readiness, so a dry fleet scores as a full one and the AI compares it as one; left as is (`07 D290 §15`).
 - **Owner review.** The lineage names and the commander counts are spec-session proposals awaiting the owner (DESIGN.md, open questions).
-- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with four carried matchups. The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
+- **Calibration to ±5 / ±10.** The resolver agrees with the tactical engine within 23 points of win rate and 22 of loss share (`CAL_BOUNDS`, CW8), with seven carried matchups (`07 D350`). The full bounds of `11 §2` were not reached; CW9 and CW10 failed their tests and are not in. See [combat.md](Design-Combat).
 - **Known gap: capture by Boarding.** Automata hulls were to be captured by Boarding (`13 §3`, `01 §19.2`), but nothing reads the skill's bonus (`persona.capture`), so exotic hulls come only from derelicts. Track C plans it with the specialist ships (`docs/40 §3`).
 - **Species flavour rows.** `13 §3`'s example (an aquatic species giving Lumen +5% capacitor) has no built counterpart; only the three civic rows of `07 D71` exist.
 - **Command capacity.** `13 §5` says command capacity counts commanders and admirals while fleet capacity counts ships; no built rule for command capacity appears in `07 D72` or `05 H1`.
@@ -3002,7 +3006,7 @@ Designs, refits, merges, splits, doctrine, detach and rejoin are commands that a
 
 # Combat
 
-**Status:** built, as of 2026-12-21. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1, escorts in battle in H2b (2026-12-01). The combat rework of `docs/24` (`07 D297`, `D298`) is merged from CW0 to CW8 (2026-11-28 to 2026-12-15) except CW5b, the AI fitting against what it has seen of its enemies. CW9 and CW10, two later tries at one calibration row, failed their tests and are not in. Per-hull durability (HB1) merged 2026-12-17. Battles are drawn in 3D since 2026-12-15 and have a battle screen since 2026-12-16. The resolver agrees with the engine within 23 points of win rate and 22 of losses, with four matchups carried; the original target of 5 and 10 was not met.
+**Status:** built, as of 2026-12-21. The resolver in M8, the tactical engine's small actions in C1 and large actions in C2 (2026-11-13), the catalogue calibration in H1, escorts in battle in H2b (2026-12-01). The combat rework of `docs/24` (`07 D297`, `D298`) is merged from CW0 to CW8 (2026-11-28 to 2026-12-15) except CW5b, the AI fitting against what it has seen of its enemies. CW9 and CW10, two later tries at one calibration row, failed their tests and are not in. Per-hull durability (HB1) merged 2026-12-17. Battles are drawn in 3D since 2026-12-15 and have a battle screen since 2026-12-16. The resolver agrees with the engine within 23 points of win rate and 22 of losses, with seven matchups carried; the original target of 5 and 10 was not met.
 
 Space battles run on two engines. Every battle the player's empire is in runs on one deterministic tactical engine, which the player can **play** (pilot a ship or command squadrons), **watch** in real time, or **simulate** headless, all three giving the same result. Every other battle runs on a fast daily resolver of range bands and stances, calibrated against the tactical engine. Small actions put up to 100 ships a side at per-ship fidelity; large actions put thousands of ships into squadrons, with a drop-in to a small action inside them.
 
@@ -3137,7 +3141,7 @@ The harness (`tools calibrate`) runs matched setups through both engines (`07 D6
 - The win share is the side that holds the field; each side's loss share is ships destroyed or lost in the jump over ships at the start, counting strategic ships only (fighters are not resolver units).
 - **Bounds.** `11 §2` set ±5 points of win rate and ±10% of loss share. C2 reached 7.6 / 24.9 on twelve matchups (`07 D68`) and H1 25.8 / 25.2 on twenty; the owner's call (2026-11-13) was **accept and hold** at 26 / 26 (`07 D72`). That stood through CW1 to CW7.
 - **Now 23 / 22** (`CAL_BOUNDS`, CW8, the owner's call of 2026-12-15). CW6 gave the matchups fleets fitted by weapon class and tier, the resolver the engine's stall rule, and siege guns their own row; CW7 gave it range closing and the armour facings of big hulls; CW8 an automata capital's own taken. `tools calibrate` and `tools bench` enforce it over 42 rows, 39 fleet matchups and 3 stations.
-- **Four rows are carried** outside the bounds (`carried` in `crates/tools/src/duels.rs`; GitHub issue 1): 20, a battleship and six against 14 corvettes (1.4 points of win rate over); 31, two Glintcrowns and a Pyreholt against cruisers and destroyers; 34, an Eldermonarch against a battleship and a cruiser; and 41, the size-6 station (0.2 over). CW9 (a rule for which side sets the band) and CW10 (the Lumen capacitor) both failed to move row 31, and it is parked.
+- **Seven rows are carried** outside the bounds (`carried` in `crates/tools/src/duels.rs`; GitHub issue 1): 20, a battleship and six against 14 corvettes (48 points apart on wins since 2026-12-25); 31, two Glintcrowns and a Pyreholt against cruisers and destroyers; 34, an Eldermonarch against a battleship and a cruiser (50 on wins); 41, the size-6 station; and since `07 D350` 13, 15 and 26, led by Glasswings, a Pyreholt and Halobrights (22 to 30 on losses). The owner accepted these with the resolver tuned anew under the new automatic fitting ("Rule with re-tune", 2026-12-25). CW9 (a rule for which side sets the band) and CW10 (the Lumen capacitor) both failed to move row 31, and it is parked.
 
 ### Escorts in battle (H2b)
 
@@ -3294,7 +3298,7 @@ The strategic clock pauses while the player's battle waits, in both clocks; the 
 ## Not yet built or still open
 
 - **CW5b, the AI's counter-fitting.** Written and gated, not merged; it waits for a cheaper version and a new test (above).
-- **The full calibration.** ±5 / ±10 is not met, four rows are carried, and no more work on row 31 is planned (DESIGN change log, 2026-12-16).
+- **The full calibration.** ±5 / ±10 is not met, seven rows are carried, and no more work on row 31 is planned (DESIGN change log, 2026-12-16).
 - **The default escort order.** The tactical engine's escorts fight under the frigate class's default behaviour until ordered; a default escort order is not built (`07 D288 §11`).
 - **Cut terrain.** Storm terrain and sensor shadows in battle were cut in C1, as `05 C1` allows (`07 D65`).
 - **The elite Tactics drop-in** (`11 §4`, `07 D67`) is not built; only Battlespace Command opens a drop-in.
@@ -5071,6 +5075,7 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 - **The Stormcaller's casus belli** is not built (`07 D277 §23`, O3-b).
 - **Espionage beyond FC4's operations** is M18e's intel.
 - **The AI's own war-joining** (RB1 and RB1-lite: a front budget and the dogpile rule of `07 D316`) is built on parked branches and not merged; the AI's war choice is as described above (28 AI robustness).
+- **Refugees from the crisis** (an idea of 2026-12-26, **not designed**): an empire that lost everything to the crisis settles far away from it, for example in a friend's space. Under today's rule all fourteen such empires in 24 games fell, and in the trials with more time or materials the crisis took the new planet again nearly every time (`07 D349`).
 
 ## Sources
 
@@ -5864,7 +5869,7 @@ The workspace `Cargo.toml` declares `members = ["crates/*"]` and excludes `crate
 | `data` | `tactics`, `serde`, `schemars` | `sim` | content JSON, schema types, registry loader and interning, derived tables |
 | `view` | `data`, `tactics` | `sim` internals | the `SimView` snapshot layout, the `Command` and `TickEvent` enums, the `table!` macro, the hash and the UI-visible tables |
 | `render` | `wgpu` and `egui-wgpu` (since R1, 2026-11-28), `view` | `sim` | galaxy and system renderers, instanced pipelines, viewport, the HDR, bloom and 3D mesh passes of R1, the sky and the 3D characters |
-| `ui` | `egui`, `view`, `data`, `tactics`, `render`, `kira` | `sim` | screens, store, tooltips, the colony's hex board, the battle and flight views, audio |
+| `ui` | `egui`, `view`, `data`, `tactics`, `render`, `kira`, `symphonia` | `sim` | screens, store, tooltips, the colony's hex board, the battle and flight views, audio |
 | `app` | all but `tools` | none | the `eframe` shell (native and web), sim thread and web stepper, saves, settings, PWA assets |
 | `tools` | all but `app` | none | headless runner, `bench`, `datacheck`, `det`, `gate`, `replay`, balance, arena, sprites, smoke; it links `ui` and `render` for the checks and rows that need them |
 
@@ -5958,8 +5963,10 @@ Reference machine: the test host, a virtual machine with 8 logical cores of a Ry
 
 | Situation | Native | Web |
 |---|---|---|
-| Paused, no input | 0% CPU (no wake-ups) | 0% |
+| Paused, no input, sound off | 0% CPU (no wake-ups; under 50 ms in 60 s) | 0% |
+| Paused, no input, with music | ≤ 1% of one core, 600 ms in 60 s | no line of its own |
 | Speed 3 (4 ticks/s), Medium, year 150 | ≤ 3% of one core | ≤ 8% |
+| The same in an open star system and on a colony's board | ≤ 15% of one core | not set |
 | Speed 5 throughput, Medium year 150 | ≥ 1,500 ticks/s | ≥ 300 ticks/s |
 | Daily tick, Medium year 150, whole economy included | ≤ 0.3 ms median, p99 ≤ 3× | ≤ 1.2 ms |
 | Economy per tick (≈ 320 markets, ≈ 1,500 cohorts) | ≤ 0.15 ms | ≤ 0.6 ms |
@@ -5997,7 +6004,7 @@ The AI plan's CI tripwire is 330 µs × calibration (`07 D346`, the owner, 2026-
 
 ### Idle cost
 
-A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU line of the idle game, 50 ms over 60 seconds, has been missed since `wgpu`: 141 to 1,375 ms a minute were measured on screen on 2026-12-08, on builds before and with fixes then in work. The idle fixes merged that evening (`d6db66f4`), and no later reading was found. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
+A paused, idle game steps nothing and draws no frame (the test `app::frames`), with one exception of the owner's (2026-12-21): the worlds of an open system or the planet screen keep turning, for 2 to 30 frames a second, not on Low or under *Reduced Motion* (PD1; its row in `08 §1`). The main menu, which is no paused game, is the owner's other exception (MB1, 2026-12-21): until a game has been on screen, its galaxy moves at 30 frames a second, and holds still at Low, under *Reduced motion* and while minimised. It used 5.7 to 6.4% of one core on the dev PC (`08 §1`). The CPU lines of the paused game are met since 2026-12-26: about 440 ms over 60 seconds with music, 1 ms with the sound off; it was 1,858 ms the day before. At year 150 and speed 3 the native game used 7.6 to 13.4% of a core against the 3% line (`03 §3`, `DESIGN` change log).
 
 ### PERF-D and PERF-2
 
@@ -6436,7 +6443,7 @@ Web GPU rows are not measured (`08 §1`).
 
 ### Audio
 
-- **Engine:** `kira` 0.12 on both targets; on the web it drives Web Audio through `cpal`. It starts on the first click or key, meeting the browser's gesture gate. Vorbis in Ogg (`07 D88`).
+- **Engine:** `kira` 0.12 on both targets; on the web it drives Web Audio through `cpal`. Natively the soundtrack is read four seconds at a time (`ui::audio::tape`), and a new default device is followed as soon as Windows names it, within ten seconds at most. It starts on the first click or key, meeting the browser's gesture gate. Vorbis in Ogg (`07 D88`).
 - **Buses:** interface, effects, ambience and music under the master, each a slider on a 40 dB taper, plus a mute. Each sound plays at most every 70 ms. A paused, idle game queues nothing; the audio thread keeps the music going (`07 D88`).
 - **Cues:** clicks; settings and planet view open and close; a rejected command errs; completions chime; research, eras, colonies and events notify; stalls, lost fleets, recessions, intercepts and conquests warn; the player's fleets jumping whoosh; weapon fire, hits and explosions in battle (`07 D88`).
 - **Effects:** 19 CC0 effects (Kenney packs and OpenGameArt), mono, 32 kHz, 157 KB (`07 D88`).
@@ -6493,7 +6500,7 @@ From `01 §16`, with the milestone that built each where the sources record it:
 | Notifications | feed with filters; event popups with options | M3 |
 | Turn report (TB) | playback scrubber, digest, pending choices | M13 |
 | Settings | graphics, audio, autosave, automation defaults, keybinds | G4, M14 |
-| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests. When the first colony ship turns back or is lost, the guide goes back to that step and says what to do (2026-12-25) | TU1, TU2 |
+| Tutorial | a three-page briefing and first goals for every kit, and guided first steps: a card and a ring on one real control at a time (`docs/35`, `docs/23` TU1 and TU2). The persona kits' steps are played from start to end by tests. When the science ship is lost, the first colony ship turns back, is lost or has no free world to go to, or a Trader doesn't reach the other port, the guide goes back to that step and says what to do (2026-12-25). When a Trader's map shows no other port, it leads the ship from star to star until one is found (2026-12-26) | TU1, TU2 |
 | Game end | scoreboard and victories | M14 |
 
 ### The immersive presentation pass (`07 D231`, partly superseded)

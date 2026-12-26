@@ -237,6 +237,7 @@ Every act is a command applied on the next tick or turn. An AI answers a proposa
 - **The Stormcaller's casus belli** is not built (`07 D277 §23`, O3-b).
 - **Espionage beyond FC4's operations** is M18e's intel.
 - **The AI's own war-joining** (RB1 and RB1-lite: a front budget and the dogpile rule of `07 D316`) is built on parked branches and not merged; the AI's war choice is as described above (28 AI robustness).
+- **Refugees from the crisis** (an idea of 2026-12-26, **not designed**): an empire that lost everything to the crisis settles far away from it, for example in a friend's space. Under today's rule all fourteen such empires in 24 games fell, and in the trials with more time or materials the crisis took the new planet again nearly every time (`07 D349`).
 
 ## Sources
 
